@@ -8,7 +8,7 @@
 <title>O mu Bu mu Anketleri</title>
 <meta name="description" content="O mu, bu mu? Binlerce ikilem, çiftler ve aileler için kodla oynanan oyunlar, seçimlerine göre ilerleyen hikâyeler.">
 <meta name="theme-color" content="#0d0f14">
-<link rel="manifest" href="manifest.webmanifest?v=20261113d">
+<link rel="manifest" href="manifest.webmanifest?v=20261118a">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -281,7 +281,7 @@ button.ptile:hover { transform: translateY(-3px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
-<script src="data-tema.js?v=20261113d"></script>
+<script src="data-tema.js?v=20261118a"></script>
 <script>
 /* Görünüm: sitenin varsayılanı yönetim panelindeki TEMA'dan gelir; ziyaretçi isterse kendi temasını seçer. */
 var LOOKS = {
@@ -487,11 +487,11 @@ function applyLook(name) {
   </div>
 </section>
 
-<script src="data-anket.js?v=20261113d"></script>
-<script src="data-hizli.js?v=20261113d"></script>
-<script src="data-pair0.js?v=20261113d"></script>
-<script src="data-paketler.js?v=20261113d"></script>
-<script src="data-hikaye.js?v=20261113d"></script>
+<script src="data-anket.js?v=20261118a"></script>
+<script src="data-hizli.js?v=20261118a"></script>
+<script src="data-pair0.js?v=20261118a"></script>
+<script src="data-paketler.js?v=20261118a"></script>
+<script src="data-hikaye.js?v=20261118a"></script>
 <script>
 const opt = s => { s = s.trim(); const j = s.indexOf(" "); return { e: s.slice(0, j), x: s.slice(j + 1) }; };
 const CATS = RAW.map(c => {
@@ -510,7 +510,7 @@ const ROUND = (typeof TEMA === "object" && +TEMA.turSayisi >= 3 && +TEMA.turSayi
 const HANDLE = () => (typeof TEMA === "object" && TEMA.hesap) || "@yapayzekanineserleri";
 
 const $ = id => document.getElementById(id);
-const KEY = "omubumu-v2";
+const KEY = "omubumu-v3";
 let store = { ans: {}, mode: "solo" };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ans) store = { ans: s.ans, mode: s.mode === "duel" ? "duel" : "solo" }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
@@ -783,9 +783,9 @@ $("toHome").addEventListener("click", goHome);
 
 
 </script>
-<script src="data-turnuva.js?v=20261113d"></script>
-<script src="data-test.js?v=20261113d"></script>
-<script src="app2.js?v=20261113d"></script>
-<script src="app3.js?v=20261113d"></script>
+<script src="data-turnuva.js?v=20261118a"></script>
+<script src="data-test.js?v=20261118a"></script>
+<script src="app2.js?v=20261118a"></script>
+<script src="app3.js?v=20261118a"></script>
 </body>
 </html>

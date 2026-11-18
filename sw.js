@@ -2,7 +2,7 @@
    Sayfa ve kod dosyaları: önce internetten (sunucu "değişmedi" derse çok küçük bir yanıt gelir), internet yoksa telefondaki kopyadan.
    Böylece güncellemeler hemen görünür, eski ve yeni dosyalar asla karışmaz, site internetsiz de açılır.
    Yazı tipleri ve ikonlar: telefondaki kopyadan (değişmedikleri için). */
-const CACHE = "omubumu-v3";
+const CACHE = "omubumu-v4";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.png"];
 
 self.addEventListener("install", e => {
