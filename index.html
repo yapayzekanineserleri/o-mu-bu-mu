@@ -110,6 +110,10 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .story:not(.wide) .half.b .glyph { transform: translateY(22%); }
 .story.wide .half.a .glyph { transform: translate(-30%, -30%); }
 .story.wide .half.b .glyph { transform: translate(30%, -30%); }
+#photoRound { margin-top: 10px; }
+.half.photo-ready { background-size: cover !important; background-position: center !important; }
+.half.photo-ready .glyph { visibility: hidden; }
+.story.photo-wait .half, .story.photo-wait .choice { cursor: progress; }
 .half:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 .tick { position: absolute; z-index: 2; right: 12px; display: none; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #fff; color: #111; padding: 5px 10px; border-radius: 999px; }
 .half.a .tick { top: 12px; } .half.b .tick { bottom: 12px; }
@@ -348,6 +352,7 @@ function applyLook(name) {
         <button class="mode" type="button" data-mode="duel"><b>Düello</b>İki kişi aynı <span class="roundN">10</span> soruyu cevaplar, uyum yüzdesi çıkar.</button>
       </div>
       <button class="cta" type="button" id="mix">Karışık başla</button>
+      <button class="pill" type="button" id="photoRound" hidden>Görselli anketler</button>
     </div>
     <button class="teaser" type="button" id="teaser" aria-label="Bu sorudan başla">
       <span class="th" id="tA"></span>
@@ -493,6 +498,88 @@ function applyLook(name) {
 <script src="data-paketler.js?v=20261118a"></script>
 <script src="data-hikaye.js?v=20261118a"></script>
 <script>
+const STORY_PHOTOS = new Map(Object.entries({
+  "🌧️ Hep yağmurlu bir şehirde yaşamak / 🏜️ Hep güneşli bir çöl kasabasında yaşamak": [
+    "images/story-pilot/01-a.webp",
+    "images/story-pilot/01-b.webp"
+  ],
+  "🛻 Seyyar arabada efsane bir lezzet / 🥂 Lüks restoranda tadı ortalama bir yemek": [
+    "images/story-pilot/02-a.webp",
+    "images/story-pilot/02-b.webp"
+  ],
+  "🌅 Her gün 05.00'te kalkıp çok verimli olmak / 🌃 Öğlen kalkıp gece yarısından sonra yaşamak": [
+    "images/story-pilot/03-a.webp",
+    "images/story-pilot/03-b.webp"
+  ],
+  "🐶 Köpek sahibi olup her sabah 6'da yürüyüş / 🐱 Kedi sahibi olup her gece 3'te koşturma": [
+    "images/story-pilot/04-a.webp",
+    "images/story-pilot/04-b.webp"
+  ],
+  "📖 Yanmadan önce İskenderiye Kütüphanesi'ni gezmek / 🗿 Piramitlerin yapılışını izlemek": [
+    "images/story-pilot/05-a.webp",
+    "images/story-pilot/05-b.webp"
+  ],
+  "🌌 Kuzey ışıklarını izlemek / 🏜️ Çölde yıldızların altında uyumak": [
+    "images/story-pilot/06-a.webp",
+    "images/story-pilot/06-b.webp"
+  ],
+  "🧸 En sevdiğin oyuncağı geri bulmak / 📷 Hiç görmediğin çocukluk fotoğraflarını bulmak": [
+    "images/story-pilot/07-a.webp",
+    "images/story-pilot/07-b.webp"
+  ],
+  "🥅 Penaltıda kaleci sen, atan dünyanın en iyisi / ⚽ Penaltıyı sen atıyorsun, kalede dünyanın en iyisi": [
+    "images/story-pilot/08-a.webp",
+    "images/story-pilot/08-b.webp"
+  ],
+  "🕌 1453'te İstanbul'un fethini izlemek / 🌕 1969'da Ay'a inişi izlemek": [
+    "images/story-pilot/09-a.webp",
+    "images/story-pilot/09-b.webp"
+  ],
+  "👨‍🍳 Hiç yemek yapmamak, ama bulaşık hep sende / 🧽 Her gün yemek yapmak, ama bulaşık yok": [
+    "images/story-pilot/10-a.webp",
+    "images/story-pilot/10-b.webp"
+  ],
+  "🛏️ Çok rahat yatak ama kötü yastık / 🪨 Sert yatak ama mükemmel yastık": [
+    "images/story-pilot/11-a.webp",
+    "images/story-pilot/11-b.webp"
+  ],
+  "🧸 Çocukluğunun oyununu yenilenmiş hâliyle oynamak / ✨ Hiç duyulmamış yepyeni bir oyun": [
+    "images/story-pilot/12-a.webp",
+    "images/story-pilot/12-b.webp"
+  ],
+  "📚 Önce kitabını okumak / 🍿 Önce filmini izlemek": [
+    "images/story-pilot/13-a.webp",
+    "images/story-pilot/13-b.webp"
+  ],
+  "🎤 Sevdiğin sanatçıyla sahnede bir şarkı söylemek / 🎧 Onunla stüdyoda bir şarkı kaydetmek": [
+    "images/story-pilot/14-a.webp",
+    "images/story-pilot/14-b.webp"
+  ],
+  "🏟️ Final maçını statta izleyip golü kaçırmak / 📺 Evde izleyip her anı görmek": [
+    "images/story-pilot/15-a.webp",
+    "images/story-pilot/15-b.webp"
+  ],
+  "✈️ 12 saatlik uçuşta orta koltuk / 🚌 24 saatlik otobüs yolculuğunda cam kenarı": [
+    "images/story-pilot/16-a.webp",
+    "images/story-pilot/16-b.webp"
+  ],
+  "🌋 Yanardağın kraterine bakmak / 🧊 Buzulların üzerinde yürümek": [
+    "images/story-pilot/17-a.webp",
+    "images/story-pilot/17-b.webp"
+  ],
+  "🛍️ Kapalıçarşı'da pazarlık etmek / 🏬 Alışveriş merkezinde etiket fiyatı": [
+    "images/story-pilot/18-a.webp",
+    "images/story-pilot/18-b.webp"
+  ],
+  "🧜 Deniz altı krallığında yaşamak / ☁️ Bulutların üstündeki şehirde yaşamak": [
+    "images/story-pilot/19-a.webp",
+    "images/story-pilot/19-b.webp"
+  ],
+  "🦅 Bir günlüğüne kartal olmak / 🐬 Bir günlüğüne yunus olmak": [
+    "images/story-pilot/20-a.webp",
+    "images/story-pilot/20-b.webp"
+  ]
+}));
 const opt = s => { s = s.trim(); const j = s.indexOf(" "); return { e: s.slice(0, j), x: s.slice(j + 1) }; };
 const CATS = RAW.map(c => {
   const cat = { id: c.id, name: c.name, em: c.em, h: c.h };
@@ -501,11 +588,29 @@ const CATS = RAW.map(c => {
     const k = body.indexOf(" :: ");
     if (k > -1) { t = body.slice(0, k); body = body.slice(k + 4); }
     const parts = body.split(" / ");
-    return { id: c.id + i, cat, i, t: t || c.heads[i % c.heads.length], a: opt(parts[0]), b: opt(parts[1]) };
+    return { id: c.id + i, cat, i, t: t || c.heads[i % c.heads.length], a: opt(parts[0]), b: opt(parts[1]), photos: STORY_PHOTOS.get(body) };
   });
   return cat;
 });
 const ALL = CATS.flatMap(c => c.qs);
+const PHOTO_CAT = { id: "gorselli", name: "Görselli anketler", qs: ALL.filter(q => q.photos) };
+const photoCache = new Map();
+function preloadPhotoPair(urls) {
+  if (photoCache.has(urls)) return photoCache.get(urls);
+  let timeout;
+  const requests = urls.map(url => new Promise(resolve => {
+    const im = new Image();
+    im.onload = () => resolve(true);
+    im.onerror = () => resolve(false);
+    im.src = url;
+  }));
+  const result = Promise.race([
+    Promise.all(requests).then(all => all.every(Boolean)),
+    new Promise(resolve => { timeout = setTimeout(() => resolve(false), 2500); })
+  ]).then(ok => { clearTimeout(timeout); if (!ok) photoCache.delete(urls); return ok; });
+  photoCache.set(urls, result);
+  return result;
+}
 const ROUND = (typeof TEMA === "object" && +TEMA.turSayisi >= 3 && +TEMA.turSayisi <= 30) ? +TEMA.turSayisi : 10;
 const HANDLE = () => (typeof TEMA === "object" && TEMA.hesap) || "@yapayzekanineserleri";
 
@@ -551,6 +656,9 @@ function renderHome() {
 }
 document.querySelectorAll(".mode").forEach(b => b.addEventListener("click", () => { store.mode = b.dataset.mode; save(); renderHome(); }));
 $("mix").addEventListener("click", () => start(null));
+$("photoRound").hidden = PHOTO_CAT.qs.length === 0;
+$("photoRound").textContent = `Görselli anketler · ${PHOTO_CAT.qs.length}`;
+$("photoRound").addEventListener("click", () => start(PHOTO_CAT));
 $("teaser").addEventListener("click", () => start(null, teaserQ));
 $("reset").addEventListener("click", () => {
   const b = $("reset");
@@ -589,10 +697,15 @@ function layout() {
 }
 window.addEventListener("resize", layout);
 
+let photoEpoch = 0;
 function renderQ() {
   clearTimeout(advance); stopTimer();
   const q = G.deck[G.pos];
+  const epoch = ++photoEpoch, game = G;
   G.locked = false; G.votes = { a: 0, b: 0 }; G.shown = performance.now();
+  G.photoPending = !!q.photos;
+  story.classList.toggle("photo-wait", G.photoPending);
+  story.setAttribute("aria-busy", String(G.photoPending));
   $("play").style.setProperty("--sticker", stickerColor(q));
   const modeName = G.mode === "solo" ? "Tek kişi" : G.mode === "duel" ? `Düello · ${G.phase}. oyuncu` : "Yayıncı modu";
   $("ptitle").innerHTML = ""; $("ptitle").append(G.cat ? G.cat.name : "Karışık");
@@ -604,7 +717,10 @@ function renderQ() {
     const U = s.toUpperCase();
     $("text" + U).textContent = q[s].x; $("glyph" + U).textContent = q[s].e;
     const half = $("half" + U);
+    half.classList.remove("photo-ready");
     half.style.background = halfBg(q, s);
+    half.disabled = !!q.photos;
+    $("choice" + U).disabled = !!q.photos;
     half.setAttribute("aria-label", q[s].x);
     half.classList.remove("picked", "lead"); $("li" + U).classList.remove("picked");
     $("choice" + U).setAttribute("aria-label", (s === "a" ? "Üstteki: " : "Alttaki: ") + q[s].x);
@@ -617,6 +733,24 @@ function renderQ() {
   else $("hint").innerHTML = "Bir şıkka dokun. Yanlış seçtiysen diğerine dokunman yeterli. Klavye: <b>↑</b> / <b>↓</b>, geri <b>←</b>";
   if (prev && G.mode !== "crowd") $("hint").innerHTML = "Bu soruyu daha önce cevapladın. Değiştirmek için diğer şıkka dokun ya da sonraki soruya geç.";
   navButtons();
+  if (q.photos) {
+    preloadPhotoPair(q.photos).then(ok => {
+      if (G !== game || epoch !== photoEpoch) return;
+      ["A", "B"].forEach((U, i) => {
+        const half = $("half" + U);
+        if (ok) {
+          half.style.backgroundImage = `url("${q.photos[i]}")`;
+          half.classList.add("photo-ready");
+        }
+        half.disabled = false;
+        $("choice" + U).disabled = false;
+      });
+      G.photoPending = false;
+      G.shown = performance.now();
+      story.classList.remove("photo-wait");
+      story.setAttribute("aria-busy", "false");
+    });
+  }
 }
 function picksArr() { return G.mode === "duel" && G.phase === 2 ? G.picks2 : G.picks; }
 function curPick() { return G && G.mode !== "crowd" ? picksArr()[G.pos] : null; }
@@ -637,7 +771,7 @@ function prevQ() {
 }
 
 function pick(side) {
-  if (!G || !$("handoff").hidden) return;
+  if (!G || G.photoPending || !$("handoff").hidden) return;
   const q = G.deck[G.pos];
   if (G.mode === "crowd") { if (G.locked) return; G.votes[side]++; renderVotes(); return; }
   const changed = curPick() && curPick() !== side;
