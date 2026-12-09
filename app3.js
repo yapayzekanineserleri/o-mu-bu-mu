@@ -5,6 +5,19 @@
 /* ---------- Veri ---------- */
 const BRACKETS = (typeof TURNUVA !== "undefined" ? TURNUVA : []).map(b => ({ ...b, list: splitOpts(b.items) })).filter(b => b.list.length >= 2);
 const TESTS = (typeof TESTLER !== "undefined" ? TESTLER : []).filter(t => t.qs && t.qs.length && t.results && Object.keys(t.results).length);
+// Original editorial images; exactly keyed to existing candidates. Unknown edited candidates keep emoji.
+const SERIES_ART = new Map([
+  ["Avrupa Yakası","avrupa-yakasi"],["Ezel","ezel"],["Behzat Ç.","behzat-c"],["Leyla ile Mecnun","leyla-ile-mecnun"],
+  ["Muhteşem Yüzyıl","muhtesem-yuzyil"],["Aşk-ı Memnu","ask-i-memnu"],["Kurtlar Vadisi","kurtlar-vadisi"],["Çukur","cukur"],
+  ["Yaprak Dökümü","yaprak-dokumu"],["Bir Zamanlar Çukurova","bir-zamanlar-cukurova"],["Diriliş Ertuğrul","dirilis-ertugrul"],["Yalan Dünya","yalan-dunya"],
+  ["Kardeş Payı","kardes-payi"],["Kuzey Güney","kuzey-guney"],["Gibi","gibi"],["Yalı Çapkını","yali-capkini"]
+]);
+const BRACKET_GROUPS = [
+  ["Ekran ve popüler kültür",["dizi","film","aktor","aktris","komedi","youtuber","yayinci"]],
+  ["Lezzet ve keşif",["yemek","tatli","sokak","icecek","sehir","tatilyeri","tarihi","doga"]],
+  ["Müzik ve sahne",["pop","rap","rock","efsane"]],
+  ["Spor ve kültür",["futbol","sporcu","padisah","bilgin","kitap","oyunlar"]]
+];
 const ROUND_NAME = { 2: "Final", 4: "Yarı final", 8: "Çeyrek final", 16: "Son 16", 32: "Son 32" };
 
 function shuffleArr(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -34,10 +47,19 @@ function renderMatch() {
   const pair = [BR.round[BR.i * 2], BR.round[BR.i * 2 + 1]];
   pair.forEach((o, k) => {
     const btn = el("button", "opt big" + (BR.pending === o ? " on" : "")); btn.type = "button";
-    btn.append(el("span", null, o.e), el("b", null, o.x));
+    btn.setAttribute("aria-pressed", String(BR.pending === o));
+    const img = BR.b.id === "dizi" && SERIES_ART.get(o.x);
+    if (img) {
+      btn.classList.add("series-option");
+      const art = el("span", "series-art", o.e);
+      art.setAttribute("aria-hidden", "true");
+      art.append(homeChoiceImage(`images/diziler/${img}.webp`, false));
+      btn.append(art, el("b", null, o.x));
+    } else btn.append(el("span", null, o.e), el("b", null, o.x));
     btn.addEventListener("click", () => {
       BR.pending = o;
-      box.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); btn.classList.add("on");
+      box.querySelectorAll(".opt").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
+      btn.classList.add("on"); btn.setAttribute("aria-pressed","true");
       $("qWho").textContent = "Yanlışsa diğerine dokun.";
       $("qNext").hidden = false; $("qNext").textContent = n === 2 ? "Şampiyonu ilan et ›" : "Sonraki eşleşme ›";
       clearTimeout(brTimer); brTimer = setTimeout(commitMatch, 900);
@@ -179,9 +201,20 @@ function renderGames() {
   const tr = lsGet("omubumu-tr", {}), ts = lsGet("omubumu-test", {});
   const bx = $("brackets"), tx = $("tests"); if (!bx || !tx) return;
   bx.innerHTML = ""; tx.innerHTML = "";
-  BRACKETS.forEach(b => {
-    const last = (tr[b.id] || []).slice(-1)[0];
-    bx.append(tile({ h: b.h, em: b.em, name: b.name, sub: last ? `Son şampiyonun: ${last}` : `${bracketSize(b.list.length)} aday, ${bracketSize(b.list.length) - 1} eşleşme`, go: () => playBracket(b) }));
+  const known = new Set(BRACKET_GROUPS.flatMap(g => g[1]));
+  const groups = BRACKET_GROUPS.concat([["Diğer turnuvalar", BRACKETS.filter(b => !known.has(b.id)).map(b => b.id)]]);
+  groups.forEach(([name, ids]) => {
+    const entries = ids.map(id => BRACKETS.find(b => b.id === id)).filter(Boolean);
+    if (!entries.length) return;
+    const group = el("div", "br-group"), cards = el("div", "br-group-cards");
+    group.append(el("h3", null, name), cards);
+    entries.forEach(b => {
+      const last = (tr[b.id] || []).slice(-1)[0];
+      const card = tile({ h: b.h, em: b.em, name: b.name, sub: last ? `Son şampiyonun: ${last}` : `${bracketSize(b.list.length)} aday, ${bracketSize(b.list.length) - 1} eşleşme`, go: () => playBracket(b) });
+      if (b.id === "dizi") { card.classList.add("dizi-tile"); card.prepend(el("span", "home-tile-label", "Öne çıkan turnuva")); }
+      cards.append(card);
+    });
+    bx.append(group);
   });
   TESTS.forEach(t => {
     const last = ts[t.id];

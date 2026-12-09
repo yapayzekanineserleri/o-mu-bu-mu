@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>O mu Bu mu Anketleri</title>
-<meta name="description" content="O mu, bu mu? Binlerce ikilem, çiftler ve aileler için kodla oynanan oyunlar, seçimlerine göre ilerleyen hikâyeler.">
+<meta name="description" content="O mu, bu mu? Görselli anketler, Türk dizileri turnuvası, arkadaşlarınla oynayabileceğin oyunlar ve Dosya Açık dedektiflik vitrini.">
 <meta name="theme-color" content="#0d0f14">
 <link rel="manifest" href="manifest.webmanifest?v=20261118a">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -284,6 +284,7 @@ button.ptile:hover { transform: translateY(-3px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<link rel="stylesheet" href="anasayfa.css?v=20261210a">
 <script src="data-tema.js?v=20261118a"></script>
 <script>
 /* Görünüm: sitenin varsayılanı yönetim panelindeki TEMA'dan gelir; ziyaretçi isterse kendi temasını seçer. */
@@ -324,51 +325,88 @@ function applyLook(name) {
 <body>
 
 <div class="wrap" id="home">
-  <div class="bar">
-    <span><b id="brandHandle">@yapayzekanineserleri</b> <span id="brandSub">anketleri</span></span>
+  <a class="home-skip" href="#home-content">İçeriğe geç</a>
+  <header class="bar home-mast">
+    <a class="home-signature" href="#home" aria-label="O mu, bu mu ana sayfa">
+      <span class="home-mark" aria-hidden="true"><i></i><i></i></span>
+      <span><b id="brandHandle">@yapayzekanineserleri</b><span id="brandSub">anketleri</span></span>
+    </a>
     <span class="baracts">
       <span class="total" id="total"></span>
-      <button class="chip" type="button" id="installBtn" hidden>📲 Uygulamayı yükle</button>
+      <button class="chip" type="button" id="installBtn" hidden>Uygulamayı yükle</button>
       <span class="lookwrap">
-        <button class="chip" type="button" id="lookBtn" aria-haspopup="true" aria-expanded="false">🎨 Tema</button>
+        <button class="chip home-look" type="button" id="lookBtn" aria-haspopup="true" aria-expanded="false">Tema</button>
         <span class="lookmenu" id="lookMenu" role="menu" hidden></span>
       </span>
     </span>
-  </div>
+  </header>
+  <nav class="home-nav" aria-label="Ana sayfa bölümleri">
+    <a href="#konular">Anketler</a>
+    <a href="#dosya-acik">Dedektiflik</a>
+    <a href="#turnuvalar">Turnuvalar</a>
+    <a href="#birlikte">Birlikte oyna</a>
+    <a href="#diger-oyunlar">Hikâyeler</a>
+  </nav>
   <div class="iosnote" id="iosNote" hidden>
     <span><b>Telefonuna uygulama olarak ekle:</b> Safari'de alttaki <b>Paylaş</b> düğmesine dokun, ardından <b>Ana Ekrana Ekle</b>'yi seç.</span>
     <button class="link" type="button" id="iosClose">Kapat</button>
   </div>
 
-
-  <section class="hero">
-    <div>
-      <h1><span id="brandT1">O mu,</span><span class="bu" id="brandT2">bu mu?</span></h1>
-      <p class="notice" id="notice" hidden></p>
-      <p class="lead"><span id="leadCount"></span> Tek başına oyna, sevdiğinle kodla eşleş, aile grubunda anket aç ya da seçimlerinle ilerleyen bir hikâyeye gir.</p>
-      <div class="modes" id="modes">
-        <button class="mode" type="button" data-mode="solo"><b>Tek kişi</b><span class="roundN">10</span> soruluk turlar, karar süren ölçülür.</button>
-        <button class="mode" type="button" data-mode="duel"><b>Düello</b>İki kişi aynı <span class="roundN">10</span> soruyu cevaplar, uyum yüzdesi çıkar.</button>
+  <main id="home-content" tabindex="-1">
+    <section class="hero home-hero" aria-labelledby="home-title">
+      <div class="home-hero-copy">
+        <p class="home-kicker"><span></span> Anketler &amp; oyunlar</p>
+        <h1 id="home-title"><span id="brandT1">O mu,</span> <span class="bu" id="brandT2">bu mu?</span></h1>
+        <p class="notice" id="notice" hidden></p>
+        <p class="home-hero-deck">İki seçenek. Karar senin.</p>
+        <p class="lead"><span id="leadCount"></span></p>
+        <div class="home-hero-actions">
+          <button class="cta" type="button" id="mix">Karışık başla</button>
+          <a class="home-quiet" href="#konular">Konuları keşfet <span aria-hidden="true">↓︎</span></a>
+        </div>
+        <div class="modes" id="modes" role="group" aria-label="Anket oyun biçimi">
+          <button class="mode" type="button" data-mode="solo"><b>Tek kişi</b><span class="roundN">10</span> soruluk tur, kendi hızında.</button>
+          <button class="mode" type="button" data-mode="duel"><b>Düello</b>Aynı <span class="roundN">10</span> soruya cevap verin, uyumunuzu görün.</button>
+        </div>
       </div>
-      <button class="cta" type="button" id="mix">Karışık başla</button>
-    </div>
-    <button class="teaser" type="button" id="teaser" aria-label="Bu sorudan başla">
-      <span class="th" id="tA"></span>
-      <span class="th" id="tB"></span>
-      <span class="ts"><h3 id="tT"></h3><div id="tTa"></div><div id="tTb"></div></span>
-      <span class="go">Bu sorudan başla ›</span>
-    </button>
-  </section>
+      <figure class="home-spotlight">
+        <figcaption><span>ÖNE ÇIKAN İKİLEM</span><span aria-hidden="true">01 / 02</span></figcaption>
+        <button class="teaser" type="button" id="teaser" aria-label="Öne çıkan soruyla başla">
+          <span class="th" id="tA"></span>
+          <span class="th" id="tB"></span>
+          <span class="ts"><span id="tT"></span><span class="home-teaser-choices"><span id="tTa"></span><span id="tTb"></span></span></span>
+          <span class="go">Bu soruyla başla <span aria-hidden="true">↗︎</span></span>
+        </button>
+      </figure>
+    </section>
 
-  <div class="section-head"><h2>Turnuvalar</h2><span id="brCount"></span></div>
-  <p class="secnote">16 aday, tek şampiyon. Dizilerden yemeklere, şarkıcılardan padişahlara: her eşleşmede birini seç, sonunda senin şampiyonun çıksın.</p>
-  <div class="cats" id="brackets"></div>
+    <section class="case-feature" id="dosya-acik" aria-labelledby="case-title">
+      <div class="case-feature-copy">
+        <p class="home-kicker"><span></span> Dedektiflik oyunu</p>
+        <h2 id="case-title">Dosya Açık<span>.</span></h2>
+        <p class="case-lead"><strong>Moda Antika’da Kayıp Saat.</strong> Kilitli vitrinden kaybolan antika saatin izini sür, delilleri bir araya getir.</p>
+        <a class="case-more" href="#dosya-acik-bilgi">Oyun ve sıralama <span aria-hidden="true">↓︎</span></a>
+        <div class="case-access" id="dosya-acik-bilgi">
+          <div><span class="case-label">01 / Oyun</span><strong>Oyun henüz siteye bağlanmadı</strong><p>Oyun açıldığında buradan başlayabilirsin.</p></div>
+          <div><span class="case-label">02 / Sıralama</span><strong>Henüz sonuç yok</strong><p>Oyun açıldıktan sonra sonuçlar burada yer alacak.</p></div>
+        </div>
+      </div>
+    </section>
 
-  <div class="section-head" style="margin-top:34px"><h2>Sonuç testleri</h2><span id="tsCount"></span></div>
-  <div class="cats" id="tests"></div>
+    <section class="home-section" id="konular" aria-labelledby="konular-baslik">
+      <div class="section-head"><div><p class="home-kicker">01 / Anketler</p><h2 id="konular-baslik">Konular</h2></div><span>Bir konu seç, seçili modda başla</span></div>
+      <div class="cats home-topics" id="cats"></div>
+    </section>
 
-  <div class="section-head" style="margin-top:34px"><h2>Çiftler, aile ve arkadaşlar</h2><span>Herkes kendi telefonunda, kodla</span></div>
-  <div class="pair">
+    <section class="home-section" id="turnuvalar" aria-labelledby="turnuva-baslik">
+      <div class="section-head"><div><p class="home-kicker">02 / Eleme turları</p><h2 id="turnuva-baslik">Turnuvalar</h2></div><span id="brCount"></span></div>
+      <p class="secnote">Her eşleşmede birini seç. Sonunda senin şampiyonun belli olsun.</p>
+      <div class="cats home-brackets" id="brackets"></div>
+    </section>
+
+    <section class="home-section" id="birlikte" aria-labelledby="birlikte-baslik">
+      <div class="section-head"><div><p class="home-kicker">03 / Kodla eşleş</p><h2 id="birlikte-baslik">Birlikte oyna</h2></div><span>Çiftler, aile ve arkadaşlar</span></div>
+      <div class="pair">
     <button class="ptile know" type="button" id="pairT"><span class="em">💞</span><b>Beni ne kadar tanıyor?</b><small>Bir konu paketi seç, 12 soruyu kendin için cevapla, kodu gönder. O senin cevaplarını tahmin etsin.</small></button>
     <button class="ptile match" type="button" id="pairU"><span class="em">🧩</span><b>Uyum testi</b><small>İkiniz de kendiniz için cevaplayın. Her pakette farklı sorular: kaçı aynı?</small></button>
     <button class="ptile fam" type="button" id="grpNew"><span class="em">👨‍👩‍👧‍👦</span><b>Aile ve grup anketi</b><small>Davet kodunu gruba at, herkes cevaplasın. Kodları birleştir, ailenin ortak kararını gör.</small></button>
@@ -379,15 +417,20 @@ function applyLook(name) {
       <small class="err" id="joinErr" hidden></small>
     </form>
   </div>
+    </section>
 
-  <div class="section-head" style="margin-top:34px"><h2>Hikâyeni seç</h2><span id="storyCount"></span></div>
-  <div class="cats" id="stories"></div>
+    <section class="home-section" id="diger-oyunlar" aria-labelledby="hikaye-baslik">
+      <div class="section-head"><div><p class="home-kicker">04 / Hikâyeler ve testler</p><h2 id="hikaye-baslik">Hikâyeni seç</h2></div><span id="storyCount"></span></div>
+      <div class="cats" id="stories"></div>
+      <div class="home-subsection"><h3>Sonuç testleri</h3><span id="tsCount"></span></div>
+      <div class="cats" id="tests"></div>
+    </section>
 
-  <div class="section-head" style="margin-top:34px"><h2>Konular</h2><span>Bir konu seç, seçili modda başlasın</span></div>
-  <div class="cats" id="cats"></div>
-
-  <div class="section-head" style="margin-top:34px"><h2>Hızlı seçim</h2><span id="quickCount"></span></div>
-  <div class="cats small" id="quick"></div>
+    <section class="home-section" id="hizli-secim" aria-labelledby="hizli-baslik">
+      <div class="section-head"><div><p class="home-kicker">05 / Kısa ikilemler</p><h2 id="hizli-baslik">Hızlı seçim</h2></div><span id="quickCount"></span></div>
+      <div class="cats small" id="quick"></div>
+    </section>
+  </main>
 
   <footer class="sitefoot">
     <div class="fbrand">
@@ -2273,29 +2316,66 @@ const halfBg = (q, side) => {
 };
 
 /* ---------- Home ---------- */
+// Decorative grid art waits until the section approaches the viewport.
+const homeArtObserver = typeof IntersectionObserver === "function" ? new IntersectionObserver((entries, observer) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    target.src = target.dataset.homeSrc;
+    delete target.dataset.homeSrc;
+    observer.unobserve(target);
+  });
+}, { rootMargin: "180px 0px" }) : null;
+function homeChoiceImage(path, lazy) {
+  const im = document.createElement("img");
+  im.alt = "";
+  if (lazy) im.loading = "lazy";
+  im.decoding = "async";
+  im.className = "home-art-pending";
+  im.onload = () => { im.classList.remove("home-art-pending"); };
+  im.onerror = () => { im.hidden = true; };
+  if (lazy && homeArtObserver) { im.dataset.homeSrc = path; homeArtObserver.observe(im); }
+  else im.src = path;
+  return im;
+}
+function homeTeaserHalf(id, q, k) {
+  const box = $(id);
+  box.textContent = q[k].e;
+  box.style.background = halfBg(q, k);
+  if (q.photos) box.append(homeChoiceImage(q.photos[k === "a" ? 0 : 1], false));
+}
 let teaserQ = null, resetArmed = false;
 function renderHome() {
   const done = ALL.filter(q => store.ans[q.id]).length;
   $("total").textContent = `${done} / ${ALL.length} soru cevaplandı`;
   document.querySelectorAll(".mode").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === store.mode));
   $("leadCount").textContent = `${CATS.length} konu, ${ALL.length} ikilem.`;
-  $("mix").textContent = `Karışık başla · ${ALL.length} soru`;
-  const box = $("cats"); box.innerHTML = "";
+  $("mix").textContent = "Karışık başla";
+  const box = $("cats");
+  if (homeArtObserver) homeArtObserver.disconnect();
+  box.innerHTML = "";
   CATS.forEach(c => {
     const n = c.qs.filter(q => store.ans[q.id]).length;
     const b = document.createElement("button");
     b.className = "cat"; b.type = "button";
-    b.style.background = `linear-gradient(155deg, hsl(${c.h} 58% 38%), hsl(${c.h} 62% 16%))`;
-    b.innerHTML = `<span class="em"></span><b></b><small>${n} / ${c.qs.length} soru</small><span class="prog"><i style="width:${n / c.qs.length * 100}%"></i></span>`;
-    b.querySelector(".em").textContent = c.em;
+    const cover = c.qs.find(q => q.photos);
+    b.innerHTML = `<span class="home-topic-art" aria-hidden="true"><span></span><span></span></span><b></b><small>${n} / ${c.qs.length} soru</small><span class="prog"><i style="width:${n / c.qs.length * 100}%"></i></span>`;
+    const art = b.querySelector(".home-topic-art");
+    const a = art.querySelector("span:first-child"), d = art.querySelector("span:last-child");
+    a.textContent = cover ? cover.a.e : c.em;
+    d.textContent = cover ? cover.b.e : c.em;
+    if (cover) {
+      a.append(homeChoiceImage(cover.photos[0], true));
+      d.append(homeChoiceImage(cover.photos[1], true));
+    }
     b.querySelector("b").textContent = c.name;
     b.addEventListener("click", () => start(c));
     box.append(b);
   });
   teaserQ = ALL[Math.floor(Math.random() * ALL.length)];
   $("teaser").style.setProperty("--sticker", stickerColor(teaserQ));
-  $("tA").textContent = teaserQ.a.e; $("tA").style.background = halfBg(teaserQ, "a");
-  $("tB").textContent = teaserQ.b.e; $("tB").style.background = halfBg(teaserQ, "b");
+  homeTeaserHalf("tA", teaserQ, "a");
+  homeTeaserHalf("tB", teaserQ, "b");
+  $("teaser").setAttribute("aria-label", `Öne çıkan soruyla başla: ${teaserQ.t} ${teaserQ.a.x} veya ${teaserQ.b.x}`);
   $("tT").textContent = teaserQ.t; $("tTa").textContent = teaserQ.a.x; $("tTb").textContent = teaserQ.b.x;
   if (typeof renderHomeExtra === "function") renderHomeExtra();
 }
@@ -2562,6 +2642,6 @@ $("toHome").addEventListener("click", goHome);
 <script src="data-turnuva.js?v=20261118a"></script>
 <script src="data-test.js?v=20261118a"></script>
 <script src="app2.js?v=20261118a"></script>
-<script src="app3.js?v=20261118a"></script>
+<script src="app3.js?v=20261210a"></script>
 </body>
 </html>
