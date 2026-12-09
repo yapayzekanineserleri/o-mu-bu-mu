@@ -110,7 +110,6 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .story:not(.wide) .half.b .glyph { transform: translateY(22%); }
 .story.wide .half.a .glyph { transform: translate(-30%, -30%); }
 .story.wide .half.b .glyph { transform: translate(30%, -30%); }
-#photoRound { margin-top: 10px; }
 .half.photo-ready { background-size: cover !important; background-position: center !important; }
 .half.photo-ready .glyph { visibility: hidden; }
 .story.photo-wait .half, .story.photo-wait .choice { cursor: progress; }
@@ -352,7 +351,6 @@ function applyLook(name) {
         <button class="mode" type="button" data-mode="duel"><b>Düello</b>İki kişi aynı <span class="roundN">10</span> soruyu cevaplar, uyum yüzdesi çıkar.</button>
       </div>
       <button class="cta" type="button" id="mix">Karışık başla</button>
-      <button class="pill" type="button" id="photoRound" hidden>Görselli anketler</button>
     </div>
     <button class="teaser" type="button" id="teaser" aria-label="Bu sorudan başla">
       <span class="th" id="tA"></span>
@@ -1069,7 +1067,6 @@ const CATS = RAW.map(c => {
   return cat;
 });
 const ALL = CATS.flatMap(c => c.qs);
-const PHOTO_CAT = { id: "gorselli", name: "Görselli anketler", qs: ALL.filter(q => q.photos) };
 const photoCache = new Map();
 function preloadPhotoPair(urls) {
   if (photoCache.has(urls)) return photoCache.get(urls);
@@ -1132,9 +1129,6 @@ function renderHome() {
 }
 document.querySelectorAll(".mode").forEach(b => b.addEventListener("click", () => { store.mode = b.dataset.mode; save(); renderHome(); }));
 $("mix").addEventListener("click", () => start(null));
-$("photoRound").hidden = PHOTO_CAT.qs.length === 0;
-$("photoRound").textContent = `Görselli anketler · ${PHOTO_CAT.qs.length}`;
-$("photoRound").addEventListener("click", () => start(PHOTO_CAT));
 $("teaser").addEventListener("click", () => start(null, teaserQ));
 $("reset").addEventListener("click", () => {
   const b = $("reset");
