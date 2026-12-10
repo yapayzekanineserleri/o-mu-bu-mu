@@ -218,6 +218,22 @@ const QUESTION_PHOTOS = new Map([
   [["quick", "qmanzara", "Çay bahçeleri"], "images/secimler/qmanzara/cay-bahceleri.webp"],
   [["quick", "qmanzara", "Peribacaları"], "images/secimler/qmanzara/peribacalari.webp"],
   [["quick", "qmanzara", "Gün batımı"], "images/secimler/qmanzara/gun-batimi.webp"],
+  [["quick", "qarac", "Araba"], "images/secimler/qarac/araba.webp"],
+  [["quick", "qarac", "Motosiklet"], "images/secimler/qarac/motosiklet.webp"],
+  [["quick", "qarac", "Bisiklet"], "images/secimler/qarac/bisiklet.webp"],
+  [["quick", "qarac", "Tren"], "images/secimler/qarac/tren.webp"],
+  [["quick", "qarac", "Uçak"], "images/secimler/qarac/ucak.webp"],
+  [["quick", "qarac", "Gemi"], "images/secimler/qarac/gemi.webp"],
+  [["quick", "qarac", "Otobüs"], "images/secimler/qarac/otobus.webp"],
+  [["quick", "qarac", "Metro"], "images/secimler/qarac/metro.webp"],
+  [["quick", "qarac", "Vapur"], "images/secimler/qarac/vapur.webp"],
+  [["quick", "qarac", "Karavan"], "images/secimler/qtatil/karavan.webp"],
+  [["quick", "qarac", "Scooter"], "images/secimler/qarac/scooter.webp"],
+  [["quick", "qarac", "Helikopter"], "images/secimler/qarac/helikopter.webp"],
+  [["quick", "qarac", "Balon"], "images/secimler/qarac/balon.webp"],
+  [["quick", "qarac", "Yelkenli"], "images/secimler/qarac/yelkenli.webp"],
+  [["quick", "qarac", "At arabası"], "images/secimler/qarac/at-arabasi.webp"],
+  [["quick", "qarac", "Teleferik"], "images/secimler/qarac/teleferik.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));
