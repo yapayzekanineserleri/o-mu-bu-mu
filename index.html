@@ -397,8 +397,8 @@ function applyLook(name, remember) {
         <p class="case-lead"><strong>Moda Antika’da Kayıp Saat.</strong> Kilitli vitrinden kaybolan antika saatin izini sür, delilleri bir araya getir.</p>
         <a class="case-more" href="#dosya-acik-bilgi">Oyun ve sıralama <span aria-hidden="true">↓︎</span></a>
         <div class="case-access" id="dosya-acik-bilgi">
-          <div><span class="case-label">01 / Oyun</span><strong id="case-play-slot">Çok yakında açılıyor</strong><p>3D karakol, gerçek delil fotoğrafları ve rütbe sistemi. Çaylak olarak başlarsın.</p></div>
-          <div><span class="case-label">02 / Sıralama</span><strong id="case-lb-top">Henüz sonuç yok</strong><p id="case-lb-list">İlk çözen sen ol.</p></div>
+          <div><span class="case-label">01 / Oyun</span><strong><a class="case-play" href="dosya-acik/">Dosyayı aç ↗︎</a></strong><p>3D karakol, gerçek delil fotoğrafları ve rütbe sistemi. Çaylak olarak başlarsın.</p></div>
+          <div><span class="case-label">02 / Sıralama · Çaylak ligi</span><strong id="case-lb-top">Henüz sonuç yok</strong><p id="case-lb-list">İlk çözen sen ol.</p></div>
         </div>
       </div>
     </section>
@@ -2654,8 +2654,8 @@ $("toHome").addEventListener("click", goHome);
 <script src="app2.js?v=20261118a"></script>
 <script src="app3.js?v=20261210a"></script>
 <script>
-(function(){var API='__API__';if(API.indexOf('__')===0)return;
-fetch(API+'/siralama').then(function(r){return r.json()}).then(function(j){var l=(j.liste||[]).slice(0,3);if(!l.length)return;
+(function(){var API='https://dosya-acik-api.yapayzekanineserleri.workers.dev';if(API.indexOf('__')===0)return;
+fetch(API+'/siralama?lig=caylak').then(function(r){return r.json()}).then(function(j){var l=(j.liste||[]).slice(0,3);if(!l.length)return;
  var e=function(t){return String(t).replace(/[<&]/g,'')};
  document.getElementById('case-lb-top').textContent='1. '+l[0].ad+' · '+l[0].puan+' puan';
  document.getElementById('case-lb-list').innerHTML=l.slice(1).map(function(x,i){return (i+2)+'. '+e(x.ad)+' · '+x.puan}).join('<br>')||'Sıralamaya gir, ikinci sen ol.';
