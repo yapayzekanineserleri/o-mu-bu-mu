@@ -9,7 +9,7 @@ const storyCode = app.slice(app.indexOf("function parseStoryGraph"), app.indexOf
 const memory = { "omubumu-st": { orman: [0, 2] } };
 const ctx = vm.runInNewContext(
   read("data-hikaye.js") + "\n" + read("data-hikaye-agac.js") + "\n" + storyCode +
-  "\n({ STORY_TREES, STORIES, STORY_NODE_PATHS, STORY_END_PATHS, validateStoryTree, getTreeStoryBeat, storyResolvedEnding, storySeen, markStorySeen })",
+  "\n({ STORY_TREES, STORIES, STORY_NODE_PATHS, STORY_END_PATHS, validateStoryTree, storyVerdictLabel, getTreeStoryBeat, storyResolvedEnding, storySeen, markStorySeen })",
   { lsGet: (k, fallback) => memory[k] ?? fallback, lsSet: (k, v) => { memory[k] = v; } }
 );
 const story = ctx.STORIES.find(s => s.id === "orman");
@@ -31,6 +31,21 @@ const sameDecision = copy(fixture); sameDecision.nodes.b.opts[0].label = sameDec
 assert.equal(ctx.validateStoryTree(sameDecision), false);
 const sameEnding = copy(fixture); sameEnding.endings.aaab.scene = sameEnding.endings.aaaa.scene;
 assert.equal(ctx.validateStoryTree(sameEnding), false);
+const noPlace = copy(fixture); noPlace.endings.aaaa.place = " ";
+assert.equal(ctx.validateStoryTree(noPlace), false);
+const noPlaceProperty = copy(fixture); delete noPlaceProperty.endings.aaaa.place;
+assert.equal(ctx.validateStoryTree(noPlaceProperty), false);
+for (const [verdict, label] of [["success", "Başarı"], ["cost", "Bedelli"], ["failure", "Başarısız"]]) {
+  const authored = copy(fixture); authored.endings.aaaa.verdict = verdict;
+  assert.equal(ctx.validateStoryTree(authored), true);
+  assert.equal(ctx.storyVerdictLabel(authored.endings.aaaa), label);
+}
+for (const verdict of ["great", "constructor", "Success", "", null, 0]) {
+  const invalid = copy(fixture); invalid.endings.aaaa.verdict = verdict;
+  assert.equal(ctx.validateStoryTree(invalid), false);
+  assert.equal(ctx.storyVerdictLabel(invalid.endings.aaaa), null);
+}
+assert.equal(ctx.storyVerdictLabel(fixture.endings.aaaa), null);
 assert.deepEqual(Array.from(ctx.storySeen(story)), [0, 2]);
 assert.deepEqual(Array.from(ctx.storySeen(story, fixture)), []);
 const validIds = new Set(ctx.STORIES.map(s => s.id));
@@ -38,6 +53,14 @@ let count = 0;
 for (const [id, tree] of [["orman", fixture], ...Object.entries(ctx.STORY_TREES)]) {
   assert(validIds.has(id), id);
   assert(ctx.validateStoryTree(tree), id);
+  if (tree.version === 2) {
+    for (const first of ["a", "b"]) {
+      const outcomes = Object.entries(tree.endings).filter(([route]) => route[0] === first).map(([, ending]) => ending.verdict);
+      assert.equal(outcomes.length, 8, id + " " + first);
+      assert(outcomes.every(result => ["success", "cost", "failure"].includes(result)), id + " verdict");
+      assert(outcomes.includes("success") && outcomes.includes("failure"), id + " " + first + " must leave a way to win and to fail");
+    }
+  }
   const s = ctx.STORIES.find(story => story.id === id);
   for (const terminal of ctx.STORY_END_PATHS) {
     const picks = [];

@@ -3,292 +3,310 @@ const STORY_TREES = {
   "orman": {
     "nodes": {
       "": {
-        "text": "Yürüyüş grubundan koptun. Hava kararıyor, telefon çekmiyor. Bir tarafta vadiye bakan bir tepe, öbür tarafta aşağı doğru akan bir dere var. Çantanda telefon, kafa lambası, çakmak ve azıcık su kaldı.",
+        "text": "Gruptan koptuğunda hava kararıyor. Lider, “Köprü kapanmadan doğu yolunda buluşuyoruz; yer değiştirirsen haber ver,” demişti. Telefonun çekmiyor, kafa lambasının pili az. Yukarıda vadiyi gören bir tepe; aşağıda şimdiden bulanık akan bir dere var.",
         "opts": [
           {
-            "label": "Tepeye tırman, etrafı yukarıdan gör",
-            "out": "Zirveden uzakta ince bir duman görüyorsun. İnişte ayağının altındaki taşlar gevşek.",
+            "label": "Tepeye çık, nerede olduğunu anlamaya çalış",
+            "out": "Zirvede ince bir duman ve karşı yamaçta kesik kesik oynayan bir ışık görüyorsun. İnişte gevşek taşlar yüzünden dolanman gerekiyor; günün son aydınlığına yetişemedin.",
             "art": "orman-1-a"
           },
           {
-            "label": "Dereyi takip et, vadinin aşağısına in",
-            "out": "Suyun sesini izleyerek taşlık kıyıya iniyorsun. Yamaç gözden kayboluyor ama artık yönünü şaşırmıyorsun.",
+            "label": "Dereyi izle, vadiye in",
+            "out": "İniş kısa sürüyor ama kıyıdaki su, taşların üstüne çıkmaya başlamış. Tepeden görülebilecek ışıklara artık kapalı bir yerde yürüyorsun.",
             "art": "orman-1-b"
           }
         ]
       },
       "a": {
-        "text": "Dumanı gördüğün yamaçtaki küçük düzlüğe kadar iniyorsun. Rüzgâr iyice sertleşti. Düzlükte devrik bir çam ve onun karşısında kuru bir mağara ağzı var.",
+        "text": "Tepe inişi yüzünden köprüye bu gece varamayacağını biliyorsun. Dumanın bir sobadan mı, ıslak daldan mı geldiği belli değil. Devrik çamın yanında rüzgâr var; alçak mağara ağzı daha korunaklı ama içeriden taş sesi geliyor.",
         "opts": [
           {
-            "label": "Devrik çamın altına dallardan sığınak yap",
-            "out": "Dalları devrik gövdeye dayıyorsun. Dışarıdaki rüzgâr aynı, çömeldiğin yerdeyse dinmiş gibi.",
+            "label": "Devrik çamın altında rüzgârdan korun",
+            "out": "Dalları gövdeye dayıyorsun. Üstün kurumuyor ama çantanı yere bırakabiliyorsun. Karşıdaki ışık bu sırada iki kez kesiliyor.",
             "art": "orman-2-a"
           },
           {
-            "label": "Mağaranın ağzına sığın, içeri ilerleme",
-            "out": "Giriş kuru. Derinden gelen bir hırıltıyı duyunca fenerini daha ileri tutmuyorsun.",
+            "label": "Fenerle mağaranın ağzına bak, içeri girme",
+            "out": "Kuru girişe kadar gidiyorsun. Hırıltı duyulunca geri duruyorsun; çıkışın önündeki kaya sahanlığı hâlâ boş.",
             "art": "orman-2-b"
           }
         ]
       },
       "b": {
-        "text": "Dere kıyısında su yükselmeye başlıyor. Akışın yanında, yosunlu bir duvarla birbirine bağlanan iki eski yapı görüyorsun. Yukarıdaysa ağaçlara çakılmış soluk beyaz parkur işaretleri var.",
+        "text": "Dere şişiyor. Kıyıda yeni su izi, eski taş değirmenin kapısından daha yukarıda. Üst yamaçta beyaz parkur işaretleri var ama bir kısmı fırtınada dönmüş.",
         "opts": [
           {
-            "label": "Yosunlu duvarı izleyip eski yapılara git",
-            "out": "Duvarın bittiği yerde, dereye bakan kapalı bir taş değirmene ulaşıyorsun."
+            "label": "Yosunlu duvarı izleyip eski değirmene git",
+            "out": "Değirmen kapalı; pencerede kuru battaniye ve eşikte paslı bir çan var."
           },
           {
-            "label": "Dereyi bırakıp beyaz parkur işaretlerine tırman",
-            "out": "Toprak kaygan, ama yamaçta yükseldikçe suyun uğultusu azalıyor."
+            "label": "Kıyıyı bırakıp beyaz parkur işaretlerine tırman",
+            "out": "Derenin gürültüsü uzaklaşıyor. Rüzgâr sert; yüksek sırtın iki tarafında aynı beyaz işaretlerin parçaları kalmış."
           }
         ]
       },
       "aa": {
-        "text": "Rüzgârı kesen sığınağından karşı yamaca bakıyorsun. Ağaçların arasındaki ışık bir yerde durmuyor. Birkaç adım ötede taşları külle kararmış eski bir ateş yeri var.",
+        "text": "Sığınağın yanındaki eski ateş yerinde yalnızca kül var, alev yok. Karşı yamaçtaki ışık hareket ediyor ama sis aşağı iniyor. Buradan ayrılırsan ışığın seni arkada aramasından; kalırsan geçip gitmesinden korkuyorsun.",
         "opts": [
           {
-            "label": "Karanlıkta hareket eden ışığa doğru yürü",
-            "out": "Islak dallar çantana takılıyor. Işık artık daha yakın, fakat sis alçalmaya başlıyor.",
+            "label": "Sığınağı bırakıp hareketli ışığa doğru ilerle",
+            "out": "Sis yükselmeye başlayana kadar ışığı izleyebiliyorsun. Sonra fenerin bir an durup sığınağın bulunduğu tarafa döndüğünü görüyorsun.",
             "art": "orman-3-a"
           },
           {
-            "label": "Sığınağın yanındaki küçük ateşin başında sabahı bekle",
-            "out": "Alev rüzgâr kesilince küçülüyor. Geceyi sığınağa yakın geçiriyorsun.",
+            "label": "Küçük bir ateş yakıp sığınağın yanında sabahla",
+            "out": "Eski ateş yerindeki küçük alev tam gecenin ortasında görünüyor. Fakat karşı yamaçtaki ışık geri gelmiyor; hava aydınlanırken közün de bitiyor.",
             "art": "orman-3-b"
           }
         ]
       },
       "ab": {
-        "text": "Mağaranın içinde yuvarlanan taşların sesi var. Dışarı bakınca girişin yanında rüzgâr almayan bir kaya sahanlığı, yamacın aşağısındaysa üzerinde kırmızı numara olan bir ormancılık direği seçiyorsun.",
+        "text": "Mağaradan yeni taşlar düşüyor. Girişe güvenemezsin. Dışarıdaki sahanlıkta yerin sabit kalır; aşağıdaki kırmızı ormancılık direğine yürürsen numaran olur, ama sahanlıktan görülemezsin.",
         "opts": [
           {
-            "label": "Dışarıdaki kaya sahanlığına çekil",
-            "out": "Mağarayla arana birkaç metre koyuyorsun. Sahanlıktan vadinin sesleri çok daha net geliyor."
+            "label": "Kaya sahanlığına çekil; tepeyi gözden ayırma",
+            "out": "Mağara geride kalıyor. Tepede metal bir şey taşıyan birinin ayak seslerini duyuyorsun."
           },
           {
-            "label": "Kırmızı direğe kadar kontrollü biçimde in",
-            "out": "Kayan çakılların arasından dereyi görmeden iniyorsun. Direğin dibinde iki ayrı ormancılık izi var."
+            "label": "Kırmızı direğe inip yerini işaretle",
+            "out": "Kayan çakıllar yüzünden çantan bir dala yırtılıyor. Direkteki 27 rakamını yine de okuyabiliyorsun."
           }
         ]
       },
       "ba": {
-        "text": "Değirmen boş gibi. Penceresinin pervazında paslı bir çan ve üstü yeni süpürülmüş bir eşik var. Duvar dibinde ise dereyi boydan boya geçen eski su oluğu yükseliyor.",
+        "text": "Kapının eşiği kuru ama dere kıvrımında yeni dal parçaları birikiyor. Duvarın dibindeki su oluğu sağlam görünüyor. Çan burada kalırsan karşı yamaçtan duyulabilir.",
         "opts": [
           {
-            "label": "Çanın bulunduğu değirmen kapısına yönel",
-            "out": "Ahşap kapı kilitli, ama küçük bir pencerenin ardında katlanmış temiz bir battaniye görüyorsun."
+            "label": "Çanın olduğu yüksek eşiğe çık",
+            "out": "Yukarıdaki saçak geniş. Karşı yamacın üstünde koyun çanlarını duyabiliyorsun."
           },
           {
-            "label": "Dere boyunca uzanan eski su oluğunu izle",
-            "out": "Oluğun boyunca yürüyünce değirmeni gözden kaybediyorsun. İleride bir servis rampası ve açık bir su yapısı beliriyor."
+            "label": "Dereyi izleyen eski su oluğuna gir",
+            "out": "Oluk seni değirmenin görüşünden çıkarıyor. Bir rampanın dibine ve korkuluklu, daha yüksek bir bende ulaşıyorsun."
           }
         ]
       },
       "bb": {
-        "text": "En dik kısmı aştın. Bir çatalda, bir kol boyunca sarı reflektörler parlıyor. Diğer kolun başında yarısı yırtık bir parkur paftası ve çatısının sacı rüzgârla oynayan küçük bir baraka var.",
+        "text": "Sırtın tepesinde kısa süre sinyal var. Sol koldaki reflektörlerin üçü aynı yöne bakıyor; sağda sac çatısı kalkmış bir baraka ve eski pafta görünüyor.",
         "opts": [
           {
-            "label": "Reflektörleri izleyip sırttaki açıklığa çık",
-            "out": "Üçüncü reflektörün ötesinde ağaçlar seyrekleşiyor. Vadinin karşı yamaçları ilk kez açılıyor."
+            "label": "Birbiriyle aynı yöne bakan reflektörleri izle",
+            "out": "Açıklığa çıkınca telefon bir çizgi çekiyor. Aşağıda gözetleme yapısının camları kararmış."
           },
           {
-            "label": "Parkur paftasını incele, geceyi barakada geçir",
-            "out": "Paftada baraka ile köy arasındaki eski odun yolu görünüyor. Dışarıdaki rüzgâr kesilmese de içeride kuru kalıyorsun."
+            "label": "Barakaya sığınıp duvardaki parkur paftasına bak",
+            "out": "Paftada köyün odun yolu silik. Ziyaretçi defterinin son satırı bu sabaha ait; kapının önünde araç izi var."
           }
         ]
       },
       "aaa": {
-        "text": "Işık sisin içinde yeniden beliriyor. Aşağıdan yürüyenlerin dallara değdiğini duyabiliyorsun. Hemen yanında da beyaz «çeşme» oku olan daha düzgün bir patika ayrılıyor.",
+        "text": "Kafa lamban son kez titriyor. Yakındaki hareketli ışık aralıklı görünüyor. Aşağıdaki oku okuyabiliyorsun: “Çeşme, çıkmaz.” Su bulabilirsin ama feneri kaybedersen buradan geri dönmen zor.",
         "opts": [
           {
-            "label": "Patikadan ayrılmadan seslen, lambanı kaldır",
-            "out": "Bir fener aniden yön değiştiriyor. Bu kez ışık ağaçların arasında kaybolmuyor."
+            "label": "Yerini değiştirmeden lambanı kaldır ve ses ver",
+            "out": "Lamban sönmeden sana doğru dönen bir fener görüyorsun. Bu kez yanıt olarak adını seslenen birini duyuyorsun."
           },
           {
-            "label": "Işığı bırak, çeşme okunun gösterdiği patikaya gir",
-            "out": "Gevşek yamaç yerini basamak gibi dizilmiş düz taşlara bırakıyor. Suyun sesi giderek yaklaşıyor."
+            "label": "Işığı bırak, çeşmeye inip su bul",
+            "out": "Çeşmenin başına vardığında son arama ışığı tepede kayboluyor. Fenerin sönüyor; çeşme yolunun burada bittiğini şimdi görüyorsun."
           }
         ]
       },
       "aab": {
-        "text": "Sabah ateş sönmüş. Sığınağın önünde böğürtlen dolu bir çalı, ilerideki oyuk ağacın çevresinde de arılar var. Açıklığın öbür ucunda sırta uzanan ezilmiş otları fark ediyorsun.",
+        "text": "Sabah olduğunda köprü kapanmış. Böğürtlenlerin yanında arılı bir ağaç oyuğu var. Açıklığın öbür ucunda ezilmiş otlar, eskiden kullanılan otlak kapısına uzanıyor. Çantayı kuru tutabildin ama yorgunluktan hızlı yürüyemiyorsun.",
         "opts": [
           {
-            "label": "Kovana yaklaşmadan, yol kenarından birkaç böğürtlen topla",
-            "out": "Çalıdan bir avuç böğürtlen alıyorsun. Açlığın biraz yatışıyor, çantanın askısını sıkıp doğruluyorsun.",
+            "label": "Kovana yaklaşmadan meyve topla, sonra sırta çık",
+            "out": "Çalıdan bir avuç böğürtlen alıyorsun. Sırta vardığında grubu götüren aracı çoktan öbür yolda görüyorsun.",
             "art": "orman-4-a"
           },
           {
-            "label": "Oyuk ağaçtaki arıları görünce geri çekil, açıklığı dolaş",
-            "out": "Arıları ürkütmeden çalıların öbür tarafına geçiyorsun. Aşağıya inen bir kapı ağzı beliriyor.",
+            "label": "Arıları görünce geri çekil, yaşlı otlak kapısını dene",
+            "out": "Arıların çevresinden dolaşınca ıslak otlar bitiyor; paslı kapıda devrilmiş çitin açıklığını buluyorsun.",
             "art": "orman-4-b"
           }
         ]
       },
       "aba": {
-        "text": "Sahanlıkta oturup dinlerken tepende metal bir şey taşıyan birinin adımlarını duyuyorsun. Diğer yönde gri boya izleri taşıyan, taşların üzerine kurulmuş ince bir patika var.",
+        "text": "Üstündeki adımlar yakın ama seni gördüklerinden emin değilsin. Gri taş patikanın sonunda ormancı kulübesi var; bacadan taze değil, kesik duman çıkıyor.",
         "opts": [
           {
-            "label": "Adımları duyduğun üst yamaca ses ver",
-            "out": "Adımlar kesiliyor. Yukarıdan «Orada kal, seni duyduk» diye bir ses geliyor."
+            "label": "Ayak seslerine yerinden yanıt ver",
+            "out": "Ayak sesleri duruyor. Yukarıdan biri seni duyduğunu söylüyor; bulunduğun kayanın yerini tarif edebiliyorsun."
           },
           {
-            "label": "Gün ağarırken taş patikadaki gri boya izlerini izle",
-            "out": "Gri izler kayanın arkasından dolaşıp tel örgünün dibine ulaşıyor. Örgünün içindeki kulübenin bacası tütüyor."
+            "label": "Gri patikadan kulübeye git",
+            "out": "Kulübeyi buluyorsun, kapısı kilitli. İçeride hareket yok; bacadaki duman eski ateşin kalıntısı."
           }
         ]
       },
       "abb": {
-        "text": "Kırmızı direğin üstündeki 27 rakamını okuyorsun. Yakındaki kavşakta çakıllı bir araç izi ile su deposu oku bulunan taş basamaklar ayrılıyor. Uzakta bir motor çalışıyor.",
+        "text": "27 numaralı direğin önünden biri açık araç yoluna, biri alçaktaki pompa yapısına gidiyor. Motor sesi açıktan geliyor. Pompa yönündeki patikada son taşların üstüne su çıkmış.",
         "opts": [
           {
-            "label": "Numarayı aklında tut, araç izini açıklığa kadar izle",
-            "out": "Açıklığın ucunda çalışan motor görünür oluyor: yol bakım ekibi, devrilmiş bir gövdeyi kaldırıyor."
+            "label": "27 numarayı aklında tutup motor sesine git",
+            "out": "Yol ekibi seni açıklıkta görüyor. Direk numarasını duyunca hangi geçitte kaldığını anlıyorlar."
           },
           {
-            "label": "Su deposu okunu izle, basamaklardan aşağı in",
-            "out": "Taşlar seni derenin üstüne kurulmuş küçük bir pompa yapısına çıkarıyor. Kapının yanında bir bakım düğmesi var."
+            "label": "Alçaktaki pompa kapısına ulaşmaya çalış",
+            "out": "Yapıya varıyorsun ama boş ve kilitli. Su, geldiğin taş basamakların altından geçmeye başlamış."
           }
         ]
       },
       "baa": {
-        "text": "Değirmen kapısının camında bir anahtarın izi var ama anahtar yok. Eşiğin süpürülmüş kısmı yağmurdan kuru; çanın ipi kopmamış. Yolun ötesinden koyun çanları duyuluyor.",
+        "text": "Koyun çanları uzaklaşıyor. Kıyı taşları kayboldukça değirmenin tek kuru tarafı bu saçak. Çanı şimdi çalarsan duyulabilirsin; beklemek daha az güç istiyor ama sürü yamacı dönmek üzere.",
         "opts": [
           {
-            "label": "Kapının dışında kal ve değirmen çanını çal",
-            "out": "Çan sesi suyun üstünden yayılıyor; koyun çanları aynı anda yavaşlıyor."
+            "label": "Değirmenin çanını çal ve eşikten ayrılma",
+            "out": "Ses karşı yamaçta yankılanıyor. Sürü dönmeden çoban duruyor ve seni saçakta görüyor."
           },
           {
-            "label": "Saçağın altında bekle; karşı kıyıdaki sürüyü gözden kaybetme",
-            "out": "Eşiğe oturunca rüzgârdan korunuyorsun. Yağmur hafiflerken çobanın elindeki değneği seçebiliyorsun."
+            "label": "Çanı çalmadan saçakta yağmurun dinmesini bekle",
+            "out": "Yağmur azalırken koyunlar yamacı dönüyor. Dere eski köprüye dayanıyor; geçilecek yer artık görünmüyor."
           }
         ]
       },
       "bab": {
-        "text": "Oluğun sonunda iki çıkış var: araçların kullandığı eğimli bir servis yolu ve su bentlerini gören küçük bir kontrol sahanlığı. Yol ıslak, sahanlığın altından parlak bir fener yaklaşıyor.",
+        "text": "Rampada koyu bir akıntı izi, yüksek sahanlıkta bentten gelen bir fener var. Rampaya girersen asfalta kısa yoldan yaklaşabilirsin; su tekrar yükselirse geri dönüşün yok.",
         "opts": [
           {
-            "label": "Servis rampasından çıkıp yol korkuluğuna var",
-            "out": "Derenin seviyesi aşağıda kalıyor. Korkuluğun öbür yanında asfalt ve köyün ilk damları var."
+            "label": "Kısa rampadan asfalta ulaşmaya çalış",
+            "out": "Rampa başında su botlarını geçiyor. Asfaltı görüyorsun ama aranda korkuluğu bile örten akış var."
           },
           {
-            "label": "Kontrol sahanlığında kal, yaklaşan fenere seslen",
-            "out": "El feneri bentten yukarı kalkıyor. Üstünde fosforlu yelek olan biri sana dönüyor."
+            "label": "Yüksek bent sahanlığında kal ve fenere seslen",
+            "out": "Feneri taşıyan görevli seni görüyor. Karşıya geçirmeyeceğini, yol açılana kadar yüksek kulübede beklemeniz gerektiğini söylüyor."
           }
         ]
       },
       "bba": {
-        "text": "Açıklığın en yüksek yerinde bir telefon çubuğu belirip kayboluyor. Reflektörler ise yerini, ucunda küçük bir yangın gözetleme yapısı görünen geniş yola bırakıyor.",
+        "text": "Açıklıkta telefonun son pil uyarısını veriyor. Tek mesaj gönderme şansın olabilir. Geniş yolun ucundaki gözetleme kulübesinde ışık yok; nöbet çizelgesi camda okunmuyor.",
         "opts": [
           {
-            "label": "Açıklıkta bekle, konumunu gruba ilet",
-            "out": "Telefon bir kez titriyor. Giden iletinin yanına küçük bir onay işareti geliyor."
+            "label": "Açıklıkta kalıp konumu gönder",
+            "out": "Telefon bir kez titriyor. İletinin teslim edildiği işareti geliyor; hemen ardından ekran kapanıyor."
           },
           {
-            "label": "Geniş yolu yangın gözetleme yapısına kadar takip et",
-            "out": "Yolun sonunda camlı bir kulübe ve altında üstü kapalı bir sahanlık var. İçeride bir termos ve görevli çantası görünüyor."
+            "label": "Mesajı bırak, gözetleme kulübesine git",
+            "out": "Camlı kulübeye varıyorsun; kapıda “kış nöbeti kapalı” yazıyor. Yüksekte taşıdığın sinyal burada yok."
           }
         ]
       },
       "bbb": {
-        "text": "Sabah sac çatı artık sallanmıyor. Paftanın okunur kısmında köye giden odun yolunun yanında, iki dağlının bilmesi gereken bir ziyaretçi defteri işareti var. Pencereden aynı yöne çıkan taze lastik izi fark ediyorsun.",
+        "text": "Sabah odun yolunun ilk kısmı görünüyor ama son bölümü paftada yırtılmış. Barakanın önündeki taze lastik izinin yanında bugünün tarihini taşıyan bir denetim satırı var.",
         "opts": [
           {
-            "label": "Paftadaki odun yolunu izle",
-            "out": "Islak çamur yerini geniş bir çayıra bırakıyor. Patika, köyün üstündeki taş duvara ulaşıyor."
+            "label": "Paftadan odun yolunu izleyip köye yürümeyi dene",
+            "out": "Yolun çayıra çıktığı yerde taş duvarı buluyorsun. Son kısmı yürünebilir ama grup çoktan ayrılmış."
           },
           {
-            "label": "Barakadaki ziyaretçi defterine saatini ve adını yazıp araç izinin yanında kal",
-            "out": "Kapağı nemden şişmiş defteri kapatıp pencereye koyuyorsun. Bir motorun uğultusu yavaş yavaş yaklaşmaya başlıyor."
+            "label": "Deftere yerini yazıp taze araç izinin yanında kal",
+            "out": "Kapağı nemden şişmiş defteri açık bırakıyorsun. Bir araç sesi yaklaşırken yolu değiştirmiyorsun."
           }
         ]
       }
     },
     "endings": {
       "aaaa": {
-        "title": "Fenerler Birleşti",
+        "title": "Son Işığa Karşılık",
         "place": "Sisli yamaç, çeşme ayrımı",
-        "scene": "Arama ekibinin feneri sisin içinde önce omzunu, sonra botlarını buluyor. Grubundan biri ekibin arkasından ayrılıp sana sarılıyor; o ışığa buradan karşılık verdiğin için artık tepeyi taramalarına gerek kalmıyor."
+        "scene": "Arama görevlisi seni aynı noktada bulup gruba telsizle haber veriyor. Birkaç dakika önce lambayı kaldırmasaydın sığınağı boş bulup ters yamaca gideceklerini söylüyor. Geceyi gruptan ayrı geçirmen gerekmiyor.",
+        "verdict": "success",
+        "art": "orman-son-aaaa"
       },
       "aaab": {
-        "title": "Çeşme Yolu",
-        "place": "Taş çeşme, köy üstü",
-        "scene": "Fenerleri yamacın öbür tarafında bırakınca sessizlik çöküyor. Taş basamakların sonunda bir köy çeşmesinin suyu şırıldıyor; şişeni doldurduğunda ilk evin avlusunda bir kapı açılıyor. Köye kendi yolunu bularak ulaşıyorsun."
+        "title": "Çeşmede Kaldın",
+        "place": "Kör çeşme yolu",
+        "scene": "Taş çeşme akıyor ama ötesinde geçit yok. Sırtın arkasındaki ışıklar birer birer sönüyor. Yerini bildiremedin ve gece geçidini kaçırdın; arama ekibi seni burada bulmuş değil.",
+        "verdict": "failure",
+        "art": "orman-son-aaab"
       },
       "aaba": {
-        "title": "Sabahın İlk İzi",
-        "place": "Böğürtlenli açıklık, işaretli sırt",
-        "scene": "Dikenlerden kurtardığın son böğürtleni yerken ezilmiş otların çizgisini iyice görüyorsun. İz seni kırmızı beyaz parkur taşına çıkarıyor. İlk yürüyüşçüler geçerken yönünü soruyor, onlarla birlikte buluşma noktasına dönüyorsun."
+        "title": "Buluşmayı Kaçırdın",
+        "place": "Böğürtlenli sırt, parkur taşı",
+        "scene": "Sırta ulaştığında aracın arka lambaları taş duvarın öte yanında kalıyor. İlk yürüyüşçüler seni köye indiriyor ama grubuna ancak ertesi gün katılıyorsun. Geceyi ve dönüş aracını geride bıraktın.",
+        "verdict": "cost"
       },
       "aabb": {
-        "title": "Arıları Arkanda Bıraktın",
-        "place": "Eski otlak kapısı",
-        "scene": "Ağaç oyuğundaki uğultu arkada kalıyor. Açıklığı dolanınca boyası dökülmüş otlak kapısından aşağıya bakan bir traktör yolu görüyorsun. Yol seni ilk çiftliğe çıkarıyor; çantanda böğürtlen yok ama ormandan yara almadan çıktın."
+        "title": "Açık Kapı Yok",
+        "place": "Eski otlak kapısının ardı",
+        "scene": "Kapıdan geçtiğinde aşağıdaki traktör izi çamurla kesiliyor. Geri dönmek için kalan gücünü harcamak istemiyorsun. Taş duvarın yanında oturuyorsun; yol sandığın şey sana bir çıkış vermedi.",
+        "verdict": "failure"
       },
       "abaa": {
-        "title": "Kayadaki Ses",
+        "title": "Sesini Duydular",
         "place": "Mağara üstü sahanlık",
-        "scene": "Yukarıdaki iki arama görevlisi sesinin geldiği kayaya ulaşıyor. Birinin feneri mağara ağzını aydınlatınca taşların içine geri çekilmediğine seviniyorsun. Seni geldikleri geniş yoldan güvenle aşağı indiriyorlar."
+        "scene": "İki görevli geldiğinde biri önce kayaya, sonra az önce bıraktığın mağara ağzına bakıyor. Karanlıkta hareket etmemiş olmanı duyulabilir yapan şey, vadinin gürültüsünden yukarıda kalmandı.",
+        "verdict": "success"
       },
       "abab": {
-        "title": "Bacası Tüten Kulübe",
-        "place": "Ormancı kulübesi",
-        "scene": "Tel örgüyü dolanınca soba dumanı yüzüne geliyor. Kapıyı açan ormancı seni ısınmak için içeri alıyor, sonra telsizle adını anons ediyor. Vadide hâlâ seni arayan ekibin sesi bu kez sobanın çıtırtısına karışıyor."
+        "title": "Kilitli Kulübe",
+        "place": "Ormancı kulübesinin sundurması",
+        "scene": "Kulübe seni yağmurdan kesiyor ama içeride kimse yok. Kayanın üstündeki ayak sesleri artık uzakta. Sabah kapı açılırsa ulaşabileceğin bir yerdesin; bu gece çıkış sağlayamadın.",
+        "verdict": "cost"
       },
       "abba": {
-        "title": "27 Numaralı Direk",
+        "title": "27 Numaralı İşaret",
         "place": "Yol bakım açıklığı",
-        "scene": "Motorun başındaki görevliye 27 numaralı direği tarif ediyorsun. Yol ekibi bulunduğun kolu haritada işaretleyip seni aracın yanındaki kuru yere alıyor. Grubuna nereden çıktığını haber veriyorlar."
+        "scene": "Görevli 27’yi elindeki planla eşleştirip gruba doğru noktayı bildiriyor. Yırtık çantan kuru kabinde, sen de yanındasın. Grup henüz dönüş aracına binmeden haberini alıyor.",
+        "verdict": "success"
       },
       "abbb": {
-        "title": "Pompa Kapısındaki Işık",
-        "place": "Eski su deposu",
-        "scene": "Düğmeye bastığında önce sarı bir lamba, sonra pompa odasının içi aydınlanıyor. Nöbetçi kapıyı açıp seni ofise alıyor; telefonunu orada kullanabiliyorsun. Dereye yeniden inmeden evdekilere ulaştığını bildiriyorsun."
+        "title": "Pompa Kapısı Açılmadı",
+        "place": "Su deposunun üst betonu",
+        "scene": "Motor sandığın ses bir pompanınmış; kapıyı kimse açmıyor. Sabahı görebiliyorsun ama yol yukarıda ve aradaki basamakları su örtüyor. Direği bırakma kararın çıkışı kapattı.",
+        "verdict": "failure"
       },
       "baaa": {
-        "title": "Değirmen Çanı",
+        "title": "Çan Zamanında Çaldı",
         "place": "Eski taş değirmen eşiği",
-        "scene": "Çan üçüncü kez çınlarken karşı patikadan bir çoban dönüyor. Değirmenin anahtarını kuşağından çıkarıp sana kapıyı açıyor, ardından köyden yardım çağırıyor. Su yükselirken onu eşiğe çeken şey senin vurduğun çan oluyor."
+        "scene": "Çoban yolun karşı tarafında durup telsiz açıyor. Bakım aracı geldiğinde saçaktasın; kuru kalabildin çünkü yukarı çıktın, bulunabildin çünkü sürü gitmeden ses verdin.",
+        "verdict": "success"
       },
       "baab": {
-        "title": "Yağmurun Dindiği Yer",
-        "place": "Değirmen saçağı",
-        "scene": "Saçaktan son damlalar düşerken sürü karşı yamacın yoluna giriyor. Çobana el sallıyorsun; o da geniş araç yoluna çıkan güvenli geçidi işaret ediyor. Onun gösterdiği kıyıdan yürüyerek köye iniyorsun."
+        "title": "Sürü Kayboldu",
+        "place": "Değirmenin tek kuru saçağı",
+        "scene": "Yağmurun bitmesini bekledin, ama su çekilmedi. Yamacın öbür tarafına dönen çoban seni fark etmedi. Çan hâlâ elinin yanında; geçit ve yardım fırsatı değil.",
+        "verdict": "failure"
       },
       "baba": {
-        "title": "Asfalta Çıkış",
-        "place": "Servis rampası ve köy yolu",
-        "scene": "Çamurlu botların son rampada metal korkuluğa sürtüyor. Asfalta çıktığında ilk evlerin ışıkları hâlâ açık. Erken saatte köy minibüsünü durdurup toplamda tek başına geçtiğin rotayı sürücüye anlatıyorsun."
+        "title": "Asfaltın Öte Yanı",
+        "place": "Su basan servis rampasının üst ucu",
+        "scene": "Bir dal, az önce adım attığın taşı yerinden söküyor. Asfalta bakarak geri çekiliyorsun. Sığınağa ulaşmadın, sahanlıktaki görevliden de gözden çıktın; geçit artık kapanmış.",
+        "verdict": "failure"
       },
       "babb": {
-        "title": "Bent Nöbetçisi",
-        "place": "Su bendi kontrol sahanlığı",
-        "scene": "Nöbetçi feneri gözünden indirip seni korkuluğa yakın çizgide bekletiyor. Kontrol turunu bırakıp kapalı merdivenden yukarı çıkarıyor; kulübeye varınca seni orada arayan aileye ulaşabiliyorsun."
+        "title": "Bentte Zorunlu Gece",
+        "place": "Bent kontrol kulübesi",
+        "scene": "Nöbetçi seni kulübeye çıkarıp kapıyı kapatıyor. Evdekilere sağ olduğunu bildiriyor ama sabaha kadar kimsenin yola çıkamayacağını belirtiyor. Yardım aldın; dönüşü yapamadın.",
+        "verdict": "cost"
       },
       "bbaa": {
-        "title": "Giden Mesaj",
+        "title": "Son Mesaj Gitti",
         "place": "Reflektörlü sırt açıklığı",
-        "scene": "Ekrandaki tek çizgi bir an daha kalıyor. Arkadaşın «İşaretin geldi, kıpırdama» yazıyor. Bir süre sonra reflektörler boyunca önce onun turuncu bere, sonra iki yürüyüş arkadaşın beliriyor; konum mesajın buluşmayı sağlıyor."
+        "scene": "Yer değiştirmediğin için ekip tam işaretlediğin noktaya geliyor. Telefonu çalıştırmana gerek kalmıyor. Sırtın altındaki ışıkları ilk kez başkalarının araması olarak değil, sana ulaşan yol olarak görüyorsun.",
+        "verdict": "success"
       },
       "bbab": {
-        "title": "Gözetleme Kulübesi",
+        "title": "Kapalı Nöbet",
         "place": "Yangın gözetleme noktası",
-        "scene": "Gözetleme görevlisi camın önünde seni görünce sıcak suyu termostan bardağa döküyor. Kulübenin terasından sis altında kalan dereyi görebiliyorsun. Seni arayanlara, vardığın noktanın adını telsizle o söylüyor."
+        "scene": "Kulübenin camından içeriyi görüyorsun; sandalye boş, termos bile yok. Sinyal çizgisi yüksek açıklıkta kaldı. Sadece üstü kapalı bir basamak buldun ve kimse yerini bilmiyor.",
+        "verdict": "failure"
       },
       "bbba": {
-        "title": "İlk Köy Duvarı",
-        "place": "Odun yolunun köy çıkışı",
-        "scene": "Islak çayırın sonunda paftadaki taş duvarı buluyorsun. Duvarı izleyerek köyün ilk bahçesine giriyor ve oradan yol soruyorsun. Kimseyi beklemeden, gece kaldığın barakadan kendi rotanla çıkmış oluyorsun."
+        "title": "Grup Çoktan Gitmiş",
+        "place": "Köyün üstündeki taş duvar",
+        "scene": "Köye kendi yolunla varıyorsun. Kahveci dönüş aracının az önce gittiğini söylüyor. Ormandan çıktın ama çantanla son kilometreyi tek başına yürüdün ve buluşmayı kaçırdın.",
+        "verdict": "cost"
       },
       "bbbb": {
-        "title": "Defterdeki Son Satır",
+        "title": "Defterdeki Aynı Yer",
         "place": "Parkur barakasının önü",
-        "scene": "Bir orman aracı barakanın yanında duruyor. Görevli pencereye koyduğun defteri açıp adınla saati görüyor; aranan yürüyüşçü olduğundan emin olunca telsizine uzanıyor. Geri dönüşünü, el yazındaki son satır hızlandırıyor."
+        "scene": "Denetim aracı durduğunda görevli bugün yazdığı satırın altında seninkini görüyor. Bıraktığın yerle bulunduğun yer aynı. Seni arayan gruba numarayı verip dönüşünüzü tek seferde ayarlıyor.",
+        "verdict": "success"
       }
     },
-    "version": 1
+    "version": 2
   },
   "ada": {
     "nodes": {
@@ -308,16 +326,16 @@ const STORY_TREES = {
         ]
       },
       "a": {
-        "text": "Son taşı yerleştirirken kayalıkların kıyıya attığı eski bir sandal görüyorsun. Gövdesi yıpranmış ama büyük parçaları yerinde. Ufuk kararırken uzakta bir geminin silueti beliriyor.",
+        "text": "Son taşı yerleştirirken kayaların kıyıya attığı eski bir sandal görüyorsun. Gövdesi çatlak. Sığda işe yarayıp yaramadığını deneyebilirsin ama açık denize dayanacağına güvenmiyorsun. Yağmur bulutları yaklaşırken ufukta bir gemi beliriyor.",
         "opts": [
           {
             "label": "Hasarlı sandalı onar, sığda yüzüp yüzmediğini dene",
-            "out": "Sandal su almasına rağmen sığda yüzüyor. Açığa çıkmadan kıyıya geri çekip ipini kayaya bağlıyorsun.",
+            "out": "Sandal, kıyıdan birkaç metre ötede bile su alıyor. Açığa çıkmadan geri çekip kayaya bağlıyorsun. Geminin bulunduğu yönü aklında tutuyorsun.",
             "art": "ada-2-a"
           },
           {
             "label": "Sandalın tahtalarını ayır, kıyıya bir barınak kur",
-            "out": "İlk gece yağan yağmurda eski sandal tahtalarından kurduğun barınağın içi kuru kalıyor.",
+            "out": "İlk gece sağanakta kuru kalıyorsun. Fakat tekne artık yok; kıyıdan görünür olmaktan başka çıkışın kalmadı.",
             "art": "ada-2-b"
           }
         ]
@@ -336,1116 +354,1171 @@ const STORY_TREES = {
         ]
       },
       "aa": {
-        "text": "Akşam bağladığın sandal hâlâ kıyıda. Hava açınca geminin yavaşça koyun hizasına geldiğini görüyorsun. Ne kadar yakına girebileceğini bilmiyorsun. Çakmağın yanında, kumda güneşi tutan eski bir metal kapak var.",
+        "text": "Ertesi gün aynı gemi koyun hizasına geliyor. Onarım sığda su almıştı; sandalı tekrar kullanmayacaksın. Rüzgâr, kayalığın üstündeki dumanı karaya doğru yatıracak kadar sert. Yerde bulduğun metal kapağa ise güneş vuruyor.",
         "opts": [
           {
             "label": "Kıyıda bir duman işareti ver",
-            "out": "Duman kayalığın üstüne kadar yükseliyor. Geminin yön değiştirip değiştirmediğini hemen anlayamıyorsun.",
+            "out": "Duman yükseliyor ama rüzgâr onu gemiye değil, kayalığın arkasına taşıyor. Az sonra bir motor sesi duyuyorsun.",
             "art": "ada-3-a"
           },
           {
             "label": "Metal kapağa düşen güneşi gemiye yansıt",
-            "out": "Her parıltı kısa sürüyor. Bir süre sonra geminin bulunduğu yönden karşılık gibi tek bir parlama görüyorsun.",
+            "out": "Kısa parıltılardan sonra gemi yavaşlıyor. Birileri seni fark etmiş olabilir; beklerken geminin yanından küçük bir tekne ayrılıyor.",
             "art": "ada-3-b"
           }
         ]
       },
       "ab": {
-        "text": "Yağmur kesilince barınaktan çıkıyorsun. Kumsaldaki taş işaretin alt sırasına dalgalar yaklaşmış. Uzakta bir motorun boğuk sesi var; sandığınsa alçak sahilde duruyor.",
+        "text": "Yağmur dinince taş SOS’un son harfine su değdiğini görüyorsun. Barınağın kuru ama sandık hâlâ kıyının altında, suya daha yakın. Ufukta görünmeyen bir motorun sesi geliyor. İşarete ve sandığa birden yetişecek vaktin yok.",
         "opts": [
           {
-            "label": "Dalgaya yakın SOS taşlarını yukarıdaki kuru kuma taşı",
-            "out": "İşaret yeniden bütünüyle ortaya çıkıyor. Koyu taşlar, ıslak kumdan kuru kısma geçince iyice belirginleşiyor."
+            "label": "Dalgaya yakın SOS taşlarını kuru kuma taşı",
+            "out": "İşaretin son harfini su yutmadan kaldırıyorsun. Motor yaklaşırken sandığın çevresinde dalgalar yükseliyor."
           },
           {
-            "label": "Sandığı alçak sahilden alıp barınağa çek",
-            "out": "Sandığı kuru yere taşıyorsun. Gece döndüğünde kapağında küçük bir maymunun oturduğunu fark ediyorsun."
+            "label": "Sandığı düşük kıyıdan barınağın yanına çek",
+            "out": "Sandığı su almadan kurtarıyorsun ama son harfin taşları bu sırada dağılıyor. Gece kapağındaki küçük maymunun gölgesini görüyorsun."
           }
         ]
       },
       "ba": {
-        "text": "Akıntının denize dönmeden önce ikiye ayrıldığı yerdesin. Sol tarafta ağaçların arasında olgun meyveler ve hayvan izleri var. Sağ tarafta su, taş yığınıyla korunmuş küçük bir koy ağzına dökülüyor.",
+        "text": "Akıntı denize ulaşmadan önce ikiye ayrılıyor. Soldaki sık ağaçların arasında meyveler ve taş bir su oluğu görüyorsun. Sağda akıntı, koyun ağzındaki taş yığınına dökülüyor. Koya inersen güneş batana dek gölcüğe geri dönmen güç.",
         "opts": [
           {
-            "label": "Ağaçların arasındaki meyveli açıklığa sap",
-            "out": "Dallar arasında yerde taze meyveler ve onların ötesinde yosun tutmuş bir taş oluk görüyorsun."
+            "label": "Meyveli açıklığa ve taş oluğa yönel",
+            "out": "Yere düşmüş sağlam meyvelerin ötesinde, suyun elle yerleştirilmiş taşlardan geçtiğini fark ediyorsun."
           },
           {
-            "label": "Su ağzından taş yığınının koruduğu koya geç",
-            "out": "Taşların arkasında dalgalar sakinliyor. Yarım daire kıyının bir ucunda iki ahşap kazık, öbür ucunda sararmış bir yüzdürücü var."
+            "label": "Akıntıyı bırakmadan taş setin koruduğu koya in",
+            "out": "Setin ardında dalgalar sakinliyor. Koyun doğusunda iki ahşap kazık, batı çıkıntısında sarı bir yüzdürücü var."
           }
         ]
       },
       "bb": {
-        "text": "Yukarıdan bakınca dar koyun kenarında suya uzanan iki ahşap direk ve eski bir çekek görüyorsun. Tepenin öte tarafında, ufka açık ama rüzgâr döndüğünde korunaklı olabilecek geniş bir kaya sahanlığı var.",
+        "text": "Tepeden bakınca dar koyun kenarında eski bir çekek ile onun biraz ötesinde alçak bir yapı görüyorsun. Tepenin geri dönüşü zahmetli. Zirveye yakın kaya sahanlığıysa ufka açık ama rüzgârı adanın her yerinden fazla alıyor.",
         "opts": [
           {
-            "label": "Yamaçtan ahşap direklerin bulunduğu koya in",
-            "out": "Ayağının altında gevşeyen taşları geçiyorsun. Çekeğin dibindeki ipin uçları yeni kesilmiş gibi duruyor."
+            "label": "Ahşap direklerin ve çekeğin bulunduğu koya in",
+            "out": "Çekeğin dibindeki ipin ucu yeni kesilmiş gibi. Yapının çatı kenarından ince bir duman çıkıyor."
           },
           {
-            "label": "Yüksek kaya sahanlığında kal, denizin açık tarafını gözle",
-            "out": "Sahanlık dere sesini bile kesiyor; ufuk bütünüyle önünde. Akşam karanlığında üç kısa beyaz parıltı görüyorsun."
+            "label": "Rüzgârlı sahanlıktan açık denizi gözle",
+            "out": "Suyun tamamını görüyorsun ama uzun süre ıslak ve açıkta kalıyorsun. Karanlıkta aynı aralıkla tekrarlanan üç beyaz parıltı yakalıyorsun."
           }
         ]
       },
       "aaa": {
-        "text": "Dumanın üstünde duran gemi sonra gözden kayboluyor. Az sonra geminin bulunduğu taraftan küçük bir servis motoru sesi duyuyorsun. Kayalık kıyıda motoru karşılamak zor; bağladığın sandalın öbür tarafında kumsalın geniş, sığ ucu var.",
+        "text": "Duman rüzgârla kayalığın iç tarafına sürükleniyor. Motorun sesi önce güçleniyor, sonra kısılıyor. Bağladığın sandalı suya çekmeden, geniş kumsalın ucuna yürümek mümkün. Orada tekneyle kıyı arasında suyu bölen büyük taşlar yok.",
         "opts": [
           {
-            "label": "Dumanın yanından ayrılma, motorun geldiği yöne el salla",
-            "out": "Teknenin pruvası kayalıktan dönerken seni görüyorlar. Sahilden ayrılmadan elini havada tutuyorsun."
+            "label": "Dumanın yanında kal, geldiği yönden seni görmelerini bekle",
+            "out": "Motorun sesi bir süre kesiliyor. Dumanın denizle arana giren çıkıntıyı aşmadığını şimdi görüyorsun."
           },
           {
-            "label": "Geniş kumsala geçip sağlıkla çıkabilecekleri sığ yeri göster",
-            "out": "Kıyıyı yürüyerek dönüyorsun. Suyun içinde koyu taşların bittiği yerde motorun yaklaşabileceği açıklığı buluyorsun."
+            "label": "Geniş kumsala yürü, kıyıdan tekneye işaret et",
+            "out": "Kayalığın gölgesinden çıkınca motor görünür oluyor. Kumsaldan kaldırdığın iki kolu bu kez güvertedeki biri görüyor."
           }
         ]
       },
       "aab": {
-        "text": "Karşılıklı parlamadan sonra gemi açıkta duruyor. Küçük bir tekne suya indirilmiş gibi; küreklerini belli belirsiz seçiyorsun. Sandalının bağı çözülürse akıntı onu sürükleyecek. Koyu renkli bir tahta parçası kıyının üstünde duruyor.",
+        "text": "Gemiden ayrılan tekne giderek yakınlaşıyor. Kaya çıkıntısının altında suya gömülü sivri taşlar, açık kumsalda ise sabah yaptığın SOS var. Kapak bulunduğun yeri gösterebilir, ama burada yanaşacak yer yok.",
         "opts": [
           {
-            "label": "Kayalığın açık ucunda kal, kapağı tekneye doğru yeniden kaldır",
-            "out": "Bu kez parlama yakın suya düşüyor. Küçük tekne yönünü senin bulunduğun çıkıntıya çeviriyor."
+            "label": "Geldiğin kaya ucunda kal, kapağı yeniden kaldır",
+            "out": "Teknedekiler seni görüyor. Ancak pruva ilk dalgayla taşlara doğru dönünce tekne hızla geri çekiliyor."
           },
           {
-            "label": "Sandalı kıyıya daha sıkı bağla, geniş işarete dön",
-            "out": "Sandal akıntıya gitmiyor. Kumsala dönünce SOS'un gölgesi taşların arasında, güneşin son ışığıyla koyulaşıyor."
+            "label": "Açık kumsaldaki SOS’a dön, sığdan gelmelerini bekle",
+            "out": "Kayayı dolaşıp ilk işaretin yanında duruyorsun. Tekne gövdeden kıyıya vuracak dalgaya girmeden kumsalın ucuna ilerliyor."
           }
         ]
       },
       "aba": {
-        "text": "İşaret kuru yerde kalacak. Motor sesi kesiliyor, sonra yeniden duyuluyor. Kuru kumun bir yanında kuma sürtünen bir şamandıra, öbür yanında yağmurdan sonra açılmış temiz bir kaynak oluğu var.",
+        "text": "Yukarılara taşıdığın SOS bütünüyle görünüyor. Motor bir kez daha duyuldu; geçen teknenin koy ağzına varmasına az kaldı. Kuru kumun bir yanına parlak bir şamandıra vurmuş. Öte yanda yağmurdan sonra su sesi gelen bir oluk var ve şişen neredeyse boş.",
         "opts": [
           {
-            "label": "Kopan şamandırayı işaretin yanına çek ve kumsalda bekle",
-            "out": "Parlak turuncu şamandıra, koyu renk SOS taşlarının yanında kıyıdan çok daha belirgin kalıyor."
+            "label": "Parlak şamandırayı SOS’un yanına çek, kumsalda kal",
+            "out": "Motor kaya çıkıntısını geçerken turuncu renk ilk göze çarpan şey. Şamandıradan başını kaldıran biri işaretin tamamını görüyor."
           },
           {
-            "label": "Kaynak oluğunu kontrol et, işareti ve şişeyi yukarıda bırak",
-            "out": "Dalgaların çekilmesiyle, oluğun denizden ayrı aktığını görüyorsun. Kıyıya geri çıkabileceğin yer artık belli."
+            "label": "Suyu bulmak için oluğu takip et, işareti sahilde bırak",
+            "out": "Oluk sesini izleyince kayaların arasında yağmur suyunun toplandığı bir oyuk buluyorsun. Kıyıya dönmek sandığından uzun sürüyor."
           }
         ]
       },
       "abb": {
-        "text": "Maymun çakmağı kapıp çalılığa kaçıyor. İp ve şişe sandığın içinde duruyor; ağaçların arasında küçük bir açıklık seçiyorsun. Ay yükselse de kıyıdan uzaklaştıkça ışık azalıyor.",
+        "text": "Maymun çakmağı kapıp ağaçlığa kaçıyor. Karanlıkta siyah köklerle ıslak taşları seçmek zor. Barınağın yanında üstünde yarım şişe su ve ipin olduğu açık sandık duruyor. Kayadan yansıyan ay ışığı sadece kıyıda güçlü.",
         "opts": [
           {
-            "label": "Çakmağı düşürdüğü yere kadar maymunu gözden kaybetme",
-            "out": "Maymunun sıçradığı daldan çakmak yere düşüyor. Meyve dolu bir vadinin girişinde onu buluyorsun.",
+            "label": "Maymunu izle, çakmağı nereye götürdüğünü gör",
+            "out": "Maymunun peşinden karanlık açıklığa giriyorsun. Çakmak bir dalın altına düşüyor; hemen ötesinde yol gölgede kalıyor.",
             "art": "ada-4-a"
           },
           {
-            "label": "Kalan eşyalarını topla, sandığı kapat ve barınağa dön",
-            "out": "Maymun çalılığa karışıyor. İpin ve suyun sende kalıyor; karanlıkta ormana dalmıyorsun.",
+            "label": "Sandığı kapat, kalan suyu ve ipi barınağa al",
+            "out": "Gece ormana girmiyorsun. Suyu ve ipi yanına alıyorsun ama çakmak maymunla birlikte gözden kayboluyor.",
             "art": "ada-4-b"
           }
         ]
       },
       "baa": {
-        "text": "Meyvelerin altındaki taş oluk burada birilerinin suyu yönlendirdiğini düşündürüyor. Oluğun alt kısmında boş bir kurutma çardağı görüyor, üst tarafında ise toprağa vurmuş taze palet izleri seçiyorsun.",
+        "text": "Taş oluk kıyıdaki kurutma çardağına kadar uzanıyor. Çardağın gölgesi iyi, ama ağlar kurumuş ve halatların üzerinde kum birikmiş. Diğer yanda kuma basılmış yeni palet izlerinin üstünü, daha dalga örtmemiş.",
         "opts": [
           {
-            "label": "Taş oluğu izleyip kurutma çardağına git",
-            "out": "Çardağa vardığında kıyıda düzenli dizilmiş oltalık sırıklar beliriyor. Burası terk edilmiş gibi görünmüyor."
+            "label": "Oluğu izleyip gölgeli kurutma çardağında kal",
+            "out": "Çardak öğle güneşini kesiyor. İçeride yer değiştirmemiş bir tabure ile paslanmış ağ kancaları dışında kimseye ait yeni iz yok."
           },
           {
-            "label": "Taze palet izlerini takip ederek açık kumsala çık",
-            "out": "İzler geniş, düz bir kum şeridine ulaşıyor. Kenarında katlanmış bir çevre araştırma brandası var."
+            "label": "Taze palet izlerini izleyip açık kumsala çık",
+            "out": "İzler katlanmış bir araştırma brandasına ve sabah taşınmış iki hafif taşıma kutusuna varıyor. Yakınlardan konuşma duyuluyor."
           }
         ]
       },
       "bab": {
-        "text": "Koy korunaklı ama boş. Ahşap kazıklarda yeni bir ağın püskülleri takılı kalmış. Suya vurmuş sarı yüzdürücüdeyse tekneye bağlı olmayan uzun bir ip var. Akıntı ipe vurdukça yüzdürücü biraz daha dışarı kayıyor.",
+        "text": "Kazıklarda yeni bir ağın lifleri kalmış. Koyun kayalık ağzında ise kopmuş sarı yüzdürücü var. Aynı renkten birkaç yüzdürücü daha, açıkta sığlığın başladığı yeri belirtiyor. Rüzgâr çıkıntıda kuvvetli; koyun içi nispeten sessiz.",
         "opts": [
           {
-            "label": "Ahşap kazıkların başında bekle, ağı kontrol etmeye gelecek birini gözle",
-            "out": "Sular çekilirken lagünün ağzına küçük bir balıkçı kayığı yanaşıyor. Kayıktaki kişi önce ağına, sonra kazıkların yanına bakıyor."
+            "label": "Ağın yanındaki ahşap kazıklarda bekle",
+            "out": "Su çekilince bir kayık kazıklara doğru geliyor. İçindeki kişi sarkmış ağ ipini eline alırken seni ayakta görüyor."
           },
           {
-            "label": "Yüzdürücüyü karaya al, kayalık çıkıntının ucunda görünür tut",
-            "out": "İpin son kısmı sudan çıkınca sarı yüzdürücüyü kayalığın üstüne taşıyabiliyorsun. Denize bakan taraftan rahatça görülüyor."
+            "label": "Kopan yüzdürücüyü karaya al, çıkıntıda görünür tut",
+            "out": "Sarı yüzdürücüyü kaldırınca sert rüzgâr elinden çekiyor. Açıkta geçen bir tekne sığlığın dışına yöneliyor."
           }
         ]
       },
       "bba": {
-        "text": "Çekeğin yanındaki ipi ve suya düşmüş küçük bir metal feneri görüyorsun. Ahşabın yeni kırılan yerleri hâlâ açık renkte. Koyun öte ucunda, kapısının üzerine kabuk dizilmiş alçak bir balıkçı yapısı var.",
+        "text": "Çekeğin sular altında kalan yanı kırılmış. Bir tekne gelirse bunu kıyıdan zor fark eder. Koyun öte ucundaki kulübenin bacasından aralıklarla duman yükseliyor. Çekeğin yanında ise suya düşüp karaya vurmuş metal bir fener var.",
         "opts": [
           {
-            "label": "Eski çekekte kal, gelip geçeni görebilmek için açıkta bekle",
-            "out": "Feneri suyun kıyısından alıp kuru ahşabın üstüne bırakıyorsun. Açık koydan yaklaşan ilk teknenin burnu görünmeye başlıyor."
+            "label": "Çekekteki feneri kaldırıp yaklaşan teknelere işaret et",
+            "out": "Koyun ağzındaki biri sana karşılık veriyor ama tekne kırık çekekten önce durup uzağında kalıyor."
           },
           {
-            "label": "Koyun öte ucundaki balıkçı yapısına git",
-            "out": "Açık pencerenin içinde katlanmış bir battaniye ve dünden kalma közleri olan bir ocak görüyorsun."
+            "label": "Duman çıkan balıkçı kulübesine yürüyüp kapıyı çal",
+            "out": "Yaklaştığında dumanın bacadan çıktığını doğruluyorsun. Kapının arkasından biri sesleniyor."
           }
         ]
       },
       "bbb": {
-        "text": "Beyaz parıltı aynı aralıkta tekrarlanıyor. Bir deniz feneri olabilir; aşağı inersen sahanlıkla kıyı arasında geri çıkması zor bir boğaz var. Sabah açıkta bir tekne geçerse seni görebileceği tek yer bu kayalık çıkıntı.",
+        "text": "Parıltı hiç şaşmadan aynı aralıkla tekrarlanıyor. İstasyonda bir görevli olabileceğini düşünüyorsun ama ne insan, ne de pencere ışığı gördün. Sahanlıkta kalırsan sabah ufuk açık; alçak kayaya inersen rüzgâr azalır, geri çıkmak güçleşir.",
         "opts": [
           {
-            "label": "Geceyi sahanlıkta geçir, sabah açık sudan geçecek teknelere işaret et",
-            "out": "İlk ışıkta aşağıdaki açık su mavileşiyor. Düz kayaya dizdiğin koyu taşlar üstten daha net seçiliyor."
+            "label": "Geceyi sahanlıkta geçir, sabah geçen teknelere işaret et",
+            "out": "Islak gömleğin rüzgârda hiç kurumuyor. İlk ışıkta bir tekne beliriyor, ama kıyıya yaklaşmaksızın açıkta yol alıyor."
           },
           {
-            "label": "Parıltının yerini aklında tut, gün doğunca koyu izleyerek feneri ara",
-            "out": "Sabah aşağı inerken parıltının geldiği tarafta, adanın burnuna yapılmış beyaz feneri seçiyorsun."
+            "label": "Sabah kıyıya in, parıltının kaynağına yürü",
+            "out": "Parıltının geldiği yerde, kayalığın denize açık ucunda küçük beyaz bir fener yapısı beliriyor. Kapısı dışarıdan kilitli."
           }
         ]
       }
     },
     "endings": {
       "aaaa": {
-        "title": "Dumanı Gören Tekne",
-        "place": "Dumanlı kayalık kıyı",
-        "scene": "Servis motoru kayalığın rüzgâr almayan tarafına yanaşıyor. Başındaki görevli yukarıyı gösterip «Dumanı gemiden gördük» diye bağırıyor. Cevaben elini indirip geride bıraktığın sığda bağlı sandala bakıyorsun."
+        "title": "İşaretin Boşa Gitti",
+        "place": "Dumanın sürüklendiği kayalık kıyı",
+        "scene": "Motor bir anlığına koyun ağzında beliriyor. Ardından duman arkandaki yamaca yayılırken tekne başını açık denize çeviriyor. Rüzgâr geçene kadar beklediğinde artık ufukta kimse yok. O günkü kurtulma fırsatını kaçırdın.",
+        "verdict": "failure",
+        "art": "ada-son-aaaa"
       },
       "aaab": {
-        "title": "Tekneye Açılan Bir Yol",
+        "title": "Kıyıdan Biniş",
         "place": "Geniş kumsalın sığ ucu",
-        "scene": "Tekne koyu taşa doğru dönerken iki kolunla güvenli açıklığı işaret ediyorsun. Sana uzatılan ip kumsalda ıslak bir çizgi bırakıyor; motor, ilk kez ayağının değdiği sığ sudan geri dönüyor."
+        "scene": "Kumsalın sığ ucuna kıvrılan tekne geri dönüp seni bu kez doğrudan görüyor. Gemicinin eli sana uzandığında kayalık çıkıntının gölgesi uzakta kalmış. Dumanı görmemişler; kumsala çıkman sayesinde tekneye biniyorsun.",
+        "verdict": "success",
+        "art": "ada-son-aaab"
       },
       "aaba": {
-        "title": "Güneşteki Kıvılcım",
-        "place": "Kayalık işaret noktası",
-        "scene": "Kapağı son kez oynattığında küreklerden biri havaya kalkıyor. Teknedekiler seni gördüklerini göstermek için beyaz bir bez sallıyor. Kapağı dizlerinin üstüne indiriyorsun; artık parıltıya ihtiyacın yok."
+        "title": "Gördüler, Alamadılar",
+        "place": "Yanaşılamayan kaya ucu",
+        "scene": "Teknedeki biri yeleğini kaldırıp seni gördüğünü gösteriyor. Sonra teknenin hemen önünde bir dalga sivri taşların üstünde kırılıyor. Tekne açığa çekiliyor. Artık yerini bilen var, ama güneş batana kadar geri gelen yok. Bu geceyi hâlâ adada geçireceksin.",
+        "verdict": "cost"
       },
       "aabb": {
-        "title": "SOS'ta Buluşma",
-        "place": "Taş SOS işareti, kumsal",
-        "scene": "Küreklerin sesi işaretin önünde kesiliyor. Bir gemici, koyu taşların üzerinden geçmeden yanına dolaşıyor. Güneş işaretini fark eden tekneye nerede buluşacağını bu kez kumsaldaki harfler gösteriyor."
+        "title": "Taşların Başında Kurtuluş",
+        "place": "Kumsaldaki taş SOS",
+        "scene": "Kürekçiler önce yamaçtaki parıltıyı, sonra açık kumsaldaki harfleri takip ediyor. Tekne, taşların önünde kumun yumuşadığı yerde duruyor. Ayağın zeminden kesildiğinde, gemiye geri döndüklerini duyuyorsun. Bu kez sen de teknedesin.",
+        "verdict": "success"
       },
       "abaa": {
-        "title": "Turuncu Nokta",
-        "place": "Kuru kumsal, SOS taşları",
-        "scene": "Bir balıkçı teknesi önce turuncu şamandıranın hizasında yavaşlıyor. Gemicinin gözü şamandıradan SOS taşlarına, oradan sana gidiyor. Barınaktaki eşyalarını alıp tekneye gelirken kullandığın işareti kumsalda bırakıyorsun."
+        "title": "Turuncu İşaret",
+        "place": "Yukarılara taşınmış SOS",
+        "scene": "Balıkçının başı turuncu şamandıranın hizasında dönüyor. İpler denize atılmadan önce koyu renkli taşları gösteriyorsun. Tekne seni alıyor; kıyıya vuran yağmur damlaları, burada kurduğun barınağın önünde kalıyor.",
+        "verdict": "success"
       },
       "abab": {
-        "title": "Adada Bir Sabah Daha",
-        "place": "Kaynak oluğu ve barınak",
-        "scene": "Kaynak oluğunun çevresi tuz kokmuyor. Boş şişeni alıp barınakla suyun arasındaki yolu öğreniyorsun. Motor bir daha duyulmuyor; kurtulmadın ama SOS işareti ayakta ve bir sonraki yağmuru açıkta geçirmeyeceksin."
+        "title": "Suyu Buldun, Tekneyi Kaçırdın",
+        "place": "Yağmur oluğunun üstündeki kaya oyuğu",
+        "scene": "Yağmurun doldurduğu kaya oyuğunun önünde durduğunda dalgaların arasından motoru artık duymuyorsun. Geri dönünce SOS hâlâ sağlam ama kumsal boş. Suyun nerede toplandığını öğrendin; karşılığında o günün tek görünen teknesini kaçırdın.",
+        "verdict": "cost"
       },
       "abba": {
-        "title": "Vadinin Getirdiği Şans",
-        "place": "Meyveli vadinin kıyı çıkışı",
-        "scene": "Çakmağı yerden aldığın sırada vadinin öbür ucunda birinin sepetini yere bıraktığını görüyorsun. Buraya meyve toplamaya gelen komşu ada sakini seni dinliyor ve kıyıya inerken sandığının olduğu yeri sormak için yolunu değiştiriyor."
+        "title": "Karanlıkta Kaybolan Çıkış",
+        "place": "Meyveli vadinin karanlık girişi",
+        "scene": "Çakmağı parmaklarının arasına aldığın anda çamurlu zeminde ayağın kayıyor. Bileğini acıtmadan basamıyorsun ve geldiğin iki patikayı artık ayırt edemiyorsun. Suyun ve ipin kıyıda kaldı. Geceyi barınağa dönemeden, karanlık vadinin girişinde geçiriyorsun.",
+        "verdict": "failure"
       },
       "abbb": {
-        "title": "Barınağın Işığı",
-        "place": "Tahtadan kıyı barınağı",
-        "scene": "Kapalı sandığın başında uyandığında barınağın girişini aydınlatan bir el feneri görüyorsun. Önceki gün motorunu duyduğun balıkçı, rüzgâr dinince koya geri dönmüş. İpi ve suyu sakladığın sandık ayağının dibinde; bu kez onu yalnız bırakmıyorsun."
+        "title": "Kuru Barınak, Boş Ufuk",
+        "place": "Tahta kıyı barınağı ve kapalı sandık",
+        "scene": "Sabah gözünü açtığında sandık hâlâ ayakucunda ve yağmur içeri girmemiş. Açık kuma çıkınca dağılan harflerin yanından bir teknenin geçtiğini görüyorsun; uzakta dönüp bakmıyor. Eşyaların sende, ama kurtulmadın. Yeni bir işaret yapman gerekecek.",
+        "verdict": "cost"
       },
       "baaa": {
-        "title": "Ağların Kuruduğu Yer",
-        "place": "Kurutma çardağı",
-        "scene": "Tuzlu rüzgâr oltalık sırıkların ucundaki ağı sallıyor. Çardağın sahibi kıyıya yanaşıp seni orada görünce elinden tasını düşürüyor. Oluk, yalnızca suya değil, adaya düzenli uğrayan birine de çıkmış oluyor."
+        "title": "Gölge Var, Kimse Yok",
+        "place": "Terk edilmiş kurutma çardağı",
+        "scene": "Sıcaklık düşünce gölgede nihayet dinlenebiliyorsun. Kuru ağ biraz kıpırdıyor, ardından rüzgâr yeniden kesiliyor. Akşam boyunca kıyıya kimse gelmiyor. Çardağın altında geceyi geçirebileceksin. Fakat kimsenin buraya tekrar ne zaman uğrayacağını bilmiyorsun.",
+        "verdict": "cost"
       },
       "baab": {
-        "title": "Branda Altındaki Ekip",
-        "place": "Araştırma kumsalı",
-        "scene": "Brandanın yanında otururken tepeden iki araştırmacı iniyor. Biri çantasındaki telsizi çıkarıp açıkta onları bekleyen botu çağırıyor. Derenin kıyısındaki gölcüğü haritalarında işaretleyip seni de dönüşe alıyorlar."
+        "title": "Son Kalkışa Yetiştin",
+        "place": "Araştırma ekibinin kumsalı",
+        "scene": "Konuşan iki araştırmacı brandayı botlarına yüklemek üzere. Palet izleri seni sandığa değil, tam kalkışa yetiştiriyor. İçlerinden biri senin için ağırlık merkezine bir yer açıyor. Bot hareket ederken az önce geçtiğin izleri ilk dalga kapatıyor.",
+        "verdict": "success"
       },
       "baba": {
-        "title": "Ağın Sahibine Denk Geldin",
+        "title": "Ağın Başında Bir Kayık",
         "place": "Korunaklı koyun ağ kazıkları",
-        "scene": "Balıkçı kazıklara yanaşırken ağın püsküllerini eliyle yokluyor. Sana yönelip açılmış avucunu görünce küreği bırakıyor ve kayığı sabitliyor. Onu adaya getiren kendi ağı; seni gördüğü yer de beklediğin kazıkların yanı."
+        "scene": "Balıkçı ağını çekmeye geldiğinde seni kazıkların yanında buluyor. Önce küreği yan yatırıp kayığı sabitliyor, sonra yanındaki oturağı gösteriyor. Kayık korunaklı koydan çıkarken tepeye tırmanmana gerek kalmadan adadan ayrılıyorsun.",
+        "verdict": "success"
       },
       "babb": {
-        "title": "Sarı Şamandıra",
-        "place": "Koy ağzındaki kayalık çıkıntı",
-        "scene": "Kayaların üstündeki sarı renk, koyu gölgelerin içinde açıkça seçiliyor. Geçen kıyı devriyesi hızını kesip önce yüzdürücüyü, sonra hemen yanındaki seni görüyor. Çıkıntıya yanaşamadıkları için sana koyun içinden dolaşıyorlar."
+        "title": "Yanlış Okunan Şamandıra",
+        "place": "Koy ağzındaki rüzgârlı çıkıntı",
+        "scene": "Tekne sarı yüzdürücüyü diğer sığlık işaretleriyle aynı hizada görüp açığa kırıyor. Çıkıntıda sesini motorun üstüne çıkaramıyorsun. Geri döndüğünde içerideki kayık da gitmiş. İki tekneyi gördün; ikisi de seni kurtarmadan geçti.",
+        "verdict": "failure"
       },
       "bbaa": {
-        "title": "Çekekte Bir Ayak Sesi",
-        "place": "Ahşap çekek",
-        "scene": "Bir tahta inliyor: koya giren kayık burnunu çekeğe değdirmiş. İçindeki adam kıyıda duran metal feneri görüp halatı atıyor. Ağını almaya gelen bu tekneyle adadan ayrılabileceğini nihayet anlıyorsun."
+        "title": "Çekek Dayanmadı",
+        "place": "Kırık ahşap çekek",
+        "scene": "Tekne fenerini görünce duruyor. Suda sallanan kırık kirişleri fark edince daha içeri girmiyor. Uzaktan kıyıyı işaret edip koyun ağzında demirliyorlar. Yalnız olmadığını biliyorsun, fakat dalga azalıncaya kadar adadan çıkamıyorsun.",
+        "verdict": "cost"
       },
       "bbab": {
-        "title": "Közleri Sönmemiş Ev",
-        "place": "Koydaki balıkçı yapısı",
-        "scene": "Kapıya dokunduğunda içeriden bir sandalye çekiliyor. Ocağının başındaki balıkçı önce ıslak gömleğine bakıyor, sonra kuru battaniyeyi uzatıyor. Gölcüye inmeden önce burada dinlenip onunla ilk sabah teknesini bekliyorsun."
+        "title": "Kulübenin Telsizi",
+        "place": "Koydaki balıkçı kulübesi",
+        "scene": "Kapıyı dumanı tüten küçük ocağın sahibi açıyor. Güneş batarken masadaki telsize yerini bildiriyor; korunaklı kıyıya gelen tekneye kadar seni burada tutuyor. Akşam dönüşünde kulübenin penceresindeki son ışık ufukta kalıyor.",
+        "verdict": "success"
       },
       "bbba": {
-        "title": "Yüksek Kaya, Açık Deniz",
-        "place": "Ufka bakan kaya sahanlığı",
-        "scene": "Bir gezi teknesinin güvertesindeki biri koyu taşları fark edip dürbününü yukarı kaldırıyor. Sen çıkıntının ucundan iki kolunu açınca tekne kıyıyı dolaşıp daha güvenli bir yer arıyor. Gece kalmayı seçtiğin yükseklik bu sabah seni görünür kılıyor."
+        "title": "Tekne Açığa Kırdı",
+        "place": "Rüzgârlı kaya sahanlığı",
+        "scene": "Kollarını kaldırdığında tekneden hiçbir karşılık gelmiyor. Kayanın gölgesinden çıkıp bir daha el sallıyorsun. Tekne yolundan sapmıyor. Son güneş vurduğunda teknenin izi silinmiş ve suyun tükenmiş. Bu yükseklikte kalman o günkü kurtulma fırsatını geri getirmedi.",
+        "verdict": "failure"
       },
       "bbbb": {
-        "title": "Fenerin Kapısı",
-        "place": "Beyaz burun feneri",
-        "scene": "Kayaların arasından çıkınca akşam gördüğün üç parıltının kaynağını buluyorsun. Fenerin küçük kapısında bakım yapan görevli seni içeri alıp kıyıya telsizle haber veriyor. Sabah yürümeyi seçtiğin hat, denizde kaybolmadan yardım istemeni sağlıyor."
+        "title": "Fenerde Nöbetçi Yok",
+        "place": "Kilitli otomatik burun feneri",
+        "scene": "Kapının yanında küçük bir güneş paneli ve motorun kısık sesinden başka hayat belirtisi yok. Gece seni umutlandıran ışık otomatikmiş. Öğle sıcağında geri döneceğin taş boğazı yukarıda görüyor, kapıya son kez vuruyorsun. Açan yok; fener seni kurtarmadı.",
+        "verdict": "failure"
       }
     },
-    "version": 1
+    "version": 2
   },
   "hazine": {
+    "version": 2,
     "nodes": {
       "": {
-        "text": "Sahildeki eski fener kararmak üzere. Dedenin haritasındaki kırmızı çarpı tam burada. Kilitli kapının yanında kırık pencere var; bekçinin kulübesinde ise ışık yanıyor.",
+        "text": "Dedenden kalan haritada eski deniz fenerinin yanında kırmızı bir çarpı var. Ailenin yıllardır aradığı seyir defteri burada olabilir. Liman görevlisi uyarıyor: Bugünkü yük devri bitince eski kasalar depoya kalkacak. Numarasını ya da işaretini kanıtlarsan doğru kasayı şimdi açtırabilirsin.",
         "opts": [
           {
-            "label": "Kırık pencereden içeri gir",
-            "out": "Tozlu duvarda, seninkinden daha yeni bir harita asılı. Çarpı, sığdaki bir batığı işaret ediyor.",
-            "art": "hazine-1-a"
+            "label": "Fenerin kırık penceresinden haritayı karşılaştır",
+            "out": "İçeri girmeden duvardaki liman çizimini görüyorsun. Dedendeki çarpı, taş kemerin yanında. Küçük yazılar camın ardından okunmuyor."
           },
           {
-            "label": "Bekçinin kulübesine git, izin iste",
-            "out": "Bekçi sana çay uzatıyor. Dedenin adını duyunca gülümseyip eski bir çekmeceyi açıyor.",
+            "label": "Bekçinin kulübesine git, yardım iste",
+            "out": "Bekçi dedenin el yazısını tanıyor. «Bu çarpı bir adres değil, oradan görünen işaret önemli.» Sana eski bir teslim fişinin yerini tarif ediyor.",
             "art": "hazine-1-b"
           }
         ]
       },
       "a": {
-        "text": "İkinci haritanın köşesinde “yalnızca düşük su” yazıyor. Fenerden rıhtıma indiğinde deniz henüz çekilmemiş.",
+        "text": "Fenerden hem taş kemer hem kıyıdaki çentikli basamaklar görünüyor. Liman görevlisi gün bitmeden yalnız bir tarafa bakabileceğini söylüyor. Balıkçı son seferine çıkmak üzere. Onunla gidersen kıyı gözlemine yetişemezsin.",
         "opts": [
           {
-            "label": "Balıkçıdan tekne ve ekipman kirala",
-            "out": "Balıkçı seni bekleyeceğini söylüyor. Tekneye ekipman alınırken sığlığın sınırını gösteriyor.",
+            "label": "Balıkçıyla taş kemere yaklaş",
+            "out": "Tekneden kemeri yandan görüyorsun. Suyun hemen üstünde metal bir levha, yanında da depoya gidecek kasalardan biri var.",
             "art": "hazine-2-a"
           },
           {
-            "label": "Deniz çekilince sığlığı şnorkelle gözle",
-            "out": "Güneş alçalırken su berraklaşıyor; yüzeyden batığın güvertesini ve kıç tarafındaki siyah demiri seçiyorsun.",
-            "art": "hazine-2-b"
+            "label": "Kıyıdan çentikli taşları incele",
+            "out": "Görevlinin işaret ettiği kuru kıyıdan yürüyorsun. Alttaki taşlar açığa çıkmış; birinde yıpranmış kare bir oyuk var."
           }
         ]
       },
       "b": {
-        "text": "Çekmeceden katlı bir karalama ve eski bir fotoğraf çıkıyor. Bekçi, bu izleri dedenle birlikte aradığını ama karanlık çöktüğü için geri döndüklerini anlatıyor.",
+        "text": "Bekçi, aynı işareti bir keresinde defter tesliminde gördüğünü ama numarayı hatırlamadığını söylüyor. Fişlerin tutulduğu oda kapanmak üzere. Diğer tarafta dedenin kartpostalıyla aynı açıdan görülebilen yük iskelesi var. İkisine de yetişemezsin.",
         "opts": [
           {
-            "label": "Bekçinin anılarını kulübede kayda al",
-            "out": "Halat işaretlerinin bir yükü değil, fenerin eski ikmal rotasını anlattığını öğreniyorsun."
+            "label": "Son teslim fişlerini arşivde incele",
+            "out": "Görevli sana iki dosya çıkarıyor. Birinin kapağında yük listesi, öbüründe 'İade Edilenler' yazıyor."
           },
           {
-            "label": "Fotoğrafı al, bekçiyle fenerin terasına çık",
-            "out": "Bekçi anahtarı çıkarıyor. Fotoğrafı aynı açıya tutunca bugünkü kıyıda iki yapının yeri belli oluyor."
+            "label": "Kartpostalla yük iskelesini karşılaştır",
+            "out": "Kartpostalın arkasında dedenin el yazısıyla «İki halka üst üste» yazıyor. İskeleye bakan teras henüz açık."
           }
         ]
       },
       "aa": {
-        "text": "Tekne sabit. Su altındaki kasanın yanında, kayalığa açılan kemerden yansıyan yeşil ışık görülüyor. Yardımcın kasanın bağlandığı halatın yeni olduğunu fark ediyor.",
+        "text": "Balıkçı dönüş için hazırlanıyor. Taş kemerin levhasını ve kasanın üstünü aynı seferde yakından incelemek için vaktin yok. Haritanda çarpının hemen altında küçücük, içi boş bir halka var.",
         "opts": [
           {
-            "label": "Kemerli oyuğu dışarıdan görüntüle",
-            "out": "Suyun yüzeyinden çektiğin kayıtta, parıltının ardında yapıya işlenmiş bir tarih beliriyor.",
+            "label": "Kemerin metal levhasını görüntüle",
+            "out": "Levhanın altında haritandaki boş halka var. Fotoğrafta 'D-17' okunuyor. Balıkçı kasanın o levhanın altındaki yuvadan çıkarıldığını söylüyor.",
             "art": "hazine-3-a"
           },
           {
-            "label": "Kasayı oynatmadan üstündeki işareti kayda al",
-            "out": "Birlikte eğilip fotoğraf çekiyorsunuz. Kasadaki işaret, haritada feneri çevreleyen halkanın aynısı."
+            "label": "Kasanın üzerindeki halkayı incele",
+            "out": "Kasanın üstünde parlak mavi bir halka var. Balıkçı rengin bu yaz yenilendiğini hatırlıyor, ama işaretin de değişip değişmediğini bilmiyor."
           }
         ]
       },
       "ab": {
-        "text": "Sığlıkta artık yalnızca şnorkelin ve haritan var. Batığın yanında bir kürek sesi duyuluyor; küçük tekne kıyıda, yardımcısı yok.",
+        "text": "Kare oyuğun yanında çift çizgi fark ediyorsun. Biraz ötede, yeni boyanmış kırmızı bir yansıma taşları olduğundan canlı gösteriyor. Su çizgisi yükseliyor; kuru kıyıdan yalnızca bir ayrıntıyı kaydedebilirsin.",
         "opts": [
           {
-            "label": "Kıyıdan eski taş basamakları say",
-            "out": "Saydığın on iki basamak, haritadaki küçük çentiklerin sayısıyla örtüşüyor."
+            "label": "Taş çentiklerini haritayla karşılaştır",
+            "out": "Kare oyuk ve çift çizgi dedenin çizimindeki sıra ile örtüşüyor. Taşın kıyıya bakan yüzünde de soluk bir '17' var."
           },
           {
-            "label": "Fenerin iki ışık izini karşı kıyıdan fotoğrafla",
-            "out": "Kıyıya dönüp çektiğin karelerde suda yansıyan iki çizginin kesiştiği nokta ortaya çıkıyor."
+            "label": "Karşı duvardaki kırmızı izi takip et",
+            "out": "Parlak leke, iskeledeki kırmızı dubanın yansıması çıkıyor. Dönüp baktığında çentiklerin en alttakileri suyun altında."
           }
         ]
       },
       "ba": {
-        "text": "Bekçinin kaydında yükçülerin eskiden bir bakır çan taşıdığı geçiyor. İstediğin kadar soru sorabilirsin ama kulübedeki kayıt cihazının pili bitiyor.",
+        "text": "İki dosyada da 17 numarası geçiyor. Yük listesi bugünkü kasalara, iade kâğıdı ise eski fener kayıtlarına ait. Dedenden kalan haritanın köşesinde silik bir 'D' görüyorsun. Kapanıştan önce yalnız bir kaydın onaylı kopyasını alabilirsin.",
         "opts": [
           {
-            "label": "Rotayı bekçiyle kâğıda geçir",
-            "out": "Bekçi üç koyu farklı kalemle gösteriyor. En küçük koyun yanında “dönüş” yazıyor."
+            "label": "İade dosyasındaki D harfini araştır",
+            "out": "D-17 satırında 'Seyir defteri, deri kapak, M. Yaman' yazıyor. Kopyada arşivin kaşesi ve teslim yeri de var."
           },
           {
-            "label": "Rıhtımdaki eski kapı numaralarını onunla karşılaştır",
-            "out": "Kapılardaki işaretlerin harita ölçeği olmadığını, yüklerin hangi ailenin olduğunu gösterdiğini anlıyorsun."
+            "label": "Bugünkü yük listesindeki 17'yi doğrula",
+            "out": "Güncel listedeki 17 numara 'Donanım' diye kayıtlı. Yanında kırmızı bir çarpı var, ama görevli bunun bugünkü mavi etiketlerle ilgili olduğunu söylüyor."
           }
         ]
       },
       "bb": {
-        "text": "Fener terasındaki açı, fotoğraftaki küçük yapının bir depo olduğunu gösteriyor. Yan duvarda kullanılmayan bir su sarnıcının giriş levhası var.",
+        "text": "Terastan, kartpostaldaki iki halkanın üst üste geldiği yeri arıyorsun. Orada eski yük iskelesi ve daha yeni bir kömür deposu var. Bekçinin haber verdiği görevli az sonra dışarı çıkacak; biriyle birlikte bakmak için son fırsatın.",
         "opts": [
           {
-            "label": "Eski depoyu dışarıdan fotoğraflayıp adresini not al",
-            "out": "Eski fotoğraftaki saçak, depodakiyle birebir örtüşüyor. Kapıda restorasyon ekibinin telefonu yazıyor."
+            "label": "Halkaların hizasında eski iskeleyi işaretle",
+            "out": "Kartpostaldaki direkler üst üste gelince dar bir boşaltma yeri beliriyor. Direğin dibinde 'D-17' levhasıyla iki halka hâlâ duruyor."
           },
           {
-            "label": "Teras taşındaki işareti bekçiye göster",
-            "out": "Bekçi bunun sarnıç değil, fenerin yağını koruyan eski bir mahzen işareti olduğunu söylüyor."
+            "label": "Çarpıya benzeyen depo işaretine bak",
+            "out": "Kömür deposunun kapısındaki çarpı haritadakine benziyor. Görevli, ilk bakışta tarihini seçemediğin işaretin altına ışık tutuyor."
           }
         ]
       },
       "aaa": {
-        "text": "Kemer kaydındaki tarih belirgin. Rıhtımda takım elbiseli biri görüntüyü satın almak istiyor; kayıtta hassas konumu açık eden bir kadraj var.",
+        "text": "Liman görevlisi kasaları çıkışta sıraya dizmiş. Biri D-17, öteki yalnızca 17. D-17'nin henüz açılabilmesi için kemer yuvasını gösteren kayıt gerekiyor. Net fotoğrafın var; ama fotoğrafı çabuk göndermek için hazırladığın kırpılmış kopyada levhanın kenarı yok.",
         "opts": [
           {
-            "label": "Ham kaydı satmadan müzeye ver",
-            "out": "Müze görevlisi görüntünün orijinalini alıp içindeki konum bilgisini kapalı tutacağını söylüyor."
+            "label": "Levha ve kemerin göründüğü orijinali ver",
+            "out": "Görevli fotoğraftaki yuvayı giriş kaydıyla karşılaştırıyor. D-17'yi sıradan ayırıyor."
           },
           {
-            "label": "Gazeteye konumu gizlenmiş bir kareyle öyküyü ver",
-            "out": "Muhabir, feneri gösteren güvenli kareyi kullanmayı ve koyun adını yayımlamamayı kabul ediyor."
+            "label": "Temiz görünen kırpılmış fotoğrafı ver",
+            "out": "Görevli 17'yi seçiyor ama görüntüden hangi levhanın üzerindeki sayı olduğunu belirleyemiyor. Asıl dosyayı açana kadar sıra kapanıyor."
           }
         ]
       },
       "aab": {
-        "text": "Kasaya dokunmadan dönüyorsun. Fotoğrafın üzerinde hem simge hem de halatta yeni bir düğüm var. İskelede müzeye giden ekip ve fotoğrafı isteyen liman arşivcisi bekliyor.",
+        "text": "Liman defterinde mavi halka üç farklı kasanın yanında çizilmiş. Haritandaki boş halka eski teslim işaretini, boyalı halka ise ortak bir işareti anlatıyor olabilir. Görevli yalnızca neyi gerçekten gördüğüne ilişkin kayıt alabileceğini söylüyor.",
         "opts": [
           {
-            "label": "Kasadaki simgeyi müzenin arşivinde karşılaştır",
-            "out": "Arşivci ekranı çeviriyor: aynı simge, fener mühürlerinde üç kez geçiyor."
+            "label": "Mavi halkanın geçmiş kaydını iste",
+            "out": "Kayıtta mavi halkanın yeni balıkçı takımı işareti olduğu ortaya çıkıyor. Görevli dedenin haritası için ayrı bir araştırma kaydı açıyor."
           },
           {
-            "label": "Kasanın yeni halatını görevlilere bildir",
-            "out": "Liman görevlisi fotoğrafın saatini not alıyor; kasanın bulunduğu noktayı halka açık listesine yazmıyor."
+            "label": "Mavi halkalı kasanın doğru kasa olduğunu öne sür",
+            "out": "Görevli, senin işaret ettiğin kasanın yeni takım iadesiyle eşleştiğini gösteriyor. Dayanağın kalmayınca diğer kasaları sıradan indiremez."
           }
         ]
       },
       "aba": {
-        "text": "On iki taş adımı haritaya aktardın. Son adım suya değiyor; gelgit dönüyor, sahilde bir müze teknisyeni ölçü alıyor.",
+        "text": "Taştan okuduğun 17, teslim listesinde iki kere geçiyor. Görevli taşın fotoğrafında sayının yanında kare oyuk ve çift çizgiyi de görüyor. Eski işaretlerin karşılığı, masasındaki yıpranmış iskele çizelgesinde olabilir.",
         "opts": [
           {
-            "label": "Çentik ölçüsünü teknisyene teslim et",
-            "out": "Teknisyen eski ve yeni kıyı planını üst üste koyuyor. Merdivenin sonu aslında eski rıhtım çizgisiymiş."
+            "label": "Sayıyla birlikte taşın iki işaretini göster",
+            "out": "Görevli kareyi ve çift çizgiyi eski listeye göre okuyor: 'D'. Fotoğraftaki 17 ile birleşince doğru kayıt ortaya çıkıyor."
           },
           {
-            "label": "Aynı basamakları ertesi gün güvenli kıyıdan belgelemeye karar ver",
-            "out": "Haritayı ıslatmadan sarıyorsun. Yükselen su, az önce gördüğün basamakları tek tek örtüyor."
+            "label": "Sadece taşta okuduğun 17'yi kayda geçir",
+            "out": "Görevli tek başına bu sayının eski defteri ayırmaya yetmediğini söylüyor. Verdiğin sayı güncel yükte de kullanılıyor."
           }
         ]
       },
       "abb": {
-        "text": "Işık çizgilerinin kesişimini buldun. Yerini yalnız başına açığa çıkarmak yerine hangi fotoğrafı kalıcı kayıt yapacağına karar vermen gerekiyor.",
+        "text": "Duba rüzgârla döndüğünde parlak izin taşla birlikte hareket etmediği açık. Bir daha su çekilene kadar taşlar görünmeyecek. Görevlinin elinde çıkış için imza bekleyen liste ve sonraki araştırmalar için boş bir kayıt formu var.",
         "opts": [
           {
-            "label": "İki kareyi yan yana koyup bekçinin adını yaz",
-            "out": "Bekçi kendi eski fenerinin ışıklarını görünce bunun iki işaret fenerinin ortak sinyali olduğunu doğruluyor."
+            "label": "Yanlış izi bildir, kuru kıyının yerini kayda aldır",
+            "out": "Görevli taşların yerini sonraki incelemeye işliyor; su çekilmeden yeni bir kayıt alınamayacak."
           },
           {
-            "label": "Sadece kesişimi gösteren görüntüyü kapalı müze kaydına bırak",
-            "out": "Görevli paftaya “konum halka kapalı” notu ekliyor; fotoğrafın hikâyesini başlığın altına yazıyor."
+            "label": "Yansımanın düştüğü yeri kasa adresi diye ver",
+            "out": "Görevli fener planını önüne koyuyor. İşaret ettiğin yer yeni iskeleye ait; eski kasalarla bir bağı yok."
           }
         ]
       },
       "baa": {
-        "text": "Kâğıttaki “dönüş” sözcüğü bir kıyı rotasına işaret ediyor. Bekçi rota defterine kendi adının geçmesini istemiyor.",
+        "text": "Kaşeli D-17 kaydındaki 'M. Yaman' tam da dedenin adı. Görevli karşılaştırma yaparsa kasa bugün açılacak. Ayrıca defterin eski sahibiyle bağı kurulmadan önce kutuyu olduğu gibi korumak üzere ertesi gün depoda inceletmek mümkün.",
         "opts": [
           {
-            "label": "Çizimi bağışlarken bekçinin adını sakla",
-            "out": "Görevli çizimin altına “yerel tanıklık, kimlik gizli” kaydını düşüyor."
+            "label": "Kaşeli kopyayla bugün kasa tespiti yaptır",
+            "out": "Görevli fişin numarasını kasa mührüyle karşılaştırıyor. Mühür ve deri kapakta aynı harfler var."
           },
           {
-            "label": "Çizimin kopyasını kulübede bırak ve aslı sende kalsın",
-            "out": "Bekçi kopyayı yıllardır boş duran çerçeveye koyuyor; kendi küçük kayıt odası oluyor."
+            "label": "Açtırmadan sonraki incelemeye ayır",
+            "out": "Görevli teslim fişine dayanarak doğru kasayı etiketliyor, açmadan korumalı bölmeye aldırıyor."
           }
         ]
       },
       "bab": {
-        "text": "Kapıdaki aile simgelerinden birini dedenin defterinde de görmüştün. Mahalle derneği arşivde aynı kapının eski kaydını saklıyor.",
+        "text": "Yeni listedeki kırmızı çarpı 'yük bekliyor' anlamında kullanılıyor. Elindeki sayfanın tarihi bu sabah. İade dosyasını kapalı dolaba kaldırdılar; sadece güncel listenin kopyasını alabiliyorsun.",
         "opts": [
           {
-            "label": "Kapı kaydını mahalle arşivine bağla",
-            "out": "Arşivin rafında dedenin soyadı, bir yük teslim fişinde ilk kez yazıyla karşına çıkıyor."
+            "label": "Belirsizliği belirt, numaraların karıştığını kayda al",
+            "out": "Görevli, eski 'D' ile yeni yük numaralarının bir sonraki taramada ayrı tutulması için dosyaya not koyuyor."
           },
           {
-            "label": "Kapı sahibinden simgenin hikâyesini dinle",
-            "out": "Kapı açılıyor; ev sahibi, aynı simgenin evin bakır çanına da işlendiğini söylüyor."
+            "label": "Listedeki 17'nin açılmasında ısrar et",
+            "out": "Görevli 17'nin donanım kasası olduğunu giriş kaydıyla bir kez daha gösteriyor. Eski kasalar, senin başvurun sonuçlanmadan çıkıyor."
           }
         ]
       },
       "bba": {
-        "text": "Depo dışarıdan eski fotoğrafla uyumlu. Restorasyon ekibi yapıyı yarın kontrol edecek; fotoğrafı herkese yaymadan nasıl paylaşabilirsin?",
+        "text": "Terasın altındaki levha ve kartpostaldaki çift halka birbirini tamamlıyor. Liman görevlinin kaydında D-17 var, ama kaydın hangi boşaltma yerinden geldiğini birinin doğrulaması lazım. Görevli henüz seninle ve levhayı kendi gözüyle görebilir.",
         "opts": [
           {
-            "label": "Eski ve yeni fotoğrafı gizli dosya olarak ekibe ilet",
-            "out": "Mimar iki saçak çizgisini çakıştırıp yarınki açıklamaya tarihi yapının korunması notunu alıyor."
+            "label": "Kartpostalı görevliyle aynı açıdan karşılaştır",
+            "out": "Görevli iki halkanın birleştiği yeri görüyor. Levhanın ve kasa kayıt fişinin numarası aynı."
           },
           {
-            "label": "Bekçiyle beraber aile albümüne iki açıyı da koy",
-            "out": "Bekçi fotoğrafı zarfa koyup, dedenin çektiği siyah beyaz karenin yanına yeni bir yer açıyor."
+            "label": "Kartpostalı aileye götür, incelemeyi ertele",
+            "out": "Görevli levhayı gezi kaydına yazıyor. Sen kartpostalın aslını yanında tutuyorsun; karşılaştırma dosyası tamamlanmıyor."
           }
         ]
       },
       "bbb": {
-        "text": "Yağ mahzeninin işaretini ancak terastaki taşın aşınmış yüzünde okuyabiliyorsun. Bekçi o taşı yıllardır temizlemeden bırakmış.",
+        "text": "Depo kapısındaki çarpının yanında bir yapım yılı beliriyor. Yıl, dedenin haritasından çok daha yeni. Görevli kapıdan bir fotoğraf alıp yanlış izi dosyadan çıkarabilir, ama doğru iskeleyi araştırmak için teras kapanmış.",
         "opts": [
           {
-            "label": "İşareti kazımadan gün ışığıyla belgeye dönüştür",
-            "out": "Güneş taşın kenarından sıyrılınca çizgiler çıkıyor. Temizlemeden alınan kare, işaretin ilk düzgün kaydı oluyor."
+            "label": "Tarihi kaydet ve depoyu olasılıklar arasından çıkar",
+            "out": "Fotoğrafa tarih de giriyor. Bugün doğru kasayı bulamadın ama kömür deposunun haritayla ilgisi olmadığı kesinleşti."
           },
           {
-            "label": "Fenerin eski bakım defterinde işareti ara",
-            "out": "Defterin son sayfasındaki çizim, taşta kaybolmuş bir ikinci halkayı da gösteriyor."
+            "label": "Çarpıya güvenip depo kontrolü iste",
+            "out": "Kayıtlarda kömür deposuna eski kasalardan hiçbiri getirilmemiş. Bu başvuru da defterin nerede olduğunu göstermiyor."
           }
         ]
       }
     },
     "endings": {
       "aaaa": {
-        "title": "Kemerin Tarihi",
-        "place": "Müzenin kayıt odası",
-        "scene": "Fotoğraf ekranda ağır ağır büyüyor. Parıltı geriye çekilince tarih okunuyor; görevli arşiv dosyasına yeni bir satır açıyor. Sen kıyıyı işaret eden haritayı kapatıyorsun."
+        "title": "Kemerin Altındaki Defter",
+        "place": "Liman teslim masası",
+        "scene": "Kemerle levhayı birlikte gösteren fotoğraf, D-17'nin izini doğruladı. Görevli kasayı açıyor. Defterden dedenle ilk seferine çıkan tayfanın bir fotoğrafı düşüyor.",
+        "verdict": "success"
       },
       "aaab": {
-        "title": "Kıyının Haberi",
-        "place": "Rıhtım gazetesi",
-        "scene": "Sabah, gazetenin kapağında eski fener ve haritanın güvenli bir köşesi var. Balıkçı kahvesinde insanlar senin koyun nerede olduğunu anlamadan keşfi konuşuyor.",
-        "art": "hazine-4-b"
+        "title": "Kare Dışında Kalan Kemer",
+        "place": "Liman çıkışı",
+        "scene": "Paylaştığın kırpılmış görüntüde yuva yoktu. Görevli doğru kasayı ayıramadı; D-17'yi taşıyan araç gidiyor. Telefonunda iyi bir fotoğraf var, elinde defter yok.",
+        "verdict": "failure"
       },
       "aaba": {
-        "title": "Eski Mühür",
-        "place": "Müzenin mühür arşivi",
-        "scene": "Arşivci bir çekmeceden küçük bir mühür çıkarıyor. Fotoğraftaki halkayı metalde görünce, batıktaki kasanın neden burada olduğunu ilk kez anlıyorsun."
+        "title": "Mavi Halkanın Gerçek Sahibi",
+        "place": "Kayıt kulübesi",
+        "scene": "Yanlış kasayı açtırmadın. Mavi halka balıkçılara ait diye dosyaya geçti; fakat doğru levhayı görüntülemediğin için bugünkü yükten defter ayrılamadı.",
+        "verdict": "cost"
       },
       "aabb": {
-        "title": "Korunan Kasa",
-        "place": "Liman görevlisinin odası",
-        "scene": "Islak halatın fotoğrafı panoya asılıyor. Görevli kıyı ekibine bir işaret gönderirken camın öbür yanında akıntı, aydınlanan iskeleye sessizce vuruyor."
+        "title": "Boyası Yeni, Adresi Yanlış",
+        "place": "Yük iskelesi",
+        "scene": "İşaret ettiğin kasa yeni ağların kaydında. Balıkçı seferinde eski levhayı değil boyayı takip ettiğin için bu başvurudan bir iz kalmıyor.",
+        "verdict": "failure"
       },
       "abaa": {
-        "title": "Suyun Eski Sınırı",
-        "place": "Taş rıhtımın başı",
-        "scene": "Teknisyen yeni planı eski kâğıdın üzerine koyuyor. On iki adım, bir iskele ucuna dönüşüyor; o çizginin hemen altında dedeninkiyle aynı çarpı görülüyor."
+        "title": "Taşın İkinci İşareti",
+        "place": "Liman teslim masası",
+        "scene": "Yalnız numarayı değil, taşın oyuğunu da getirdin. Görevli D-17'yi çıkıştan çekip açıyor. Dedenden kalan haritayı artık kendi defterinin arasına koyabilirsin.",
+        "verdict": "success"
       },
       "abab": {
-        "title": "Ertesi Gelgit",
-        "place": "Taş merdivenin üst başı",
-        "scene": "Son iki basamak suya karışıyor. Haritayı cebine koyup çekiliyorsun; ertesi sabah güvenli yerden çekeceğin kareyi artık tam biliyorsun."
+        "title": "Tek Başına 17",
+        "place": "İskele kapısı",
+        "scene": "Sayıyı doğru okudun, ama onu eski listeye bağlayan iki işareti başvuruda kullanmadın. Görevli doğru kasayı seçemedi. Çıkış kapısı kapanıyor.",
+        "verdict": "failure"
       },
       "abba": {
-        "title": "Çift Işık",
-        "place": "Bekçinin kulübesi",
-        "scene": "Bekçi fotoğrafları aynı boyda kesip yan yana koyuyor. Pencereden gelen gerçek ışık masadaki iki çizginin ucuna düşünce iki eski fener bir kez daha buluşuyor."
+        "title": "Sonraki Gelgit İçin Bir Yer",
+        "place": "Fener kıyısı",
+        "scene": "En alttaki çentiklerin nerede görüleceğini kayda aldırdın. Kıyıda yeni inceleme yapılabilir; kasalar ise bu yüzden durdurulmadı. Defter bugün bulunamadı.",
+        "verdict": "cost"
       },
       "abbb": {
-        "title": "Saklı Kesişim",
-        "place": "Müzenin kapalı arşivi",
-        "scene": "Dosya çekmecede kapanırken görevli kapağına “İki ışığın kesişimi” yazıyor. Fener fotoğrafı dışarıda kalıyor; kesişimin adresi değil."
+        "title": "Suda Bir Çarpı",
+        "place": "Yeni iskele",
+        "scene": "Haritaya değil dubanın yansımasına uyan bir yer verdin. Görevli işaret ettiğin yeni iskelede deftere ilişkin kayıt bulamıyor. Kıyıda ikinci bir bakış için çok geç.",
+        "verdict": "failure"
       },
       "baaa": {
-        "title": "Adsız Tanık",
-        "place": "Müze kayıt masası",
-        "scene": "Görevli ilk kaydı oynatıyor, sonra bekçinin adının duyulduğu kısmı halka açık kopyadan çıkarıyor. Çekmecenin kâğıt kokusu arasında rota güvenle dosyaya giriyor."
+        "title": "Kaşeli Kayıt",
+        "place": "Liman teslim masası",
+        "scene": "İade fişinin kaşesi, kasa mührü ve dedenin adı örtüştü. D-17'den çıkan defterin ilk sayfasında, yıllardır ailede söylenen sefer tarihi yazıyor.",
+        "verdict": "success"
       },
       "baab": {
-        "title": "Kulübenin Duvarı",
-        "place": "Fener bekçisinin kulübesi",
-        "scene": "Bekçi duvara küçük bir çivi çakıyor. Çay buharı dağılırken kopya harita eğri bir çerçevede asılı kalıyor; aslı senin çantanda evine dönüyor."
+        "title": "Açılmayı Bekleyen Defter",
+        "place": "Koruma deposu",
+        "scene": "Doğru kasanın kaybolmasını önledin. Mühür bozulmasın diye kapağı açtırmadın; defterin içeriğini görmek ve aileye göstermek için incelemeyi bekleyeceksin.",
+        "verdict": "cost"
       },
       "baba": {
-        "title": "Teslim Fişi",
-        "place": "Mahalle arşivi",
-        "scene": "Arşivci sarı fişi sana çeviriyor. Dedenin soyadının altında bir çan ve tek bir kış tarihi var. Parmakların kâğıda değmeden bir süre aynı satırda bekliyorsun."
+        "title": "İki Ayrı Numara",
+        "place": "Fener arşivi",
+        "scene": "Yeni yükle eski kayıtların aynı sayıyı kullandığını dosyaya geçirdin. Sonraki aramada aynı kasa yeniden elenebilecek. İade dosyasını seçmediğin için bugün deftere ulaşamadın.",
+        "verdict": "cost"
       },
       "babb": {
-        "title": "Bakır Çan",
-        "place": "Rıhtım sokağındaki ev",
-        "scene": "Ev sahibi kapı arkasındaki çana bir kez dokunuyor. Kısa ses sokakta dolaşırken kapıdaki işaretin yıllarca neden hiç silinmediğini öğreniyorsun."
+        "title": "Sabahın Çarpısı",
+        "place": "Liman çıkışı",
+        "scene": "Bu sabah çizilen yük işaretini dedenin işareti sandın. İade fişi olmadan görevli yalnız güncel 17'yi gösterebiliyor. Kalan kasalar defter bulunmadan gidiyor.",
+        "verdict": "failure"
       },
       "bbaa": {
-        "title": "Depo Yerinde Kalıyor",
-        "place": "Eski kıyı deposu",
-        "scene": "Ertesi sabah mimar işçilerin çizdiği söküm işaretini silip kapıya yeni bir etiket asıyor. Fotoğrafları iskele duvarına dayayıp aynı saçağa bir kez daha bakıyorsun."
+        "title": "Üst Üste Gelen Halkalar",
+        "place": "Eski boşaltma yeri",
+        "scene": "Kartpostal boşaltma yerini, levha numarayı doğruladı. Görevli kasayı açtığında deri kapak görünüyor. Defter, senin bulduğun iskele adıyla kayda geçiyor.",
+        "verdict": "success"
       },
       "bbab": {
-        "title": "Aynı Pencere",
-        "place": "Fenerin aile albümü masası",
-        "scene": "Yeni fotoğraf eski karenin yanına oturuyor. Albüm kapanmadan önce iki farklı senenin aynı taş pencerede buluştuğu görülüyor."
+        "title": "Kartpostalı Eve Götürmek",
+        "place": "Teras çıkışı",
+        "scene": "Levhanın yerini buldun ama iskeleyi kartpostalla doğrulamayı başka güne bıraktın. Elinde bir konum kaydı var; D-17'yi bugün geri getiremiyorsun.",
+        "verdict": "cost"
       },
       "bbba": {
-        "title": "Gün Işığının Kaydı",
-        "place": "Fener terası",
-        "scene": "Güneş bir an taşın oyuklarını ince çizgilerle aydınlatıyor. Deklanşöre basıp bekçiye ekranı uzatıyorsun. Taşa hiç dokunmadan işaretin bütün hatları kayda geçiyor."
+        "title": "Bir İhtimal Daha Eksik",
+        "place": "Kömür deposu",
+        "scene": "Kapının tarihiyle sahte benzerliği eledin. Bu bilgi aramayı daraltıyor, ama kartpostalın tarif ettiği açıyı bırakınca eski boşaltma yerini zamanında kayda geçiremedin.",
+        "verdict": "cost"
       },
       "bbbb": {
-        "title": "Eksik Halka",
-        "place": "Fenerin bakım masası",
-        "scene": "Eski defter açılınca taşta eksik olan ikinci halka kâğıtta beliriyor. Bekçi, gözlüğünü yukarı itip “Deden de bunu aramıştı” diyor."
+        "title": "Yanlış Kapı",
+        "place": "Kömür deposu",
+        "scene": "Kırmızı çarpı dedenin zamanından değildi. Kapının arkasında fenerden gelen hiçbir şey yok. Yük devri kapanırken elinde teslim edilecek bir iz kalmıyor.",
+        "verdict": "failure"
       }
-    },
-    "version": 1
+    }
   },
   "kosk": {
+    "version": 2,
     "nodes": {
       "": {
-        "text": "Köşkün giriş kapısı rüzgârla aralanıyor. Arkadaşlarına burada sabahlayacağını söyledin. İçeriden üç piyano notası geliyor; fenerin yalnız giriş duvarına kadar vuruyor.",
+        "text": "Tepedeki köşkte gece üç nota duyulduğu söyleniyor. Arkadaşların bu sesin kaynağını kanıtlayabileceğine inanmıyor. Bakım görevlisi sana giriş ve salon için izin verdi. Saat on ikide ses bir kez daha çalacak; ardından elektrik kesilecek ve köşk onarıma kapanacak.",
         "opts": [
           {
-            "label": "Sesin geldiği salona gir",
-            "out": "Piyano tuşlarına sırayla basan bir kara kedi var. Seni görünce klavyeden inip açık koridora kaçıyor.",
+            "label": "Notaların geldiği salona gir",
+            "out": "Kara kedi bir tuşa basıyor ama duyduğun üç notayı tekrarlamıyor. Sonra piyanodan inip kadife perdenin arkasındaki kapıya yöneliyor.",
             "art": "kosk-1-a"
           },
           {
-            "label": "Girişte kal, fenerle duvarı incele",
-            "out": "Fotoğrafların hepsinde aynı kadın var; bazısında genç, bazısında saçları bembeyaz.",
-            "art": "kosk-1-b"
+            "label": "Önce giriş duvarındaki ilanları oku",
+            "out": "Fotoğrafların asılı olduğu duvarda eski bir konser afişi ve bugünkü bakım çizelgesi de var. Afişte duyduğun üç notanın ilk ikisini tanıyorsun."
           }
         ]
       },
       "a": {
-        "text": "Kedinin kuyruğu piyano salonundan çıkan koridorun ucunda kayboluyor. İçeride bir gramofon plak kılıfı yerde, merdiven tarafında ise ahşap gıcırdıyor.",
+        "text": "Piyanonun üstünde Sevda imzalı bir program duruyor. Kedi, arka bölmeye giden açık kapının önünde bekliyor. Salonun iki ucundan da aynı ses geliyormuş gibi; on ikiye kadar birinin izini sürebilirsin.",
         "opts": [
           {
-            "label": "Koridorda kediyi takip et",
-            "out": "Kedi kapısı yarım açık kömürlükte durup üzeri örtülü küçük bir kapıya bakıyor."
+            "label": "Kedinin beklediği açık bölmeye bak",
+            "out": "Kedi piyanonun arkasına değil, havalandırma ızgarasının yanındaki minderine gidiyor. Izgaradan uzakta bir çıtırtı geliyor."
           },
           {
-            "label": "Yerdeki kılıfı lambanın altına taşı",
-            "out": "Üzerindeki eski fotoğrafta bir piyanist var. Arkasında aynı üç nota elle yazılmış."
+            "label": "Piyanonun üstündeki programı incele",
+            "out": "Programın kapağında üç nota var; içeride 'Sevda Saygın, Sesli Arşiv'. Kenarda küçük harflerle 'Dinleme odası, kayıt 03' yazıyor."
           }
         ]
       },
       "b": {
-        "text": "Fotoğraflardan birinin çerçevesinde “Sevda” yazıyor. Üst katta tahta gıcırdıyor. Çürük ana merdivenin altında küçük bir servis zili ve ona bağlı ip var.",
+        "text": "Bakım görevlisi bir üst katın şimdiden kapalı olduğunu söylüyor. Çizelgede gece yarısından önce tamamlanacak son bir 'salon kontrolü' yazıyor. Afişin altındaki sergi kartları ise köşkte çalınan kayıtların nerede saklandığını gösterebilir.",
         "opts": [
           {
-            "label": "Aşağıdan seslen: “Kim var orada?”",
-            "out": "Gıcırtı bitiyor; üst kattaki bir kapı kimse görünmeden kapanıyor.",
-            "art": "kosk-2-a"
+            "label": "Görevliye son kontrolün ne olduğunu sor",
+            "out": "Görevli kontrol listesini açıyor. Son satırda 'Salondan yayılan test sesi, saat 00.00' yazıyor; aygıtın adı yok."
           },
           {
-            "label": "Servis zilini bir kere çek, yerinde kal",
-            "out": "Duvardan ince bir ses çıkıyor; alt koridordaki camın arkasında bir fener yanıyor."
+            "label": "Afişin altındaki sergi kartlarını incele",
+            "out": "Eski kartta salondaki seslerin prova arşivinden geldiği yazıyor. Yeni kartta 'sesli köşk gezisi' için hazırlanmış, numaralı bir kayıt listesi var."
           }
         ]
       },
       "aa": {
-        "text": "Kömürlükteki küçük kapı kedinin sığabileceği kadar açık. Önünde birkaç tüy ve üst kata uzanan, üzerinde temiz ayak izleri olan servis basamakları var.",
+        "text": "Kedi bir kez daha ızgaraya dönüyor. Duvarın yanında üzerinde 'Sergi' yazan küçük hoparlör de var. Sesin nereden daha net geldiğini anlayabilmek için son çalmada bu iki yerden birinde beklemen gerekecek.",
         "opts": [
           {
-            "label": "Kedi için kömürlük kapısını açık tut",
-            "out": "Kedi içeriden çıkıp köşeye kıvrılıyor. Açılan kapının ardındaki eski mama kâsesi yeni doldurulmuş."
+            "label": "Izgaranın yanında kal, sesi oradan kaydet",
+            "out": "Izgaranın içinden düzenli uğultu geliyor. Kedi minderine oturuyor. Uğultunun arasında başka bir ses seçmek zor."
           },
           {
-            "label": "Temiz servis basamaklarından üst sahanlığa çık",
-            "out": "Sahanlığa vardığında kilitli bir odanın önünde koyu renkli bir anahtar buluyorsun."
+            "label": "Sergi hoparlörünün yanından salonu izle",
+            "out": "Hoparlörün üstünde 'Gezi sesleri' etiketi ve görevlinin kontrol edebildiği küçük bir ışık var. Işık henüz sönük."
           }
         ]
       },
       "ab": {
-        "text": "Plak kılıfındaki üç nota piyanodan duydukların. Kılıfın içinden dışarı doğru katlanmış bir program ve kenarda küçük bir mektup çıkıyor.",
+        "text": "Programla görevliye gittiğinde dinleme odası için tek bir son kontrol hakkı veriyor. Biri eski kayıt dolabı, diğeri konserden otantik eşyaların durduğu vitrin. Programın kenarındaki '03' bir numarayı gösteriyor.",
         "opts": [
           {
-            "label": "Programı salondaki boş nota sehpasına koy",
-            "out": "Programda bir tarih ve son parça var. Kedi sehpaya sürtününce uzun süredir açılmayan ikinci sayfa ortaya çıkıyor."
+            "label": "Önce dinleme odasının kayıt dolabına bak",
+            "out": "Görevli odayı anahtarla açıyor. Dolaptaki 03 numaralı bandın kartında Sevda'nın adı ve başta çalan üç nota var."
           },
           {
-            "label": "Mektubu açmadan üstündeki soyadına bak",
-            "out": "Alıcı, programdaki piyanistle aynı soyadı taşıyor. Zarfın arkasında köşkün misafir defteri numarası yazıyor."
+            "label": "Eski eşyalar vitrinindeki kanıtı ara",
+            "out": "Vitrinde Sevda'nın notaları ve piyanonun eski fotoğrafı var. Eşyaların üzerinde gece çalan sesle ilgili bir kayıt işareti yok."
           }
         ]
       },
       "ba": {
-        "text": "Üst kapı kapanınca duvardaki bir çerçeve titriyor. Çerçeve eğilirken arka yüzündeki kısa yazı görünür oluyor. İlerideki camdan avlu seçiliyor.",
+        "text": "Görevli test başlarken merkezdeki ekranda hangi salondan ses çıktığını gösterebilir. Orada birlikte beklemek ya da sesin en çok duyulduğu yerde kendi kaydını almak mümkün. İkisini aynı anda yapamayacaksın.",
         "opts": [
           {
-            "label": "Çerçeveyi indirmeden arkadaki yazıyı oku",
-            "out": "“Bahçe odası, ilk resital” yazıyor. Fotoğraftaki pencerenin kemeri, avlu camından görülenle aynı."
+            "label": "Görevliyle kontrol ekranının yanında bekle",
+            "out": "Ekran 'Salon, kayıt 03' satırını gösterecek. Görevli aynı kayıt numarasının kitapçıkta da bulunabileceğini söylüyor."
           },
           {
-            "label": "Girişten ayrılmadan avluya göz at",
-            "out": "Kemerli odanın camında bir perde kıpırdıyor; sonra içerde soluk bir lamba yanıyor."
+            "label": "Salona dön ve sesin geldiği yeri kaydet",
+            "out": "Piyanoyu ve pencereye yakın perdeyi aynı kareye alabiliyorsun. Sergi hoparlörü arka bölmenin duvarında, kadrajının dışında."
           }
         ]
       },
       "bb": {
-        "text": "Camın arkasındaki fener bir süre sabit duruyor. Servis koridoru avluya ve mutfağa ayrılıyor; dipte bir kaşık tabağa vuruyor.",
+        "text": "Eski kartta 'Prova 03, açılış notasına bakınız'; yeni kartta 'Gezi açılışı, son kontrol' yazıyor. Aynı sesin iki ayrı listede bulunmasını bekleme: biri asıl kaydı, öbürü salondaki oynatmayı anlatabilir. Yalnız bir kartı görevliye gösterecek zamanın var.",
         "opts": [
           {
-            "label": "Feneri izleyip aydınlık mutfak eşiğine git",
-            "out": "Mutfakta yaşlı bekçi var. Çayı taşırmamak için kaşığı kenara çekip sana dönüyor."
+            "label": "Prova kartını göster, özgün kaydı sor",
+            "out": "Görevli arşivdeki 03 numaralı örneği açıyor. Başındaki üç notanın yanında, dördüncü bir nota yerine kısa bir sandalye sesi var."
           },
           {
-            "label": "Avluya çıkıp giriş kapısını aralık bırak",
-            "out": "Köşke geri dönmek için yolu açık tutuyorsun. Avludaki upuzun gölge, dama çıkmış bir teleskobun ayağına ait."
+            "label": "Yeni gezi kartını göster, hangi bölümde çaldığını sor",
+            "out": "Görevli kartın son hoparlör denemesine ait olduğunu söylüyor. Dosya numarası kartta yok; salondaki cihazı ise birkaç dakika sonra kayıtla doğrulatabilirsin."
           }
         ]
       },
       "aaa": {
-        "text": "Kedi boşluğa doğru bakmayı bırakıp tertemiz kâsenin yanında oturuyor. Alt koridordan adım sesleri tekrar geliyor; bu kez sesler kediyi ürkütmüyor.",
+        "text": "Son üç nota çalıyor. Izgaradan rüzgâr sesi geliyor, kedi yerinden kalkmıyor. Telefonunda notalar rüzgârın altında çok zayıf. Bir daha çalmayacak. Beklediğin yer sana şimdi yalnızca neyin kaynak olmadığını gösterebilir.",
         "opts": [
           {
-            "label": "Mama kâsesinin yanında bir süre bekle",
-            "out": "Yaşlı bekçi kâseyi doldurmak için geliyor. Kedinin geceleri tuşlara çıkıp kendisini de uyandırdığını anlatıyor."
+            "label": "Izgaranın kaynak olmadığını kayda geçir",
+            "out": "Görevli telefon kaydıyla birlikte gözlemini not ediyor. Kedi minderinde, ızgara uğultusu üç notadan sonra da sürüyor."
           },
           {
-            "label": "Kediyi rahatsız etmeden girişte günün doğmasını izle",
-            "out": "Kedi seni girişe kadar takip edip pencerenin altında yatıyor. Gölgeler yavaş yavaş kısalıyor."
+            "label": "Zayıf kaydı yeterli kanıt diye gönder",
+            "out": "Arkadaşın sesi sonuna kadar dinliyor. Telefonun görüntüsünde yalnız kedi, kayıtta ise çoğunlukla rüzgâr var."
           }
         ]
       },
       "aab": {
-        "text": "Anahtar, sahanlıktaki kilide uyuyor. Kapının ardından dağılmış bir plak sesi geliyor; yan odanın kapısı zaten aralık.",
+        "text": "Notalar başlar başlamaz hoparlörün ışığı yanıyor. Görevli bu akşam hangi çıkışı denediğini saatli kayda geçirebilir. Arkadaşların ise senin de herhangi bir cihazdan sesi açmış olabileceğini söylemişti.",
         "opts": [
           {
-            "label": "Anahtarla odayı aç",
-            "out": "İçeride eski mektuplar ve yavaş dönen bir gramofon var. Sesin nereden geldiği artık belli.",
-            "art": "kosk-3-a"
+            "label": "Hoparlörü kesintisiz kaydet, görevlinin kaydıyla eşleştir",
+            "out": "Tek çekimde ışıkla ilk nota çakışıyor. Görevli 'Sergi hoparlörü, 00.00, Sevda Saygın / Prova 03' satırını açıyor."
           },
           {
-            "label": "Anahtarı cebine koy, bu kapıyı açma",
-            "out": "Kilit olduğu gibi kalıyor. Uzakta gıcırdayan tahta sesi azaldıkça misafir odasına geri dönüyorsun.",
-            "art": "kosk-3-b"
+            "label": "Yalnız notaları kaydet, yönünü sonradan anlat",
+            "out": "Telefonunda üç nota net duyuluyor ama çekimde hoparlör ışığı yok. Görevli salonun kapısını kilitlemeye hazırlanıyor."
           }
         ]
       },
       "aba": {
-        "text": "Programın ikinci sayfasında ilk parçanın adı çizilip “Sevda’nın üç notası” yazılmış. Boş salonda piyanonun kapağı açık.",
+        "text": "Dolapta 03 numaralı arşiv bandı, aynı kaydın dinletildiğini gösteren kutu ve salon için yazılmış aktarım listesi var. Elektrik kesilmeden telefonuna ya iki kaydın eşleşmesini ya da programın daha iyi bir fotoğrafını alabilirsin.",
         "opts": [
           {
-            "label": "Üç notayı usulca tekrar et",
-            "out": "Son notadan sonra odanın ahşabı uzun süre titreşiyor; merdivende değil, kuyruklu piyanonun gövdesinde yankı var."
+            "label": "Bant kartını ve salon aktarımını karşılaştır",
+            "out": "Sevda Saygın'ın 03 numaralı kaydı ile salon dosyası aynı. Salonun o andaki üç notası, bandın başındaki üç notayla örtüşüyor."
           },
           {
-            "label": "Nota yaprağını şeffaf kılıfa geri koy",
-            "out": "Toza dokunmadan yaprağı koruyorsun. Sabah bekçi geldiğinde programı ilk hâliyle görüyor."
+            "label": "Programın aslını yakından görüntüle",
+            "out": "Programda notalar ve Sevda'nın imzası net. Sen çekimi bitirirken görevli salon aktarımını gösteren ekranı kapatıyor."
           }
         ]
       },
       "abb": {
-        "text": "Zarf 23 numaralı misafire ait. Misafir defteri salondaki mermer masada. Zarfı açmadan adını kayda bağlayabilirsin.",
+        "text": "Vitrinde eski programın imzasını gördün ama bu geceki sesle bağı kurulmadı. Açık salon kapısından üç nota duyuluyor. Vitrin artık kapanıyor; odada hoparlörün yanında değilsin.",
         "opts": [
           {
-            "label": "Misafir defterinde 23 numarayı bul",
-            "out": "İmza, girişteki fotoğrafların ve programdaki “Sevda”nın aynı kişiye ait olduğunu gösteriyor."
+            "label": "Duyduğun sesi not et, vitrini kaynak diye yazma",
+            "out": "Eski programın gerçek olduğunu belgeledin. Gece sesinin onun kaydı olup olmadığı vitrindeki kanıtlardan anlaşılmıyor."
           },
           {
-            "label": "Mektubu bekçi için defterin yanında bırak",
-            "out": "Zarfı kapalı hâlde masaya koyuyorsun. Bekçi geldiğinde üstündeki soyadını hemen tanıyor."
+            "label": "Vitrin fotoğrafıyla piyanonun çaldığını ilan et",
+            "out": "Arkadaşın camın arkasındaki fotoğrafı görünce «Piyanonun şimdi çaldığını nereden biliyorsun?» diye soruyor. Elinde bu geceye ait bağlantı yok."
           }
         ]
       },
       "baa": {
-        "text": "Bahçe odasındaki kemerin aynısını buldun. Avluya bakan kapı içeriden kilitli; girişteki fotoğrafın açıdan bir kopyası alınabilir.",
+        "text": "Kontrol ekranında saat tam on ikide salon satırı yanıyor. Ekrana '03' geliyor. Görevlinin az önce açtığı kitapçıkta bu rakamın karşılığı var; ekranda ise ne çaldığı yazmıyor.",
         "opts": [
           {
-            "label": "Aynı kemeri perdeden yansıyan ışıkta karşılaştır",
-            "out": "Feneri indirince fotoğraftaki kadının durduğu çizgi, avlunun taşlarına tam oturuyor."
+            "label": "Aynı numarayı ekranda ve kitapçıkta belgele",
+            "out": "Görevli kitapçığı 'Sevda Saygın, açılış provası' yazan yerde tutuyor. Ekran saatiyle duvarın ardından gelen notalar uyuşuyor."
           },
           {
-            "label": "Fotoğrafı çerçeveye geri çevirip sahibine not bırak",
-            "out": "Kenarına hiçbir şey yapıştırmadan bir kâğıda sadece “Bahçe odası bulundu” yazıyorsun."
+            "label": "Ekranı sonraya bırak, sesi piyanonun yanında ara",
+            "out": "Piyanoya varana kadar üç nota bitiyor. Geri döndüğünde ekran kapanmış; kitapçık tek başına hangi sesin çaldığını gösteremiyor."
           }
         ]
       },
       "bab": {
-        "text": "Avlu perdesi bir kez daha kıpırdıyor. Karşı camda, lambanın hemen yanında bir taş duvar ve kuru bir yaprak yığını var.",
+        "text": "Notalar videoda duyuluyor, piyano tuşları yerinden oynamıyor. Ama arkanda kalan hoparlörü görmedin ve görevlinin testi hangi çıkışa verdiğini kaydetmedin. Bu kayıt bir olasılığı eleyebilir, kesin kaynak gösteremez.",
         "opts": [
           {
-            "label": "Pencereyi eşiği geçmeden iki açıdan izle",
-            "out": "İkinci açıda perdeyi üfleyen havalandırma boşluğunu görüyorsun. Arkada insan gölgesi yok."
+            "label": "Videoyla piyanonun çalmadığını göster",
+            "out": "Piyano ve ses aynı çekimde. Arkadaşların eşyaların kendi kendine çalmadığına ikna oluyor; kaynağı hâlâ soruyorlar."
           },
           {
-            "label": "Lambanın yanmasını bekleyip saati not et",
-            "out": "Aynı dakikada lamba tekrar yanınca otomatik zamanlayıcıyı fark ediyorsun."
+            "label": "Perde kıpırdadığı için sesin rüzgâr olduğunu söyle",
+            "out": "Perde önce de kıpırdıyordu. Videodaki notalarsa aynı anda başlayıp kesiliyor. Arkadaşların iddianı kabul etmiyor."
           }
         ]
       },
       "bba": {
-        "text": "Bekçi çayını alıp pencereden dama bakıyor. Sana ister istemez köşkün eski müzik gecelerini açıyor; masanın alt rafında açık bir aile albümü var.",
+        "text": "Arşivde dinlediğin özgün kaydı tanıyorsun. Salondan üç nota geliyor ve hemen ardından aynı kısa sandalye sesi duyuluyor. Telefonunda arşiv örneği açık ama salonu henüz kaydetmedin.",
         "opts": [
           {
-            "label": "Çayı kabul edip müzik gecesini dinle",
-            "out": "Sevda’nın burada her cuma çaldığını, gramofonun onun prova kaydı olduğunu öğreniyorsun."
+            "label": "Salondan gelen sesi arşiv örneğiyle karşılaştır",
+            "out": "İki kayıtta da üçüncü notadan sonra aynı küçük tık duyuluyor. Görevli de 03 numarasının salon çıkışına gittiğini doğruluyor."
           },
           {
-            "label": "İzin alıp albümde fotoğrafların yaş sıralamasını bul",
-            "out": "Albümde ilk fotoğrafın tarihi yazıyor. Genç ve yaşlı Sevda fotoğrafları böylece doğru sıraya giriyor."
+            "label": "Özgün kaydı dinlet, köşkteki sesi kaydetmeden çık",
+            "out": "Arkadaşların eski bandı duyuyor. Bandı bulduğuna inanıyorlar ama o gece köşkten aynı sesin geldiğini yalnız sen duydun."
           }
         ]
       },
       "bbb": {
-        "text": "Damdaki gölgenin teleskoba ait olduğunu fark ettin. Avlunun bir ucunda sağlam dış merdiven var; giriş kapısı hâlâ aralık.",
+        "text": "Gezi kartı salonun hoparlörünün sınandığını gösteriyor ama oynatılan dosyanın adı yok. Duyduğun üç nota bittikten sonra görevli ekranı kapatıyor. Açık kalan son kayıt, çıkışın hangi cihaza gittiğini gösteriyor. Kartın yalnızca testin nerede yapıldığını kanıtlıyor.",
         "opts": [
           {
-            "label": "Sağlam dış merdivenden çıkıp bekçiye damda katıl",
-            "out": "Damdaki bekçi teleskobun arkasından çekilip sana yer açıyor.",
-            "art": "kosk-4-b"
+            "label": "Hoparlörü ve gezi kartını kanıt olarak teslim et",
+            "out": "Görevli kartı güncel kontrol kaydıyla eşliyor. Böylece kaynağın salon hoparlörü olduğu anlaşılıyor; hangi kaydın çaldığı yazmıyor."
           },
           {
-            "label": "Dama çıkmadan avludan aynı yıldıza bak",
-            "out": "Bekçinin gösterdiği doğrultuyu izliyorsun. Aynı yıldızı avlu duvarının üzerindeki açıklıkta buluyorsun."
+            "label": "Kartta olmayan kayıt adını tahmin edip öyle sun",
+            "out": "Dosyaya yazdığın ad kartta geçmiyor. Arkadaşların hangi kaydı duyduğunu sorunca tahminini destekleyecek bir örnek veremiyorsun."
           }
         ]
       }
     },
     "endings": {
       "aaaa": {
-        "title": "Gece Vardiyası",
-        "place": "Kömürlük eşiği",
-        "scene": "Bekçi seramik kâseyi yere bırakınca kedi hiç tereddüt etmeden yanına gidiyor. Bekçi kapıyı senin açık bıraktığın aralıkta tutuyor; yukarıdaki gıcırtı bir daha geldiğinde ikiniz de yerinizden kalkmıyorsunuz."
+        "title": "Rüzgârı Eleme",
+        "place": "Havalandırma bölmesi",
+        "scene": "Kedi bir yere çağırmıyormuş; minderine gidiyormuş. Izgaranın sesi ayrı bir uğultu olarak kayda geçti. Testin kaynağını bulamadın, ama bir yanlış izi eledin.",
+        "verdict": "cost"
       },
       "aaab": {
-        "title": "Penceredeki İlk Işık",
-        "place": "Köşkün giriş salonu",
-        "scene": "İlk ışık tahta zeminde ince bir yol açıyor. Kedi o aydınlıkta uyumaya devam ediyor; arkadaşlarına kapıyı açtığında gösterdiğin tek şey sabahın içeri vurduğu an oluyor.",
-        "art": "kosk-4-a"
+        "title": "Kedinin Yakın Planı",
+        "place": "Salonun arka bölmesi",
+        "scene": "Kedinin peşinde beklediğin taraf, son notaları duymak için yanlıştı. Arkadaşların kaydı tekrar dinliyor; bir miyav ve rüzgârdan başka tanınan bir ses yok.",
+        "verdict": "failure"
       },
       "aaba": {
-        "title": "Çalan Mektuplar",
-        "place": "Sahanlıktaki müzik odası",
-        "scene": "Gramofonun plak sesi ansızın cızırdıyor. İğne durunca üstteki mektupta şarkının tarihi kalıyor. Kapıyı kapatırken bir notanın odadaki yokluğunu ilk kez duyuyorsun."
+        "title": "Işık Yandığında",
+        "place": "Salonun arka duvarı",
+        "scene": "Köşkte çalan şeyin sergi hoparlöründeki Sevda Saygın kaydı olduğunu iki ayrı kanıtla gösterdin. Piyano bütün gece susmuş.",
+        "verdict": "success"
       },
       "aabb": {
-        "title": "Kapalı Kalan Oda",
-        "place": "Üst kat misafir odası",
-        "scene": "Anahtarı çıkıştaki güvenli anahtarlığa asıp misafir odasının kapısını çekiyorsun. Kilitli odadan cızırtı bir kez daha geliyor. Bu kez odanın sınırını bozmadan bekliyorsun."
+        "title": "Ses Var, Kaynak Yok",
+        "place": "Salon kapısı",
+        "scene": "Bu defa üç nota çok net. Yine de ışığı ve saati çekmediğin için sesin gerçekten o hoparlörden geldiğini kanıtlayamıyorsun. Köşk kapanıyor.",
+        "verdict": "cost"
       },
       "abaa": {
-        "title": "Üç Notanın Yankısı",
-        "place": "Piyano salonu",
-        "scene": "Üçüncü nota bittiğinde elin tuştan kalkıyor ama ses sürüyor. Avize değil, piyanonun kendi gövdesi çok hafif titreşiyor. Son titreşim sönünce salon ilk kez gerçekten sessiz."
+        "title": "Sevda'nın Açılış Provası",
+        "place": "Dinleme odası",
+        "scene": "Programdaki ipucu seni doğru banda götürdü. Salondan gelen üç notayı arşivdeki özgün kayıtla eşleştirdin. Arkadaşlarına bu sefer bir söylenti değil, iki kayıt gönderiyorsun.",
+        "verdict": "success"
       },
       "abab": {
-        "title": "Sayfa Yerine Döndü",
-        "place": "Nota sehpasının önü",
-        "scene": "Bekçi sabah sayfayı parmak uçlarıyla kaldırıyor. Kâğıdın yırtığını görünce onu yerinden oynatmadığın için sana teşekkür ediyor. Sen tek bir notayı bile değiştirmeden gecenin izini korudun."
+        "title": "İmza Var, Bağlantı Yok",
+        "place": "Dinleme odası çıkışı",
+        "scene": "Sevda'nın üç notayı yazdığını gösterdin. Bandı bulduğun hâlde salon oynatmasıyla karşılaştırmayı atladın; o geceki sesin bu kayıttan geldiği kanıtlanmadı.",
+        "verdict": "cost"
       },
       "abba": {
-        "title": "Yirmi Üç Numaralı Misafir",
-        "place": "Mermer misafir masası",
-        "scene": "Defterde 23’ün yanındaki imza biraz dağılmış. Feneri yana çevirince soyadının ilk harfi netleşiyor. Zarfı açmadan fotoğraftaki piyanisti bulduğun an bu."
+        "title": "Vitrinde Kalan Soru",
+        "place": "Konser vitrini",
+        "scene": "Programı belgeledin, güncel sesle ilgisini de abartmadın. Bir sonraki ziyaret için sağlam bir ipucun var; bu geceki iddiayı kazanmış değilsin.",
+        "verdict": "cost"
       },
       "abbb": {
-        "title": "Kapalı Mektup",
-        "place": "Giriş salonundaki defter",
-        "scene": "Bekçi zarfı lambaya doğru kaldırıp mührün sağlam olduğunu görüyor. “Bunu uzun zamandır arıyordum” diyor. Zarfı açmaya tenezzül etmeden içeriye götürüyor."
+        "title": "Eski Bir Fotoğraf",
+        "place": "Köşk girişi",
+        "scene": "Vitrindeki eski fotoğraf bu geceye kanıt olmadı. Prova kaydı yerine eşyaların peşine düştüğün için sesin kaynağını doğrulayamadın. Arkadaşların iddiayı kazanıyor.",
+        "verdict": "failure"
       },
       "baaa": {
-        "title": "Fotoğrafın Açısı",
-        "place": "Avlu kemeri",
-        "scene": "Telefonu fotoğrafın açısında tutunca kemer iki görüntüde de tam aynı yerde beliriyor. Gerideki zemin çizgisi Sevda’nın resital öncesi hangi kapıda durduğunu gösteriyor."
+        "title": "Saat On İkinin Kaydı",
+        "place": "Kontrol masası",
+        "scene": "Bakım saatini öğrenmen seni doğru ekrana getirdi. Test kaydı, kitapçık ve ses aynı parçayı doğruladı. Köşkteki üç notanın nasıl ve neden çaldığını açıklayabiliyorsun.",
+        "verdict": "success"
       },
       "baab": {
-        "title": "Bahçe Odası Bulundu",
-        "place": "Girişteki fotoğraf duvarı",
-        "scene": "Çerçeveyi düzeltip notu masaya bırakıyorsun. Bekçi sabah onu okuyunca eski fotoğrafın yanına avlu anahtarını koyuyor; odaya bu kez bir davetle gidilebilecek."
+        "title": "Piyano Başına Geç Kalmak",
+        "place": "Salon eşiği",
+        "scene": "Sesin hangi çıkıştan geldiğini gösteren ekranı bıraktın. Salona vardığında tuşlar çoktan karanlıkta. Kitapçık elinde ama o geceyi belgeleyen hiçbir şey yok.",
+        "verdict": "failure"
       },
       "baba": {
-        "title": "Havanın Gölgesi",
-        "place": "Avlu camının yanı",
-        "scene": "Bir esinti boşluktan giriyor, perde baştan sona geriliyor. Aynı gölge tekrar oluşunca feneri söndürüp hareketi çıplak gözle izliyorsun. Gizem kendi kendine açılıyor."
+        "title": "Kıpırdamayan Tuşlar",
+        "place": "Piyano başı",
+        "scene": "Aynı anda hem sesi hem piyanoyu kaydettin; piyano ihtimali elendi. Kontrolü izlemek yerine salona döndüğün için sesin çalındığı cihazı gösteremiyorsun.",
+        "verdict": "cost"
       },
       "babb": {
-        "title": "Bir Dakika Arayla",
-        "place": "Avlunun ışıklı penceresi",
-        "scene": "Dakikanın son saniyesinde lamba tam vaktinde yanıyor. Küçük, beyaz zamanlayıcıda bir gösterge dönüyor. Köşkün korkutucu saati sonunda anlaşılır bir saate dönüşüyor."
+        "title": "Perdeye Suç Atmak",
+        "place": "Salon penceresi",
+        "scene": "Perdenin sallanışı sesin kaynağını göstermedi. Çekiminde hoparlör, rüzgâr savında dayanak yok. Bakım bitiyor ve sen iddiayı kaybediyorsun.",
+        "verdict": "failure"
       },
       "bbaa": {
-        "title": "Cuma Provası",
-        "place": "Bekçinin mutfağı",
-        "scene": "Bekçi son çaydan önce prova plağını bir kez çalıyor. Eski kayıtta üçüncü notadan sonra kısa bir kahkaha var; az önce duyduğun ses, boş bir evin değil gerçek bir gecenin kaydı."
+        "title": "Dördüncü Ses",
+        "place": "Köşk arşivi",
+        "scene": "Üç nota birbirine benzeyebilirdi. Eski provadaki sandalye sesi salonda da duyulunca eşleşme kesinleşti. Çalanın numaralı arşiv kaydı olduğunu kanıtladın.",
+        "verdict": "success"
       },
       "bbab": {
-        "title": "Yıllar Yan Yana",
-        "place": "Mutfak masasında açık albüm",
-        "scene": "Genç Sevda’nın görüntüsünü yaşlı portresinin yanına koyuyorsun. İki kare arasında kalan onca yıl, fotoğraf duvarında ilk kez tek bir hayat gibi görünüyor."
+        "title": "Kasetteki Yarım Kanıt",
+        "place": "Köşk merdiveni",
+        "scene": "Özgün provayı buldun, ama salonda duyduğun sesi kaydetmeden ayrıldın. Arkadaşların notaların tarihini kabul ediyor; köşkte o gece hangi kaydın çaldığına dair kanıtın eksik.",
+        "verdict": "cost"
       },
       "bbba": {
-        "title": "Teleskoptaki Nokta",
-        "place": "Köşkün damı",
-        "scene": "Bekçi teleskobu milim çeviriyor. Gözünü dayadığında tek parlak noktanın yanında daha küçük bir nokta beliriyor. Buraya gelmenin ödülü bir hayalet değil; göz görüyor diye her şeyin hemen anlaşılmaması.",
-        "art": "kosk-4-b"
+        "title": "Sergi Hoparlörü",
+        "place": "Salon çıkışı",
+        "scene": "Bu gece sesin hangi cihazdan geldiği belgelendi. Özgün prova kartını bırakıp yalnız gezi kartıyla ilerlediğin için oynatılan kaydın adı ve sahibi bulunamadı.",
+        "verdict": "cost"
       },
       "bbbb": {
-        "title": "Aynı Gökyüzü",
-        "place": "Köşkün açık avlusu",
-        "scene": "Bekçinin eli damda karanlığın içine doğru uzanıyor. Başını kaldırıp avlu duvarının üstünden aynı yıldızı buluyorsun. İkiniz de aynı yere bakıp hiçbir şey söylemiyorsunuz."
+        "title": "Dosya Adı Tahmini",
+        "place": "Girişteki ilan panosu",
+        "scene": "Yazdığın ad hiçbir kartta yok. Güncel testin izini sürmek yerine boşluğu tahminle doldurdun. Köşk kapanırken doğrulanmış bir açıklama teslim edemedin.",
+        "verdict": "failure"
       }
-    },
-    "version": 1
+    }
   },
   "kasaba": {
     "nodes": {
       "": {
-        "text": "Tatilden dönünce kasabanın sokaklarını boş buldun. Yağmur ince ince sürüyor; köşe başındaki bir gölge durup hiç hareket etmiyor. Evde pilli bir radyo, karşı kaldırımda açık bir market var.",
+        "text": "Yağmur altında kasabaya döndüğünde sokaklar boş. Açık kalan bir hoparlörden “Okul, son servis gün ağarırken” cümlesi yarım yamalak ulaşıyor. Kardeşinin telefonu kapalı. Evde pilli radyo, markette erzak ve yukarıdan sokağı gören bir pencere var. Önce hangisine bakarsın?",
         "opts": [
           {
-            "label": "Eve gir, perdeleri çek ve radyoyu aç",
-            "out": "Oda dışarıya kapanıyor. Mutfak dolabı neredeyse boş; radyoda aralıklı üç kısa ses duyuluyor.",
+            "label": "Eve girip radyodan duyuruyu yakala",
+            "out": "Perdeleri çekiyorsun. Dolap boş ama radyoda “Okulun üst girişi, en geç gün doğumu” diyen bir ses duyuluyor.",
             "art": "kasaba-1-a"
           },
           {
-            "label": "Markete girip çantana birkaç erzak koy",
-            "out": "Çantana su ve konserve koyarken vitrinden sokaktaki gölgeyi görüyorsun. Dönünce, tartının yanında ıslak bir not bırakıldığını fark ediyorsun.",
+            "label": "Markette su ve erzak bul, pencereye doğru ilerle",
+            "out": "Çantana iki konserve ve su koyuyorsun. Marketin ıslak notunda “Arka avlu açık” yazıyor, ama kaç kişi kaldığı belli değil.",
             "art": "kasaba-1-b"
           }
         ]
       },
       "a": {
-        "text": "Üç kısa sesin ardında bir kadın “okul” diyor; sonra yayın kesiliyor. Yağmurdan sonra sokak lambaları da söndü.",
+        "text": "Duyuru kesildi. Üst girişe arka bahçelerden kestirme var; karanlıkta okulun hangi duvarına çıkacağını bilmiyorsun. Beklersen göreceksin, ama son servis sabah hareket edecek.",
         "opts": [
           {
-            "label": "Arka bahçelerden okula doğru yürü",
-            "out": "Karanlıkta arka bahçelerden ilerliyorsun; bir çitin arkasında küçük bir köpek havlıyor.",
+            "label": "Karanlıkta arka bahçelerden geç",
+            "out": "Okula zamanında yaklaşabiliyorsun. Bir köpek çitin gerisinde aynı noktaya durmadan havlıyor.",
             "art": "kasaba-2-a"
           },
           {
-            "label": "Sabaha kadar evde kalıp sonra ana sokağa çık",
-            "out": "Sabah yağmur durduğunda yol açılıyor. Kaldırımda bir yığın ıslak çanta ve yola çizilmiş oklar var.",
+            "label": "Gün ışığını bekle, ana sokağa çık",
+            "out": "Şafakta dışarı çıkınca çamurdaki mavi boyayı ve geride bırakılmış çantaları seçiyorsun. Okulun oradaki motor sesi yeni kesilmiş.",
             "art": "kasaba-2-b"
           }
         ]
       },
       "b": {
-        "text": "Market notunda “su dağıtımı arka avluda” yazıyor. Tarih bugüne ait. Çantanın ağırlığıyla hızlı yürümek zor ama marketin üst katından bir el sallanıyor.",
+        "text": "Pencerenin önünden geçen gölgelerin omuzlarında yansıtıcı şeritler var, yüzleri görünmüyor. Arka avludaki dağıtım notu hâlâ geçerliyse telsiz bulabilirsin; üst kattaki kişi ise okulun son servis saatini bizzat görmüş olabilir.",
         "opts": [
           {
-            "label": "Suyu yanına alıp arka avludaki dağıtım yerine git",
-            "out": "Avluda iki katlanır masa ve boş bidonlar var. Masanın üstünde ıslak bir telsiz duruyor."
+            "label": "Arka avluya çıkıp bir görevli ara",
+            "out": "Katlanır masalar boş, telsiz ıslak. Üst kattaki komşunun penceresinde bir mum yanıyor."
           },
           {
-            "label": "Yukarıdaki el işaretini takip edip merdiven girişine bak",
-            "out": "Üst katta market sahibinin kızı var. Akşamdan beri sokakların su bastığı için kapalı olduğunu söylüyor."
+            "label": "Üst kattaki el işaretinin sahibine ulaş",
+            "out": "Market sahibinin kızı seni merdiven başında karşılıyor. Ön yol su altında, arka servis çıkışı açık."
           }
         ]
       },
       "aa": {
-        "text": "Çitin öbür yanında köpek su birikintisine basmamak için dar bir tahta üzerinde bekliyor. Okulun camları aydınlık ama ön kapı görünmüyor.",
+        "text": "Çitin gerisindeki köpek, su basan alçak koridoru değil, üstteki okul duvarını kolluyor. Yalnız gidersen çabuk olursun; onu almak, duvarın öbür yanındaki açıklığın yerini gösterebilir.",
         "opts": [
           {
-            "label": "Köpeği bulunduğu yerde bırakıp dar geçitten devam et",
-            "out": "Okul duvarının önüne tek başına varıyorsun. Havlama bir süre sonra arka bahçede kalıyor.",
+            "label": "Köpeği kapının arkasında bırak, dar geçitten yürü",
+            "out": "Okul duvarına daha erken varıyorsun ama üst girişin kapı mı, merdiven mi olduğunu burada göremiyorsun.",
             "art": "kasaba-3-a"
           },
           {
-            "label": "Çitin alçak geçidini açıp köpeği yanına al",
-            "out": "Köpek başını uzatıp geçiyor ve okul duvarına kadar peşinden geliyor.",
+            "label": "Çiti açıp köpeği yanına al",
+            "out": "Köpek açılan çitten geçip yan kapıya doğru koşuyor. Onu sakinleştirene kadar zaman kaybediyorsun ama yeni bir giriş buldun.",
             "art": "kasaba-3-b"
           }
         ]
       },
       "ab": {
-        "text": "Gün doğunca yerdeki okların mavi boya olduğunu görüyorsun. Çantalar su almış; içlerinden bir çocuk eldiveni çıkmış.",
+        "text": "Ana sokakta mavi okları ve ıslak okul çantalarını fark ettin. Ana servis saatini kaçırmış olabilirsin. Çantalardan birinin üzerinde spor salonu kartı, duvarda ise daha eski bir belediye duyurusu duruyor.",
         "opts": [
           {
-            "label": "Mavi okları takip edip belediye panosuna git",
-            "out": "Pano önünde acil toplanma yerleri listelenmiş. Okulun yanında eski spor salonu da açık görünüyor."
+            "label": "Okları takip edip belediye panosunu incele",
+            "out": "Pano okul dolduğunda salonun açılacağını söylüyor, fakat duyuru yağmurdan kabarmış; tarihi zor seçiyorsun."
           },
           {
-            "label": "Eldiveni alıp çantaları bankın üstüne diz",
-            "out": "Çantaların biri kuru tarafta. İçindeki servis kartında okulun yan kapısı yazıyor."
+            "label": "Çantadaki kartı takip edip yan girişe bak",
+            "out": "Islak çantada salona geçiş kartı ve kırmızı ipli bir eldiven var. Okul zili artık hiç çalmıyor."
           }
         ]
       },
       "ba": {
-        "text": "Telsiz yalnız tiz bir ses çıkarıyor. Avlu kapısında içi dolu tek bidon, duvarda dünden kalan okul zili tablosu var.",
+        "text": "Avludaki tek bidon dolu. Komşu su istiyor; telsiz ise çalışırsa yardım hattını bulabilirsin. Üst balkondaki komşunun gözlüklü yüzü bir görünüp bir kayboluyor.",
         "opts": [
           {
-            "label": "Bidonu komşunun üst katına çıkar",
-            "out": "Yaşlı komşu suyu alıyor ve sana kahverengi bir okul kartı gösteriyor. Dün bazı öğrencileri o taşımış."
+            "label": "Bidonu yukarı çıkar, telefona erişimi var mı sor",
+            "out": "Komşunun iki torunu da okuldaymış. Ev telefonunun fişi çıkmış ama duvarda okulun aradığı numara duruyor."
           },
           {
-            "label": "Telsizi kurulayarak görevli masasının yanında bırak",
-            "out": "Telsizi açmadan masaya koyuyorsun. Arkadan gelen bir gönüllü cihazı tanıyıp pil kutusunu çıkarıyor."
+            "label": "Islak telsizi yerinde bırak; servis listesini bul",
+            "out": "Cihazı açmadan ilerliyorsun. Masanın altında bir teslim çizelgesi ve eski bir dağıtım levhası var."
           }
         ]
       },
       "bb": {
-        "text": "Market sahibinin kızı, çatıdan okulun ışığını gördüğünü söylüyor. Ön kapıdan gölgeler geçiyor; arka tarafta marketin güvenli servis çıkışı var.",
+        "text": "Market sahibinin kızı arka merdivenin sağlam olduğunu söylüyor. Üst pencere sokaktaki insanları görmeni sağlar ama sabah servisini yakalamak için buradan aşağı inmen gerekiyor.",
         "opts": [
           {
-            "label": "Kızla beraber arka servis çıkışından okula yürü",
-            "out": "Marketin etrafından çıkınca yan yana yürüyorsunuz. Kız okulun güvenli kapısını daha önce görmüş."
+            "label": "Onunla arka servis çıkışından okula yürü",
+            "out": "Kız taşlık üst sokaktan seni mutfak kapısına götürüyor. İkinci servis hazırlık yapıyor; çantanda hâlâ erzak var."
           },
           {
-            "label": "Marketin üst penceresinden kasabaya bakıp gördüklerini not et",
-            "out": "İki yavaş gölgenin reflektörlü battaniyeye sarılmış insan olduğunu görüyorsun. Daha geridekini yağmur saklıyor."
+            "label": "Pencereden sokaktaki gölgelerin kim olduğunu anlamaya çalış",
+            "out": "Yansıtıcı battaniyelere sarılmış iki insan görüyorsun. Üçüncü gölge bir direğe takılı boş bir yağmurluk; tehlike sandığın şey yağmur ve elektrik kesintisi."
           }
         ]
       },
       "aaa": {
-        "text": "Okulun ön duvarına yalnız geldin. İçeri geçen zemindeki ayak izleri çatıya çıkan dış merdivenin dibine kadar ulaşıyor; servis kapağında zayıf bir lamba var.",
+        "text": "Duvarın solundaki eski dış merdivenin en altı yamulmuş. Sağdaki sağlam yolu göremiyorsun. Yukarıda servis kapağının ışığı yanıyor; içeri girmek için acele etmen gerektiğini biliyorsun.",
         "opts": [
           {
-            "label": "Dış merdiveni çık, lamba görünen kapağa yaklaş",
-            "out": "Çatıdakiler kapağı açıyor; merdivenin üst tarafında bir el sana tutunacak yer gösteriyor.",
-            "art": "kasaba-4-a"
+            "label": "Eğilmiş merdiveni dene, servis kapağına çık",
+            "out": "Yüksek basamağa ayağını koyduğunda ilk bağlantı dönüyor. Güvenle geri çekilebiliyorsun ama merdiven artık kullanılamıyor."
           },
           {
-            "label": "Aşağıdan seslen, okulun güvenli merdivenini sor",
-            "out": "Yukarıdakiler başlarını uzatıp duvarın ardındaki basamakları işaret ediyor.",
+            "label": "Aşağıdan seslenip güvenli girişin yerini sor",
+            "out": "İçerdeki biri kapağı açıyor. Duvarın çevresini dolanan sağlam merdiveni gösterip üst kapıyı birkaç dakika açık tutabileceğini söylüyor.",
             "art": "kasaba-4-b"
           }
         ]
       },
       "aab": {
-        "text": "Köpek okul duvarında durup kartonla örtülmüş bir boşluğa burun sokuyor. İçeride ılık hava ve yemek kokusu var.",
+        "text": "Köpek, yan pencerede ıslak bir örtünün altına sıkışmış. Yan kapının zili çalışıyor ama alçak kapı eşiği hızla doluyor. Kardeşinin bindiği servis hâlâ okulun arkasında görünüyor.",
         "opts": [
           {
-            "label": "Köpeğin kaldığı boşluğun üstüne kuru örtü bırak",
-            "out": "Köpek örtünün yanına kıvrılıyor. İçeride bir gönüllü camı açıp su kabı uzatıyor."
+            "label": "Örtüyü alıp köpeği pencerede kuru yere çıkar",
+            "out": "Gönüllü pencereden su kabı uzatıyor, köpek kuru eşiğe geçiyor. Tam o sırada servisin kapısı kapanıyor."
           },
           {
-            "label": "Köpekle birlikte yan kapının zilini çal",
-            "out": "Kapı aralanıyor. Okul görevlisi seni tanımıyor ama köpeğin tasmasındaki kırmızı halkayı görünce adını söylüyor."
+            "label": "Yan kapının zilini çal, köpeği görevliye göster",
+            "out": "Görevli kırmızı tasma halkasından kendi köpeğini tanıyor. İç kapıyı açıp ikinizi üst koridora çıkarıyor."
           }
         ]
       },
       "aba": {
-        "text": "Pano, okul dolunca ikinci toplanma noktasının spor salonu olduğunu gösteriyor. Salon kapısına asılmış liste yağmurdan dağılmış.",
+        "text": "Panonun dibinde bir görevli mavi okları kapatıyor. Duyurudaki okul ışığı hâlâ yanıyor. Kart olmadan içeri girebilir misin, yoksa panodakine güvenip salona mı dönmelisin?",
         "opts": [
           {
-            "label": "Spor salonundaki listenin sağlam kısmını görevliye göster",
-            "out": "Görevli eksik kâğıdı kurutuyor. Salondaki iki aile, katılacağı grubu eski listeden buluyor."
+            "label": "Panonun tarihi ve üst girişin durumunu görevliye sor",
+            "out": "Dünkü ilanı okuduğunu öğreniyorsun. Son servis gitmiş; görevli seni kardeşinin nakledildiği salonun yeni listesine yönlendiriyor."
           },
           {
-            "label": "Okulun ışığını görünce panonun fotoğrafıyla oraya ilerle",
-            "out": "Pano fotoğrafını okulun girişindeki tablete gönderiyorsun; görevli ikinci yerin adını yeni listeye yazıyor."
+            "label": "Yanan okul ışığına güvenip oraya git",
+            "out": "Işığa ulaşınca boş girişten yalnız bir temizlik lambasının yandığını görüyorsun. Duyuru için beklediğin süre boyunca pano görevlisi de ayrılmış."
           }
         ]
       },
       "abb": {
-        "text": "Kuru çantadan okulun yan kapısını buldun. Eldivenin içinde kırmızı ip var. Kapının ardında iki çocuk renkli bantları ayırıyor.",
+        "text": "Yan girişte küçük bir çocuk kırmızı ipli öbür eldiveni sıkıyor. İç koridora geçiş kartını kimin düşürdüğü belli değil. Kardeşini aramak ve bulunan eşyayı doğru teslim etmek için çok az zaman kaldı.",
         "opts": [
           {
-            "label": "Eldiveni çocuklardan birine sorup sahibini bul",
-            "out": "Kırmızı ipi görünce küçük bir çocuk elini uzatıyor; öbür elinde aynı eldivenin eşi var."
+            "label": "Çocuğa eldivenini gösterip kiminle geldiğini sor",
+            "out": "Çocuk, kardeşini çantaların tutulduğu üst katta az önce gördüğünü söylüyor. Kartın da oradaki yedek kapıya ait."
           },
           {
-            "label": "Çantayı kayıp eşya masasına teslim et",
-            "out": "Görevli kartı çantaya kapatıyor. Çantanın bulunduğu yeri herkesin görebileceği kayda geçiriyor."
+            "label": "Bulunanları kilitli kayıp eşya masasının üstüne koy",
+            "out": "Kartı ve eldiveni bırakıyorsun. Masanın görevlisi ayrılmış; kartın hangi kapıyı açtığını kimse sana söylemiyor."
           }
         ]
       },
       "baa": {
-        "text": "Komşu kartı sana verip suyu iki eşit şişeye dolduruyor. Duvarda okuldan arayan bir numara ve yanında komşunun iki torununun isimleri var.",
+        "text": "Komşunun telefonunda iki okul numarası var: önceki güne ait müdürlük ve bu gece yazılmış servis masası. Elektrik yeniden kesilmeden ancak bir defa arayabileceğinizi söylüyor.",
         "opts": [
           {
-            "label": "Komşuyla okul çağrısını geri ara",
-            "out": "Öğretmen iki çocuğun da spor salonunda olduğunu söylüyor. Komşu az önce sıkıca tuttuğu kartı masaya bırakıyor."
+            "label": "Bu gece yazılmış servis masasını ara",
+            "out": "Telefondaki görevli kardeşinin adını listede buluyor. Komşunun torunları da aynı salondaymış; bağlantı bir an daha açık kalıyor."
           },
           {
-            "label": "Komşunun kartını alıp okulun kayıt masasını kontrol et",
-            "out": "Okulun görevlisi kartın üzerindeki numarayı tanıyor; iki öğrencinin farklı odalarda ama iyi olduğunu buluyor."
+            "label": "Numarayı bırakıp kartı alarak okula kadar git",
+            "out": "Komşunun kartıyla okul kapısına geliyorsun. Servis masası artık kapanmış, liste başka tesise götürülmüş."
           }
         ]
       },
       "bab": {
-        "text": "Gönüllü telsizin pillerini çıkarınca altından kuru bir iletişim kartı çıkıyor. Masada boş bir işaret levhası var.",
+        "text": "Teslim çizelgesinde silikonla örtülmüş bir telefon numarası ve okul kapısından açılan bir toplanma alanı yazıyor. Avluya su girmesi an meselesi; elindeki tek kuru kayıt bu.",
         "opts": [
           {
-            "label": "Gönüllüyle dağıtım yönünü gösteren levha as",
-            "out": "Levha avlu kapısına taşınıyor. Islak sokaktan gelen iki kişi bu kez yönünü kaybetmiyor."
+            "label": "Levhanın yönünü değiştirip çizelgeyi yüksek masaya kaldır",
+            "out": "Gelen gönüllüler doğru kapıya girebiliyor ama kardeşinin bulunduğu servisin kaydı burada yok."
           },
           {
-            "label": "İletişim kartını okulun görevli listesine ekle",
-            "out": "Kartı götürdüğünde okul görevlisi avludaki su noktasını doğrulayıp listeye yazıyor."
+            "label": "Kuru çizelgeyi alıp numarayı okulun paneline götür",
+            "out": "Üst kapıda görevli numarayı doğruluyor, seni önceki servise değil, ikinci salondaki listeye yönlendiriyor."
           }
         ]
       },
       "bba": {
-        "text": "Arka çıkış, okulun mutfak kapısına açılan üst sokağa çıkıyor. Kızın telefonu az şarjlı; çantada açılmamış iki konserve var.",
+        "text": "Servis bir dakika sonra çıkacak. Kardeşinin adı panodaki kuru kağıtların arasında. Mutfakta ise marketten gelen yiyeceği teslim eden tek kişi sensin.",
         "opts": [
           {
-            "label": "Konserveleri mutfaktaki tencereye teslim et",
-            "out": "Mutfak gönüllüsü konserveleri alıp sabah masasına ayırıyor. Kız ailesini aramak için şarj prizi buluyor."
+            "label": "Konserveleri mutfağa teslim et, sonra listeye yetiş",
+            "out": "Konserveler kuru rafa alınıyor. Listeye döndüğünde servis çıkmış; mutfaktaki görevli kardeşinin hangi tesise gittiğini söylüyor."
           },
           {
-            "label": "Kızın ailesini araması için kayıt masasını bul",
-            "out": "Okula girdiğinizde görevlinin telefonu boş. Kız, marketin üst katında kaldığını ve iyi olduğunu haber veriyor."
+            "label": "Önce kuru listeye bakıp kardeşinin yerini sor",
+            "out": "Görevli seni ikinci aracın yanına gönderiyor. Kız da telefonunu şarj edeceği kapıyı buluyor."
           }
         ]
       },
       "bbb": {
-        "text": "Yukarıdan görünen iki siluet sıradan insanlar. Sokak lambaları yerine gölgeleri ayıran şey, battaniyelerindeki reflektör şeritleri.",
+        "text": "İki kişi bir su birikintisinin kıyısında bekliyor. Pencerenin yanındaki notta, aşağıdaki kaldırımın uzak ucunun kapandığı yazıyor. İçeri çağırabilirsin ya da onlara okul yönünü işaret edebilirsin.",
         "opts": [
           {
-            "label": "Pencereden seslenip iki kişiyi üst kata davet et",
-            "out": "İnsanlar başlarını kaldırıp su dizlerine varmadan marketin güvenli girişine geçiyor."
+            "label": "Bodrumu değil üst merdiveni kullanmaları için seslen",
+            "out": "İkisi de marketin üst katına ulaşıyor. Son servis yok, ama biri kardeşinin güvenli salona geçtiğini az önce gördüğünü söylüyor."
           },
           {
-            "label": "Üst pencereden okulu işaret edip açık güzergâhı göster",
-            "out": "İkisi de gösterdiğin yönde suyun çekildiği geniş kaldırıma çıkıyor. Belirgin şeritleri okul kapısına ulaşınca kayboluyor."
+            "label": "Eski okul yönünü pencereden işaret et",
+            "out": "İkisi dediğin yöne dönüp kapalı kaldırıma kadar gidiyor. Dönmeye başladıklarında servis için kalan zaman da bitiyor."
           }
         ]
       }
     },
     "endings": {
       "aaaa": {
-        "title": "Çatıdaki El",
-        "place": "Okulun servis kapağı",
-        "scene": "Çatıdaki el son basamakta bileğini kavramadan önüne bir tutamak uzatıyor. İçeri adım atınca seni ilk kez halkın konuşma sesi karşılıyor. Az önce boş sandığın kasabanın yarısı bu çatı altında."
+        "title": "Merdiven Boşa Çıktı",
+        "place": "Okulun kapalı servis duvarı",
+        "scene": "Eski merdivenin ucunun duvara vuruşu, motorun çalışmasıyla aynı anda duyuluyor. Servis hareket ederken sen zemindesin. İçeri giremedin; kardeşinin serviste olup olmadığını bile öğrenemedin.",
+        "verdict": "failure"
       },
       "aaab": {
-        "title": "Duvarın Ardındaki Merdiven",
-        "place": "Okulun dış güvenli merdiveni",
-        "scene": "Yukarıdakilerin gösterdiği basamaklara dönüyorsun. Son sahanlıkta sana kuru havlu uzatılıyor. Geçtiğin yol çatıya daha kısa değil ama ayağının altındaki her taş sağlam."
+        "title": "Soluk Işığa Yetiştin",
+        "place": "Okulun üst giriş sahanlığı",
+        "scene": "Görevli kapıyı tutarken son basamakları çıkıyorsun. Elindeki listeyi çevirip kardeşinin adını gösteriyor; servisin ön koltuğundan sana el sallayan kişi o. Aceleyle merdivene güvenmek yerine doğru girişi sorman aradaki farkı yaptı.",
+        "verdict": "success"
       },
       "aaba": {
-        "title": "Pencere Altındaki Örtü",
+        "title": "Köpek Kaldı, Servis Gitti",
         "place": "Okulun yan penceresi",
-        "scene": "Köpek kuru örtüye yatar yatmaz başını su kâsesine eğiyor. Cam açılıyor, gönüllü seni de içeri çağırıyor. Havlama artık bir yardım çağrısı değil."
+        "scene": "Köpek kuru örtünün üzerine kıvrılıyor. Onu dışarıda bırakmadın. Fakat servis artık görünmüyor; gönüllü kardeşinin gideceği yeri de bilmiyor. Bu gece onu bulmak için ikinci bir duyuru bekleyeceksin.",
+        "verdict": "cost"
       },
       "aabb": {
-        "title": "Kırmızı Tasma Halkası",
-        "place": "Okulun yan kapısı",
-        "scene": "Kapıdaki görevli köpeğe adıyla sesleniyor. Köpek senin yanından ayrılıp ona gidiyor; gölgeni bıraksa da arka bahçeden birlikte çıkarak geri döndüğü belli."
+        "title": "Tanıdık Tasmanın Kapısı",
+        "place": "Okulun üst koridoru",
+        "scene": "Görevli köpeğin adını söyleyince hayvan hemen duruyor. Seni arka sahanlığa çıkarıyor; kardeşin servise binmek için sıranın en sonunda. İki dakika önce bu tarafta bir giriş olduğunu bile bilmiyordun.",
+        "verdict": "success"
       },
       "abaa": {
-        "title": "Kurtarılan Liste",
-        "place": "Spor salonu giriş masası",
-        "scene": "Görevli ıslak kâğıdı plastik örtüye bastırıyor. İki aile adını aynı satırda okuyup birbirini buluyor. Senin getirdiğin yarım sayfa, salonun kapısında bu kez tam bir işe yarıyor."
+        "title": "Doğru Liste, Geç Saat",
+        "place": "Eski spor salonunun duyuru masası",
+        "scene": "Kardeşinin adı ikinci varış listesinde çıkıyor. Telefonla iyi olduğunu öğreniyorsun ama servis onu daha yüksek bir tesise götürmüş. Şimdilik yalnızca sesini duyabiliyorsun.",
+        "verdict": "cost"
       },
       "abab": {
-        "title": "İkinci Açık Kapı",
-        "place": "Okulun kayıt panosu",
-        "scene": "Görevli panonun köşesine “Spor salonu açık” yazıyor. Fotoğrafı senin elinden alıp orada gösteriyor. Ana girişe gelenlerin sıra beklemeden gidebileceği bir yer daha var."
+        "title": "Işık Var, Kimse Yok",
+        "place": "Tahliye edilmiş okul girişi",
+        "scene": "Camın önünde ıslak ayak izleri kesiliyor. İçeride otomatik bir lamba var, haber verecek kimse yok. Pano başında sorabileceğin son kişiyi de kaçırdın.",
+        "verdict": "failure"
       },
       "abba": {
-        "title": "Eldivenin Eşi",
-        "place": "Okulun yan giriş holü",
-        "scene": "Çocuk iki eldiveni yan yana koyunca kırmızı iplerin uçları birleşiyor. Bir gülümsemeyle ikisini de takıyor. Islak bankta bıraktığın çantalar için görevliye yer tarif ediyorsun."
+        "title": "Eldivenin Gösterdiği Kat",
+        "place": "Okulun üst bekleme odası",
+        "scene": "Çocuk eldivenini takıp üst sahanlığa koşuyor; sen de onu izliyorsun. Sırtı dönük olarak battaniye katlayan kişi kardeşin. Çantada bulduğun şey seni buraya bir levhadan daha iyi yönlendirdi.",
+        "verdict": "success"
       },
       "abbb": {
-        "title": "Kayıp Eşya Sırası",
-        "place": "Kayıp eşya masası",
-        "scene": "Görevli kuru çantayı numaralayıp diğerlerinin yanına koyuyor. Kartın arkasına bulunan sokak işleniyor. Çantanın sahibi geldiğinde çıkış yolunu gösteren kartı da geri alacak."
+        "title": "Kilitli Masada Kaldı",
+        "place": "Okulun yan giriş holü",
+        "scene": "Çocuk eldivenin konduğu masayı görünce duruyor. Ne o eşyasına erişebiliyor ne sen kartın açacağı yere. Bekleme odası kapanırken parmaklarının arasında kalan tek şey ıslak çanta ipi.",
+        "verdict": "failure"
       },
       "baaa": {
-        "title": "Telefondaki İki Ses",
+        "title": "Aynı Listede",
         "place": "Komşunun üst katı",
-        "scene": "Hoparlörden önce bir, sonra ikinci çocuk konuşuyor. Komşu su şişelerinden birini pencere önüne koyuyor. Karanlıkta aradığı iki ses birden aynı telefondan gelmiş oluyor."
+        "scene": "Görevlinin kardeşinin ve iki çocuğun adını art arda söylediğini duyuyorsun. Elektrik kesilmeden buluşma yerini kâğıda yazdın. Komşunun eline telefonu verirken ilk kez ikinizin de gideceği yer belli.",
+        "verdict": "success"
       },
       "baab": {
-        "title": "İki Ayrı Sınıf",
-        "place": "Okulun kayıt odası",
-        "scene": "Kayıt görevlisi iki ismi farklı sınıflarda bulup komşuya iletmen için kapı numaralarını kâğıda yazıyor. Kağıdı eline alınca eldivenlerinin hâlâ kuru olduğunu fark ediyorsun."
+        "title": "Listesiz Kapı",
+        "place": "Okulun eski kayıt eşiği",
+        "scene": "Pencere ardında listelerin konduğu yer boş. Kartı kapının altından uzatabileceğin kimse kalmamış. Geri dönüp komşuya verebileceğin bir cevap yok.",
+        "verdict": "failure"
       },
       "baba": {
-        "title": "Yeni Yön Levhası",
+        "title": "Başkasına Yardım Ettin",
         "place": "Marketin arka avlusu",
-        "scene": "Levha son vidada yerini buluyor. Su getiren ilk kişi bu kez ikinci kapıyı çalmadan doğru avluya giriyor. Boş sandığın masalardan birinde fincanlar dizilmeye başlıyor."
+        "scene": "Son gelen gönüllü, ayağı suya değmeden yeni okun olduğu kapıdan geçiyor. Yardım noktasının çalışmasını sağladın ama kardeşinin haberini hâlâ alamadın. Şimdi okulun açılması için beklemek zorundasın.",
+        "verdict": "cost"
       },
       "babb": {
-        "title": "Avlu Listede",
-        "place": "Okulun görevli masası",
-        "scene": "Görevli karttaki numarayı arayıp su noktasını teyit ediyor. Kalemi durunca listede marketin avlusu da açık. Yolda yalnız gördüğün ıslak telsizin yolu burada bir sonuca çıkmış."
+        "title": "İkinci Salon",
+        "place": "Okulun güncel duyuru panosu",
+        "scene": "Çizelgedeki sevkiyat numarası ikinci salonunkine uyuyor. Görevli kardeşinin orada kaldığını görüyor; seni kapıdan oraya yürüyenlerle eşleştiriyor. Islak telsize zaman kaybetmediğin için gruba yetişiyorsun.",
+        "verdict": "success"
       },
       "bbaa": {
-        "title": "Sabah Tenceresi",
-        "place": "Okul mutfağı",
-        "scene": "Gönüllü dolaptaki tencereye kapağını koyuyor. Senin çantandan çıkan iki konserve, sabah hazırlığına ayrılıyor. Market sahibinin kızı, prize taktığı telefon ilk kez yanınca nefesini bırakıyor."
+        "title": "Erzak Kaldı, Zaman Gitti",
+        "place": "Okul mutfağının çıkışı",
+        "scene": "Rafa koyduğun konserveler sonraki grup için kalıyor. Son servis kapıdan çıkınca kardeşinin gittiği yeri öğreniyorsun ama ona bugün yetişemiyorsun. Yaptığın yardımın bir bedeli oldu.",
+        "verdict": "cost"
       },
       "bbab": {
-        "title": "Eve Haber",
-        "place": "Okulun kayıt holü",
-        "scene": "Kız telefonu kapatmadan sana teşekkür etmek için başını çeviriyor. Kayıt fişindeki ilk sözcük kayıp değil, “ulaşıldı”. Arka çıkıştan birlikte yürümek buna yetmiş."
+        "title": "Arka Yoldan Buluşma",
+        "place": "Okulun ikinci servis kapısı",
+        "scene": "Panodaki isim seni doğru araca götürüyor. Kardeşin pencereden seni görünce ayağa kalkıyor; görevli kapıyı son kez açıyor. Marketin arka çıkışını seçmen, suyun kestiği ön caddeden daha değerliymiş.",
+        "verdict": "success"
       },
       "bbba": {
-        "title": "Yağmurdan Gelenler",
+        "title": "Işığın Yanındaki Haber",
         "place": "Marketin üst merdiven sahanlığı",
-        "scene": "Battaniyeli iki kişi içeri girince yere bir sıra damla düşüyor. Karanlıkta gölge sandığın şeyin üstünde şimdi ıslak bir battaniye var. Marketin ışığını siz kapatmıyorsunuz."
+        "scene": "İki insan battaniyelerini kuruması için sandalyeye bırakıyor. Verdikleri haber kardeşinin güvende olduğunu söylüyor, ama onun yanına bugün gidemiyorsun. Sokak gölgeleri artık korkutucu değil; suların ayırdığı insanlarmış.",
+        "verdict": "cost"
       },
       "bbbb": {
-        "title": "Kaldırımın Sonu",
+        "title": "Yanlış Yöne Gösterdin",
         "place": "Marketin üst penceresi",
-        "scene": "İki reflektör şeridi okul ışığının altında bir an parlıyor, sonra kapıdan içeri geçiyor. Pencereyi indirirken, arkada yağmurdan gelen üçüncü gölge hâlâ belirsiz; doğru yol artık belli."
+        "scene": "İki şerit kapanan kaldırımın başından geri dönüyor. Direkte asılı yağmurluk hâlâ sallanıyor. Kardeşini bulamadın ve gösterdiğin yol da başkalarına zaman kaybettirdi.",
+        "verdict": "failure"
       }
     },
-    "version": 1
+    "version": 2
   }
 };

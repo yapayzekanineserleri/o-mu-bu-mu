@@ -384,6 +384,11 @@ const STORY_NODE_PATHS = [0, 1, 2, 3].flatMap(storyPaths);
 const STORY_END_PATHS = storyPaths(4);
 const storyText = value => typeof value === "string" && value.trim().length > 0;
 const storyOwn = (obj, key) => !!obj && Object.prototype.hasOwnProperty.call(obj, key);
+const STORY_VERDICTS = Object.freeze({ success: "Başarı", cost: "Bedelli", failure: "Başarısız" });
+function storyVerdictLabel(ending) {
+  const key = ending?.verdict;
+  return typeof key === "string" && storyOwn(STORY_VERDICTS, key) ? STORY_VERDICTS[key] : null;
+}
 function validateStoryTree(tree) {
   if (!tree || !tree.nodes || !tree.endings) return false;
   const { nodes, endings } = tree;
@@ -401,7 +406,11 @@ function validateStoryTree(tree) {
     const labels = [...a.opts, ...b.opts].map(o => o.label.trim().toLocaleLowerCase("tr").replace(/[.!?…]+$/u, ""));
     if (new Set(labels).size !== 4) return false;
   }
-  if (!STORY_END_PATHS.every(path => storyOwn(endings, path) && storyText(endings[path]?.title) && storyText(endings[path]?.scene))) return false;
+  for (const path of STORY_END_PATHS) {
+    const end = endings[path];
+    if (!storyOwn(endings, path) || !storyText(end?.title) || !storyText(end?.scene) || !storyText(end?.place)) return false;
+    if (storyOwn(end, "verdict") && !storyVerdictLabel(end)) return false;
+  }
   return new Set(STORY_END_PATHS.map(path => endings[path].scene.trim())).size === STORY_END_PATHS.length;
 }
 const STORIES = parseStoryGraph(STORY_RAW);
@@ -583,6 +592,12 @@ function storyEnd(run) {
   $("rEyebrow").textContent = `${s.title} · Hikâyenin sonu`;
   $("rTitle").textContent = end.title;
   $("rDesc").textContent = end.scene;
+  const verdict = tree ? storyVerdictLabel(end) : null;
+  if (verdict) {
+    const assessment = fact("Bilanço", verdict);
+    assessment.classList.add("story-verdict");
+    facts.append(assessment);
+  }
   if (storyText(end.place)) facts.append(fact("Bitiş yeri", end.place));
   facts.append(fact("Son kararın", last.label, last.out), fact("Gördüğün sonlar", `${seen.length} / ${count}`, seen.length < count ? "Farklı seçimlerle diğer sonları keşfet" : "Bu hikâyenin bütün sonlarını gördün"));
   picks.forEach((o, i) => {

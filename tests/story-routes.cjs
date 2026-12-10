@@ -73,10 +73,17 @@ const edited = vm.runInNewContext(source + "\n" +
   "\n;out['data-hikaye.js'];");
 const postSave = vm.runInNewContext(edited + "\n" + graphCode + "\nSTORIES;");
 assert.equal(JSON.stringify(postSave), JSON.stringify(ctx.STORIES));
+const trees = vm.runInNewContext(read("data-hikaye-agac.js") + "\nSTORY_TREES;");
+const treeArt = new Set();
+for (const tree of Object.values(trees)) {
+  for (const node of Object.values(tree.nodes)) for (const option of node.opts) if (option.art) treeArt.add(option.art);
+  for (const ending of Object.values(tree.endings)) if (ending.art) treeArt.add(ending.art);
+}
 const entries = vm.runInNewContext(read("hikaye-gorseller.js") + "\n[...STORY_ART];");
 assert.equal(new Set(entries).size, entries.length);
+for (const key of treeArt) assert(entries.includes(key), `Tree artwork is not registered: ${key}`);
 for (const key of entries) {
-  assert(keys.has(key), `Unrecognized image key: ${key}`);
+  assert(keys.has(key) || treeArt.has(key), `Unrecognized image key: ${key}`);
   const bytes = readFileSync(path.join(repo, "images", "hikaye", key + ".webp"));
   assert.equal(bytes.toString("ascii", 8, 12), "WEBP", key);
 }
