@@ -1,0 +1,10 @@
+/* Soru kartları: yalnızca doğrulanan fotoğraf varsa bu düzen kullanılır. */
+.photo-credits { margin: 1rem 0 0; color: var(--muted); font-size: .83rem; }
+.photo-credits a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .18em; }
+.photo-credits a:hover { color: var(--ink); }
+.opt.with-choice-photo { display: flex; align-items: center; gap: .85rem; min-height: 4.6rem; }
+.opt.with-choice-photo .choice-thumb { display: inline-block; position: relative; flex: 0 0 clamp(3.7rem, 12vw, 5.35rem); aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); line-height: 1; }
+.opt.with-choice-photo .choice-thumb > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.opt.with-choice-photo .choice-thumb .photo-alt-icon { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.5rem; }
+.opt.with-choice-photo .choice-thumb:not(.photo-unavailable) .photo-alt-icon { visibility: hidden; }
+.question-result-photo { display: block; width: min(100%, 30rem); max-height: 15rem; object-fit: cover; margin: 1rem 0; border: 1px solid var(--line); border-radius: 12px; }

@@ -48,12 +48,13 @@ function renderMatch() {
   pair.forEach((o, k) => {
     const btn = el("button", "opt big" + (BR.pending === o ? " on" : "")); btn.type = "button";
     btn.setAttribute("aria-pressed", String(BR.pending === o));
-    const img = BR.b.id === "dizi" && SERIES_ART.get(o.x);
+    const dizi = BR.b.id === "dizi" && SERIES_ART.get(o.x);
+    const img = dizi ? `images/diziler/${dizi}.webp` : questionPhoto("bracket", BR.b.id, o.x);
     if (img) {
       btn.classList.add("series-option");
       const art = el("span", "series-art", o.e);
       art.setAttribute("aria-hidden", "true");
-      art.append(homeChoiceImage(`images/diziler/${img}.webp`, false));
+      art.append(homeChoiceImage(img, false));
       btn.append(art, el("b", null, o.x));
     } else btn.append(el("span", null, o.e), el("b", null, o.x));
     btn.addEventListener("click", () => {
@@ -98,6 +99,7 @@ function bracketResult() {
   $("result").style.setProperty("--sticker", `hsl(${b.h} 80% 64%)`);
   $("rEyebrow").textContent = `${b.em} ${b.name} · Şampiyon`;
   $("rTitle").textContent = `${champ.e} ${champ.x}`;
+  showQuestionResultPhoto(questionPhoto("bracket", b.id, champ.x));
   $("rDesc").textContent = `${BR.size} aday arasından ${BR.log.filter(m => m.w === champ).length} eşleşme kazanarak şampiyon oldu.` + (prev && prev !== champ.x ? ` Geçen sefer şampiyonun ${prev} olmuştu.` : prev === champ.x ? " Üst üste ikinci kez şampiyon!" : "");
   const facts = $("rFacts"), rows = $("rRows"); facts.innerHTML = ""; rows.innerHTML = "";
   facts.append(fact("Şampiyon", champ.x), fact("Finalist", runner.x));
@@ -134,10 +136,12 @@ function renderTestQ() {
   $("qWho").textContent = TS.ans[TS.pos] != null ? "Bu soruyu cevapladın. Değiştirmek için başka bir şıkka dokun." : "Sana en yakın olanı seç.";
   $("qText").textContent = item.q;
   const box = $("qOpts"); box.innerHTML = "";
-  item.o.forEach((o, i) => {
-    const op = splitOpts(o[0])[0] || { e: "🔹", x: o[0] };
+  const choices = item.o.map(o => splitOpts(o[0])[0] || { e: "🔹", x: o[0] });
+  const photos = choices.map(op => questionPhoto("test", t.id, item.q, op.x));
+  const illustrated = photos.every(Boolean);
+  choices.forEach((op, i) => {
     const b = el("button", "opt" + (TS.ans[TS.pos] === i ? " on" : "")); b.type = "button";
-    b.append(el("span", null, op.e), op.x);
+    appendQuestionChoice(b, op, illustrated ? photos[i] : null);
     b.addEventListener("click", () => {
       const changed = TS.ans[TS.pos] != null && TS.ans[TS.pos] !== i;
       TS.ans[TS.pos] = i;
@@ -171,6 +175,7 @@ function testResult() {
   $("rEyebrow").textContent = `${t.em} ${t.name}`;
   $("rTitle").textContent = `${win.em} ${win.t}`;
   $("rDesc").textContent = win.x;
+  showQuestionResultPhoto(questionPhoto("test-result", t.id, order[0]));
   const facts = $("rFacts"), rows = $("rRows"); facts.innerHTML = ""; rows.innerHTML = "";
   facts.append(fact("Uyum", "%" + Math.round(score[order[0]] / total * 100)), fact("Yakın sonuç", second.t, "%" + Math.round(score[order[1]] / total * 100)));
   order.forEach(k => {

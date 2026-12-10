@@ -30,7 +30,11 @@ self.addEventListener("fetch", e => {
     }));
     return;
   }
-  const key = req.mode === "navigate" ? "index.html" : req;
+  // Yalnızca ana sayfanın iki adresi aynı belgeyi paylaşır.
+  // Kaynakça veya başka sayfalar çevrimdışı ana sayfanın üzerine yazmamalı.
+  const isHome = url.pathname === new URL("./", self.registration.scope).pathname
+    || url.pathname === new URL("index.html", self.registration.scope).pathname;
+  const key = req.mode === "navigate" && isHome ? "index.html" : req;
   e.respondWith(caches.open(CACHE).then(async c => {
     try {
       const res = await fetch(req, { cache: "no-cache" });

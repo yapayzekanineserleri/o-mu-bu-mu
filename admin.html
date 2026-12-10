@@ -218,10 +218,10 @@ const splitOpts = s => String(s || "").split(/,(?! )/).map(x => x.trim()).filter
 function parseStories(raw) {
   return String(raw || "").trim().split(/\n\s*\n/).filter(b => b.trim().startsWith("#")).map(block => {
     const L = block.trim().split("\n"), hd = L[0].slice(2).split(" | ");
-    const s = { id: hd[0], title: hd[1] || "", em: hd[2] || "📖", h: +hd[3] || 0, intro: hd[4] || "", scenes: [], ends: [] };
+    const s = { id: hd[0], title: hd[1] || "", em: hd[2] || "📖", h: +hd[3] || 0, intro: hd[4] || "", pivotal: hd[5] || "", scenes: [], ends: [] };
     L.slice(1).forEach(l => {
       if (l[0] === ">") s.scenes.push({ text: l.slice(2), opts: [] });
-      else if (l[0] === "!" || l[0] === "-") { const p = l.slice(2).split(" => "); s.scenes[s.scenes.length - 1].opts.push({ label: p[0], out: p[1] || "", bold: l[0] === "!" }); }
+      else if (l[0] === "!" || l[0] === "-") { const [label, result = ""] = l.slice(2).split(" => ", 2), [out, next = ""] = result.split(" ~~ ", 2); s.scenes[s.scenes.length - 1].opts.push({ label, out, next, bold: l[0] === "!" }); }
       else if (l[0] === "=") { const p = l.slice(2).split(" :: "); s.ends.push({ t: p[0], x: p[1] || "" }); }
     });
     return s;
@@ -292,9 +292,9 @@ function serialize() {
   });
   out["data-paketler.js"] = "/* Çift, arkadaş ve aile paketleri. Yönetim panelinden düzenlenir.\n   Kodlar soruları sırasına göre gösterir: soruları yalnızca sona ekle, 'ch' harflerini değiştirme.\n   'pools' paket büyüdükçe uzar; eski kodlar kendi havuzlarıyla açılır. */\nconst PACKS = " + J(PACKS) + ";\n";
   const st = D.stories.map(s => {
-    const f = v => noSep(v, [[" | ", " - "], [" => ", " - "], [" :: ", ": "]]);
-    const L = [`# ${s.id} | ${f(s.title) || "Hikâye"} | ${cleanEm(s.em)} | ${+s.h || 0} | ${f(s.intro)}`];
-    s.scenes.forEach(sc => { L.push("> " + f(sc.text)); sc.opts.forEach(o => L.push((o.bold ? "! " : "- ") + f(o.label) + " => " + f(o.out))); });
+    const f = v => noSep(v, [[" | ", " - "], [" => ", " - "], [" :: ", ": "], [" ~~ ", " - "]]);
+    const L = [`# ${s.id} | ${f(s.title) || "Hikâye"} | ${cleanEm(s.em)} | ${+s.h || 0} | ${f(s.intro)}${clean(s.pivotal) ? " | " + clean(s.pivotal).replace(/\s/g, "") : ""}`];
+    s.scenes.forEach(sc => { L.push("> " + f(sc.text)); sc.opts.forEach(o => L.push((o.bold ? "! " : "- ") + f(o.label) + " => " + f(o.out) + (f(o.next) ? " ~~ " + f(o.next) : ""))); });
     s.ends.forEach(e => L.push("= " + f(e.t) + " :: " + f(e.x)));
     return L.join("\n");
   }).join("\n\n");
@@ -317,6 +317,11 @@ function validate() {
   const errs = [];
   D.stories.forEach(s => {
     if (s.scenes.length !== 4) errs.push(`“${s.title}” hikâyesinde 4 bölüm olmalı.`);
+    if (clean(s.pivotal)) {
+      const turns = s.pivotal.split(",").map(n => Number(n.trim()));
+      if (turns.length !== 2 || new Set(turns).size !== 2 || turns.some(n => !Number.isInteger(n) || n < 1 || n > 4)) errs.push(`“${s.title}” hikâyesinde sonucu belirleyen iki farklı bölüm numarası gerekli.`);
+      if (s.scenes.slice(0, -1).some(sc => sc.opts.some(o => !clean(o.next)) || clean(sc.opts[0]?.next) === clean(sc.opts[1]?.next))) errs.push(`“${s.title}” hikâyesinde ilk üç bölümün her seçimine özel, birbirinden farklı bir geçiş metni gerekli.`);
+    }
     s.scenes.forEach((sc, i) => { if (sc.opts.length !== 2 || sc.opts.filter(o => o.bold).length !== 1 || sc.opts.some(o => !clean(o.label) || !clean(o.out)) || !clean(sc.text)) errs.push(`“${s.title}” hikâyesinin ${i + 1}. bölümü eksik: sahne metni, iki seçenek, sonuçları ve bir “gözü kara” işareti gerekli.`); });
     if (s.ends.length !== 3 || s.ends.some(e => !clean(e.t) || !clean(e.x))) errs.push(`“${s.title}” hikâyesinin 3 sonu da doldurulmalı.`);
   });
@@ -660,13 +665,13 @@ function viewTests(m) {
 
 /* Hikâyeler */
 function blankStory() {
-  return { id: slug("hikaye"), title: "Yeni hikâye", em: "📖", h: Math.floor(Math.random() * 360), intro: "",
-    scenes: [0, 1, 2, 3].map(() => ({ text: "", opts: [{ label: "", out: "", bold: true }, { label: "", out: "", bold: false }] })),
+  return { id: slug("hikaye"), title: "Yeni hikâye", em: "📖", h: Math.floor(Math.random() * 360), intro: "", pivotal: "3,4",
+    scenes: [0, 1, 2, 3].map(() => ({ text: "", opts: [{ label: "", out: "", next: "", bold: true }, { label: "", out: "", next: "", bold: false }] })),
     ends: [{ t: "", x: "" }, { t: "", x: "" }, { t: "", x: "" }] };
 }
 function viewStories(m) {
   if (view.sel == null) {
-    m.append(head("Hikâyeler", "Her hikâye 4 bölümden oluşur. Her bölümde iki seçenek vardır; biri “gözü kara”, biri “temkinli”. Kaç gözü kara seçim yapıldığına göre 3 sondan biri gösterilir."));
+    m.append(head("Hikâyeler", "Her hikâye dört bölümden oluşur. Her seçim, sonraki bölüme ayrı bir geçiş açar. Belirlediğin iki bölümdeki kararlara göre üç sondan biri gösterilir."));
     const g = el("div", { class: "grid" });
     D.stories.forEach((s, i) => g.append(el("button", { class: "tile", type: "button", style: `background:${hueBg(s.h)}`, onclick: () => { view.sel = i; render(); } }, el("span", { class: "em", text: s.em }), el("b", { text: s.title }))));
     g.append(el("button", { class: "tile add", type: "button", onclick: () => { D.stories.push(blankStory()); view.sel = D.stories.length - 1; dirty(); render(); } }, "+ Yeni hikâye"));
@@ -677,17 +682,17 @@ function viewStories(m) {
     view.sel > 0 ? el("button", { class: "btn", type: "button", onclick: () => { const [x] = D.stories.splice(view.sel, 1); D.stories.splice(view.sel - 1, 0, x); view.sel--; dirty(); render(); } }, "↑ Öne al") : null,
     el("button", { class: "btn danger", type: "button", onclick: e => confirmInline(e.currentTarget, "Emin misin? Tekrar bas", () => { D.stories.splice(view.sel, 1); view.sel = null; dirty(); render(); }) }, "Hikâyeyi sil")));
   m.append(el("div", { class: "card" }, el("div", { class: "fields" }, field("Başlık", inp(s, "title")), el("label", { class: "f" }, "Emoji", inp(s, "em", { em: true })), field("Renk tonu (0-360)", inp(s, "h", { type: "number" }))),
-    el("div", { style: "margin-top:10px" }, field("Giriş cümlesi (ilk bölümün üstünde görünür)", inp(s, "intro", { area: true, rows: 2 })))));
+    el("div", { style: "margin-top:10px" }, field("Giriş cümlesi (ilk bölümün üstünde görünür)", inp(s, "intro", { area: true, rows: 2 })), field("Sonu belirleyen iki bölüm (ör. 3,4)", inp(s, "pivotal")))));
   s.scenes.forEach((sc, i) => {
     const name = "bold" + i;
     const optRow = (o, k) => {
       const r = el("input", { type: "radio", name, checked: o.bold });
       r.addEventListener("change", () => { sc.opts.forEach((x, j) => x.bold = j === k); dirty(); });
-      return el("div", { class: "opt2" }, field(k === 0 ? "🅰️ Seçenek" : "🅱️ Seçenek", inp(o, "label")), field("Bu seçilince ne olur?", inp(o, "out", { area: true, rows: 2 })), el("label", { class: "bold" }, r, "🔥 Gözü kara"));
+      return el("div", { class: "opt2" }, field(k === 0 ? "🅰️ Seçenek" : "🅱️ Seçenek", inp(o, "label")), field("Bu seçilince ne olur?", inp(o, "out", { area: true, rows: 2 })), el("label", { class: "bold" }, r, "🔥 Gözü kara"), i < s.scenes.length - 1 ? field("Bir sonraki bölümün bu seçime özel girişi", inp(o, "next", { area: true, rows: 3 })) : null);
     };
     m.append(el("div", { class: "scene", style: "margin-bottom:12px" }, el("h3", { text: `${i + 1}. bölüm` }), field("Sahne", inp(sc, "text", { area: true, rows: 2 })), ...sc.opts.map(optRow)));
   });
-  const endNames = ["Temkinli son (0-1 gözü kara seçim)", "Dengeli son (2 gözü kara seçim)", "Gözü kara son (3-4 gözü kara seçim)"];
+  const endNames = ["Temkinli son", "Dengeli son", "Gözü kara son"];
   m.append(el("div", { class: "card" }, el("h3", { text: "Sonlar", style: "margin-bottom:10px" }),
     ...s.ends.map((e, i) => el("div", { class: "opt2", style: "grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);margin-bottom:8px" }, field(endNames[i] + ": başlık", inp(e, "t")), field("Son metni", inp(e, "x", { area: true, rows: 2 }))))));
 }

@@ -1,0 +1,10 @@
+const fs=require('node:fs'), vm=require('node:vm');
+const data = vm.runInNewContext(['data-anket','data-hizli','data-pair0','data-paketler','data-turnuva','data-test'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')+'\n({RAW,QUICK,PACKS,TURNUVA,TESTLER})');
+const split=s=>s.split(/,(?! )/);
+const strip=s=>s.trim().split(/\s+/).slice(1).join(' ');
+const quick=data.QUICK.map(q=>({id:q.id,name:q.name,options:split(q.items).length,questions:split(q.items).length*(split(q.items).length-1)/2}));
+const brackets=data.TURNUVA.map(q=>({id:q.id,name:q.name,options:split(q.items).length}));
+const packs=data.PACKS.map(p=>({id:p.id,name:p.name,questions:p.raw.trim().split('\n').length,options:p.raw.trim().split('\n').flatMap(l=>{const pts=l.split('|');return split(pts.length===1?p.opts:pts.at(-1))}).length}));
+const tests=data.TESTLER.map(t=>({id:t.id,name:t.name,questions:t.qs.length,options:t.qs.flatMap(q=>Array.isArray(q)?q.slice(1):q.o||[]).length,results:Object.keys(t.results).length}));
+const uniquePacks = new Set(data.PACKS.flatMap(p=>p.raw.trim().split('\n').flatMap(l=>{const pts=l.split('|');return split(pts.length===1?p.opts:pts.at(-1)).map(strip)}))).size;
+console.log(JSON.stringify({quick,brackets,packs,tests,uniquePacks},null,2));
