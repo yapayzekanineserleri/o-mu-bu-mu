@@ -1,0 +1,485 @@
+{
+ "axes": "glTF +Y up, local +Z front; 1 unit = 1 metre",
+ "rooms": {
+  "ofis": {
+   "room_size_m": [
+    4.8,
+    4.2
+   ],
+   "origin": {
+    "translation_m": [
+     -3.955,
+     0,
+     0
+    ],
+    "rotation_y_deg": 0
+   },
+   "parts": [
+    {
+     "asset": "oda_ofis_kabuk.glb",
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "kapi_kasasi.glb",
+     "translation_m": [
+      2.4,
+      0.1,
+      0
+     ],
+     "rotation_y_deg": -90
+    },
+    {
+     "asset": "kapi_kanadi.glb",
+     "translation_m": [
+      2.4,
+      0.1,
+      -0.446
+     ],
+     "rotation_y_deg": -145
+    },
+    {
+     "asset": "ofis_pencere.glb",
+     "translation_m": [
+      -2.4,
+      1,
+      0
+     ],
+     "rotation_y_deg": 90
+    },
+    {
+     "asset": "ofis_jaluzi.glb",
+     "translation_m": [
+      -2.317,
+      1,
+      0
+     ],
+     "rotation_y_deg": 90
+    },
+    {
+     "asset": "ofis_dedektif_masasi.glb",
+     "translation_m": [
+      -0.55,
+      0.1,
+      -0.66
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "ofis_sandalye.glb",
+     "translation_m": [
+      -0.55,
+      0.1,
+      -1.43
+     ],
+     "rotation_y_deg": 180
+    },
+    {
+     "asset": "ofis_masa_lambasi.glb",
+     "translation_m": [
+      -1.01,
+      0.905,
+      -0.83
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "ofis_daktilo.glb",
+     "translation_m": [
+      -0.53,
+      0.905,
+      -0.78
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "ofis_crt_monitor.glb",
+     "translation_m": [
+      -0.09,
+      0.905,
+      -0.82
+     ],
+     "rotation_y_deg": 5
+    },
+    {
+     "asset": "ofis_klavye.glb",
+     "translation_m": [
+      -0.07,
+      0.905,
+      -0.62
+     ],
+     "rotation_y_deg": 5
+    },
+    {
+     "asset": "ofis_telefon.glb",
+     "translation_m": [
+      -0.97,
+      0.905,
+      -0.44
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "ofis_kahve_fincani.glb",
+     "translation_m": [
+      -0.78,
+      0.905,
+      -0.47
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "ofis_kul_tablasi.glb",
+     "translation_m": [
+      0.065,
+      0.905,
+      -0.41
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "ofis_klasor_yigini.glb",
+     "translation_m": [
+      1.49,
+      1.43,
+      -1.72
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "ofis_acik_dosya.glb",
+     "translation_m": [
+      -0.42,
+      0.905,
+      -0.455
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "ofis_mantar_delil_panosu.glb",
+     "translation_m": [
+      -0.7,
+      1.25,
+      -2.022
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "ofis_turk_bayragi.glb",
+     "translation_m": [
+      1.28,
+      1.73,
+      -2.023
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "metal_dosya_dolabi.glb",
+     "translation_m": [
+      1.49,
+      0.1,
+      -1.72
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "ofis_askilik_paltolu.glb",
+     "translation_m": [
+      1.75,
+      0.1,
+      1.49
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "ofis_saksi.glb",
+     "translation_m": [
+      -1.95,
+      0.1,
+      1.54
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "koridor_floresan.glb",
+     "translation_m": [
+      0.15,
+      2.71,
+      0.22
+     ],
+     "rotation_y_deg": 0
+    }
+   ],
+   "ceiling": {
+    "asset": "tavan_ofis.glb",
+    "translation_m": [
+     0,
+     2.8,
+     0
+    ],
+    "rotation_y_deg": 0
+   }
+  },
+  "koridor": {
+   "room_size_m": [
+    3,
+    7.6
+   ],
+   "origin": {
+    "translation_m": [
+     0,
+     0,
+     0
+    ],
+    "rotation_y_deg": 0
+   },
+   "parts": [
+    {
+     "asset": "oda_koridor_kabuk.glb",
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "kapi_kasasi.glb",
+     "translation_m": [
+      -1.5,
+      0.1,
+      0
+     ],
+     "rotation_y_deg": 90
+    },
+    {
+     "asset": "kapi_kasasi.glb",
+     "translation_m": [
+      1.5,
+      0.1,
+      0
+     ],
+     "rotation_y_deg": -90
+    },
+    {
+     "asset": "tabela_ofisim.glb",
+     "translation_m": [
+      -1.42,
+      2.43,
+      0
+     ],
+     "rotation_y_deg": 90
+    },
+    {
+     "asset": "tabela_sorgu_odasi.glb",
+     "translation_m": [
+      1.42,
+      2.43,
+      0
+     ],
+     "rotation_y_deg": -90
+    },
+    {
+     "asset": "koridor_bekleme_banki.glb",
+     "translation_m": [
+      -1.18,
+      0.1,
+      1.96
+     ],
+     "rotation_y_deg": 90
+    },
+    {
+     "asset": "koridor_bekleme_banki.glb",
+     "translation_m": [
+      1.18,
+      0.1,
+      -1.57
+     ],
+     "rotation_y_deg": -90
+    },
+    {
+     "asset": "koridor_ilan_panosu.glb",
+     "translation_m": [
+      -1.419,
+      1.29,
+      1.96
+     ],
+     "rotation_y_deg": 90
+    },
+    {
+     "asset": "koridor_su_sebili.glb",
+     "translation_m": [
+      0.99,
+      0.1,
+      2.4
+     ],
+     "rotation_y_deg": -90
+    },
+    {
+     "asset": "koridor_floresan.glb",
+     "translation_m": [
+      0,
+      2.71,
+      1.7
+     ],
+     "rotation_y_deg": 90
+    },
+    {
+     "asset": "koridor_floresan.glb",
+     "translation_m": [
+      0,
+      2.71,
+      -1.26
+     ],
+     "rotation_y_deg": 90
+    },
+    {
+     "asset": "koridor_isinlanma_kapisi.glb",
+     "translation_m": [
+      0,
+      0.1,
+      -3.61
+     ],
+     "rotation_y_deg": 0
+    }
+   ],
+   "ceiling": {
+    "asset": "tavan_koridor.glb",
+    "translation_m": [
+     0,
+     2.8,
+     0
+    ],
+    "rotation_y_deg": 0
+   }
+  },
+  "sorgu": {
+   "room_size_m": [
+    3.6,
+    3.4
+   ],
+   "origin": {
+    "translation_m": [
+     3.345,
+     0,
+     0
+    ],
+    "rotation_y_deg": 0
+   },
+   "parts": [
+    {
+     "asset": "oda_sorgu_kabuk.glb",
+     "translation_m": [
+      0,
+      0,
+      0
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "kapi_kasasi.glb",
+     "translation_m": [
+      -1.8,
+      0.1,
+      0
+     ],
+     "rotation_y_deg": 90
+    },
+    {
+     "asset": "kapi_kanadi.glb",
+     "translation_m": [
+      -1.8,
+      0.1,
+      0.446
+     ],
+     "rotation_y_deg": 90
+    },
+    {
+     "asset": "sorgu_metal_masa.glb",
+     "translation_m": [
+      0,
+      0.1,
+      -0.04
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "sorgu_sandalye.glb",
+     "translation_m": [
+      0,
+      0.1,
+      -0.82
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "sorgu_sandalye.glb",
+     "translation_m": [
+      0,
+      0.1,
+      0.8
+     ],
+     "rotation_y_deg": 180
+    },
+    {
+     "asset": "sorgu_tek_yonlu_ayna.glb",
+     "translation_m": [
+      0,
+      1.17,
+      -1.616
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "sorgu_sarkit_lamba.glb",
+     "translation_m": [
+      0,
+      2.015,
+      -0.04
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "sorgu_kayit_cihazi.glb",
+     "translation_m": [
+      -0.19,
+      0.905,
+      -0.17
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "sorgu_su_bardagi.glb",
+     "translation_m": [
+      0.49,
+      0.905,
+      -0.16
+     ],
+     "rotation_y_deg": 0
+    },
+    {
+     "asset": "sorgu_masa_halkasi.glb",
+     "translation_m": [
+      0.43,
+      0.905,
+      0.22
+     ],
+     "rotation_y_deg": 0
+    }
+   ],
+   "ceiling": {
+    "asset": "tavan_sorgu.glb",
+    "translation_m": [
+     0,
+     2.8,
+     0
+    ],
+    "rotation_y_deg": 0
+   }
+  }
+ }
+}
