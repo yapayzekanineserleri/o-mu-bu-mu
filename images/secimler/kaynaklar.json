@@ -1,0 +1,1452 @@
+{
+  "photos": {
+    "images/secimler/qmeyve/elma.webp": {
+      "scope": "qmeyve",
+      "label": "Elma",
+      "file": "Red Apple.jpg",
+      "author": "Abhijit Tembhekar from Mumbai, India",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "English: Red Apple. Used white paper behind apple and above apple and bounced SB-600 at 1/4th power. Esperanto: Ruĝa pomo. Fotografita kun blanka papero kaj malantaŭ kaj super pomo, lumo nerekta de SB-600 je kvarona povo. Français : Une pomme rouge. Fond obtenu en plaçant une feuille de papier blanc autour de la pomme. Éclairage par un flash SB-600 au quart de sa puissance. La .lojban.: xunre plise .i punji fe labypapri fi plise ga'u ti'a .ije gusni fe plise fi la syby.xanono jo'u fi'uvo selylil Polski: Czerwone jabłko. Zdjęcie z białym papierem w tle. Русский: Красное яблоко. Для съёмки использовалась белая бумага позади и над яблоком, и фотовспышка SB-600 в 1/4 мощности. Кыргызча: Кызыл алма,Тартуу үчүн ак баракты алманын артына коюуп тарткан фотожарык SB-600 в 1/4 Кубаттуу. Simple English: A Red Apple. White paper is behind the apple."
+    },
+    "images/secimler/qmeyve/muz.webp": {
+      "scope": "qmeyve",
+      "label": "Muz",
+      "file": "Banana on whitebackground.jpg",
+      "author": "Filo gèn'",
+      "source": "https://commons.wikimedia.org/wiki/File:Banana_on_whitebackground.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Musa acuminata fruit on white background"
+    },
+    "images/secimler/qmeyve/cilek.webp": {
+      "scope": "qmeyve",
+      "label": "Çilek",
+      "file": "Garden strawberry (Fragaria × ananassa) single2.jpg",
+      "author": "Ivar Leidus",
+      "source": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Deutsch: GartenerdbeereEesti: Aedmaasikas lähivaates. Kasvatatud HispaaniasEnglish: Garden Strawberry. Grown in SpainFrançais : FraiseРусский: Земляни́ка садо́вая"
+    },
+    "images/secimler/qmeyve/karpuz.webp": {
+      "scope": "qmeyve",
+      "label": "Karpuz",
+      "file": "Watermelon sliced.jpg",
+      "author": "Irvin calicut",
+      "source": "https://commons.wikimedia.org/wiki/File:Watermelon_sliced.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "English: water melon sliced"
+    },
+    "images/secimler/qmeyve/kiraz.webp": {
+      "scope": "qmeyve",
+      "label": "Kiraz",
+      "file": "Cherry Stella444.jpg",
+      "author": "Benjamint444, edited by Fir0002",
+      "source": "https://commons.wikimedia.org/wiki/File:Cherry_Stella444.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "English: A pair of cherries from the same stalk. Prunus avium 'Stella'. Français : Une paire de cerises, fruits du cerisier (Prunus avium var. stella). This is a retouched picture, which means that it has been digitally altered from its original version. Modifications: Removed thread that the fruit were suspended by."
+    },
+    "images/secimler/qmeyve/seftali.webp": {
+      "scope": "qmeyve",
+      "label": "Şeftali",
+      "file": "Peach (1).jpg",
+      "author": "Renee Comet (Photographer)",
+      "source": "https://commons.wikimedia.org/wiki/File:Peach_(1).jpg",
+      "license": "Public domain (NIH)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "description": "English: Title Peach Description A single raw peach with one leaf of the stem. Topics/Categories Food and Drink Type Color, Photo Source National Cancer Institute"
+    },
+    "images/secimler/qmeyve/portakal.webp": {
+      "scope": "qmeyve",
+      "label": "Portakal",
+      "file": "Orange-Fruit-Pieces.jpg",
+      "author": "Evan-Amos",
+      "source": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Two navel oranges, one whole and the other cut it pieces."
+    },
+    "images/secimler/qmeyve/uzum.webp": {
+      "scope": "qmeyve",
+      "label": "Üzüm",
+      "file": "Grapes, Rostov-on-Don, Russia.jpg",
+      "author": "Vyacheslav Argenberg",
+      "source": "https://commons.wikimedia.org/wiki/File:Grapes,_Rostov-on-Don,_Russia.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": "English: Green grapes. Purple grapes. Rostov-on-Don, Russia. Русский: Виноград. Ростов-на-Дону, Россия."
+    },
+    "images/secimler/qmeyve/armut.webp": {
+      "scope": "qmeyve",
+      "label": "Armut",
+      "file": "Pear-2.jpg",
+      "author": "MartinThoma",
+      "source": "https://commons.wikimedia.org/wiki/File:Pear-2.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "Deutsch: Birne auf weißem Hintergrund English: Pear on white background"
+    },
+    "images/secimler/qmeyve/kivi.webp": {
+      "scope": "qmeyve",
+      "label": "Kivi",
+      "file": "Kiwi (Actinidia chinensis) 1 Luc Viatour.jpg",
+      "author": "Luc Viatour",
+      "source": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "description": "العربية: ثمرة كيوي كاملة وأخرى مقسومة. Čeština: Kiwi Dansk: Dette billede viser en hel og en gennemskåret kiwi. Deutsch: Dieses Bild zeigt zwei ganze und eine halbierte Kiwi. English: This image shows two whole and a cut green Hayward variety kiwifruit. Español: Esta imagen muestra un kiwi entero y otro partido a la mitad. Français : Kiwis: entier, coupé. 日本語: キウイフルーツ Norsk bokmål: Bildet viser fukten kiwi, hel og delt. Polski: Cały i przekrojony owoc kiwi Português: Esta imagem mostra dois kiwis inteiros e outro partido pela metade. Русский: Плоды киви Svenska: Kiwifrukter 中文：​整个和切开的猕猴桃"
+    },
+    "images/secimler/qmeyve/ananas.webp": {
+      "scope": "qmeyve",
+      "label": "Ananas",
+      "file": "Pineapple on white.jpg",
+      "author": "Rhododendrites",
+      "source": "https://commons.wikimedia.org/wiki/File:Pineapple_on_white.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Pineapple."
+    },
+    "images/secimler/qmeyve/mango.webp": {
+      "scope": "qmeyve",
+      "label": "Mango",
+      "file": "Mangos - single and halved.jpg",
+      "author": "Ivar Leidus",
+      "source": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Mango fruits – single and halved. Grown in Brazil Eesti: Mangod – terve ja poolitatud. Kasvatatud Brasiilias"
+    },
+    "images/secimler/qmeyve/kavun.webp": {
+      "scope": "qmeyve",
+      "label": "Kavun",
+      "file": "Cantaloupe.jpg",
+      "author": "Renee Comet (Photographer)",
+      "source": "https://commons.wikimedia.org/wiki/File:Cantaloupe.jpg",
+      "license": "Public domain (NIH)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "description": "English: Title Cantaloupe Description A whole melon with a slice of cantaloupe. Topics/Categories Food and Drink Type Color, Photo Source National Cancer Institute"
+    },
+    "images/secimler/qmeyve/limon.webp": {
+      "scope": "qmeyve",
+      "label": "Limon",
+      "file": "Lemon.jpg",
+      "author": "André Karwath aka Aka",
+      "source": "https://commons.wikimedia.org/wiki/File:Lemon.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "description": "Lemon.jpg Deutsch: Dieses Bild zeigt eine ganze und eine aufgeschnittene Zitrone. English: This image shows a whole and a cut lemon. Español: Esta imagen muestra un limón entero y otro partido a la mitad. فارسی: میوه لیمو Français : Image montrant un citron entier et un citron coupé en deux. Magyar: A képen egy egész és egy félbevágott citrom látható. Camera data Camera Nikon D70 Lens Nikon 18-70 AF-S DX / 3.5-4.5 G IF-ED Focal length 70 mm Aperture f/29 Exposure time 1.3 s Sensivity ISO 200"
+    },
+    "images/secimler/qmeyve/yaban-mersini.webp": {
+      "scope": "qmeyve",
+      "label": "Yaban mersini",
+      "file": "Blueberries.jpg",
+      "author": "Scott Bauer, USDA Agricultural Research Service",
+      "source": "https://commons.wikimedia.org/wiki/File:Blueberries.jpg",
+      "license": "Public domain (USDA-ARS)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-USDA-ARS",
+      "description": "Blueberries from http://www.ars.usda.gov/is/graphics/photos/ Blueberries thumbnail Image Number K5182-18 ARS geneticist Lisa J. Rowland has collected leaf tissue samples from blueberry plants for DNA analysis and genome mapping. Photo by Scott Bauer."
+    },
+    "images/secimler/qmeyve/hindistan-cevizi.webp": {
+      "scope": "qmeyve",
+      "label": "Hindistan cevizi",
+      "file": "Coconut on white background.jpg",
+      "author": "Filo gèn'",
+      "source": "https://commons.wikimedia.org/wiki/File:Coconut_on_white_background.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Cocos nucifera (Arecaceae)"
+    },
+    "images/secimler/pack_ek/mandalina.webp": {
+      "scope": "pack_ek",
+      "label": "Mandalina",
+      "file": "Mandarin fruit peeled.jpg",
+      "author": "Filo gèn'",
+      "source": "https://commons.wikimedia.org/wiki/File:Mandarin_fruit_peeled.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Mandarins on white background Français : Mandarines sur fond blanc"
+    },
+    "images/secimler/qhayvan/kedi.webp": {
+      "scope": "qhayvan",
+      "label": "Kedi",
+      "file": "Siam lilacpoint.jpg",
+      "author": "Karin Langner-Bahmann, upload von Martin Bahmann",
+      "source": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Deutsch: 8 Monate alter Siamkater, Lilac-Point English: 8 month old Siamese cat, with lilac points, facing right"
+    },
+    "images/secimler/qhayvan/kopek.webp": {
+      "scope": "qhayvan",
+      "label": "Köpek",
+      "file": "Golden Retriever medium-to-light-coat.jpg",
+      "author": "Morphdog",
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_medium-to-light-coat.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Picture of a golden retriever."
+    },
+    "images/secimler/qhayvan/at.webp": {
+      "scope": "qhayvan",
+      "label": "At",
+      "file": "Nokota Horses cropped.jpg",
+      "author": "Nokota_Horses.jpg: François Marchal derivative work: Dana boomer (talk)",
+      "source": "https://commons.wikimedia.org/wiki/File:Nokota_Horses_cropped.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "English: Two young Nokota mares Afrikaans: Twee jong Nokota-merries in die Verenigde State. Die Nokota-perd is 'n verwilderde tot half-verwilderde perdras wat in die sogenaamde \"badlands\" van suidwestelike Noord-Dakota voorkom. Die ras het in die 19de eeu ontwikkel uit 'n stamveebestand wat uit plaasperde geteel is. Hierdie perde het op hul beurt ​​uit 'n vermenging van plaaslike Inheemse Amerikaanse perde met Spaanse perde, volbloedperde, tuigperde en verwante rasse ontstaan. Die Nokota-perd is in die vroeë 20ste eeu byna uitgewis toe boere, in samewerking met staats- en federale agentskappe, saamgewerk het om mededinging om veeweiding te verminder. Toe die Theodore Roosevelt- Nasionale Park egter in die 1940's tot stand gekom het, is 'n paar troppe per abuis binne die parkgrense vasgekeer en is sodoende bewaar."
+    },
+    "images/secimler/qhayvan/tavsan.webp": {
+      "scope": "qhayvan",
+      "label": "Tavşan",
+      "file": "Oryctolagus cuniculus Rcdo.jpg",
+      "author": "JM Ligero Loarte",
+      "source": "https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_Rcdo.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "description": "English: Oryctolagus cuniculus, rabbit Español: Oryctolagus cuniculus, conejo semisilvestre"
+    },
+    "images/secimler/qhayvan/papagan.webp": {
+      "scope": "qhayvan",
+      "label": "Papağan",
+      "file": "Rainbow lorikeet (Trichoglossus moluccanus moluccanus) Sydney.jpg",
+      "author": "Charles J. Sharp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rainbow_lorikeet_(Trichoglossus_moluccanus_moluccanus)_Sydney.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Rainbow lorikeet (Trichoglossus moluccanus moluccanus), Royal Botanic Gardens, Sydney, NSW, Australia Tiếng Việt: Một con Trichoglossus moluccanus moluccanus ở Vườn Bách thảo Hoàng gia, Sydney, New South Wales, Úc. Українська: Лорікет синьоголовий (Trichoglossus moluccanus), Королівський ботанічний сад, Сідней, Новий Південний Вельс, Австралія."
+    },
+    "images/secimler/qhayvan/yunus.webp": {
+      "scope": "qhayvan",
+      "label": "Yunus",
+      "file": "Bottlenose dolphin performing jump.png",
+      "author": "Hillmist247365",
+      "source": "https://commons.wikimedia.org/wiki/File:Bottlenose_dolphin_performing_jump.png",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: This photo of a Bottlenose dolphin (Tursiops truncatus) was taken at Bridlington Bay, UK on the 30th April 2025, the dolphin is performing a jump only a few meters from a small (16.5ft) boat. On the same day there was at least 7 pods were sighted at the same time by the vessel that took the photograph and many other jumping performances observed. The dolphins were heading south from the waters around Flamborough head and towards the South of Bridlington bay. Since then the Dolphins have returned to the bay multiple times and have been observed performing alongside other vessels. This is an example of the change in the species of marine mammal that frequent this protected natural area.Igbo: obodo mara mma"
+    },
+    "images/secimler/qhayvan/panda.webp": {
+      "scope": "qhayvan",
+      "label": "Panda",
+      "file": "Grosser Panda.JPG",
+      "author": "J. Patrick Fischer",
+      "source": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Deutsch: Großer Panda im Ocean Park, HongkongEnglish: Giant Panda at Ocean Park Hong KongEspañol: Panda Gigante en el Ocean Park Hong Kong"
+    },
+    "images/secimler/qhayvan/aslan.webp": {
+      "scope": "qhayvan",
+      "label": "Aslan",
+      "file": "020 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent.jpg",
+      "author": "Giles Laurent",
+      "source": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Wild lion (Panthera leo) Snyggve (also known as Bob Junior), son of C-Boy, laying on a lava rock in the Serengeti National Park. Standing on top of the lava rock allows the lion to have a clear view of its territory."
+    },
+    "images/secimler/qhayvan/kaplan.webp": {
+      "scope": "qhayvan",
+      "label": "Kaplan",
+      "file": "Bengal tiger (Panthera tigris tigris) female 3 crop.jpg",
+      "author": "Charles J. Sharp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Bengal tiger (Panthera tigris tigris) female, Kanha National Park, India,हिन्दी: बंगाल टाइगर"
+    },
+    "images/secimler/qhayvan/fil.webp": {
+      "scope": "qhayvan",
+      "label": "Fil",
+      "file": "African elephant standing.jpg",
+      "author": "Stephen Jacobs (Why Steve)",
+      "source": "https://commons.wikimedia.org/wiki/File:African_elephant_standing.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": ""
+    },
+    "images/secimler/qhayvan/zurafa.webp": {
+      "scope": "qhayvan",
+      "label": "Zürafa",
+      "file": "Giraffes of Kenya.jpg",
+      "author": "Queen Asali",
+      "source": "https://commons.wikimedia.org/wiki/File:Giraffes_of_Kenya.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: A giraffe at Nairobi National Park-Kenya"
+    },
+    "images/secimler/qhayvan/penguen.webp": {
+      "scope": "qhayvan",
+      "label": "Penguen",
+      "file": "South Shetland-2016-Deception Island–Chinstrap penguin (Pygoscelis antarctica) 04.jpg",
+      "author": "Godot13",
+      "source": "https://commons.wikimedia.org/wiki/File:South_Shetland-2016-Deception_Island%E2%80%93Chinstrap_penguin_(Pygoscelis_antarctica)_04.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "العربية: بطريق شريطي الذقن (Pygoscelis antarctica)، في جزيرة الخداع، الواقعة في أرخبيل جُزر شتلاند الجنوبيَّة. English: Chinstrap penguin (Pygoscelis antarctica), Deception Island, South Shetland Islands"
+    },
+    "images/secimler/qhayvan/koala.webp": {
+      "scope": "qhayvan",
+      "label": "Koala",
+      "file": "Koala climbing tree.jpg",
+      "author": "Diliff",
+      "source": "https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "العربية: كُوالا (تُكتب أيضًا: كُوَالَ) يتسلَّقُ شجرة، في مُنتزه أوتواي الكبير القومي، ولاية ڤيكتوريا، أستراليا. باستخدام آلة تصوير كانون 10د، 70-200مم f/2.8L @ f/3.2 1/200s Čeština: Koala šplhající na strom. Vyfoceno 28. července 2004 v národním parku mysu Otway v australském státě Victoria. Canon 10D, 70-200mm f/2.8L @ f/3.2 1/200s English: A koala climbing up a tree, Great Otway National Park, Victoria, Australia. Canon 10D, 70-200mm f/2.8L @ f/3.2 1/200s Esperanto: Koalo (Phascolarctos cinereus) Polski: Koala (Phascolarctos cinereus)"
+    },
+    "images/secimler/qhayvan/baykus.webp": {
+      "scope": "qhayvan",
+      "label": "Baykuş",
+      "file": "American Barn Owl (Tyto furcata guatemalae), Orange Walk.jpg",
+      "author": "Charles J. Sharp",
+      "source": "https://commons.wikimedia.org/wiki/File:American_Barn_Owl_(Tyto_furcata_guatemalae),_Orange_Walk.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: American Barn Owl (Tyto furcata guatemalae), Orange Walk, Belize"
+    },
+    "images/secimler/qhayvan/kaplumbaga.webp": {
+      "scope": "qhayvan",
+      "label": "Kaplumbağa",
+      "file": "Green sea turtle (Chelonia mydas) Moorea.jpg",
+      "author": "Charles J. Sharp",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Green sea turtle (Chelonia mydas), Moorea, French Polynesia"
+    },
+    "images/secimler/qhayvan/tilki.webp": {
+      "scope": "qhayvan",
+      "label": "Tilki",
+      "file": "Portrait of a red fox in Rautas fjällurskog (4×3).jpg",
+      "author": "ClaudiaTen",
+      "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Portrait of a red fox in Rautas fjällurskog nature reserve, Sweden. العربية: صورة لثعلب أحمر في محمية Rautas fjällurskog الطبيعية، السويد. Українська: Лисиця звичайна на снігу у заповідному гірському лісі Раутас (Швеція). Français : Renard roux (Vulpes vulpes) dit aussi « renard commun », « renard rouge » ou « goupil », dans la réserve naturelle de Rautas fjällurskog, comté de Norrbotten, Suède. Femelle : « renarde », petit : « renardeau »."
+    },
+    "images/secimler/qtrsehir/istanbul.webp": {
+      "scope": "qtrsehir",
+      "label": "İstanbul",
+      "file": "Bosphorus Bridge (235499411).jpeg",
+      "author": "Alexxx Malev",
+      "source": "https://commons.wikimedia.org/wiki/File:Bosphorus_Bridge_(235499411).jpeg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "The Bosphorus Bridge in Istanbul, Turkey, viewed from Çamlıca Hill on the Asian side of the Bosphorus strait."
+    },
+    "images/secimler/qtrsehir/ankara.webp": {
+      "scope": "qtrsehir",
+      "label": "Ankara",
+      "file": "Anitkabir Ankara.jpg",
+      "author": "Lethiciasouza",
+      "source": "https://commons.wikimedia.org/wiki/File:Anitkabir_Ankara.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Anitkabir beautiful monument"
+    },
+    "images/secimler/qtrsehir/izmir.webp": {
+      "scope": "qtrsehir",
+      "label": "İzmir",
+      "file": "İzmir Clock Tower, December 2018.jpg",
+      "author": "BSRF",
+      "source": "https://commons.wikimedia.org/wiki/File:%C4%B0zmir_Clock_Tower,_December_2018.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: İzmir Clock Tower in Turkey. Türkçe: Türkiye'deki İzmir Saat Kulesi."
+    },
+    "images/secimler/qtrsehir/antalya.webp": {
+      "scope": "qtrsehir",
+      "label": "Antalya",
+      "file": "Falezlerden Antalya Konyaaltı Plajına doğru bir görünüm.jpg",
+      "author": "Esginmurat",
+      "source": "https://commons.wikimedia.org/wiki/File:Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Türkçe: Falezlerden Antalya Konyaaltı Plajı'na doğru Şubat 2018 tarihinde çekilmiş bir görünüm. Orta arkadaki karlı kısım Bey Dağları ve sağ arkadaki karlı dağ Tunç Dağı'dır. Fotoğraf batı yönündedir. Soldaki deniz Akdeniz'dir. English: A view taken from the cliffs towards Antalya Konyaaltı Beach in February 2018. The snowy part in the middle is the Bey Mountains and the snowy mountain in the right is Tunç Mountain. The photo is in the west direction. The sea on the left is the Mediterranean."
+    },
+    "images/secimler/qtrsehir/bursa.webp": {
+      "scope": "qtrsehir",
+      "label": "Bursa",
+      "file": "Teleferik, Uludağ.jpg",
+      "author": "Ahmet Baris Isitan",
+      "source": "https://commons.wikimedia.org/wiki/File:Teleferik,_Uluda%C4%9F.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Bursa - Mt. Uludağ gondola lift"
+    },
+    "images/secimler/qtrsehir/trabzon.webp": {
+      "scope": "qtrsehir",
+      "label": "Trabzon",
+      "file": "Trabzon Kalesi.jpeg",
+      "author": "İlayda.tr",
+      "source": "https://commons.wikimedia.org/wiki/File:Trabzon_Kalesi.jpeg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Türkçe: kale"
+    },
+    "images/secimler/qtrsehir/mardin.webp": {
+      "scope": "qtrsehir",
+      "label": "Mardin",
+      "file": "Mardin, Mardin Merkez-Mardin, Turkey - panoramio (1).jpg",
+      "author": "Ben Bender",
+      "source": "https://commons.wikimedia.org/wiki/File:Mardin,_Mardin_Merkez-Mardin,_Turkey_-_panoramio_(1).jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Mardin, Mardin Merkez/Mardin, Turkey"
+    },
+    "images/secimler/qtrsehir/gaziantep.webp": {
+      "scope": "qtrsehir",
+      "label": "Gaziantep",
+      "file": "Gaziantep Kale.jpg",
+      "author": "ToprakM",
+      "source": "https://commons.wikimedia.org/wiki/File:Gaziantep_Kale.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Türkçe: Gaziantep Kalesi"
+    },
+    "images/secimler/qtrsehir/eskisehir.webp": {
+      "scope": "qtrsehir",
+      "label": "Eskişehir",
+      "file": "Sazova Park 2.jpg",
+      "author": "BSRF",
+      "source": "https://commons.wikimedia.org/wiki/File:Sazova_Park_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Sazova Park in Eskişehir, Turkey. Türkçe: Eskişehir, Türkiye'deki Sazova Parkı."
+    },
+    "images/secimler/qtrsehir/mugla.webp": {
+      "scope": "qtrsehir",
+      "label": "Muğla",
+      "file": "Muğla cityscape.jpg",
+      "author": "yigitylnz",
+      "source": "https://commons.wikimedia.org/wiki/File:Mu%C4%9Fla_cityscape.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Cityscape of Muğla from Mount Asar (northwest of the city) This photo has been taken in the country: Turkey"
+    },
+    "images/secimler/qtrsehir/nevsehir.webp": {
+      "scope": "qtrsehir",
+      "label": "Nevşehir",
+      "file": "Nevsehirpanorama.jpg",
+      "author": "NuriCanY",
+      "source": "https://commons.wikimedia.org/wiki/File:Nevsehirpanorama.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Panoramic view of Nevşehir from Nevşehir Castle"
+    },
+    "images/secimler/qtrsehir/rize.webp": {
+      "scope": "qtrsehir",
+      "label": "Rize",
+      "file": "Rize'den bir görünüm.jpg",
+      "author": "https://www.flickr.com/photos/yeomans/",
+      "source": "https://commons.wikimedia.org/wiki/File:Rize'den_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "English: Rize is the capital of Rize Province, in northeast Turkey, on the Black Sea coast."
+    },
+    "images/secimler/qtrsehir/canakkale.webp": {
+      "scope": "qtrsehir",
+      "label": "Çanakkale",
+      "file": "Çanakkale, seafront - panoramio.jpg",
+      "author": "Maarten Sepp",
+      "source": "https://commons.wikimedia.org/wiki/File:%C3%87anakkale,_seafront_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Çanakkale, seafront"
+    },
+    "images/secimler/qtrsehir/sanliurfa.webp": {
+      "scope": "qtrsehir",
+      "label": "Şanlıurfa",
+      "file": "Balikli Göl 03.jpg",
+      "author": "Bernard Gagnon",
+      "source": "https://commons.wikimedia.org/wiki/File:Balikli_G%C3%B6l_03.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "English: Balikli Göl, Şanlıurfa, Turkey Français : Balikli Göl, Şanlıurfa, Turquie"
+    },
+    "images/secimler/qtrsehir/kars.webp": {
+      "scope": "qtrsehir",
+      "label": "Kars",
+      "file": "Kars, Eastern Turkey.jpg",
+      "author": "Kainjock",
+      "source": "https://commons.wikimedia.org/wiki/File:Kars,_Eastern_Turkey.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "English: View from Kars Citadel over the city of Kars, Armenian Church of the Twelve Apostles and Kars River clearly visible."
+    },
+    "images/secimler/qtrsehir/konya.webp": {
+      "scope": "qtrsehir",
+      "label": "Konya",
+      "file": "Konya 21 (cropped).JPG",
+      "author": "Perencal",
+      "source": "https://commons.wikimedia.org/wiki/File:Konya_21_(cropped).JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Türkçe: Konya"
+    },
+    "images/secimler/qtatil/deniz-tatili.webp": {
+      "scope": "qtatil",
+      "label": "Deniz tatili",
+      "file": "Kaputas Beach Kas.jpg",
+      "author": "Liselottediehl",
+      "source": "https://commons.wikimedia.org/wiki/File:Kaputas_Beach_Kas.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Kaputas Beach Kaş"
+    },
+    "images/secimler/qtatil/kayak-tatili.webp": {
+      "scope": "qtatil",
+      "label": "Kayak tatili",
+      "file": "Skis On Mountain Top (153580185).jpeg",
+      "author": "Nigel Miller",
+      "source": "https://commons.wikimedia.org/wiki/File:Skis_On_Mountain_Top_(153580185).jpeg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "description": "500px provided description: An inversion looking at mountains in the distance and a set of skis in the foreground [#skiing ,#inversion ,#Skis]"
+    },
+    "images/secimler/qtatil/kamp.webp": {
+      "scope": "qtatil",
+      "label": "Kamp",
+      "file": "Tent camping.jpg",
+      "author": "Nikhil More",
+      "source": "https://commons.wikimedia.org/wiki/File:Tent_camping.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Unforgettable sunrise"
+    },
+    "images/secimler/qtatil/karavan.webp": {
+      "scope": "qtatil",
+      "label": "Karavan",
+      "file": "VW Camper van in the Herts landscape.jpg",
+      "author": "sludgegulper",
+      "source": "https://commons.wikimedia.org/wiki/File:VW_Camper_van_in_the_Herts_landscape.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "description": "English: VW Camper van in the Herts landscape"
+    },
+    "images/secimler/qtatil/sehir-turu.webp": {
+      "scope": "qtatil",
+      "label": "Şehir turu",
+      "file": "İstiklal Caddesi İstanbul.jpg",
+      "author": "Umit Yurduseven",
+      "source": "https://commons.wikimedia.org/wiki/File:%C4%B0stiklal_Caddesi_%C4%B0stanbul.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: The iconic red streetcar running at the Istiklal Avenue"
+    },
+    "images/secimler/qtatil/gemi-turu.webp": {
+      "scope": "qtatil",
+      "label": "Gemi turu",
+      "file": "Cruise ship serenade.jpg",
+      "author": "Sam Pullara from San Francisco, CA, USA",
+      "source": "https://commons.wikimedia.org/wiki/File:Cruise_ship_serenade.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "Our ship"
+    },
+    "images/secimler/qtatil/yayla.webp": {
+      "scope": "qtatil",
+      "label": "Yayla",
+      "file": "Pokut Yaylası 4.jpg",
+      "author": "Engin Tavlı",
+      "source": "https://commons.wikimedia.org/wiki/File:Pokut_Yaylas%C4%B1_4.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Türkçe: Pokut Yaylası Çamlıhemşin Rize"
+    },
+    "images/secimler/qtatil/kultur-turu.webp": {
+      "scope": "qtatil",
+      "label": "Kültür turu",
+      "file": "Sunset at Ephessus.jpg",
+      "author": "Basriseckin",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_Ephessus.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Sunset lights at the ancient city of Ephesus over Celsus Library"
+    },
+    "images/secimler/qtatil/doga-yuruyusu.webp": {
+      "scope": "qtatil",
+      "label": "Doğa yürüyüşü",
+      "file": "Plose Wanderer-20090723-RM-132936.jpg",
+      "author": "Reinhold Möller Ermell",
+      "source": "https://commons.wikimedia.org/wiki/File:Plose_Wanderer-20090723-RM-132936.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Hikers on the Dolomites panorama trail on the Plose Deutsch: Wandernde auf dem Dolomiten Panoramaweg auf der Plose"
+    },
+    "images/secimler/qtatil/termal.webp": {
+      "scope": "qtatil",
+      "label": "Termal",
+      "file": "Sunrise at Blue Lagoon Iceland 2026-02-10 10-48-20 1.jpg",
+      "author": "G. Edward Johnson",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Blue_Lagoon_Iceland_2026-02-10_10-48-20_1.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": "English: Steam rises from the thermal pool as the sun rises in the distance. A large cloud of steam from the geothermal power plant is to the left of the sun. Blue Lagoon, Iceland."
+    },
+    "images/secimler/qtatil/koy-tatili.webp": {
+      "scope": "qtatil",
+      "label": "Köy tatili",
+      "file": "Cumalıkızık 7106.jpg",
+      "author": "User:Darwinek",
+      "source": "https://commons.wikimedia.org/wiki/File:Cumal%C4%B1k%C4%B1z%C4%B1k_7106.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Typical street in Cumalıkızık"
+    },
+    "images/secimler/qtatil/ada-tatili.webp": {
+      "scope": "qtatil",
+      "label": "Ada tatili",
+      "file": "Santorini, Oia 04.jpg",
+      "author": "LBM1948",
+      "source": "https://commons.wikimedia.org/wiki/File:Santorini,_Oia_04.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Español: Vista de Oia y la caldera (Santorini, Cícladas, Grecia) English: View of Oia and the caldera. Santorini, Cyclades, Greece"
+    },
+    "images/secimler/qtatil/safari.webp": {
+      "scope": "qtatil",
+      "label": "Safari",
+      "file": "Elephant seen through safari truck windshield.jpg",
+      "author": "Bjarki781",
+      "source": "https://commons.wikimedia.org/wiki/File:Elephant_seen_through_safari_truck_windshield.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: A large elephant asseses the car."
+    },
+    "images/secimler/qtatil/festival.webp": {
+      "scope": "qtatil",
+      "label": "Festival",
+      "file": "The pyramid stage during Glastonbury Festival 2019 02.jpg",
+      "author": "Rodw",
+      "source": "https://commons.wikimedia.org/wiki/File:The_pyramid_stage_during_Glastonbury_Festival_2019_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: The pyramid stage during Glastonbury Festival 2019 during Liam Gallaghers set"
+    },
+    "images/secimler/qtatil/tren-yolculugu.webp": {
+      "scope": "qtatil",
+      "label": "Tren yolculuğu",
+      "file": "2022-08-05 Morteratsch Berninabahn CH.jpg",
+      "author": "Stefans Pixmix",
+      "source": "https://commons.wikimedia.org/wiki/File:2022-08-05_Morteratsch_Berninabahn_CH.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Deutsch: Bernina-Express in Bergfahrt zum Berninapass in der Montebellokurve nahe Pontresina, Graubuenden/Schweiz. Im Hintergrund die Kulisse des Morteratschgletschers."
+    },
+    "images/secimler/qtatil/evde-tatil.webp": {
+      "scope": "qtatil",
+      "label": "Evde tatil",
+      "file": "Reading corner with armchair and lamp.jpg",
+      "author": "Kotivalo",
+      "source": "https://commons.wikimedia.org/wiki/File:Reading_corner_with_armchair_and_lamp.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "English: Cozy nook for reading, with armchair, lamp, book, and pair of glasses. Armchair Blues by Jouko Järvisalo, manufactured by Juvart."
+    }
+  },
+  "choices": [
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Elma"
+      ],
+      "path": "images/secimler/qmeyve/elma.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Muz"
+      ],
+      "path": "images/secimler/qmeyve/muz.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Çilek"
+      ],
+      "path": "images/secimler/qmeyve/cilek.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Karpuz"
+      ],
+      "path": "images/secimler/qmeyve/karpuz.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Kiraz"
+      ],
+      "path": "images/secimler/qmeyve/kiraz.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Şeftali"
+      ],
+      "path": "images/secimler/qmeyve/seftali.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Portakal"
+      ],
+      "path": "images/secimler/qmeyve/portakal.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Üzüm"
+      ],
+      "path": "images/secimler/qmeyve/uzum.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Armut"
+      ],
+      "path": "images/secimler/qmeyve/armut.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Kivi"
+      ],
+      "path": "images/secimler/qmeyve/kivi.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Ananas"
+      ],
+      "path": "images/secimler/qmeyve/ananas.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Mango"
+      ],
+      "path": "images/secimler/qmeyve/mango.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Kavun"
+      ],
+      "path": "images/secimler/qmeyve/kavun.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Limon"
+      ],
+      "path": "images/secimler/qmeyve/limon.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Yaban mersini"
+      ],
+      "path": "images/secimler/qmeyve/yaban-mersini.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeyve",
+        "Hindistan cevizi"
+      ],
+      "path": "images/secimler/qmeyve/hindistan-cevizi.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Kedi"
+      ],
+      "path": "images/secimler/qhayvan/kedi.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Köpek"
+      ],
+      "path": "images/secimler/qhayvan/kopek.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "At"
+      ],
+      "path": "images/secimler/qhayvan/at.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Tavşan"
+      ],
+      "path": "images/secimler/qhayvan/tavsan.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Papağan"
+      ],
+      "path": "images/secimler/qhayvan/papagan.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Yunus"
+      ],
+      "path": "images/secimler/qhayvan/yunus.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Panda"
+      ],
+      "path": "images/secimler/qhayvan/panda.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Aslan"
+      ],
+      "path": "images/secimler/qhayvan/aslan.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Kaplan"
+      ],
+      "path": "images/secimler/qhayvan/kaplan.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Fil"
+      ],
+      "path": "images/secimler/qhayvan/fil.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Zürafa"
+      ],
+      "path": "images/secimler/qhayvan/zurafa.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Penguen"
+      ],
+      "path": "images/secimler/qhayvan/penguen.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Koala"
+      ],
+      "path": "images/secimler/qhayvan/koala.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Baykuş"
+      ],
+      "path": "images/secimler/qhayvan/baykus.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Kaplumbağa"
+      ],
+      "path": "images/secimler/qhayvan/kaplumbaga.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhayvan",
+        "Tilki"
+      ],
+      "path": "images/secimler/qhayvan/tilki.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "İstanbul"
+      ],
+      "path": "images/secimler/qtrsehir/istanbul.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Ankara"
+      ],
+      "path": "images/secimler/qtrsehir/ankara.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "İzmir"
+      ],
+      "path": "images/secimler/qtrsehir/izmir.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Antalya"
+      ],
+      "path": "images/secimler/qtrsehir/antalya.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Bursa"
+      ],
+      "path": "images/secimler/qtrsehir/bursa.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Trabzon"
+      ],
+      "path": "images/secimler/qtrsehir/trabzon.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Mardin"
+      ],
+      "path": "images/secimler/qtrsehir/mardin.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Gaziantep"
+      ],
+      "path": "images/secimler/qtrsehir/gaziantep.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Eskişehir"
+      ],
+      "path": "images/secimler/qtrsehir/eskisehir.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Muğla"
+      ],
+      "path": "images/secimler/qtrsehir/mugla.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Nevşehir"
+      ],
+      "path": "images/secimler/qtrsehir/nevsehir.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Rize"
+      ],
+      "path": "images/secimler/qtrsehir/rize.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Çanakkale"
+      ],
+      "path": "images/secimler/qtrsehir/canakkale.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Şanlıurfa"
+      ],
+      "path": "images/secimler/qtrsehir/sanliurfa.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Kars"
+      ],
+      "path": "images/secimler/qtrsehir/kars.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtrsehir",
+        "Konya"
+      ],
+      "path": "images/secimler/qtrsehir/konya.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Deniz tatili"
+      ],
+      "path": "images/secimler/qtatil/deniz-tatili.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Kayak tatili"
+      ],
+      "path": "images/secimler/qtatil/kayak-tatili.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Kamp"
+      ],
+      "path": "images/secimler/qtatil/kamp.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Karavan"
+      ],
+      "path": "images/secimler/qtatil/karavan.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Şehir turu"
+      ],
+      "path": "images/secimler/qtatil/sehir-turu.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Gemi turu"
+      ],
+      "path": "images/secimler/qtatil/gemi-turu.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Yayla"
+      ],
+      "path": "images/secimler/qtatil/yayla.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Kültür turu"
+      ],
+      "path": "images/secimler/qtatil/kultur-turu.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Doğa yürüyüşü"
+      ],
+      "path": "images/secimler/qtatil/doga-yuruyusu.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Termal"
+      ],
+      "path": "images/secimler/qtatil/termal.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Köy tatili"
+      ],
+      "path": "images/secimler/qtatil/koy-tatili.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Ada tatili"
+      ],
+      "path": "images/secimler/qtatil/ada-tatili.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Safari"
+      ],
+      "path": "images/secimler/qtatil/safari.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Festival"
+      ],
+      "path": "images/secimler/qtatil/festival.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Tren yolculuğu"
+      ],
+      "path": "images/secimler/qtatil/tren-yolculugu.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatil",
+        "Evde tatil"
+      ],
+      "path": "images/secimler/qtatil/evde-tatil.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "İstanbul"
+      ],
+      "path": "images/secimler/qtrsehir/istanbul.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Ankara"
+      ],
+      "path": "images/secimler/qtrsehir/ankara.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "İzmir"
+      ],
+      "path": "images/secimler/qtrsehir/izmir.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Antalya"
+      ],
+      "path": "images/secimler/qtrsehir/antalya.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Bursa"
+      ],
+      "path": "images/secimler/qtrsehir/bursa.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Trabzon"
+      ],
+      "path": "images/secimler/qtrsehir/trabzon.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Mardin"
+      ],
+      "path": "images/secimler/qtrsehir/mardin.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Gaziantep"
+      ],
+      "path": "images/secimler/qtrsehir/gaziantep.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Eskişehir"
+      ],
+      "path": "images/secimler/qtrsehir/eskisehir.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Muğla"
+      ],
+      "path": "images/secimler/qtrsehir/mugla.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Nevşehir"
+      ],
+      "path": "images/secimler/qtrsehir/nevsehir.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Rize"
+      ],
+      "path": "images/secimler/qtrsehir/rize.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Çanakkale"
+      ],
+      "path": "images/secimler/qtrsehir/canakkale.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Şanlıurfa"
+      ],
+      "path": "images/secimler/qtrsehir/sanliurfa.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Kars"
+      ],
+      "path": "images/secimler/qtrsehir/kars.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sehir",
+        "Konya"
+      ],
+      "path": "images/secimler/qtrsehir/konya.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "sehir",
+        "istanbul"
+      ],
+      "path": "images/secimler/qtrsehir/istanbul.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "sehir",
+        "izmir"
+      ],
+      "path": "images/secimler/qtrsehir/izmir.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "sehir",
+        "ankara"
+      ],
+      "path": "images/secimler/qtrsehir/ankara.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "sehir",
+        "trabzon"
+      ],
+      "path": "images/secimler/qtrsehir/trabzon.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "sehir",
+        "mardin"
+      ],
+      "path": "images/secimler/qtrsehir/mardin.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "sehir",
+        "antalya"
+      ],
+      "path": "images/secimler/qtrsehir/antalya.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "Türkiye'de en çok gitmek istediğin şehir",
+        "İstanbul"
+      ],
+      "path": "images/secimler/qtrsehir/istanbul.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "Türkiye'de en çok gitmek istediğin şehir",
+        "İzmir"
+      ],
+      "path": "images/secimler/qtrsehir/izmir.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "Türkiye'de en çok gitmek istediğin şehir",
+        "Nevşehir"
+      ],
+      "path": "images/secimler/qtrsehir/nevsehir.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "Türkiye'de en çok gitmek istediğin şehir",
+        "Antalya"
+      ],
+      "path": "images/secimler/qtrsehir/antalya.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "Türkiye'de en çok gitmek istediğin şehir",
+        "Rize"
+      ],
+      "path": "images/secimler/qtrsehir/rize.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "Türkiye'de en çok gitmek istediğin şehir",
+        "Mardin"
+      ],
+      "path": "images/secimler/qtrsehir/mardin.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin meyve",
+        "Karpuz"
+      ],
+      "path": "images/secimler/qmeyve/karpuz.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin meyve",
+        "Çilek"
+      ],
+      "path": "images/secimler/qmeyve/cilek.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin meyve",
+        "Muz"
+      ],
+      "path": "images/secimler/qmeyve/muz.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin meyve",
+        "Kiraz"
+      ],
+      "path": "images/secimler/qmeyve/kiraz.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin meyve",
+        "Mandalina"
+      ],
+      "path": "images/secimler/pack_ek/mandalina.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin meyve",
+        "Şeftali"
+      ],
+      "path": "images/secimler/qmeyve/seftali.webp"
+    }
+  ]
+}

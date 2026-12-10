@@ -7,7 +7,10 @@ const framed = (() => { try { return window.self !== window.top; } catch (e) { r
 const setHash = h => { try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) { try { location.hash = h; } catch (e2) {} } };
 function showOnly(id) {
   ["home", "play", "quiz", "share", "result"].forEach(v => $(v).hidden = v !== id);
-  if (id === "result") $("rImg").innerHTML = "";
+  if (id === "result") {
+    $("rImg").innerHTML = "";
+    showQuestionResultPhoto();
+  }
 }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function btn(label, cls, fn) { const b = el("button", cls, label); b.type = "button"; b.addEventListener("click", () => fn(b)); return b; }
@@ -34,8 +37,11 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 /* ---------- Hızlı seçim ---------- */
 const QCATS = QUICK.map(c => {
   const cat = { id: c.id, name: c.name, em: c.em, h: c.h, qs: [] }, it = splitOpts(c.items);
-  for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++)
-    cat.qs.push({ id: c.id + "_" + i + "_" + j, cat, i: cat.qs.length, t: c.head, a: it[i], b: it[j] });
+  const photosByChoice = it.map(o => questionPhoto("quick", c.id, o.x));
+  for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) {
+    const photos = photosByChoice[i] && photosByChoice[j] ? [photosByChoice[i], photosByChoice[j]] : undefined;
+    cat.qs.push({ id: c.id + "_" + i + "_" + j, cat, i: cat.qs.length, t: c.head, a: it[i], b: it[j], photos });
+  }
   return cat;
 });
 const QALL = QCATS.flatMap(c => c.qs);
@@ -148,9 +154,11 @@ function renderPairQ() {
     : "Kendin için cevapla. Sonunda cevaplarınız karşılaştırılacak.";
   $("qText").textContent = guess && q.g ? q.g : q.s;
   const box = $("qOpts"); box.innerHTML = "";
+  const photos = q.o.map(o => questionPhoto("pack", P.pack.id, q.s, o.x));
+  const illustrated = photos.every(Boolean);
   q.o.forEach((o, i) => {
     const b = el("button", "opt" + (mine[P.pos] === i ? " on" : "")); b.type = "button";
-    b.append(el("span", null, o.e), o.x);
+    appendQuestionChoice(b, o, illustrated ? photos[i] : null);
     b.addEventListener("click", () => {
       const changed = mine[P.pos] != null && mine[P.pos] !== i;
       mine[P.pos] = i;
@@ -346,40 +354,94 @@ function groupResult(pack, qs, people) {
 }
 
 /* ---------- Seçimli hikâyeler ---------- */
-const STORIES = STORY_RAW.trim().split(/\n\s*\n/).map(block => {
-  const L = block.trim().split("\n"), hd = L[0].slice(2).split(" | ");
-  const s = { id: hd[0], title: hd[1], em: hd[2], h: +hd[3], intro: hd[4], scenes: [], ends: [] };
-  L.slice(1).forEach(l => {
-    if (l[0] === ">") s.scenes.push({ text: l.slice(2), opts: [] });
-    else if (l[0] === "!" || l[0] === "-") { const p = l.slice(2).split(" => "); s.scenes[s.scenes.length - 1].opts.push({ label: p[0], out: p[1], bold: l[0] === "!" }); }
-    else if (l[0] === "=") { const p = l.slice(2).split(" :: "); s.ends.push({ t: p[0], x: p[1] }); }
+function parseStoryGraph(raw) {
+  return raw.trim().split(/\n\s*\n/).filter(block => block.trim().startsWith("# ")).map(block => {
+    const L = block.trim().split("\n"), hd = L[0].slice(2).split(" | ");
+    const s = { id: hd[0], title: hd[1], em: hd[2], h: +hd[3], intro: hd[4], pivotal: (hd[5] || "").split(",").filter(Boolean).map(n => Number(n) - 1), scenes: [], ends: [] };
+    L.slice(1).forEach(l => {
+      if (l[0] === ">") s.scenes.push({ text: l.slice(2), opts: [] });
+      else if (l[0] === "!" || l[0] === "-") {
+        const sc = s.scenes[s.scenes.length - 1];
+        const [label, rest = ""] = l.slice(2).split(" => ", 2), [out, next = ""] = rest.split(" ~~ ", 2);
+        const key = `${s.id}-${s.scenes.length}-${"ab"[sc.opts.length]}`;
+        sc.opts.push({ label, out, next, key, bold: l[0] === "!" });
+      } else if (l[0] === "=") { const [t, x] = l.slice(2).split(" :: ", 2); s.ends.push({ t, x }); }
+    });
+    return s;
   });
-  return s;
-});
+}
+function getStoryBeat(story, picks, pos) {
+  return { scene: story.scenes[pos], incoming: picks[pos - 1] || null };
+}
+function getStoryEnding(story, picks) {
+  if (story.pivotal.length === 2 && story.pivotal.every(i => picks[i])) return story.pivotal.filter(i => picks[i].bold).length;
+  // Ayarları henüz eklenmemiş eski/özel hikâyelerde eski son eşiğini koru.
+  const bold = picks.filter(o => o && o.bold).length;
+  return bold <= 1 ? 0 : bold === 2 ? 1 : 2;
+}
+const STORIES = parseStoryGraph(STORY_RAW);
 let S = null;
 function playStory(s) {
   clearTimeout(pairTimer);
-  track(`hikaye/${s.id}`, `Hikâye: ${s.title}`); S = { s, pos: 0, bold: 0, picks: [] }; P = null; showOnly("quiz"); renderScene(); }
+  track(`hikaye/${s.id}`, `Hikâye: ${s.title}`);
+  S = { s, pos: 0, picks: [] }; P = null;
+  showOnly("quiz"); renderScene();
+}
+function storyArt(o) {
+  if (!o || typeof STORY_ART === "undefined" || !STORY_ART.has(o.key)) return null;
+  const frame = el("div", "story-art"), img = el("img");
+  frame.hidden = true;
+  img.width = 960; img.height = 600;
+  img.alt = ""; // Aynı olay, hemen bitişiğindeki metinde anlatılıyor.
+  img.decoding = "async";
+  img.addEventListener("load", () => { if (img.naturalWidth) frame.hidden = false; }, { once: true });
+  img.addEventListener("error", () => { frame.remove(); }, { once: true });
+  img.src = `images/hikaye/${o.key}.webp`;
+  frame.append(img);
+  return frame;
+}
 function renderScene() {
-  const s = S.s, sc = s.scenes[S.pos], n = s.scenes.length, quiz = $("quiz");
-  quiz.classList.add("storymode"); quiz.classList.remove("u"); quiz.style.setProperty("--sticker", `hsl(${s.h} 70% 52%)`);
+  const run = S, { s, pos, picks } = run, n = s.scenes.length, quiz = $("quiz");
+  const { scene: sc, incoming } = getStoryBeat(s, picks, pos);
+  quiz.classList.add("storymode"); quiz.classList.remove("u"); quiz.style.setProperty("--sticker", `hsl(${s.h} 70% 45%)`);
   $("qMode").textContent = `${s.em} ${s.title}`;
-  $("qCount").textContent = `Bölüm ${S.pos + 1} / ${n}`;
-  $("qTrack").style.width = (S.pos / n * 100) + "%";
-  $("qWho").textContent = S.pos === 0 ? s.intro : "";
-  $("qText").hidden = true; $("qNext").hidden = true;
-  $("qBack").hidden = S.pos === 0; $("qBack").textContent = "‹ Önceki bölüm";
-  const st = $("qStory"); st.hidden = false; st.textContent = sc.text;
-  const box = $("qOpts"); box.hidden = false; box.innerHTML = "";
+  $("qCount").textContent = `Bölüm ${pos + 1} / ${n}`;
+  $("qTrack").style.width = (pos / n * 100) + "%";
+  $("qWho").textContent = pos === 0 ? s.intro : "";
+  $("qText").hidden = true;
+  const nx = $("qNext");
+  nx.hidden = true; nx.onclick = null;
+  $("qBack").hidden = pos === 0; $("qBack").textContent = "‹ Önceki bölüm";
+  const st = $("qStory");
+  st.hidden = false; st.dataset.route = incoming ? incoming.key : ""; st.dataset.outcome = ""; st.replaceChildren();
+  const bridge = incoming?.next ? el("p", "story-bridge", incoming.next) : null;
+  const cover = storyArt(incoming);
+  if (cover) st.append(cover);
+  if (bridge) st.append(bridge);
+  st.append(el("p", "story-decision", sc.text));
+  const box = $("qOpts"); box.hidden = false; box.replaceChildren();
   sc.opts.forEach((o, i) => {
-    const b = el("button", "opt"); b.type = "button"; b.append(el("span", null, i === 0 ? "🅰️" : "🅱️"), o.label);
+    const b = el("button", "opt"); b.type = "button";
+    b.append(el("span", "story-option-letter", i === 0 ? "A" : "B"), o.label);
     b.addEventListener("click", () => {
-      S.picks[S.pos] = o; S.bold = S.picks.filter(x => x && x.bold).length;
+      if (S !== run || S.pos !== pos || S.picks[pos]) return;
+      S.picks[pos] = o;
+      st.dataset.outcome = o.key;
       box.hidden = true;
-      st.append(el("span", "out", `${o.label}. ${o.out}`));
+      if (cover) cover.remove();
+      const outcome = el("div", "story-outcome");
+      const photo = storyArt(o);
+      if (photo) outcome.append(photo);
+      outcome.append(el("p", "story-picked", o.label), el("p", "out", o.out));
+      st.append(outcome);
       $("qBack").hidden = false; $("qBack").textContent = "↩ Seçimi değiştir";
-      const nx = $("qNext"); nx.hidden = false; nx.textContent = S.pos + 1 < n ? "Devam et ›" : "Hikâyenin sonunu gör ›";
-      nx.onclick = () => { if (++S.pos < n) renderScene(); else storyEnd(); };
+      nx.hidden = false; nx.textContent = pos + 1 < n ? "Devam et ›" : "Hikâyenin sonunu gör ›";
+      nx.onclick = () => {
+        if (S !== run || S.pos !== pos || S.picks[pos] !== o) return;
+        ++S.pos;
+        if (S.pos < n) renderScene(); else storyEnd();
+      };
+      nx.focus({ preventScroll: true });
     });
     box.append(b);
   });
@@ -387,21 +449,26 @@ function renderScene() {
 }
 function storyBack() {
   if (!S) return;
-  if (S.picks[S.pos]) { S.picks.length = S.pos; S.bold = S.picks.filter(x => x && x.bold).length; return renderScene(); }   // bu bölümdeki seçimi geri al
-  if (S.pos > 0) { S.pos--; S.picks.length = S.pos; S.bold = S.picks.filter(x => x && x.bold).length; renderScene(); }   // önceki bölüme dön
+  if (S.picks[S.pos]) { S.picks.length = S.pos; return renderScene(); }
+  if (S.pos > 0) { S.pos--; S.picks.length = S.pos; renderScene(); }
 }
 function storyEnd() {
-  const s = S.s, n = s.scenes.length, idx = S.bold <= 1 ? 0 : S.bold === 2 ? 1 : 2, end = s.ends[idx];
+  const { s, picks } = S, n = s.scenes.length, idx = getStoryEnding(s, picks), end = s.ends[idx];
+  const last = picks[n - 1];
   const seenAll = lsGet("omubumu-st", {}), seen = seenAll[s.id] || [];
   if (!seen.includes(idx)) seen.push(idx); seenAll[s.id] = seen; lsSet("omubumu-st", seenAll);
   showOnly("result"); $("result").scrollTop = 0;
-  $("result").style.setProperty("--sticker", `hsl(${s.h} 80% 66%)`);
-  const facts = $("rFacts"), rows = $("rRows"); facts.innerHTML = ""; rows.innerHTML = "";
+  $("result").style.setProperty("--sticker", `hsl(${s.h} 75% 44%)`);
+  const facts = $("rFacts"), rows = $("rRows"); facts.replaceChildren(); rows.replaceChildren();
   $("rEyebrow").textContent = `${s.title} · Hikâyenin sonu`;
   $("rTitle").textContent = end.t;
   $("rDesc").textContent = end.x;
-  facts.append(fact("Gözü kara seçim", `${S.bold} / ${n}`), fact("Gördüğün sonlar", `${seen.length} / ${s.ends.length}`, seen.length < s.ends.length ? "Farklı seçimlerle diğer sonları aç" : "Bu hikâyenin bütün sonlarını gördün"));
-  S.picks.forEach((o, i) => { const li = el("li"), t = el("span"); t.append(el("span", "q", `Bölüm ${i + 1}`), o.label); li.append(el("span", "m", o.bold ? "🔥" : "🛡️"), t); rows.append(li); });
+  facts.append(fact("Son kararın", last.label, last.out), fact("Gördüğün sonlar", `${seen.length} / ${s.ends.length}`, seen.length < s.ends.length ? "Farklı seçimlerle diğer sonları keşfet" : "Bu hikâyenin bütün sonlarını gördün"));
+  picks.forEach((o, i) => {
+    const li = el("li"), t = el("span");
+    t.append(el("span", "q", `Bölüm ${i + 1}`), o.label, el("span", "q", o.out));
+    li.append(el("span", "m", o.bold ? "🔥" : "🛡️"), t); rows.append(li);
+  });
   $("rExtra").hidden = true;
   lastText = `O mu, bu mu? “${s.title}” hikâyesinde sonum: ${end.t}.\n${HANDLE()}`;
   $("again").textContent = "Farklı seçimlerle oyna ›"; againFn = () => playStory(s);

@@ -1,0 +1,9 @@
+/* Seçimli hikâyeler: sahne, o sahneye açılan karar ve kararın sonucu. */
+.storymode .story-decision { margin: 0; font-weight: 600; }
+.storymode .story-bridge { margin: 0 0 12px; color: var(--muted); font-size: .86em; }
+.storymode .story-art { margin: 0 0 13px; width: min(100%, 660px); border-radius: 15px; overflow: hidden; }
+.storymode .story-art img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.storymode .story-outcome { margin-top: 14px; }
+.storymode .story-picked { margin: 0 0 5px; font-size: .74em; font-weight: 700; }
+.storymode .story-outcome .out { margin: 0; font-size: .9em; filter: none; }
+.storymode .story-option-letter { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; flex: 0 0 auto; color: var(--ink); border: 1px solid currentColor; font-size: 13px; font-weight: 800; }
