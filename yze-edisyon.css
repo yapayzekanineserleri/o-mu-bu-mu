@@ -46,6 +46,12 @@ html #home.edition .home-nav a { display: inline-flex; align-items: center; alig
 #home.edition .edition-intro-deck { margin: clamp(15px,2vw,28px) 0 8px; font: 500 clamp(22px,2.7vw,39px)/1.02 var(--edition-serif); letter-spacing: -.045em; }
 #home.edition .edition-index-note { color: var(--muted); margin: 0 0 19px; max-width: 33ch; font-size: 13px; line-height: 1.5; }
 #home.edition .edition-start { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+#home.edition .ed-together-link {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 36px; margin-top: 8px; padding: 5px 0; color: var(--accent);
+  font-size: 13px; font-weight: 750; text-underline-offset: .26em;
+}
+#home.edition .ed-together-link:hover { color: var(--ink); }
 #home.edition .ed-button { font-size: 14px; border-radius: 7px; padding: 10px 15px; min-height: 44px; }
 #home.edition .ed-button::after { content: " →"; margin-left: 13px; }
 #home.edition .modes { display: inline-flex; margin: 0; border: 1px solid var(--edition-rule); background: var(--edition-paper); border-radius: 7px; gap: 0; vertical-align: top; max-width: 100%; }
@@ -187,6 +193,18 @@ html #home.edition .ed-shelves { display: grid; grid-template-columns: minmax(0,
 html #home.edition #quick { grid-template-columns: repeat(2,minmax(0,1fr)); }
 html #home.edition #tests { grid-template-columns: 1fr; }
 html #home.edition .ed-directory .cat .ends { position: static; border: 0; padding: 0; margin-top: 4px; }
+html #home.edition .ed-together {
+  margin: 0 0 clamp(24px,3.6vw,50px);
+  padding: clamp(13px,2vw,24px); background: var(--edition-green);
+  border: 1px solid var(--edition-rule); border-radius: 5px;
+}
+html #home.edition .ed-together .section-head { border: 0; padding: 0; margin-bottom: 12px; }
+html #home.edition .ed-together .section-head h2 { font-size: clamp(32px,4.2vw,57px); }
+html #home.edition .ed-together .ptile.join { border-style: dashed; }
+html #home.edition .ed-together button.ptile { position: relative; }
+html #home.edition .ed-together button.ptile::after {
+  content: "→"; position: absolute; top: 7px; right: 10px; color: var(--accent); font-size: 15px;
+}
 html #home.edition .ed-together .pair { grid-template-columns: repeat(4,minmax(0,1fr)); }
 html #home.edition .ed-together .ptile { border-radius: 4px; min-height: 126px; background: var(--edition-paper) !important; }
 html #home.edition .ed-together .ptile.join { background: var(--edition-green) !important; }
@@ -218,6 +236,7 @@ html #home.edition .ed-play-index { color: var(--edition-number); font: 500 28px
   #home.edition .edition-intro-deck br { display: none; }
   #home.edition .edition-index-note { font-size: 11px; max-width: 100%; margin-bottom: 4px; }
   #home.edition .edition-start { grid-column: 1 / -1; justify-content: space-between; }
+  #home.edition .ed-together-link { grid-column: 1 / -1; justify-self: start; min-height: 29px; margin-top: 0; padding: 1px 0; }
   #home.edition .ed-button { align-self: center; justify-self: start; font-size: 12px; min-height: 38px; padding: 7px 10px; }
   #home.edition .modes { align-self: center; margin: 0; }
   #home.edition .mode { padding: 8px 9px; }
@@ -253,5 +272,12 @@ html #home.edition .ed-play-index { color: var(--edition-number); font: 500 28px
   html #home.edition .br-group .dizi-tile, html #home.edition .br-group .dizi-tile::before { min-height: 139px !important; }
   html #home.edition .ed-shelves { grid-template-columns: minmax(0,1fr); }
   html #home.edition #tests { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  html #home.edition .ed-together .ptile { padding: 10px; }
+  html #home.edition .ed-together .pair { gap: 6px; }
+  html #home.edition .ed-together .ptile { min-height: 117px; padding: 8px; gap: 4px; }
+  html #home.edition .ed-together .ptile b { font-size: 13px; padding-top: 0; }
+  html #home.edition .ed-together .ed-play-index { font-size: 20px; }
+  html #home.edition .ed-together .section-head > span { max-width: 15ch; }
+  html #home.edition .ed-together .joinrow { align-items: stretch; gap: 4px; }
+  html #home.edition .ed-together .joinrow textarea { padding: 5px 4px; font-size: 16px; }
+  html #home.edition .ed-together .joinrow .pill { min-width: 44px; min-height: 44px; padding: 5px; font-size: 12px; }
 }

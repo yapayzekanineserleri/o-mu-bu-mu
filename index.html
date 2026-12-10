@@ -285,7 +285,7 @@ button.ptile:hover { transform: translateY(-3px); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 <link rel="stylesheet" href="anasayfa.css?v=20261210b">
-<link rel="stylesheet" href="yze-edisyon.css?v=20261210a">
+<link rel="stylesheet" href="yze-edisyon.css?v=20261210b">
 <link rel="stylesheet" href="secim-gorselleri.css?v=1">
 <script src="data-tema.js?v=20261118a"></script>
 <script>
@@ -355,10 +355,11 @@ function applyLook(name, remember) {
       </span>
     </div>
     <nav class="home-nav" aria-label="Ana sayfa bölümleri">
-      <a href="#konular">Anketler</a><a href="#dosya-acik">Dosya Açık</a><a href="#diger-oyunlar">Hikâyeler</a>
+      <a href="#konular">Anketler</a>
+      <a href="#birlikte" aria-label="Birlikte oyna"><span class="ed-nav-full">Birlikte oyna</span><span class="ed-nav-short" aria-hidden="true">Birlikte</span></a>
+      <a href="#dosya-acik">Dosya Açık</a><a href="#diger-oyunlar">Hikâyeler</a>
       <a href="#turnuvalar" aria-label="Turnuvalar"><span class="ed-nav-full">Turnuvalar</span><span class="ed-nav-short" aria-hidden="true">Turnuva</span></a>
       <a href="#hizli-secim" aria-label="Hızlı seçim"><span class="ed-nav-full">Hızlı seçim</span><span class="ed-nav-short" aria-hidden="true">Hızlı</span></a>
-      <a href="#birlikte" aria-label="Birlikte oyna"><span class="ed-nav-full">Birlikte oyna</span><span class="ed-nav-short" aria-hidden="true">Birlikte</span></a>
     </nav>
   </header>
   <div class="iosnote" id="iosNote" hidden>
@@ -381,6 +382,7 @@ function applyLook(name, remember) {
             <button class="mode" type="button" data-mode="duel" title="İkiniz de aynı soruları yanıtlayın"><b>Düello</b></button>
           </div>
         </div>
+        <a class="ed-together-link" id="togetherEntry" href="#birlikte"><span>Birlikte oyna</span><span aria-hidden="true">↓</span></a>
       </div>
       <figure class="edition-spot">
         <figcaption class="ed-caption"><span>Öne çıkan ikilem</span><span aria-hidden="true">A / B</span></figcaption>
@@ -392,6 +394,20 @@ function applyLook(name, remember) {
           <span class="ed-poll-go"><span>Bu soruyla başla</span><span aria-hidden="true">→</span></span>
         </button>
       </figure>
+    </section>
+
+    <section class="home-section ed-together" id="birlikte" tabindex="-1" aria-labelledby="birlikte-baslik">
+      <div class="section-head ed-section-head"><div><p class="home-kicker">Kodla eşleş</p><h2 id="birlikte-baslik">Birlikte oyna</h2></div><span>Bir oyun seç ya da sana gelen kodu gir.</span></div>
+      <div class="pair">
+        <button class="ptile know" type="button" id="pairT"><span class="ed-play-index" aria-hidden="true">01.</span><b>Beni ne kadar tanıyor?</b><small>12 soruyu kendin için cevapla. Kodunu gönder, o da cevaplarını tahmin etsin.</small></button>
+        <button class="ptile match" type="button" id="pairU"><span class="ed-play-index" aria-hidden="true">02.</span><b>Uyum testi</b><small>İkiniz de kendiniz için cevaplayın. Kaç cevabınız aynı?</small></button>
+        <button class="ptile fam" type="button" id="grpNew"><span class="ed-play-index" aria-hidden="true">03.</span><b>Aile ve grup anketi</b><small>Davet kodunu paylaş, cevapları birleştir ve ortak kararınızı gör.</small></button>
+        <form class="ptile join" id="joinForm">
+          <b>Kodun mu var?</b><small>Oyun kodunu ya da gruptaki cevapları buraya yapıştır.</small>
+          <div class="joinrow"><textarea id="joinCode" rows="2" autocomplete="off" spellcheck="false" placeholder="Kod…" aria-label="Oyun kodu"></textarea><button class="pill solid" type="submit">Aç</button></div>
+          <small class="err" id="joinErr" hidden></small>
+        </form>
+      </div>
     </section>
 
     <section class="case-feature" id="dosya-acik" aria-labelledby="case-title">
@@ -438,19 +454,6 @@ function applyLook(name, remember) {
       </section>
     </div>
 
-    <section class="home-section ed-together" id="birlikte" aria-labelledby="birlikte-baslik">
-      <div class="section-head ed-section-head"><div><p class="home-kicker">Kodla eşleş</p><h2 id="birlikte-baslik">Birlikte oyna</h2></div><span>Çiftler, aile ve arkadaşlar</span></div>
-      <div class="pair">
-        <button class="ptile know" type="button" id="pairT"><span class="ed-play-index" aria-hidden="true">01.</span><b>Beni ne kadar tanıyor?</b><small>12 soruyu kendin için cevapla. Kodunu gönder, o da cevaplarını tahmin etsin.</small></button>
-        <button class="ptile match" type="button" id="pairU"><span class="ed-play-index" aria-hidden="true">02.</span><b>Uyum testi</b><small>İkiniz de kendiniz için cevaplayın. Kaç cevabınız aynı?</small></button>
-        <button class="ptile fam" type="button" id="grpNew"><span class="ed-play-index" aria-hidden="true">03.</span><b>Aile ve grup anketi</b><small>Davet kodunu paylaş, cevapları birleştir ve ortak kararınızı gör.</small></button>
-        <form class="ptile join" id="joinForm">
-          <b>Kodun mu var?</b><small>Oyun kodunu ya da gruptaki cevapları buraya yapıştır.</small>
-          <div class="joinrow"><textarea id="joinCode" rows="2" autocomplete="off" spellcheck="false" placeholder="T0K9-2031-…" aria-label="Oyun kodu"></textarea><button class="pill solid" type="submit">Aç</button></div>
-          <small class="err" id="joinErr" hidden></small>
-        </form>
-      </div>
-    </section>
   </main>
 
   <footer class="sitefoot">
