@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dosya Açık · İstatistik</title>
+<style>
+body{margin:0;background:#f4f2ec;color:#2c241c;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 50px}
+h1{margin:0 0 4px;font-size:30px}.small{color:#6b5d50;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:18px 0}
+.c{background:#fffaf0;border:1px solid #ded0bb;border-radius:12px;padding:12px 14px}.c b{display:block;font-size:30px;line-height:1.1;color:#265b46}.c span{font-size:13px;color:#6b5d50}
+table{width:100%;border-collapse:collapse;background:#fffaf0;border:1px solid #ded0bb;border-radius:12px;overflow:hidden}td,th{padding:8px 10px;border-bottom:1px solid #ece2d1;text-align:left}th{background:#f1e9da;font-size:13px}
+a{color:#265b46}#err{color:#a8231c}
+</style>
+</head>
+<body>
+<main>
+<h1>Dosya Açık · İstatistik</h1>
+<p class="small">Oyuncular ve vakalar. Site ziyaretçileri için Cloudflare Web Analytics paneline bak. Bu sayfanın adresini kimseyle paylaşma.</p>
+<p id="err"></p>
+<div class="grid" id="g"></div>
+<h2>Son 14 gün</h2>
+<table><thead><tr><th>Gün</th><th>Açılan vaka</th><th>Teslim edilen rapor</th></tr></thead><tbody id="t"></tbody></table>
+</main>
+<script>
+(async()=>{const k=new URLSearchParams(location.hash.slice(1)).get('anahtar')||'';
+ if(!k){document.getElementById('err').textContent='Adresin sonunda anahtar yok.';return}
+ try{const r=await fetch('https://dosya-acik-api.yapayzekanineserleri.workers.dev/istatistik?anahtar='+encodeURIComponent(k));const j=await r.json();if(!r.ok)throw new Error(j.hata||'Hata');
+  const R={caylak:'Çaylak',komiser_yrd:'Komiser Yardımcısı',komiser:'Komiser',baskomiser:'Başkomiser',mudur:'Emniyet Müdürü'};
+  const C=[['Kayıtlı oyuncu',j.kullanici],['Google ile kayıt',j.kullanici_google],['Son 24 saatte yeni oyuncu',j.yeni_kullanici_24s],['Açılan vaka (toplam)',j.acilan_vaka],['Son 24 saatte açılan',j.acilan_vaka_24s],['Son 7 günde açılan',j.acilan_vaka_7g],['Teslim edilen rapor',j.teslim],['Sıralamadaki oyuncu',j.siralamada],['Ortalama puan',j.ortalama_puan??'–'],['Ortalama süre (dk)',j.ortalama_dakika??'–'],['İpucu alan oturum',j.ipucu_alan]];
+  for(const[k2,v]of Object.entries(j.rutbeler||{}))C.push([R[k2]||k2,v]);
+  document.getElementById('g').innerHTML=C.map(([a,b])=>`<div class="c"><b>${b}</b><span>${a}</span></div>`).join('');
+  document.getElementById('t').innerHTML=(j.gunluk||[]).map(x=>`<tr><td>${x.gun}</td><td>${x.vaka}</td><td>${x.teslim||0}</td></tr>`).join('')||'<tr><td colspan="3">Henüz veri yok</td></tr>';
+ }catch(e){document.getElementById('err').textContent='Yüklenemedi: '+e.message}})();
+</script>
+</body>
+</html>

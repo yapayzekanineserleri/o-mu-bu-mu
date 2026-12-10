@@ -20,7 +20,7 @@ button{min-height:44px;border:0;border-radius:9px;padding:0 16px;background:#265
 button.alt{background:transparent;border:2px solid currentColor;color:inherit}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #914526;outline-offset:2px}
-#top{position:fixed;top:0;left:0;right:0;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:linear-gradient(#000a,#0000);pointer-events:none;font-size:14px}
+#top{position:fixed;top:0;left:0;right:0;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:linear-gradient(#000a,#0000);pointer-events:none;font-size:14px;z-index:6}#top a,#top button{pointer-events:auto}
 #top b{font-size:15px}#top .home{color:#ffd23f;text-decoration:none;font-weight:700;font-size:13px;padding:6px 10px;border:1px solid #ffd23f55;border-radius:8px}#top .logo{height:30px;width:auto}#top .rk{display:flex;align-items:center;gap:6px}#top .rk img{height:26px;width:26px}#top .t{margin-left:auto;font:20px 'Special Elite',monospace;color:#ffd38a}
 #where{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 50px);left:12px;font:13px 'Special Elite',monospace;color:#ffd38a;pointer-events:none}
 #cross{position:fixed;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff8;pointer-events:none}
@@ -38,12 +38,13 @@ button kbd{min-width:24px;height:22px;font-size:12px;margin-left:6px;vertical-al
 @media (pointer:coarse){#hint{display:none}}
 #hint{font-size:13px;padding:5px 12px;background:#000a}#hint kbd{min-width:20px;height:20px;font-size:11px;padding:0 5px;margin:0 1px;box-shadow:inset 0 -2px 0 #b9ad95}
 @media (prefers-reduced-motion:reduce){#fade{transition:none}}
+.acct{min-height:34px;padding:0 12px;font-size:13px;background:#fbf7ee;color:#2c241c;border-radius:8px;margin-left:auto}#top .t{margin-left:8px!important}.auth input{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid #d6c8b2;padding:0 12px;margin:4px 0 8px}.auth label{display:block;font-weight:700;margin-top:6px}.gbtn{min-height:44px;margin:12px 0 4px;display:flex;justify-content:center}.or{display:flex;align-items:center;gap:10px;color:#6b5d50;font-size:12px;margin:10px 0}.or::before,.or::after{content:'';flex:1;height:1px;background:#ded0bb}.terfi{background:#265b46;color:#fff;padding:10px 12px;border-radius:10px}
 .lb{margin-top:14px;border-top:1px solid #fff2;padding-top:10px}.lb h4{margin:0 0 6px;font-size:14px;color:#c9a46a}.lb ol{margin:0;padding-left:22px}.lb li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}.lb li span{opacity:.75}
 #rum{width:100%;padding:10px;border-radius:8px;border:1px solid #fff3;background:#0006;color:inherit;font:inherit;margin:4px 0 10px}
 </style>
 </head>
 <body>
-<div id="top"><a class="home" href="/" aria-label="YZEAnket ana sayfası">← YZEAnket</a><img class="logo" src="ui/logo_01_arsiv.svg" alt="Dosya Açık"><b>Vaka 001 · Moda'da Kayıp Cep Saati</b><span class="rk" id="rk"></span><span class="t" id="timer">00:00</span></div>
+<div id="top"><a class="home" href="/" aria-label="YZEAnket ana sayfası">← YZEAnket</a><img class="logo" src="ui/logo_01_arsiv.svg" alt="Dosya Açık"><b>Vaka 001 · Moda'da Kayıp Cep Saati</b><span class="rk" id="rk"></span><button id="acct" class="acct" type="button">Giriş yap</button><span class="t" id="timer">00:00</span></div>
 <div id="where"></div><div id="cross"></div>
 <div id="joy" aria-label="Yürüme joystick'i"><div id="knob"></div></div>
 <button id="act" hidden></button>
@@ -121,7 +122,7 @@ const RANKS=[
  {id:'baskomiser',ad:'Başkomiser',rozet:'rozet_04_baskomiser',xp:6000,olay:true,sorgu:true,maxq:7,ipucu:0,ozet:'7 soru, ağır süre cezası'},
  {id:'mudur',ad:'Emniyet Müdürü',rozet:'rozet_05_emniyet_muduru',xp:10000,olay:true,sorgu:true,maxq:5,ipucu:0,ozet:'5 soru, 30 dakika sınırı'}];
 const SITE=1;
-let RID=(()=>{try{return SITE?'caylak':(localStorage.getItem('dosya-acik-test-rutbe')||'komiser')}catch(e){return 'komiser'}})();
+let RID=(()=>{try{return SITE?((JSON.parse(localStorage.getItem('dosya-acik-user')||'null')||{}).rutbe||'caylak'):(localStorage.getItem('dosya-acik-test-rutbe')||'komiser')}catch(e){return 'komiser'}})();
 const R=RANKS.find(r=>r.id===RID)||RANKS[0];
 const HINTS=['Saatin ne zaman kaybolduğunu daralt: bekçinin ifadesini ve kamera dökümünü yan yana koy. Kapı kaçta kilitlendi, yastığı kim, kaçta boş gördü?','Vitrinin içini biri silmiş. Kokuyu takip et: dükkânda o kokuda tek bir ürün var ve üstünde bir isim kısaltması yazıyor.'];
 // ===================== VAKA VERİSİ =====================
@@ -177,13 +178,52 @@ async function getHint(){if((S.ip||0)>=R.ipucu)return;let t=HINTS[S.ip||0];
 // --- sorgu ---
 let curS=null,busy=false,sample=1;
 const API='https://dosya-acik-api.yapayzekanineserleri.workers.dev';
-async function api(path,body){if(!API||API.startsWith('__'))throw{msg:'Sorgu servisi henüz açılmadı.'};
- const r=await fetch(API+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});let j={};try{j=await r.json()}catch(e){}
- if(!r.ok)throw{msg:j.hata||'Bağlantı sorunu, tekrar dene.'};return j}
+async function api(path,body){if(!API||API.startsWith('__'))throw{msg:'Sunucu henüz açılmadı.'};const h={};if(TOKEN)h.authorization='Bearer '+TOKEN;if(body)h['content-type']='application/json';
+ let r;try{r=await fetch(API+path,body?{method:'POST',headers:h,body:JSON.stringify(body)}:{headers:h})}catch(e){throw{msg:'Bağlantı sorunu, tekrar dene.'}}let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok)throw{msg:j.hata||'Bağlantı sorunu, tekrar dene.',st:r.status};return j}
+// ---------- HESAP: Google ya da e-posta koduyla giriş (yalnızca site sürümü) ----------
+const GCID='61544177006-ess1drp5li9257o9poc0ne3cqqtt7p5o.apps.googleusercontent.com';
+let TOKEN=(()=>{try{return localStorage.getItem('dosya-acik-token')||''}catch(e){return ''}})();
+let USER=(()=>{try{return JSON.parse(localStorage.getItem('dosya-acik-user')||'null')}catch(e){return null}})();
+const saveUser=(t,u)=>{TOKEN=t||'';USER=u||null;try{if(TOKEN)localStorage.setItem('dosya-acik-token',TOKEN);else localStorage.removeItem('dosya-acik-token');if(USER)localStorage.setItem('dosya-acik-user',JSON.stringify(USER));else localStorage.removeItem('dosya-acik-user')}catch(e){}};
+function acctUI(){const b=$('acct');if(!b)return;b.textContent=USER?(USER.ad||'Rumuz seç'):'Giriş yap';b.title=USER?USER.email:''}
+let afterLogin=null;
+function authOpen(why,guest){panel=true;$('pause').hidden=true;
+ ov.innerHTML=`<div class="ov"><div class="panel auth"><h3>${USER?'Hesabın':'Dosya Açık’a giriş'}</h3>
+ ${USER?`<p class="small">${USER.email}</p><label for="adIn">Rumuzun (sıralamada görünür)</label><input id="adIn" maxlength="20" value="${(USER.ad||'').replace(/"/g,'')}" placeholder="ör. Komiser Kedi"><div class="row"><button id="adSave">Kaydet</button><button class="alt" id="out">Çıkış yap</button><button class="alt" id="pc">Kapat</button></div>`:
+ `<p class="small">${why||'Rütben ve puanın her cihazda seninle gelsin, sıralamaya adınla gir.'}</p>
+  <div id="gbtn" class="gbtn"></div>
+  <div class="or"><span>ya da e-postayla</span></div>
+  <div id="mailStep"><label for="mailIn">E-posta adresin</label><input id="mailIn" type="email" autocomplete="email" inputmode="email" placeholder="ornek@mail.com"><div class="row"><button id="kodIste">Kod gönder</button></div></div>
+  <div id="kodStep" hidden><label for="kodIn">E-postana gelen 6 haneli kod</label><input id="kodIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><div class="row"><button id="kodGir">Giriş yap</button><button class="alt" id="kodGeri">Başka e-posta</button></div></div>
+  <div class="row">${guest?`<button class="alt" id="guest">Misafir olarak teslim et (sıralamaya girmez)</button>`:''}<button class="alt" id="pc">Kapat</button></div>`}
+ </div></div>`;
+ $('pc').onclick=()=>{afterLogin=null;close()};
+ if(USER){$('adSave').onclick=async()=>{try{const r=await api('/ben',{ad:$('adIn').value});saveUser(TOKEN,r.kullanici);acctUI();toast('Rumuz kaydedildi');const f=afterLogin;afterLogin=null;f?f():close()}catch(e){toast(e.msg||'Kaydedilemedi')}};
+  $('out').onclick=async()=>{try{await api('/cikis',{})}catch(e){}saveUser('',null);location.reload()};return}
+ if(guest)$('guest').onclick=()=>{const f=guest;afterLogin=null;f()};
+ $('kodIste').onclick=async()=>{const m=$('mailIn').value.trim();if(!m){toast('E-posta adresini yaz');return}$('kodIste').disabled=true;
+  try{await api('/giris/kod-iste',{email:m});$('mailStep').hidden=true;$('kodStep').hidden=false;$('kodIn').focus();toast('Kod gönderildi, gelen kutunu (ve spam klasörünü) kontrol et')}catch(e){toast(e.msg||'Kod gönderilemedi')}$('kodIste').disabled=false};
+ $('kodGeri').onclick=()=>{$('mailStep').hidden=false;$('kodStep').hidden=true};
+ $('kodGir').onclick=async()=>{try{const r=await api('/giris/kod-dogrula',{email:$('mailIn').value.trim(),kod:$('kodIn').value});loggedIn(r)}catch(e){toast(e.msg||'Giriş olmadı')}};
+ $('kodIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('kodGir').click()});
+ $('mailIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('kodIste').click()});
+ gsiRender()}
+function gsiRender(){const box=$('gbtn');if(!box)return;if(GCID.startsWith('__')){box.innerHTML='<p class="small">Google ile giriş çok yakında.</p>';return}
+ const go=()=>{try{google.accounts.id.initialize({client_id:GCID,callback:async res=>{try{loggedIn(await api('/giris/google',{credential:res.credential}))}catch(e){toast(e.msg||'Google girişi olmadı')}},ux_mode:'popup'});
+  google.accounts.id.renderButton(box,{theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:'tr',width:Math.min(320,box.clientWidth||320)})}catch(e){box.innerHTML='<p class="small">Google ile giriş yüklenemedi.</p>'}};
+ if(window.google&&google.accounts)go();else{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=go;s.onerror=()=>box.innerHTML='<p class="small">Google ile giriş yüklenemedi.</p>';document.head.appendChild(s)}}
+async function loggedIn(r){saveUser(r.token,r.kullanici);acctUI();
+ if(S.sid&&!S.done){try{await api('/ben',{sid:S.sid})}catch(e){}}
+ const yeniR=r.kullanici.rutbe;if(yeniR!==R.id){toast('Rütben: '+(RANKS.find(x=>x.id===yeniR)||R).ad+'. Karakol yeniden hazırlanıyor…');setTimeout(()=>location.reload(),1400);return}
+ if(!USER.ad){authOpen();return}
+ const f=afterLogin;afterLogin=null;f?f():close()}
+async function refreshMe(){if(!TOKEN)return;try{const r=await api('/ben');saveUser(TOKEN,r.kullanici);acctUI();if(r.kullanici.rutbe!==R.id)location.reload()}catch(e){if(e.st===401){saveUser('',null);acctUI()}}}
+
 async function ensureSid(){if(S.sid)return true;try{const r=await api('/basla',{});S.sid=r.sid;S.start=r.t0;save();return true}catch(e){toast(e.msg||'Bağlantı sorunu.');return false}}
 let LB=null;async function loadLB(){try{LB=(await api('/siralama')).liste}catch(e){LB=null}}
 const lbHTML=()=>LB&&LB.length?`<div class="lb"><h4>Sıralama · Vaka 001</h4><ol>${LB.slice(0,10).map(x=>`<li><b>${x.ad.replace(/[<&]/g,'')}</b><span>${x.puan} puan · ${x.dk} dk</span></li>`).join('')}</ol></div>`:'';
-if(!API.startsWith('__')){ensureSid();loadLB()}
+if(!API.startsWith('__')){ensureSid();loadLB();refreshMe()}setTimeout(acctUI,0);
 function sorgu(){if(!curS){toast('Sorgu odası boş. Kapıdan birini sorguya çağır.');return}panel=true;
  ov.innerHTML=`<div class="ov"><div class="panel"><h3>Sorgu odası</h3><p class="small">Toplam ${MAXQ} soru hakkın var, her soru puandan düşer. Şüpheliler yalan söyleyebilir. Başka birini sorgulamak için kapıdan çağır.</p><div class="sorg"><figure class="face" style="margin:0"><img id="pimg" alt=""><figcaption><b id="pname"></b><span class="mood" id="pmood"></span></figcaption></figure><div><div class="log" id="log" aria-live="polite"></div><textarea id="q" placeholder="Sorunu yaz…" aria-label="Soru"></textarea><div class="row"><select id="ev" aria-label="Delil göster"><option value="">Delil gösterme</option>${avail().filter(e=>e.id!=='rapor').map(e=>`<option value="${e.id}">${e.k}: ${e.h}</option>`).join('')}</select><button id="send">Sor</button><span class="left" id="left"></span></div><p class="small" id="ai"></p></div></div><div class="row"><button class="alt" id="pc">Sorgudan çık</button></div></div></div>`;
  $('pc').onclick=close;$('send').onclick=ask;$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
@@ -213,14 +253,15 @@ async function ask(){const q=$('q').value.trim(),evId=$('ev').value;if((!q&&!evI
  busy=false;save();rLog()}
 // --- rapor ---
 function rapor(){panel=true;
- ov.innerHTML=`<div class="ov"><div class="panel sol"><h3>Daktilo: raporu yaz</h3><p class="small">Tek hakkın var. Fail, sebep ve kilit delil.</p>${['aF','aS','aD'].map((k,i)=>`<label for="${k}">${['Fail kim?','Sebep ne?','Faili gösteren kilit delil?'][i]}</label><select id="${k}"><option value="">Seç…</option>${OPT[k].map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`).join('')}<label for="rum">Rumuzun (sıralamada görünür)</label><input id="rum" maxlength="20" autocomplete="nickname" placeholder="ör. Komiser Kedi"><div class="row"><button id="sub">Raporu teslim et</button><button class="alt" id="rs">Baştan oyna</button><button class="alt" id="pc">Kapat</button></div><div id="res"></div></div></div>`;
+ ov.innerHTML=`<div class="ov"><div class="panel sol"><h3>Daktilo: raporu yaz</h3><p class="small">Tek hakkın var. Fail, sebep ve kilit delil.</p>${['aF','aS','aD'].map((k,i)=>`<label for="${k}">${['Fail kim?','Sebep ne?','Faili gösteren kilit delil?'][i]}</label><select id="${k}"><option value="">Seç…</option>${OPT[k].map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`).join('')}<div class="row"><button id="sub">Raporu teslim et</button><button class="alt" id="rs">Baştan oyna</button><button class="alt" id="pc">Kapat</button></div><div id="res"></div></div></div>`;
  $('pc').onclick=close;$('rs').onclick=()=>{S={v:1,start:Date.now(),seen:{},found:{},used:0,hist:{},done:null,mood:{}};save();close();toast('Vaka baştan başladı')};
+ const submitRapor=async(v)=>{if(!(await ensureSid()))return;$('sub').disabled=true;
+  try{const r=await api('/rapor',{sid:S.sid,v});S.done={v,...r};save();await loadLB();if(r.terfi||typeof r.xp==='number')refreshMe();rapor()}catch(e){$('sub').disabled=false;toast(e.msg||'Rapor gönderilemedi.')}};
  $('sub').onclick=async()=>{const v={};for(const k in OPT){v[k]=$(k).value;if(v[k]===''){toast('Üç soruyu da cevapla');return}}
-  const ad=($('rum').value||'').trim().slice(0,20);if(ad.length<2){toast('Sıralama için bir rumuz yaz');return}
-  if(!(await ensureSid()))return;$('sub').disabled=true;
-  try{const r=await api('/rapor',{sid:S.sid,ad,v});S.done={v,...r};save();await loadLB();rRes()}catch(e){$('sub').disabled=false;toast(e.msg||'Rapor gönderilemedi.')}};rRes()}
+  if(!USER||!USER.ad){afterLogin=()=>{rapor();submitRapor(v)};authOpen('Raporu teslim etmek için giriş yap. Seçimlerin kaybolmaz.');return}
+  submitRapor(v)};rRes()}
 function rRes(){if(!S.done)return;const d=S.done;for(const k in OPT){$(k).value=d.v[k];$(k).disabled=true}$('sub').disabled=true;
- $('res').innerHTML=`<div class="res"><div class="score">${d.puan} puan</div><p>Fail ${d.f?'doğru':'yanlış'} · Sebep ${d.s?'doğru':'yanlış'} · Delil ${d.d?'doğru':'yanlış'} · ${d.dk} dk · ${d.q} soru</p>${d.cozum?`<p><b>Çözüm:</b> ${d.cozum}</p>`:''}${d.sira?`<p>Genel sıralamada <b>${d.sira}.</b> oldun.</p>`:d.tekrar?`<p class="small">Bu tekrar oyun; sıralamaya yalnızca ilk raporun girer.</p>`:''}</div>${lbHTML()}`}
+ $('res').innerHTML=`<div class="res"><div class="score">${d.puan} puan</div><p>${d.dk} dk${d.ip?' · '+d.ip+' ipucu':''}</p><p class="small">Hangi cevabının doğru olduğu ve çözüm, vaka kapandığında açıklanacak. Böylece kimse cevabı başkasına taşıyamaz.</p>${d.cozum?`<p><b>Çözüm:</b> ${d.cozum}</p>`:''}${d.terfi?`<p class="terfi">Terfi! Artık <b>${(RANKS.find(x=>x.id===d.terfi)||{}).ad}</b> rütbesindesin.</p>`:''}${d.sira?`<p>Çaylak liginde <b>${d.sira}.</b> oldun.</p>`:d.gizli?`<p class="small">Bu bağlantıdan başka hesaplar da bu vakayı çözmüş; puanın kaydedildi ama sıralamada görünmüyor.</p>`:d.tekrar?`<p class="small">Bu vakayı daha önce çözmüştün; sıralamaya yalnızca ilk raporun girer.</p>`:''}</div>${lbHTML()}`}
 
 // ===================== 3D DÜNYA =====================
 if(!window.THREE){document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;inset:40% 0 auto;text-align:center">3D motoru yüklenemedi, sayfayı yenile.</p>');throw new Error('three')}
@@ -407,7 +448,7 @@ const IA=[
  {x:OX+1.35,z:3.05,r:1.1,t:'Karakola dön',f:()=>tp(0,-2.6,Math.PI)}
 ];
 new MutationObserver(()=>{if(!FINE)return;for(const[id,k]of[['pb','Esc'],['pc','Esc'],['send','Enter']]){const b=$(id);if(b&&!b.querySelector('kbd'))b.insertAdjacentHTML('beforeend','<kbd>'+k+'</kbd>')}}).observe($('ov'),{childList:true,subtree:true});
-let cur=null;$('act').onclick=()=>cur&&cur.f();const FINE=matchMedia('(pointer:fine)').matches;
+let cur=null;$('act').onclick=()=>cur&&cur.f();const FINE=matchMedia('(pointer:fine)').matches;$('acct').onclick=()=>authOpen();
 $('pzgo').onclick=()=>{$('pause').hidden=true;const c=ren.domElement;try{const r=c.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}};
 $('pzdesk').onclick=()=>{$('pause').hidden=true;desk()};if(!SITE)$('pzhome').hidden=true;
 function tp(x,z,yaw){$('fade').textContent=x>50?'Olay yerine ışınlanıyor…':'Karakola dönülüyor…';$('fade').classList.add('on');setTimeout(()=>{P.x=x;P.z=z;look.yaw=yaw;$('fade').classList.remove('on')},500)}
@@ -454,9 +495,10 @@ function loop(){const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
  // uyarlanır çözünürlük: yavaş cihazda keskinliği biraz düşür
  fpsN++;fpsT+=dt;if(fpsT>2){const fps=fpsN/fpsT;fpsN=0;fpsT=0;let pr=ren.getPixelRatio();
   if(fps<40&&pr>.7){ren.setPixelRatio(Math.max(.7,pr-.15))}else if(fps>57&&pr<PRMAX){ren.setPixelRatio(Math.min(PRMAX,pr+.1))}}
- if(!panel||!drawnUnder)ren.render(scene,cam);drawnUnder=!!panel;requestAnimationFrame(loop)}
+ if(!panel||(fpsN%12===0))ren.render(scene,cam);requestAnimationFrame(loop)}
 loop();toast('Ofisindesin. Masadaki dosyalara bak, sonra koridora çık.');
 }
 </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "adec79fba5254d5884ee5acb022c88b4"}'></script>
 </body>
 </html>
