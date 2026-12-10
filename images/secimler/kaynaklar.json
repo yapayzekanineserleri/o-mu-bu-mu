@@ -2465,6 +2465,166 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "description": "Χαλβάς από ταχίνι (σησαμένιος) με κακάκο"
+    },
+    "images/secimler/qdunyasehir/paris.webp": {
+      "scope": "qdunyasehir",
+      "label": "Paris",
+      "file": "Eiffel Tower located on the Champ de Mars in Paris, France.jpg",
+      "author": "Aliva Sahoo",
+      "source": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_located_on_the_Champ_de_Mars_in_Paris,_France.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Paris’te Eyfel Kulesi."
+    },
+    "images/secimler/qdunyasehir/roma.webp": {
+      "scope": "qdunyasehir",
+      "label": "Roma",
+      "file": "Colosseum, Rome.jpg",
+      "author": "Julian Lupyan",
+      "source": "https://commons.wikimedia.org/wiki/File:Colosseum,_Rome.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "Roma’daki Kolezyum’un dış cephesi."
+    },
+    "images/secimler/qdunyasehir/londra.webp": {
+      "scope": "qdunyasehir",
+      "label": "Londra",
+      "file": "Big Ben from the Westminster Bridge.jpg",
+      "author": "Ryan Schwark",
+      "source": "https://commons.wikimedia.org/wiki/File:Big_Ben_from_the_Westminster_Bridge.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "Londra’da Westminster Sarayı ve Elizabeth Kulesi."
+    },
+    "images/secimler/qdunyasehir/tokyo.webp": {
+      "scope": "qdunyasehir",
+      "label": "Tokyo",
+      "file": "Tokyo Skytree at Dusk, Asakusa.jpg",
+      "author": "David Kernan",
+      "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_at_Dusk,_Asakusa.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": "Tokyo’da Sumida bölgesindeki Tokyo Skytree."
+    },
+    "images/secimler/qdunyasehir/new-york.webp": {
+      "scope": "qdunyasehir",
+      "label": "New York",
+      "file": "Brooklyn bridge and the New York skyline.jpg",
+      "author": "Scarllett5",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_bridge_and_the_New_York_skyline.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Brooklyn Köprüsü ve New York silueti."
+    },
+    "images/secimler/qdunyasehir/barselona.webp": {
+      "scope": "qdunyasehir",
+      "label": "Barselona",
+      "file": "Sagrada Família, Barcelona.jpg",
+      "author": "Julian Lupyan",
+      "source": "https://commons.wikimedia.org/wiki/File:Sagrada_Fam%C3%ADlia,_Barcelona.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "Barselona’daki Sagrada Família ve şehir dokusu."
+    },
+    "images/secimler/qdunyasehir/amsterdam.webp": {
+      "scope": "qdunyasehir",
+      "label": "Amsterdam",
+      "file": "Herengracht, Amsterdam in the Blue Hour.jpg",
+      "author": "Anne Dirkse (www.annedirkse.com)",
+      "source": "https://commons.wikimedia.org/wiki/File:Herengracht,_Amsterdam_in_the_Blue_Hour.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Amsterdam’daki tarihî Herengracht kanalı."
+    },
+    "images/secimler/qdunyasehir/prag.webp": {
+      "scope": "qdunyasehir",
+      "label": "Prag",
+      "file": "Prague Castle and Charles Bridge over Vltava.jpg",
+      "author": "Mattsjc",
+      "source": "https://commons.wikimedia.org/wiki/File:Prague_Castle_and_Charles_Bridge_over_Vltava.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Prag Kalesi ve Vltava üzerindeki Karl Köprüsü."
+    },
+    "images/secimler/qdunyasehir/viyana.webp": {
+      "scope": "qdunyasehir",
+      "label": "Viyana",
+      "file": "Frontal view of the Schonbrunn Palace.jpg",
+      "author": "Introverticall",
+      "source": "https://commons.wikimedia.org/wiki/File:Frontal_view_of_the_Schonbrunn_Palace.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Viyana’daki Schönbrunn Sarayı."
+    },
+    "images/secimler/qdunyasehir/dubai.webp": {
+      "scope": "qdunyasehir",
+      "label": "Dubai",
+      "file": "Al Fahidi Fort in Dubai by Vincent Eisfeld.jpg",
+      "author": "Vincent Eisfeld",
+      "source": "https://commons.wikimedia.org/wiki/File:Al_Fahidi_Fort_in_Dubai_by_Vincent_Eisfeld.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Dubai’nin tarihî El Fahidi Kalesi."
+    },
+    "images/secimler/qdunyasehir/rio.webp": {
+      "scope": "qdunyasehir",
+      "label": "Rio",
+      "file": "Botafogo Bay and Corcovado viewed from Sugarloaf Mountain, Rio de Janeiro, Brazil.jpg",
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "source": "https://commons.wikimedia.org/wiki/File:Botafogo_Bay_and_Corcovado_viewed_from_Sugarloaf_Mountain,_Rio_de_Janeiro,_Brazil.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "Rio de Janeiro’da Botafogo Koyu ve Corcovado."
+    },
+    "images/secimler/qdunyasehir/sidney.webp": {
+      "scope": "qdunyasehir",
+      "label": "Sidney",
+      "file": "Sydney Opera House - Dec 2008.jpg",
+      "author": "Diliff",
+      "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Sidney Limanı ve Opera Binası."
+    },
+    "images/secimler/qdunyasehir/venedik.webp": {
+      "scope": "qdunyasehir",
+      "label": "Venedik",
+      "file": "Venice, Grand Canal, Rialto Bridge.jpg",
+      "author": "Paste at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Venice,_Grand_Canal,_Rialto_Bridge.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Venedik’te Büyük Kanal ve Rialto Köprüsü."
+    },
+    "images/secimler/qdunyasehir/kahire.webp": {
+      "scope": "qdunyasehir",
+      "label": "Kahire",
+      "file": "Old Cairo, view from the Citadel.jpg",
+      "author": "Mia",
+      "source": "https://commons.wikimedia.org/wiki/File:Old_Cairo,_view_from_the_Citadel.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Kahire’de tarihî kent dokusu."
+    },
+    "images/secimler/qdunyasehir/seul.webp": {
+      "scope": "qdunyasehir",
+      "label": "Seul",
+      "file": "Gyeonghoeru (Royal Banquet Hall) at Gyeongbokgung Palace, Seoul.jpg",
+      "author": "Frank Schulenburg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyeonghoeru_(Royal_Banquet_Hall)_at_Gyeongbokgung_Palace,_Seoul.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Seul’deki Gyeongbokgung Sarayı’nın Gyeonghoeru köşkü."
+    },
+    "images/secimler/qdunyasehir/baku.webp": {
+      "scope": "qdunyasehir",
+      "label": "Bakü",
+      "file": "Maiden Tower in Baku (Azerbaijan).jpg",
+      "author": "Interfase",
+      "source": "https://commons.wikimedia.org/wiki/File:Maiden_Tower_in_Baku_(Azerbaijan).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Bakü’nün İçerişehir bölgesindeki tarihî Kız Kulesi."
     }
   },
   "choices": [
@@ -5803,6 +5963,134 @@
         "Soğuk kahve"
       ],
       "path": "images/secimler/qicecek/soguk-kahve.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Paris"
+      ],
+      "path": "images/secimler/qdunyasehir/paris.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Roma"
+      ],
+      "path": "images/secimler/qdunyasehir/roma.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Londra"
+      ],
+      "path": "images/secimler/qdunyasehir/londra.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Tokyo"
+      ],
+      "path": "images/secimler/qdunyasehir/tokyo.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "New York"
+      ],
+      "path": "images/secimler/qdunyasehir/new-york.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Barselona"
+      ],
+      "path": "images/secimler/qdunyasehir/barselona.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Amsterdam"
+      ],
+      "path": "images/secimler/qdunyasehir/amsterdam.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Prag"
+      ],
+      "path": "images/secimler/qdunyasehir/prag.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Viyana"
+      ],
+      "path": "images/secimler/qdunyasehir/viyana.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Dubai"
+      ],
+      "path": "images/secimler/qdunyasehir/dubai.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Rio"
+      ],
+      "path": "images/secimler/qdunyasehir/rio.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Sidney"
+      ],
+      "path": "images/secimler/qdunyasehir/sidney.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Venedik"
+      ],
+      "path": "images/secimler/qdunyasehir/venedik.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Kahire"
+      ],
+      "path": "images/secimler/qdunyasehir/kahire.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Seul"
+      ],
+      "path": "images/secimler/qdunyasehir/seul.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdunyasehir",
+        "Bakü"
+      ],
+      "path": "images/secimler/qdunyasehir/baku.webp"
     }
   ]
 }

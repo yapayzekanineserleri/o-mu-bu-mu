@@ -414,6 +414,22 @@ const QUESTION_PHOTOS = new Map([
   [["bracket", "lezzet-kupasi", "Şalgam"], "images/secimler/qicecek/salgam.webp"],
   [["bracket", "lezzet-kupasi", "Su"], "images/secimler/qicecek/su.webp"],
   [["bracket", "lezzet-kupasi", "Soğuk kahve"], "images/secimler/qicecek/soguk-kahve.webp"],
+  [["quick", "qdunyasehir", "Paris"], "images/secimler/qdunyasehir/paris.webp"],
+  [["quick", "qdunyasehir", "Roma"], "images/secimler/qdunyasehir/roma.webp"],
+  [["quick", "qdunyasehir", "Londra"], "images/secimler/qdunyasehir/londra.webp"],
+  [["quick", "qdunyasehir", "Tokyo"], "images/secimler/qdunyasehir/tokyo.webp"],
+  [["quick", "qdunyasehir", "New York"], "images/secimler/qdunyasehir/new-york.webp"],
+  [["quick", "qdunyasehir", "Barselona"], "images/secimler/qdunyasehir/barselona.webp"],
+  [["quick", "qdunyasehir", "Amsterdam"], "images/secimler/qdunyasehir/amsterdam.webp"],
+  [["quick", "qdunyasehir", "Prag"], "images/secimler/qdunyasehir/prag.webp"],
+  [["quick", "qdunyasehir", "Viyana"], "images/secimler/qdunyasehir/viyana.webp"],
+  [["quick", "qdunyasehir", "Dubai"], "images/secimler/qdunyasehir/dubai.webp"],
+  [["quick", "qdunyasehir", "Rio"], "images/secimler/qdunyasehir/rio.webp"],
+  [["quick", "qdunyasehir", "Sidney"], "images/secimler/qdunyasehir/sidney.webp"],
+  [["quick", "qdunyasehir", "Venedik"], "images/secimler/qdunyasehir/venedik.webp"],
+  [["quick", "qdunyasehir", "Kahire"], "images/secimler/qdunyasehir/kahire.webp"],
+  [["quick", "qdunyasehir", "Seul"], "images/secimler/qdunyasehir/seul.webp"],
+  [["quick", "qdunyasehir", "Bakü"], "images/secimler/qdunyasehir/baku.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));
