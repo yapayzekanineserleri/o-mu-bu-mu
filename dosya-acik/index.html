@@ -38,7 +38,7 @@ button kbd{min-width:24px;height:22px;font-size:12px;margin-left:6px;vertical-al
 @media (pointer:coarse){#hint{display:none}}
 #hint{font-size:13px;padding:5px 12px;background:#000a}#hint kbd{min-width:20px;height:20px;font-size:11px;padding:0 5px;margin:0 1px;box-shadow:inset 0 -2px 0 #b9ad95}
 @media (prefers-reduced-motion:reduce){#fade{transition:none}}
-.acct{min-height:34px;padding:0 12px;font-size:13px;background:#fbf7ee;color:#2c241c;border-radius:8px;margin-left:auto}#top .t{margin-left:8px!important}.auth input{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid #d6c8b2;padding:0 12px;margin:4px 0 8px}.auth label{display:block;font-weight:700;margin-top:6px}.gbtn{min-height:44px;margin:12px 0 4px;display:flex;justify-content:center}.or{display:flex;align-items:center;gap:10px;color:#6b5d50;font-size:12px;margin:10px 0}.or::before,.or::after{content:'';flex:1;height:1px;background:#ded0bb}.terfi{background:#265b46;color:#fff;padding:10px 12px;border-radius:10px}
+.acct{min-height:34px;padding:0 12px;font-size:13px;background:#fbf7ee;color:#2c241c;border-radius:8px;margin-left:auto}#top .t{margin-left:8px!important}.auth input{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid #d6c8b2;padding:0 12px;margin:4px 0 8px}.auth label{display:block;font-weight:700;margin-top:6px}.gbtn{min-height:44px;margin:12px 0 4px;display:flex;justify-content:center}.or{display:flex;align-items:center;gap:10px;color:#6b5d50;font-size:12px;margin:10px 0}.or::before,.or::after{content:'';flex:1;height:1px;background:#ded0bb}.authlogo{height:46px;width:auto;display:block;margin:2px 0 8px}.auth .kick{font:700 11px/1.2 'Onest',sans-serif;letter-spacing:.14em;color:#914526;margin:0 0 4px}.auth p{margin:6px 0}.terfi{background:#265b46;color:#fff;padding:10px 12px;border-radius:10px}
 .lb{margin-top:14px;border-top:1px solid #fff2;padding-top:10px}.lb h4{margin:0 0 6px;font-size:14px;color:#c9a46a}.lb ol{margin:0;padding-left:22px}.lb li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}.lb li span{opacity:.75}
 #rum{width:100%;padding:10px;border-radius:8px;border:1px solid #fff3;background:#0006;color:inherit;font:inherit;margin:4px 0 10px}
 </style>
@@ -188,17 +188,17 @@ let USER=(()=>{try{return JSON.parse(localStorage.getItem('dosya-acik-user')||'n
 const saveUser=(t,u)=>{TOKEN=t||'';USER=u||null;try{if(TOKEN)localStorage.setItem('dosya-acik-token',TOKEN);else localStorage.removeItem('dosya-acik-token');if(USER)localStorage.setItem('dosya-acik-user',JSON.stringify(USER));else localStorage.removeItem('dosya-acik-user')}catch(e){}};
 function acctUI(){const b=$('acct');if(!b)return;b.textContent=USER?(USER.ad||'Rumuz seç'):'Giriş yap';b.title=USER?USER.email:''}
 let afterLogin=null;
-function authOpen(why,guest){panel=true;$('pause').hidden=true;
- ov.innerHTML=`<div class="ov"><div class="panel auth"><h3>${USER?'Hesabın':'Dosya Açık’a giriş'}</h3>
+function authOpen(why,guest,intro){panel=true;$('pause').hidden=true;
+ ov.innerHTML=`<div class="ov"><div class="panel auth">${intro?`<img class="authlogo" src="ui/logo_01_arsiv.svg" alt="Dosya Açık"><p class="kick">VAKA 001 · ÇAYLAK DOSYASI</p><h3>Moda’da Kayıp Cep Saati</h3><p>Kilitli bir vitrinden Abdülhamid tuğralı altın bir cep saati kayboldu. Masandaki dosyaları incele, faili, sebebini ve kilit delili bul. Hızlı çözen sıralamada öne geçer.</p>`:`<h3>${USER?'Hesabın':'Dosya Açık’a giriş'}</h3>`}
  ${USER?`<p class="small">${USER.email}</p><label for="adIn">Rumuzun (sıralamada görünür)</label><input id="adIn" maxlength="20" value="${(USER.ad||'').replace(/"/g,'')}" placeholder="ör. Komiser Kedi"><div class="row"><button id="adSave">Kaydet</button><button class="alt" id="out">Çıkış yap</button><button class="alt" id="pc">Kapat</button></div>`:
  `<p class="small">${why||'Rütben ve puanın her cihazda seninle gelsin, sıralamaya adınla gir.'}</p>
   <div id="gbtn" class="gbtn"></div>
   <div class="or"><span>ya da e-postayla</span></div>
   <div id="mailStep"><label for="mailIn">E-posta adresin</label><input id="mailIn" type="email" autocomplete="email" inputmode="email" placeholder="ornek@mail.com"><div class="row"><button id="kodIste">Kod gönder</button></div></div>
   <div id="kodStep" hidden><label for="kodIn">E-postana gelen 6 haneli kod</label><input id="kodIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><div class="row"><button id="kodGir">Giriş yap</button><button class="alt" id="kodGeri">Başka e-posta</button></div></div>
-  <div class="row">${guest?`<button class="alt" id="guest">Misafir olarak teslim et (sıralamaya girmez)</button>`:''}<button class="alt" id="pc">Kapat</button></div>`}
+  <div class="row">${guest?`<button class="alt" id="guest">${intro?'Giriş yapmadan göz at':'Misafir olarak devam et'}</button>`:''}${intro?'':'<button class="alt" id="pc">Kapat</button>'}</div>${intro?'<p class="small">Giriş yapmadan karakolu gezebilirsin ama raporunu teslim edemez, sıralamaya giremezsin.</p>':''}`}
  </div></div>`;
- $('pc').onclick=()=>{afterLogin=null;close()};
+ if($('pc'))$('pc').onclick=()=>{afterLogin=null;close()};
  if(USER){$('adSave').onclick=async()=>{try{const r=await api('/ben',{ad:$('adIn').value});saveUser(TOKEN,r.kullanici);acctUI();toast('Rumuz kaydedildi');const f=afterLogin;afterLogin=null;f?f():close()}catch(e){toast(e.msg||'Kaydedilemedi')}};
   $('out').onclick=async()=>{try{await api('/cikis',{})}catch(e){}saveUser('',null);location.reload()};return}
  if(guest)$('guest').onclick=()=>{const f=guest;afterLogin=null;f()};
@@ -214,16 +214,19 @@ function gsiRender(){const box=$('gbtn');if(!box)return;if(GCID.startsWith('__')
   google.accounts.id.renderButton(box,{theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:'tr',width:Math.min(320,box.clientWidth||320)})}catch(e){box.innerHTML='<p class="small">Google ile giriş yüklenemedi.</p>'}};
  if(window.google&&google.accounts)go();else{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=go;s.onerror=()=>box.innerHTML='<p class="small">Google ile giriş yüklenemedi.</p>';document.head.appendChild(s)}}
 async function loggedIn(r){saveUser(r.token,r.kullanici);acctUI();
- if(S.sid&&!S.done){try{await api('/ben',{sid:S.sid})}catch(e){}}
+ if(S.sid&&!S.done){try{await api('/ben',{sid:S.sid})}catch(e){}}else if(!S.sid)await ensureSid();
  const yeniR=r.kullanici.rutbe;if(yeniR!==R.id){toast('Rütben: '+(RANKS.find(x=>x.id===yeniR)||R).ad+'. Karakol yeniden hazırlanıyor…');setTimeout(()=>location.reload(),1400);return}
  if(!USER.ad){authOpen();return}
  const f=afterLogin;afterLogin=null;f?f():close()}
 async function refreshMe(){if(!TOKEN)return;try{const r=await api('/ben');saveUser(TOKEN,r.kullanici);acctUI();if(r.kullanici.rutbe!==R.id)location.reload()}catch(e){if(e.st===401){saveUser('',null);acctUI()}}}
 
+function startGate(){if(USER||S.done)return;afterLogin=null;authOpen('Rütben ve puanın her cihazda seninle gelsin, sıralamaya adınla gir.',()=>{close();ensureSid();toast('Göz atma modu: raporu teslim etmek için sağ üstten giriş yap')},true)}
+
+
 async function ensureSid(){if(S.sid)return true;try{const r=await api('/basla',{});S.sid=r.sid;S.start=r.t0;save();return true}catch(e){toast(e.msg||'Bağlantı sorunu.');return false}}
 let LB=null;async function loadLB(){try{LB=(await api('/siralama')).liste}catch(e){LB=null}}
 const lbHTML=()=>LB&&LB.length?`<div class="lb"><h4>Sıralama · Vaka 001</h4><ol>${LB.slice(0,10).map(x=>`<li><b>${x.ad.replace(/[<&]/g,'')}</b><span>${x.puan} puan · ${x.dk} dk</span></li>`).join('')}</ol></div>`:'';
-if(!API.startsWith('__')){ensureSid();loadLB();refreshMe()}setTimeout(acctUI,0);
+if(!API.startsWith('__')){loadLB();refreshMe();if(USER||S.sid)ensureSid()}setTimeout(acctUI,0);setTimeout(startGate,900);
 function sorgu(){if(!curS){toast('Sorgu odası boş. Kapıdan birini sorguya çağır.');return}panel=true;
  ov.innerHTML=`<div class="ov"><div class="panel"><h3>Sorgu odası</h3><p class="small">Toplam ${MAXQ} soru hakkın var, her soru puandan düşer. Şüpheliler yalan söyleyebilir. Başka birini sorgulamak için kapıdan çağır.</p><div class="sorg"><figure class="face" style="margin:0"><img id="pimg" alt=""><figcaption><b id="pname"></b><span class="mood" id="pmood"></span></figcaption></figure><div><div class="log" id="log" aria-live="polite"></div><textarea id="q" placeholder="Sorunu yaz…" aria-label="Soru"></textarea><div class="row"><select id="ev" aria-label="Delil göster"><option value="">Delil gösterme</option>${avail().filter(e=>e.id!=='rapor').map(e=>`<option value="${e.id}">${e.k}: ${e.h}</option>`).join('')}</select><button id="send">Sor</button><span class="left" id="left"></span></div><p class="small" id="ai"></p></div></div><div class="row"><button class="alt" id="pc">Sorgudan çık</button></div></div></div>`;
  $('pc').onclick=close;$('send').onclick=ask;$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
