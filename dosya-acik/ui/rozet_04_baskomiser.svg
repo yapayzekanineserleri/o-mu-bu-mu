@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 512 512"
+   version="1.1"
+   id="svg12"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2">
+    <linearGradient
+       id="patina"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#aa6955"
+         id="stop1" />
+      <stop
+         offset="1"
+         stop-color="#412f2a"
+         id="stop2" />
+    </linearGradient>
+  </defs>
+  <path
+     d="M124 62h264l56 57v259l-58 58H122l-55-58V119z"
+     fill="#000"
+     opacity=".32"
+     transform="translate(2 12)"
+     id="path2" />
+  <path
+     d="M124 62h264l56 57v259l-58 58H122l-55-58V119z"
+     fill="url(#patina)"
+     stroke="#f1cead"
+     stroke-width="6"
+     id="path3" />
+  <path
+     d="M140 90h231l45 44v231l-45 42H138l-44-42V134z"
+     fill="#412f2a"
+     stroke="#f1cead"
+     stroke-width="2.5"
+     id="path4" />
+  <circle
+     cx="129"
+     cy="132"
+     r="4.7"
+     fill="#aa6955"
+     id="circle4" />
+  <circle
+     cx="129"
+     cy="371"
+     r="4.7"
+     fill="#aa6955"
+     id="circle5" />
+  <circle
+     cx="382"
+     cy="132"
+     r="4.7"
+     fill="#aa6955"
+     id="circle6" />
+  <circle
+     cx="382"
+     cy="371"
+     r="4.7"
+     fill="#aa6955"
+     id="circle7" />
+  <path
+     d="M161 165h191M161 346h191"
+     fill="none"
+     stroke="#aa6955"
+     stroke-width="2.6"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="path7" />
+  <path
+     d="M166 216h35l20 16h124v62H166z"
+     fill="none"
+     stroke="#aa6955"
+     stroke-width="5"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="path8" />
+  <path
+     d="M206.5 237l12 18-12 18-12-18z"
+     fill="#f1cead"
+     id="path9" />
+  <path
+     d="M239.5 237l12 18-12 18-12-18z"
+     fill="#f1cead"
+     id="path10" />
+  <path
+     d="M272.5 237l12 18-12 18-12-18z"
+     fill="#f1cead"
+     id="path11" />
+  <path
+     d="M305.5 237l12 18-12 18-12-18z"
+     fill="#f1cead"
+     id="path12" />
+</svg>
