@@ -7,13 +7,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>O mu Bu mu Anketleri</title>
 <meta name="description" content="O mu, bu mu? Görselli anketler, Türk dizileri turnuvası, arkadaşlarınla oynayabileceğin oyunlar ve Dosya Açık dedektiflik vitrini.">
-<meta name="theme-color" content="#0d0f14">
-<link rel="manifest" href="manifest.webmanifest?v=20261118a">
+<meta name="theme-color" content="#f7f6f0">
+<link rel="manifest" href="manifest.webmanifest?v=20261210b">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="O mu bu mu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,14 +23,14 @@
    and a full-screen play view built around one story card split into two worlds,
    with the poll sticker on the seam, as in the Instagram highlights. */
 :root {
-  color-scheme: dark;
-  --night: #0d0f14;      /* page background */
-  --panel: #171a22;      /* raised surfaces */
-  --ink: #f4f1ea;        /* main text */
-  --muted: #9aa0ad;      /* secondary text */
-  --line: #2a2f3b;       /* hairlines */
-  --accent: #ffd23f;     /* the one loud colour on the home page */
-  --on-accent: #15130a;  /* text on accent */
+  color-scheme: light;
+  --night: #f7f6f0;      /* page background */
+  --panel: #fffefa;      /* raised surfaces */
+  --ink: #1b2a24;        /* main text */
+  --muted: #505e54;      /* secondary text */
+  --line: #d9ddd3;       /* hairlines */
+  --accent: #265b46;
+  --on-accent: #ffffff;
   --sticker: #7c4dff;    /* poll sticker colour, set per topic */
   --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
   --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -284,28 +284,32 @@ button.ptile:hover { transform: translateY(-3px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
-<link rel="stylesheet" href="anasayfa.css?v=20261210a">
+<link rel="stylesheet" href="anasayfa.css?v=20261210b">
 <script src="data-tema.js?v=20261118a"></script>
 <script>
-/* Görünüm: sitenin varsayılanı yönetim panelindeki TEMA'dan gelir; ziyaretçi isterse kendi temasını seçer. */
+/* Gündüz, varsayılan görünümdür. Gece paleti yönetim panelindeki TEMA'dan gelir. */
+var LOOK_PREF = "omubumu-tema-tercihi";
 var LOOKS = {
-  gece:     { ad: "Gece (varsayılan)" },
-  gunduz:   { ad: "Gündüz",   light: true, night: "#f6f4ef", panel: "#ffffff", ink: "#16181d", muted: "#5d6370", line: "#dcd8cf", accent: "#d9480f", onAccent: "#ffffff" },
+  gunduz:   { ad: "Gündüz (varsayılan)", light: true, night: "#f7f6f0", panel: "#fffefa", ink: "#1b2a24", muted: "#505e54", line: "#d9ddd3", accent: "#265b46", onAccent: "#ffffff" },
+  gece:     { ad: "Gece" },
   gul:      { ad: "Gül",      night: "#1a0f16", panel: "#2a1824", ink: "#fff1f6", muted: "#c9a3b5", line: "#45293a", accent: "#ff6fa8", onAccent: "#1a0f16" },
   okyanus:  { ad: "Okyanus",  night: "#06141c", panel: "#0e2430", ink: "#e8f7ff", muted: "#8fb3c4", line: "#1d3a48", accent: "#3fd0e0", onAccent: "#06141c" },
   orman:    { ad: "Orman",    night: "#0c140e", panel: "#16241a", ink: "#eef6ea", muted: "#9db59f", line: "#26392a", accent: "#9be15d", onAccent: "#0c140e" },
   kontrast: { ad: "Yüksek kontrast", night: "#000000", panel: "#111111", ink: "#ffffff", muted: "#d6d6d6", line: "#6a6a6a", accent: "#ffe600", onAccent: "#000000" }
 };
-function applyLook(name) {
-  var T = typeof TEMA === "object" ? TEMA : {}, L = LOOKS[name] || LOOKS.gece, r = document.documentElement.style;
-  var v = L.night ? L : { night: T.renkArka, panel: T.renkPanel, ink: T.renkYazi, muted: T.renkSoluk, line: T.renkCizgi, accent: T.renkVurgu, onAccent: "#15130a" };
+function applyLook(name, remember) {
+  name = Object.prototype.hasOwnProperty.call(LOOKS, name) ? name : "gunduz";
+  var T = typeof TEMA === "object" ? TEMA : {}, L = LOOKS[name], r = document.documentElement.style;
+  var v = name === "gece" ? { night: T.renkArka || "#0d0f14", panel: T.renkPanel || "#171a22", ink: T.renkYazi || "#f4f1ea", muted: T.renkSoluk || "#9aa0ad", line: T.renkCizgi || "#2a2f3b", accent: T.renkVurgu || "#ffd23f", onAccent: "#15130a" } : L;
   var map = { night: "--night", panel: "--panel", ink: "--ink", muted: "--muted", line: "--line", accent: "--accent", onAccent: "--on-accent" };
-  for (var k in map) { if (v[k]) r.setProperty(map[k], v[k]); else r.removeProperty(map[k]); }
+  for (var k in map) r.setProperty(map[k], v[k]);
   r.colorScheme = L.light ? "light" : "dark";
   document.documentElement.classList.toggle("light", !!L.light);
-  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", v.night || "#0d0f14");
-  try { localStorage.setItem("omubumu-gorunum", name); } catch (e) {}
-  window.CURRENT_LOOK = LOOKS[name] ? name : "gece";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", v.night);
+  if (remember !== false) {
+    try { localStorage.setItem(LOOK_PREF, name); } catch (e) {}
+  }
+  window.CURRENT_LOOK = name;
 }
 (function () {
   var T = typeof TEMA === "object" ? TEMA : {}, r = document.documentElement.style;
@@ -317,8 +321,14 @@ function applyLook(name) {
   }
   if (T.fontBaslik) r.setProperty("--font-display", '"' + T.fontBaslik + '", "Arial Narrow", Impact, sans-serif');
   if (T.fontMetin) r.setProperty("--font-body", '"' + T.fontMetin + '", system-ui, -apple-system, "Segoe UI", sans-serif');
-  var saved = "gece"; try { saved = localStorage.getItem("omubumu-gorunum") || "gece"; } catch (e) {}
-  applyLook(saved);
+  var saved = "gunduz";
+  try {
+    var explicit = localStorage.getItem(LOOK_PREF);
+    var legacy = localStorage.getItem("omubumu-gorunum");
+    /* Eski sürüm "gece"yi kendisi yazdığı için bu değer bir kullanıcı tercihi sayılmaz. */
+    saved = explicit || (legacy && legacy !== "gece" ? legacy : "gunduz");
+  } catch (e) {}
+  applyLook(saved, false);
 })();
 </script>
 </head>
@@ -370,12 +380,12 @@ function applyLook(name) {
         </div>
       </div>
       <figure class="home-spotlight">
-        <figcaption><span>ÖNE ÇIKAN İKİLEM</span><span aria-hidden="true">01 / 02</span></figcaption>
+        <figcaption><span>ÖNE ÇIKAN İKİLEM</span><span aria-hidden="true">GÖRSELLİ ANKET</span></figcaption>
         <button class="teaser" type="button" id="teaser" aria-label="Öne çıkan soruyla başla">
           <span class="th" id="tA"></span>
           <span class="th" id="tB"></span>
           <span class="ts"><span id="tT"></span><span class="home-teaser-choices"><span id="tTa"></span><span id="tTb"></span></span></span>
-          <span class="go">Bu soruyla başla <span aria-hidden="true">↗︎</span></span>
+          <span class="go">Bu soruyla başla <span aria-hidden="true">→</span></span>
         </button>
       </figure>
     </section>
