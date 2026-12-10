@@ -1,2 +1,2 @@
 /* Şıkkı doğrudan gösteren özgün sahneler. */
-const STORY_ART = new Set(["ada-1-a", "ada-1-b", "ada-2-a", "ada-2-b", "ada-3-a", "ada-3-b", "ada-4-a", "ada-4-b", "orman-1-a", "orman-1-b", "orman-2-a", "orman-2-b", "orman-3-a", "orman-3-b", "orman-4-a", "orman-4-b"]);
+const STORY_ART = new Set(["ada-1-a", "ada-1-b", "ada-2-a", "ada-2-b", "ada-3-a", "ada-3-b", "ada-4-a", "ada-4-b", "kasaba-1-a", "kasaba-1-b", "kasaba-2-a", "kasaba-2-b", "kasaba-3-a", "kasaba-3-b", "kasaba-4-a", "kasaba-4-b", "orman-1-a", "orman-1-b", "orman-2-a", "orman-2-b", "orman-3-a", "orman-3-b", "orman-4-a", "orman-4-b", "uzay-1-a", "uzay-1-b", "uzay-2-a", "uzay-2-b", "uzay-3-a", "uzay-3-b", "uzay-4-a", "uzay-4-b"]);
