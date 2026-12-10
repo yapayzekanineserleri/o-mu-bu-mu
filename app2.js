@@ -396,39 +396,65 @@ function getStoryEnding(story, picks) {
   return bold <= 1 ? 0 : bold === 2 ? 1 : 2;
 }
 const storyPaths = depth => depth === 0 ? [""] : storyPaths(depth - 1).flatMap(path => [path + "a", path + "b"]);
-const STORY_NODE_PATHS = [0, 1, 2, 3].flatMap(storyPaths);
-const STORY_END_PATHS = storyPaths(4);
+const STORY_DEFAULT_DEPTH = 4;
+const STORY_MAX_DEPTH = 6;
+const STORY_END_PATHS = storyPaths(STORY_DEFAULT_DEPTH);
 const storyText = value => typeof value === "string" && value.trim().length > 0;
 const storyOwn = (obj, key) => !!obj && Object.prototype.hasOwnProperty.call(obj, key);
+const storyObject = value => !!value && typeof value === "object" && !Array.isArray(value);
 const STORY_VERDICTS = Object.freeze({ success: "Başarı", cost: "Bedelli", failure: "Başarısız" });
 function storyVerdictLabel(ending) {
   const key = ending?.verdict;
   return typeof key === "string" && storyOwn(STORY_VERDICTS, key) ? STORY_VERDICTS[key] : null;
 }
 function validateStoryTree(tree) {
-  if (!tree || !tree.nodes || !tree.endings) return false;
+  if (!storyObject(tree?.nodes) || !storyObject(tree?.endings)) return false;
   const { nodes, endings } = tree;
-  if (Object.keys(nodes).length !== STORY_NODE_PATHS.length || Object.keys(endings).length !== STORY_END_PATHS.length) return false;
-  for (const path of STORY_NODE_PATHS) {
+  if (storyOwn(tree, "intro") && !storyText(tree.intro)) return false;
+  const extended = storyOwn(tree, "maxDecisions");
+  const max = extended ? tree.maxDecisions : STORY_DEFAULT_DEPTH;
+  if (!Number.isInteger(max) || max < (extended ? STORY_DEFAULT_DEPTH + 1 : STORY_DEFAULT_DEPTH) || max > STORY_MAX_DEPTH) return false;
+  if (extended && (!Number.isSafeInteger(tree.version) || tree.version < 2)) return false;
+  if (storyOwn(tree, "previousVersion") && (!extended || !Number.isSafeInteger(tree.previousVersion) || tree.previousVersion < 1 || tree.previousVersion >= tree.version)) return false;
+  let visitedNodes = 0, visitedEnds = 0, deepest = 0;
+  const endScenes = new Set();
+  function visit(path) {
+    const hasNode = storyOwn(nodes, path), hasEnding = storyOwn(endings, path);
+    if (hasNode === hasEnding) return false;
+    if (hasEnding) {
+      const end = endings[path];
+      if (path.length < STORY_DEFAULT_DEPTH || !storyText(end?.title) || !storyText(end?.scene) || !storyText(end?.place)) return false;
+      if (storyOwn(end, "verdict") && !storyVerdictLabel(end)) return false;
+      const scene = end.scene.trim();
+      if (endScenes.has(scene)) return false;
+      endScenes.add(scene); visitedEnds++; deepest = Math.max(deepest, path.length);
+      return true;
+    }
+    if (path.length >= max) return false;
     const node = nodes[path];
-    if (!storyOwn(nodes, path) || !storyText(node?.text) || !Array.isArray(node.opts) || node.opts.length !== 2) return false;
+    if (!storyText(node?.text) || !Array.isArray(node.opts) || node.opts.length !== 2) return false;
     if (!node.opts.every(o => storyText(o?.label) && storyText(o?.out))) return false;
     if (node.opts[0].label.trim() === node.opts[1].label.trim()) return false;
+    visitedNodes++;
+    if (!visit(path + "a") || !visit(path + "b")) return false;
+    // When both choices lead to decisions, their four options must not be renamed copies.
+    if (storyOwn(nodes, path + "a") && storyOwn(nodes, path + "b")) {
+      const [a, b] = [nodes[path + "a"], nodes[path + "b"]];
+      if (a.text.trim() === b.text.trim()) return false;
+      const labels = [...a.opts, ...b.opts].map(o => o.label.trim().toLocaleLowerCase("tr").replace(/[.!?…]+$/u, ""));
+      if (new Set(labels).size !== 4) return false;
+    }
+    return true;
   }
-  // Both choices open a fresh pair, not renamed copies of the same decision node.
-  for (const path of STORY_NODE_PATHS.filter(p => p.length < 3)) {
-    const [a, b] = [nodes[path + "a"], nodes[path + "b"]];
-    if (a.text.trim() === b.text.trim()) return false;
-    const labels = [...a.opts, ...b.opts].map(o => o.label.trim().toLocaleLowerCase("tr").replace(/[.!?…]+$/u, ""));
-    if (new Set(labels).size !== 4) return false;
-  }
-  for (const path of STORY_END_PATHS) {
-    const end = endings[path];
-    if (!storyOwn(endings, path) || !storyText(end?.title) || !storyText(end?.scene) || !storyText(end?.place)) return false;
-    if (storyOwn(end, "verdict") && !storyVerdictLabel(end)) return false;
-  }
-  return new Set(STORY_END_PATHS.map(path => endings[path].scene.trim())).size === STORY_END_PATHS.length;
+  return visit("") && deepest === max && visitedNodes === Object.keys(nodes).length && visitedEnds === Object.keys(endings).length;
 }
+const storyTerminalPaths = tree => Object.keys(tree.endings);
+function storyChapterRange(tree, prefix = "") {
+  if (!storyOwn(tree, "maxDecisions")) return { min: STORY_DEFAULT_DEPTH, max: STORY_DEFAULT_DEPTH };
+  const depths = storyTerminalPaths(tree).filter(path => path.startsWith(prefix)).map(path => path.length);
+  return { min: Math.min(...depths), max: Math.max(...depths) };
+}
+const storyRangeLabel = ({ min, max }) => min === max ? `${max}` : `${min}–${max}`;
 const STORIES = parseStoryGraph(STORY_RAW);
 const PLAYABLE_STORY_TREES = new Map();
 if (typeof STORY_TREES !== "undefined") {
@@ -437,24 +463,39 @@ if (typeof STORY_TREES !== "undefined") {
   }
 }
 const TREE_STORY_SEEN = "omubumu-st-tree-v1";
+const REVISED_TREE_STORY_SEEN = "omubumu-st-tree-revisions-v1";
 const LEGACY_STORY_SEEN = "omubumu-st";
 const storyTreeVersion = tree => tree.version ?? 1;
+function storyEntry(storageKey, id) {
+  const all = lsGet(storageKey, {});
+  return storyObject(all) && storyOwn(all, id) ? all[id] : null;
+}
+const storySavedPaths = (paths, valid) => Array.isArray(paths) ? [...new Set(paths.filter(valid))] : [];
+function storyArchivedSeen(story, tree) {
+  if (!storyOwn(tree, "previousVersion")) return [];
+  const entry = storyEntry(TREE_STORY_SEEN, story.id);
+  return entry?.version === tree.previousVersion ? storySavedPaths(entry.paths, path => STORY_END_PATHS.includes(path)) : [];
+}
 function storySeen(story, tree) {
-  const all = lsGet(tree ? TREE_STORY_SEEN : LEGACY_STORY_SEEN, {});
-  const entry = all && typeof all === "object" && !Array.isArray(all) && storyOwn(all, story.id) ? all[story.id] : null;
-  if (tree) {
-    return entry?.version === storyTreeVersion(tree) && Array.isArray(entry.paths)
-      ? [...new Set(entry.paths.filter(path => STORY_END_PATHS.includes(path)))] : [];
-  }
-  return Array.isArray(entry) ? [...new Set(entry.filter(i => Number.isInteger(i) && i >= 0 && i < story.ends.length))] : [];
+  if (!tree) return storySavedPaths(storyEntry(LEGACY_STORY_SEEN, story.id), i => Number.isInteger(i) && i >= 0 && i < story.ends.length);
+  const revised = storyOwn(tree, "maxDecisions"), version = storyTreeVersion(tree);
+  const entry = storyEntry(revised ? REVISED_TREE_STORY_SEEN : TREE_STORY_SEEN, story.id);
+  const paths = revised ? (storyOwn(entry, version) ? entry[version] : []) : entry?.version === version ? entry.paths : [];
+  return storySavedPaths(paths, path => typeof path === "string" && storyOwn(tree.endings, path));
 }
 function markStorySeen(story, tree, key) {
-  const storageKey = tree ? TREE_STORY_SEEN : LEGACY_STORY_SEEN;
+  const revised = storyOwn(tree, "maxDecisions");
+  const storageKey = !tree ? LEGACY_STORY_SEEN : revised ? REVISED_TREE_STORY_SEEN : TREE_STORY_SEEN;
   const previous = lsGet(storageKey, {});
-  const all = previous && typeof previous === "object" && !Array.isArray(previous) ? { ...previous } : {};
+  const all = storyObject(previous) ? { ...previous } : {};
   const seen = storySeen(story, tree);
+  if (tree ? typeof key !== "string" || !storyOwn(tree.endings, key) : !Number.isInteger(key) || key < 0 || key >= story.ends.length) return seen;
   if (!seen.includes(key)) seen.push(key);
-  all[story.id] = tree ? { version: storyTreeVersion(tree), paths: seen } : seen;
+  const version = tree ? storyTreeVersion(tree) : null;
+  if (revised) {
+    const priorVersions = storyOwn(all, story.id) && storyObject(all[story.id]) ? all[story.id] : {};
+    all[story.id] = { ...priorVersions, [version]: seen };
+  } else all[story.id] = tree ? { version, paths: seen } : seen;
   lsSet(storageKey, all);
   return seen;
 }
@@ -476,7 +517,7 @@ function getTreeStoryBeat(story, tree, picks, pos) {
 function storyResolvedEnding(run) {
   const { s, tree, picks } = run;
   const last = picks[picks.length - 1];
-  if (tree) return { key: last.path, count: STORY_END_PATHS.length, end: tree.endings[last.path] };
+  if (tree) return { key: last.path, count: storyTerminalPaths(tree).length, end: tree.endings[last.path] };
   const key = getStoryEnding(s, picks), legacy = s.ends[key];
   return { key, count: s.ends.length, end: { title: legacy.t, scene: legacy.x } };
 }
@@ -503,15 +544,16 @@ function storyArt(key) {
   return frame;
 }
 function renderScene() {
-  const run = S, { s, tree, pos, picks } = run, n = tree ? 4 : s.scenes.length, quiz = $("quiz");
+  const run = S, { s, tree, pos, picks } = run, quiz = $("quiz");
   run.stage = "decision";
   const { scene: sc, incoming } = tree ? getTreeStoryBeat(s, tree, picks, pos) : getStoryBeat(s, picks, pos);
+  const length = tree ? storyChapterRange(tree, incoming?.path || "") : { min: s.scenes.length, max: s.scenes.length };
   quiz.classList.remove("story-final-mode");
   quiz.classList.add("storymode"); quiz.classList.remove("u"); quiz.style.setProperty("--sticker", `hsl(${s.h} 70% 45%)`);
   $("qMode").textContent = `${s.em} ${s.title}`;
-  $("qCount").textContent = `Bölüm ${pos + 1} / ${n}`;
-  $("qTrack").style.width = (pos / n * 100) + "%";
-  $("qWho").textContent = pos === 0 ? s.intro : "";
+  $("qCount").textContent = `Bölüm ${pos + 1} / ${storyRangeLabel(length)}`;
+  $("qTrack").style.width = (pos / length.max * 100) + "%";
+  $("qWho").textContent = pos === 0 ? (tree?.intro || s.intro) : "";
   $("qText").hidden = true;
   const nx = $("qNext");
   nx.hidden = true; nx.onclick = null;
@@ -530,7 +572,7 @@ function renderScene() {
     b.addEventListener("click", () => {
       if (S !== run || quiz.hidden || run.stage !== "decision" || S.pos !== pos || S.picks[pos]) return;
       S.picks[pos] = o;
-      if (pos + 1 === n) return renderStoryClosing(run);
+      if (tree ? storyOwn(tree.endings, o.path) : pos + 1 === length.max) return renderStoryClosing(run);
       st.dataset.outcome = o.key;
       box.hidden = true;
       if (cover) cover.remove();
@@ -616,6 +658,8 @@ function storyEnd(run) {
   }
   if (storyText(end.place)) facts.append(fact("Bitiş yeri", end.place));
   facts.append(fact("Son kararın", last.label, last.out), fact("Gördüğün sonlar", `${seen.length} / ${count}`, seen.length < count ? "Farklı seçimlerle diğer sonları keşfet" : "Bu hikâyenin bütün sonlarını gördün"));
+  const archived = storyArchivedSeen(s, tree);
+  if (archived.length) facts.append(fact("Önceki sürüm", `${archived.length} / ${STORY_END_PATHS.length} son`, "Önceki keşiflerin ayrı kayıtta korunuyor."));
   picks.forEach((o, i) => {
     const li = el("li"), t = el("span");
     t.append(el("span", "q", `Bölüm ${i + 1}`), o.label, el("span", "q", o.out));
@@ -749,8 +793,11 @@ function renderHomeExtra() {
   const st = $("stories"); st.innerHTML = "";
   STORIES.forEach(s => {
     const tree = PLAYABLE_STORY_TREES.get(s.id);
-    const count = tree ? STORY_END_PATHS.length : s.ends.length;
-    st.append(tile({ cls: "tale", h: s.h, em: s.em, name: s.title, badge: `${storySeen(s, tree).length} / ${count} son`, go: () => playStory(s) }));
+    const count = tree ? storyTerminalPaths(tree).length : s.ends.length;
+    const archived = storyArchivedSeen(s, tree);
+    const sub = storyOwn(tree, "maxDecisions")
+      ? `${storyRangeLabel(storyChapterRange(tree))} bölüm${archived.length ? ` · Önceki sürüm: ${archived.length}/${STORY_END_PATHS.length} son` : ""}` : "";
+    st.append(tile({ cls: "tale", h: s.h, em: s.em, name: s.title, sub, badge: `${storySeen(s, tree).length} / ${count} son`, go: () => playStory(s) }));
   });
   const total = ALL.length + QALL.length, done = ALL.filter(q => store.ans[q.id]).length + QALL.filter(q => store.ans[q.id]).length;
   $("quickCount").textContent = `${QCATS.length} liste, ${QALL.length} ikilem`;

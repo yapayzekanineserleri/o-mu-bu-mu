@@ -2195,6 +2195,276 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
       "description": "Fuchsia magellanica near entrance to Alerce Costero Parque Nacional at T-80, Los Rios, Chile"
+    },
+    "images/secimler/baburcubur/patates-cipsi.webp": {
+      "scope": "baburcubur",
+      "label": "Patates Cipsi",
+      "file": "Potato-Chips.jpg",
+      "author": "Evan-Amos",
+      "source": "https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg#Licensing",
+      "description": "A pile of potato chips. These are Utz-brand, grandma's kettle-cooked style."
+    },
+    "images/secimler/baburcubur/misir-cipsi.webp": {
+      "scope": "baburcubur",
+      "label": "Mısır Cipsi",
+      "file": "Tortilla Chips.jpg",
+      "author": "Gaurav Dhwaj Khadka",
+      "source": "https://commons.wikimedia.org/wiki/File:Tortilla_Chips.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Tortilla Chips."
+    },
+    "images/secimler/baburcubur/peynirli-misir.webp": {
+      "scope": "baburcubur",
+      "label": "Peynirli Mısır Çerezi",
+      "file": "Cheese puffs.jpg",
+      "author": "annulla",
+      "source": "https://commons.wikimedia.org/wiki/File:Cheese_puffs.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "cheese puffs, the soft kind"
+    },
+    "images/secimler/baburcubur/patlamis-misir.webp": {
+      "scope": "baburcubur",
+      "label": "Patlamış Mısır",
+      "file": "Popcorn in a bowl.jpg",
+      "author": "Ziongarage",
+      "source": "https://commons.wikimedia.org/wiki/File:Popcorn_in_a_bowl.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "Some popcorn poured out of a bag in a bowl."
+    },
+    "images/secimler/baburcubur/cubuk-kraker.webp": {
+      "scope": "baburcubur",
+      "label": "Çubuk Kraker",
+      "file": "Salzstangen.jpg",
+      "author": "ChrisHH",
+      "source": "https://commons.wikimedia.org/wiki/File:Salzstangen.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "pretzel sticks"
+    },
+    "images/secimler/baburcubur/ay-cekirdegi.webp": {
+      "scope": "baburcubur",
+      "label": "Ay Çekirdeği",
+      "file": "Roasted Sunflower Seeds.jpg",
+      "author": "Sannidhishetty",
+      "source": "https://commons.wikimedia.org/wiki/File:Roasted_Sunflower_Seeds.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Across India, especially in major sunflower growing regions like Karnataka, Maharashtra, Andhra Pradesh, and Odisha, sunflower crops are cultivated widely both for edible cooking oil and nutritious kernels. To prepare these edible seeds, the striped outer hulls are removed, and the inner kernels are dry roasted in a pan until lightly golden and crisp. They are eaten as a healthy snack, mixed into trail mixes and granola, or sprinkled over salads, smoothies, and baked goods."
+    },
+    "images/secimler/baburcubur/kabak-cekirdegi.webp": {
+      "scope": "baburcubur",
+      "label": "Kabak Çekirdeği",
+      "file": "Pumpkin Seeds macro 1.jpg",
+      "author": "Daniel Schwen",
+      "source": "https://commons.wikimedia.org/wiki/File:Pumpkin_Seeds_macro_1.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "description": "Macro photo of roasted pumpkin seeds"
+    },
+    "images/secimler/baburcubur/leblebi.webp": {
+      "scope": "baburcubur",
+      "label": "Leblebi",
+      "file": "Leblebi.jpg",
+      "author": "Physicistjedi",
+      "source": "https://commons.wikimedia.org/wiki/File:Leblebi.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Leblebi.jpg#Licensing",
+      "description": "Leblebi is a kind of snack made from roasted chickpeas."
+    },
+    "images/secimler/baburcubur/yer-fistigi.webp": {
+      "scope": "baburcubur",
+      "label": "Kavrulmuş Yer Fıstığı",
+      "file": "Roasted peanuts in a bowl.jpg",
+      "author": "Chandapiwa Malema",
+      "source": "https://commons.wikimedia.org/wiki/File:Roasted_peanuts_in_a_bowl.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "Roasted peanuts in a bowl"
+    },
+    "images/secimler/baburcubur/antep-fistigi.webp": {
+      "scope": "baburcubur",
+      "label": "Antep Fıstığı",
+      "file": "Pistachio Nuts (Day 13 of 50) (23183126032).jpg",
+      "author": "Austin Kirk",
+      "source": "https://commons.wikimedia.org/wiki/File:Pistachio_Nuts_(Day_13_of_50)_(23183126032).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "OLYMPUS DIGITAL CAMERA"
+    },
+    "images/secimler/baburcubur/patates-kizartmasi.webp": {
+      "scope": "baburcubur",
+      "label": "Patates Kızartması",
+      "file": "French fries at restaurant Friends & Brgrs.jpg",
+      "author": "JIP",
+      "source": "https://commons.wikimedia.org/wiki/File:French_fries_at_restaurant_Friends_%26_Brgrs.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "French fries served in a small metal bowl at restaurant Friends & Brgrs in Myyrmäki, Vantaa, Finland."
+    },
+    "images/secimler/baburcubur/sogan-halkasi.webp": {
+      "scope": "baburcubur",
+      "label": "Soğan Halkası",
+      "file": "Onion rings 2.jpg",
+      "author": "Radhika41",
+      "source": "https://commons.wikimedia.org/wiki/File:Onion_rings_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Deep fried onion rings in batter"
+    },
+    "images/secimler/baburcubur/gofret.webp": {
+      "scope": "baburcubur",
+      "label": "Çikolata Kaplı Gofret",
+      "file": "Cadbury-Snack-Wafer-Split.jpg",
+      "author": "Evan-Amos",
+      "source": "https://commons.wikimedia.org/wiki/File:Cadbury-Snack-Wafer-Split.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "UK Cadbury Snack Wafers that has been split in half."
+    },
+    "images/secimler/baburcubur/kremali-biskuvi.webp": {
+      "scope": "baburcubur",
+      "label": "Kremalı Sandviç Bisküvi",
+      "file": "Cookie Sandwiches (5448650315).jpg",
+      "author": "Neil Conway from Oakland, USA",
+      "source": "https://commons.wikimedia.org/wiki/File:Cookie_Sandwiches_(5448650315).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "Cookie Sandwiches"
+    },
+    "images/secimler/baburcubur/damla-kurabiye.webp": {
+      "scope": "baburcubur",
+      "label": "Damla Çikolatalı Kurabiye",
+      "file": "Chocolate Chip Cookies 12.jpg",
+      "author": "Urvi Yagnik",
+      "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Chip_Cookies_12.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Chocolate Chip Cookies is tea time snack and kids favourite snack as well."
+    },
+    "images/secimler/baburcubur/brownie.webp": {
+      "scope": "baburcubur",
+      "label": "Brownie",
+      "file": "Chocolate brownies.jpg",
+      "author": "en:User:Gdr",
+      "source": "https://commons.wikimedia.org/wiki/File:Chocolate_brownies.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Chocolate brownies. First upload to en.wikipedia by its author Packaging-free framing of the already credited source."
+    },
+    "images/secimler/baburcubur/donut.webp": {
+      "scope": "baburcubur",
+      "label": "Donut",
+      "file": "Glazed-Donut.jpg",
+      "author": "Evan-Amos",
+      "source": "https://commons.wikimedia.org/wiki/File:Glazed-Donut.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Glazed-Donut.jpg#Licensing",
+      "description": "A plain glazed donut. This was bought at a Dunkin' Donuts in Brooklyn."
+    },
+    "images/secimler/baburcubur/jelibon.webp": {
+      "scope": "baburcubur",
+      "label": "Ayıcık Jelibon",
+      "file": "Gummy bears.jpg",
+      "author": "Thomas Rosenau",
+      "source": "https://commons.wikimedia.org/wiki/File:Gummy_bears.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "description": "A heap of HARIBO gummy bears."
+    },
+    "images/secimler/baburcubur/lokum.webp": {
+      "scope": "baburcubur",
+      "label": "Antep Fıstıklı Lokum",
+      "file": "Turkish Delight with pistachio.jpg",
+      "author": "Maurice Flesier",
+      "source": "https://commons.wikimedia.org/wiki/File:Turkish_Delight_with_pistachio.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Hacı İsmail Hakkızade Hafız Mustafa mağazasında fıstıklı Türk lokumu, İstanbul, Türkiye."
+    },
+    "images/secimler/baburcubur/pismaniye.webp": {
+      "scope": "baburcubur",
+      "label": "Pişmaniye",
+      "file": "Pismaniye 1 (Piotr Kuczynski).jpg",
+      "author": "Pkuczynski",
+      "source": "https://commons.wikimedia.org/wiki/File:Pismaniye_1_(Piotr_Kuczynski).jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "description": "Pişmaniye, turkish dessert"
+    },
+    "images/secimler/baburcubur/pamuk-seker.webp": {
+      "scope": "baburcubur",
+      "label": "Pamuk Şeker",
+      "file": "Pink Cotton Candy Making.jpg",
+      "author": "Vinc3PaulS",
+      "source": "https://commons.wikimedia.org/wiki/File:Pink_Cotton_Candy_Making.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Shot at Chennai Trade Fair, March 2013"
+    },
+    "images/secimler/baburcubur/marshmallow.webp": {
+      "scope": "baburcubur",
+      "label": "Marshmallow",
+      "file": "Marshmallow.png",
+      "author": "Tiia Monto",
+      "source": "https://commons.wikimedia.org/wiki/File:Marshmallow.png",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Marshmallow with pink, gree, white and yellow color."
+    },
+    "images/secimler/baburcubur/elma-sekeri.webp": {
+      "scope": "baburcubur",
+      "label": "Elma Şekeri",
+      "file": "Candy apples in a row.jpg",
+      "author": "Constantin Barbu",
+      "source": "https://commons.wikimedia.org/wiki/File:Candy_apples_in_a_row.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "Candy apples in a row."
+    },
+    "images/secimler/baburcubur/lolipop.webp": {
+      "scope": "baburcubur",
+      "label": "Lolipop",
+      "file": "Red and white lollipop on checkered paper.jpg",
+      "author": "yoppy",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_and_white_lollipop_on_checkered_paper.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "Red and white lollipop on checkered paper."
+    },
+    "images/secimler/baburcubur/pestil.webp": {
+      "scope": "baburcubur",
+      "label": "Pestil",
+      "file": "Pestil.jpg",
+      "author": "Artvinorganikurunleri",
+      "source": "https://commons.wikimedia.org/wiki/File:Pestil.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Artin Organik Ürünleri - Pestil Artvin Yusufelinde savaş öncesine dayanır. Ekmek için un yokken pestil ve kömeler çözüm bulmuştur."
+    },
+    "images/secimler/baburcubur/susam-krokan.webp": {
+      "scope": "baburcubur",
+      "label": "Susam Krokan",
+      "file": "2024 Sezamki (2).jpg",
+      "author": "Jacek Halicki",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Sezamki_(2).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Sesame seed brittle bars"
+    },
+    "images/secimler/baburcubur/tahin-helvasi.webp": {
+      "scope": "baburcubur",
+      "label": "Kakaolu Tahin Helvası",
+      "file": "Kakaolu tahin helva.jpg",
+      "author": "A. Özgür Erdemli (Dbl2010)",
+      "source": "https://commons.wikimedia.org/wiki/File:Kakaolu_tahin_helva.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Χαλβάς από ταχίνι (σησαμένιος) με κακάκο"
     }
   },
   "choices": [
@@ -4765,6 +5035,774 @@
         "Küpe Çiçeği"
       ],
       "path": "images/secimler/bcicek/kupe-cicegi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Patates Cipsi"
+      ],
+      "path": "images/secimler/baburcubur/patates-cipsi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Mısır Cipsi"
+      ],
+      "path": "images/secimler/baburcubur/misir-cipsi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Peynirli Mısır Çerezi"
+      ],
+      "path": "images/secimler/baburcubur/peynirli-misir.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Patlamış Mısır"
+      ],
+      "path": "images/secimler/baburcubur/patlamis-misir.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Çubuk Kraker"
+      ],
+      "path": "images/secimler/baburcubur/cubuk-kraker.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Ay Çekirdeği"
+      ],
+      "path": "images/secimler/baburcubur/ay-cekirdegi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Kabak Çekirdeği"
+      ],
+      "path": "images/secimler/baburcubur/kabak-cekirdegi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Leblebi"
+      ],
+      "path": "images/secimler/baburcubur/leblebi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Kavrulmuş Yer Fıstığı"
+      ],
+      "path": "images/secimler/baburcubur/yer-fistigi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Antep Fıstığı"
+      ],
+      "path": "images/secimler/baburcubur/antep-fistigi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Patates Kızartması"
+      ],
+      "path": "images/secimler/baburcubur/patates-kizartmasi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Soğan Halkası"
+      ],
+      "path": "images/secimler/baburcubur/sogan-halkasi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Közde Kestane"
+      ],
+      "path": "images/secimler/qsokak/kestane.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Haşlanmış Mısır"
+      ],
+      "path": "images/secimler/qsokak/misir.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Simit"
+      ],
+      "path": "images/secimler/qsokak/simit.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Bitter Çikolata"
+      ],
+      "path": "images/secimler/tatli-ek/cikolata.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Çikolata Kaplı Gofret"
+      ],
+      "path": "images/secimler/baburcubur/gofret.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Kremalı Sandviç Bisküvi"
+      ],
+      "path": "images/secimler/baburcubur/kremali-biskuvi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Damla Çikolatalı Kurabiye"
+      ],
+      "path": "images/secimler/baburcubur/damla-kurabiye.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Brownie"
+      ],
+      "path": "images/secimler/baburcubur/brownie.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Donut"
+      ],
+      "path": "images/secimler/baburcubur/donut.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Dondurma"
+      ],
+      "path": "images/secimler/qtatli/dondurma.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Ayıcık Jelibon"
+      ],
+      "path": "images/secimler/baburcubur/jelibon.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Antep Fıstıklı Lokum"
+      ],
+      "path": "images/secimler/baburcubur/lokum.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Pişmaniye"
+      ],
+      "path": "images/secimler/baburcubur/pismaniye.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Pamuk Şeker"
+      ],
+      "path": "images/secimler/baburcubur/pamuk-seker.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Marshmallow"
+      ],
+      "path": "images/secimler/baburcubur/marshmallow.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Elma Şekeri"
+      ],
+      "path": "images/secimler/baburcubur/elma-sekeri.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Lolipop"
+      ],
+      "path": "images/secimler/baburcubur/lolipop.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Pestil"
+      ],
+      "path": "images/secimler/baburcubur/pestil.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Susam Krokan"
+      ],
+      "path": "images/secimler/baburcubur/susam-krokan.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "abur-cubur",
+        "Kakaolu Tahin Helvası"
+      ],
+      "path": "images/secimler/baburcubur/tahin-helvasi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Patates Cipsi"
+      ],
+      "path": "images/secimler/baburcubur/patates-cipsi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Mısır Cipsi"
+      ],
+      "path": "images/secimler/baburcubur/misir-cipsi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Peynirli Mısır Çerezi"
+      ],
+      "path": "images/secimler/baburcubur/peynirli-misir.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Patlamış Mısır"
+      ],
+      "path": "images/secimler/baburcubur/patlamis-misir.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Çubuk Kraker"
+      ],
+      "path": "images/secimler/baburcubur/cubuk-kraker.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Ay Çekirdeği"
+      ],
+      "path": "images/secimler/baburcubur/ay-cekirdegi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Kabak Çekirdeği"
+      ],
+      "path": "images/secimler/baburcubur/kabak-cekirdegi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Leblebi"
+      ],
+      "path": "images/secimler/baburcubur/leblebi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Kavrulmuş Yer Fıstığı"
+      ],
+      "path": "images/secimler/baburcubur/yer-fistigi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Patates Kızartması"
+      ],
+      "path": "images/secimler/baburcubur/patates-kizartmasi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Soğan Halkası"
+      ],
+      "path": "images/secimler/baburcubur/sogan-halkasi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Bitter Çikolata"
+      ],
+      "path": "images/secimler/tatli-ek/cikolata.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Çikolata Kaplı Gofret"
+      ],
+      "path": "images/secimler/baburcubur/gofret.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Damla Çikolatalı Kurabiye"
+      ],
+      "path": "images/secimler/baburcubur/damla-kurabiye.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Ayıcık Jelibon"
+      ],
+      "path": "images/secimler/baburcubur/jelibon.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Antep Fıstıklı Lokum"
+      ],
+      "path": "images/secimler/baburcubur/lokum.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Simit"
+      ],
+      "path": "images/secimler/qsokak/simit.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Döner"
+      ],
+      "path": "images/secimler/qsokak/doner.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Kokoreç"
+      ],
+      "path": "images/secimler/qsokak/kokorec.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Midye dolma"
+      ],
+      "path": "images/secimler/qsokak/midye.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Kumpir"
+      ],
+      "path": "images/secimler/qsokak/kumpir.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Islak hamburger"
+      ],
+      "path": "images/secimler/qsokak/islak-hamburger.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Balık ekmek"
+      ],
+      "path": "images/secimler/qsokak/balik-ekmek.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Tantuni"
+      ],
+      "path": "images/secimler/qsokak/tantuni.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Çiğ köfte"
+      ],
+      "path": "images/secimler/qsokak/cig-kofte.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Kestane"
+      ],
+      "path": "images/secimler/qsokak/kestane.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Haşlanmış mısır"
+      ],
+      "path": "images/secimler/qsokak/misir.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Tavuk pilav"
+      ],
+      "path": "images/secimler/qsokak/tavuk-pilav.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Lokma"
+      ],
+      "path": "images/secimler/qtatli/lokma.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Dondurma"
+      ],
+      "path": "images/secimler/qtatli/dondurma.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Gözleme"
+      ],
+      "path": "images/secimler/qsokak/gozleme.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Pamuk Şeker"
+      ],
+      "path": "images/secimler/baburcubur/pamuk-seker.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Baklava"
+      ],
+      "path": "images/secimler/qtatli/baklava.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Künefe"
+      ],
+      "path": "images/secimler/qtatli/kunefe.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Sütlaç"
+      ],
+      "path": "images/secimler/qtatli/sutlac.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Kazandibi"
+      ],
+      "path": "images/secimler/qtatli/kazandibi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Profiterol"
+      ],
+      "path": "images/secimler/qtatli/profiterol.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Tiramisu"
+      ],
+      "path": "images/secimler/qtatli/tiramisu.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Cheesecake"
+      ],
+      "path": "images/secimler/qtatli/cheesecake.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Waffle"
+      ],
+      "path": "images/secimler/qtatli/waffle.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Revani"
+      ],
+      "path": "images/secimler/qtatli/revani.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Trileçe"
+      ],
+      "path": "images/secimler/qtatli/trilece.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Brownie"
+      ],
+      "path": "images/secimler/qtatli/brownie.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Aşure"
+      ],
+      "path": "images/secimler/qtatli/asure.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Tulumba"
+      ],
+      "path": "images/secimler/qtatli/tulumba.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Pişmaniye"
+      ],
+      "path": "images/secimler/baburcubur/pismaniye.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Susam Krokan"
+      ],
+      "path": "images/secimler/baburcubur/susam-krokan.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Kakaolu Tahin Helvası"
+      ],
+      "path": "images/secimler/baburcubur/tahin-helvasi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Çay"
+      ],
+      "path": "images/secimler/qicecek/cay.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Türk kahvesi"
+      ],
+      "path": "images/secimler/qicecek/turk-kahvesi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Filtre kahve"
+      ],
+      "path": "images/secimler/qicecek/filtre-kahve.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Ayran"
+      ],
+      "path": "images/secimler/qicecek/ayran.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Limonata"
+      ],
+      "path": "images/secimler/qicecek/limonata.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Portakal suyu"
+      ],
+      "path": "images/secimler/qicecek/portakal-suyu.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Soda"
+      ],
+      "path": "images/secimler/qicecek/soda.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Gazoz"
+      ],
+      "path": "images/secimler/qicecek/gazoz.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Salep"
+      ],
+      "path": "images/secimler/qicecek/salep.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Sıcak çikolata"
+      ],
+      "path": "images/secimler/qicecek/sicak-cikolata.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Boza"
+      ],
+      "path": "images/secimler/qicecek/boza.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Ihlamur"
+      ],
+      "path": "images/secimler/qicecek/ihlamur-verch.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Kefir"
+      ],
+      "path": "images/secimler/qicecek/kefir.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Şalgam"
+      ],
+      "path": "images/secimler/qicecek/salgam.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Su"
+      ],
+      "path": "images/secimler/qicecek/su.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "lezzet-kupasi",
+        "Soğuk kahve"
+      ],
+      "path": "images/secimler/qicecek/soguk-kahve.webp"
     }
   ]
 }
