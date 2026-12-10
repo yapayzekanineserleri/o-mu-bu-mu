@@ -3623,11 +3623,13 @@ const STORY_TREES = {
         "opts": [
           {
             "label": "Müzede tabloyu ayırt eden izleri araştır",
-            "out": "Koruma görevlisi boş duvarın önünde seni bekliyor. Sana tablonun eski bakım fotoğraflarını ve galerinin hareket kaydını açabiliyor."
+            "out": "Koruma görevlisi boş duvarın önünde seni bekliyor. Sana tablonun eski bakım fotoğraflarını ve galerinin hareket kaydını açabiliyor.",
+            "art": "dedektif-1-a"
           },
           {
             "label": "Son taşıma işlemini görenlere ulaş",
-            "out": "Müzenin gece bekçisi seni avluda karşılıyor. Ayrılmadan önce biri müze içinde, diğeri liman tarafında olmak üzere iki kişiyle konuşabileceğini söylüyor."
+            "out": "Müzenin gece bekçisi seni avluda karşılıyor. Ayrılmadan önce biri müze içinde, diğeri liman tarafında olmak üzere iki kişiyle konuşabileceğini söylüyor.",
+            "art": "dedektif-1-b"
           }
         ]
       },
@@ -3819,7 +3821,8 @@ const STORY_TREES = {
         "title": "Tuvalin Arka Köşesi",
         "place": "Liman inceleme masası",
         "scene": "Aynı görüntüyü taşıyan iki tuvali, yalnız aslında bulunan yelken biçimli onarım ayırdı. Mavi Vapur müzeye döndü; artık sergiye özgün eserin geldiği kayıtlı.",
-        "verdict": "success"
+        "verdict": "success",
+        "art": "dedektif-son-aaaa"
       },
       "aaab": {
         "title": "Görüntüsü Tam, Eser Eksik",
@@ -3909,7 +3912,8 @@ const STORY_TREES = {
         "title": "Kopyanın Açılışı",
         "place": "Basın masasının önü",
         "scene": "Haber fotoğrafını koruma kaydının yerine koydun. Uzman kopyayı tanıdı; müze duyuruyu geri çekti. Ziyaretçiler geldiğinde özgün tablo bulunamamıştı.",
-        "verdict": "failure"
+        "verdict": "failure",
+        "art": "dedektif-son-bbbb"
       }
     }
   },
