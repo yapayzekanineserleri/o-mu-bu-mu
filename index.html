@@ -287,14 +287,15 @@ button.ptile:hover { transform: translateY(-3px); }
 </style>
 <link rel="stylesheet" href="anasayfa.css?v=20261210b">
 <link rel="stylesheet" href="yze-edisyon.css?v=20261210c">
-<link rel="stylesheet" href="yze-sade.css?v=20261210a">
+<link rel="stylesheet" href="yze-sade.css?v=20261210b">
 <link rel="stylesheet" href="secim-gorselleri.css?v=1">
 <script src="data-tema.js?v=20261118a"></script>
 <script>
 /* Gündüz, varsayılan görünümdür. Gece paleti yönetim panelindeki TEMA'dan gelir. */
 var LOOK_PREF = "omubumu-tema-tercihi";
 var LOOKS = {
-  gunduz:   { ad: "Gündüz (varsayılan)", light: true, night: "#f7f6f0", panel: "#fffefa", ink: "#1b2a24", muted: "#505e54", line: "#d9ddd3", accent: "#265b46", onAccent: "#ffffff" },
+  lacivert: { ad: "Lacivert (varsayılan)", night: "#152131", panel: "#1c2a3d", ink: "#edf2fa", muted: "#b2bdcf", line: "#34465c", accent: "#bfd3f4", onAccent: "#17263a" },
+  gunduz:   { ad: "Gündüz", light: true, night: "#f7f6f0", panel: "#fffefa", ink: "#1b2a24", muted: "#505e54", line: "#d9ddd3", accent: "#265b46", onAccent: "#ffffff" },
   gece:     { ad: "Gece" },
   gul:      { ad: "Gül",      night: "#1a0f16", panel: "#2a1824", ink: "#fff1f6", muted: "#c9a3b5", line: "#45293a", accent: "#ff6fa8", onAccent: "#1a0f16" },
   okyanus:  { ad: "Okyanus",  night: "#06141c", panel: "#0e2430", ink: "#e8f7ff", muted: "#8fb3c4", line: "#1d3a48", accent: "#3fd0e0", onAccent: "#06141c" },
@@ -302,12 +303,13 @@ var LOOKS = {
   kontrast: { ad: "Yüksek kontrast", night: "#000000", panel: "#111111", ink: "#ffffff", muted: "#d6d6d6", line: "#6a6a6a", accent: "#ffe600", onAccent: "#000000" }
 };
 function applyLook(name, remember) {
-  name = Object.prototype.hasOwnProperty.call(LOOKS, name) ? name : "gunduz";
+  name = Object.prototype.hasOwnProperty.call(LOOKS, name) ? name : "lacivert";
   var T = typeof TEMA === "object" ? TEMA : {}, L = LOOKS[name], r = document.documentElement.style;
   var v = name === "gece" ? { night: T.renkArka || "#0d0f14", panel: T.renkPanel || "#171a22", ink: T.renkYazi || "#f4f1ea", muted: T.renkSoluk || "#9aa0ad", line: T.renkCizgi || "#2a2f3b", accent: T.renkVurgu || "#ffd23f", onAccent: "#15130a" } : L;
   var map = { night: "--night", panel: "--panel", ink: "--ink", muted: "--muted", line: "--line", accent: "--accent", onAccent: "--on-accent" };
   for (var k in map) r.setProperty(map[k], v[k]);
   r.colorScheme = L.light ? "light" : "dark";
+  document.documentElement.dataset.look = name;
   document.documentElement.classList.toggle("light", !!L.light);
   var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", v.night);
   if (remember !== false) {
@@ -325,12 +327,12 @@ function applyLook(name, remember) {
   }
   if (T.fontBaslik) r.setProperty("--font-display", '"' + T.fontBaslik + '", "Arial Narrow", Impact, sans-serif');
   if (T.fontMetin) r.setProperty("--font-body", '"' + T.fontMetin + '", system-ui, -apple-system, "Segoe UI", sans-serif');
-  var saved = "gunduz";
+  var saved = "lacivert";
   try {
     var explicit = localStorage.getItem(LOOK_PREF);
     var legacy = localStorage.getItem("omubumu-gorunum");
     /* Eski sürüm "gece"yi kendisi yazdığı için bu değer bir kullanıcı tercihi sayılmaz. */
-    saved = explicit || (legacy && legacy !== "gece" ? legacy : "gunduz");
+    saved = explicit || (legacy && legacy !== "gece" ? legacy : "lacivert");
   } catch (e) {}
   applyLook(saved, false);
 })();
@@ -347,7 +349,7 @@ function applyLook(name, remember) {
       <span class="edition-identity"><b>YZEAnket</b></span>
     </a>
     <nav class="home-nav" aria-label="Ana sayfa bölümleri">
-      <a href="#konular">Anketler</a>
+      <a href="#rastgele">Anketler</a>
       <a href="#birlikte">Birlikte oyna</a>
       <a href="#diger-oyunlar">Hikâyeler</a>
       <a href="#turnuvalar">Turnuvalar</a>
@@ -359,7 +361,7 @@ function applyLook(name, remember) {
       <section class="edition-intro" aria-labelledby="home-title">
         <p class="home-kicker edition-label">Anket ve oyun</p>
         <h1 id="home-title"><span id="brandT1">O mu,</span> <span class="bu" id="brandT2">bu mu?</span></h1>
-        <p class="edition-intro-deck">İki seçenekten birini seç. Arkadaşınla aynı soruları yanıtla, cevaplarınızı karşılaştır.</p>
+        <p class="edition-intro-deck">İki seçenekten birini seç. Tek başına oyna ya da aynı soruları bir arkadaşınla çöz.</p>
         <p class="notice" id="notice" hidden></p>
         <div class="edition-start">
           <button class="cta ed-button" type="button" id="mix">Karışık başla</button>
@@ -372,6 +374,36 @@ function applyLook(name, remember) {
         <p class="edition-index-note" id="leadCount"></p>
       </section>
 
+      <figure class="edition-spot edition-random" id="rastgele">
+        <figcaption class="ed-caption"><span>Rastgele anket</span></figcaption>
+        <button class="teaser ed-poll" type="button" id="teaser" aria-label="Rastgele anketyla başla">
+          <span class="ed-art-row" aria-hidden="true"><span class="th" id="tA"></span><span class="th" id="tB"></span></span>
+          <span class="ed-poll-content"><span id="tT"></span>
+            <span class="ed-poll-options"><span><i aria-hidden="true">A</i><span id="tTa"></span></span><span><i aria-hidden="true">B</i><span id="tTb"></span></span></span>
+            <span class="ed-poll-go">Soruyu aç <span aria-hidden="true">→</span></span>
+          </span>
+        </button>
+      </figure>
+    </div>
+
+    <section class="home-section ed-together" id="birlikte" tabindex="-1" aria-labelledby="birlikte-baslik">
+      <div class="section-head ed-section-head"><div><h2 id="birlikte-baslik">Birlikte oyna</h2></div><span>Farklı telefonlardan, aynı oyunda.</span></div>
+      <div class="pair">
+        <a class="ptile live" href="canli/" id="liveEntry"><b>Canlı oda</b><small>Bir bağlantı paylaşın, aynı soruları eşzamanlı cevaplayın.</small></a>
+        <button class="ptile know" type="button" id="pairT"><b>Beni ne kadar tanıyor?</b><small>12 soruyu cevapla, arkadaşın seçimlerini tahmin etsin.</small></button>
+        <button class="ptile match" type="button" id="pairU"><b>Uyum testi</b><small>İkiniz de cevaplayın, kaç seçiminiz aynı görün.</small></button>
+        <button class="ptile fam" type="button" id="grpNew"><b>Aile ve grup anketi</b><small>Davet koduyla cevapları toplayın, ortak kararınızı görün.</small></button>
+        <details class="ptile join join-fold">
+          <summary>Oyun kodum var</summary>
+          <form id="joinForm">
+            <div class="joinrow"><textarea id="joinCode" rows="2" autocomplete="off" spellcheck="false" placeholder="Oyun kodunu yapıştır" aria-label="Oyun kodu"></textarea><button class="pill solid" type="submit">Aç</button></div>
+            <small class="err" id="joinErr" hidden></small>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <div class="case-section">
       <section class="case-feature" id="dosya-acik" aria-labelledby="case-title">
         <a class="case-feature-media" href="dosya-acik/" tabindex="-1" aria-hidden="true"><img width="1200" height="675" src="images/anasayfa/dosya-acik-vitrin.webp" alt="" fetchpriority="high"></a>
         <div class="case-feature-copy">
@@ -396,35 +428,8 @@ function applyLook(name, remember) {
       </section>
     </div>
 
-    <section class="home-section ed-together" id="birlikte" tabindex="-1" aria-labelledby="birlikte-baslik">
-      <div class="section-head ed-section-head"><div><h2 id="birlikte-baslik">Birlikte oyna</h2></div><span>Farklı telefonlardan, aynı oyunda.</span></div>
-      <div class="pair">
-        <a class="ptile live" href="canli/" id="liveEntry"><b>Canlı oda</b><small>Bir bağlantı paylaşın, aynı soruları eşzamanlı cevaplayın.</small></a>
-        <button class="ptile know" type="button" id="pairT"><b>Beni ne kadar tanıyor?</b><small>12 soruyu cevapla, arkadaşın seçimlerini tahmin etsin.</small></button>
-        <button class="ptile match" type="button" id="pairU"><b>Uyum testi</b><small>İkiniz de cevaplayın, kaç seçiminiz aynı görün.</small></button>
-        <button class="ptile fam" type="button" id="grpNew"><b>Aile ve grup anketi</b><small>Davet koduyla cevapları toplayın, ortak kararınızı görün.</small></button>
-        <details class="ptile join join-fold">
-          <summary>Oyun kodum var</summary>
-          <form id="joinForm">
-            <div class="joinrow"><textarea id="joinCode" rows="2" autocomplete="off" spellcheck="false" placeholder="Oyun kodunu yapıştır" aria-label="Oyun kodu"></textarea><button class="pill solid" type="submit">Aç</button></div>
-            <small class="err" id="joinErr" hidden></small>
-          </form>
-        </details>
-      </div>
-    </section>
-
     <section class="home-section ed-topics" id="konular" aria-labelledby="konular-baslik">
       <div class="section-head ed-section-head"><div><h2 id="konular-baslik">Anketler</h2></div><span>Bir konu seç, turu başlat.</span></div>
-      <figure class="edition-spot">
-        <figcaption class="ed-caption"><span>Öne çıkan soru</span></figcaption>
-        <button class="teaser ed-poll" type="button" id="teaser" aria-label="Öne çıkan soruyla başla">
-          <span class="ed-art-row" aria-hidden="true"><span class="th" id="tA"></span><span class="th" id="tB"></span></span>
-          <span class="ed-poll-content"><span id="tT"></span>
-            <span class="ed-poll-options"><span><i aria-hidden="true">A</i><span id="tTa"></span></span><span><i aria-hidden="true">B</i><span id="tTb"></span></span></span>
-            <span class="ed-poll-go">Soruyu aç <span aria-hidden="true">→</span></span>
-          </span>
-        </button>
-      </figure>
       <div class="cats home-topics" id="cats"></div>
     </section>
 
@@ -576,8 +581,8 @@ function applyLook(name, remember) {
 <script src="data-pair0.js?v=20261118a"></script>
 <script src="data-paketler.js?v=20261118a"></script>
 <script src="data-hikaye.js?v=20261210b"></script>
-<script src="data-hikaye-agac.js?v=20261210d"></script>
-<script src="hikaye-gorseller.js?v=20261210e"></script>
+<script src="data-hikaye-agac.js?v=20261210f"></script>
+<script src="hikaye-gorseller.js?v=20261210f"></script>
 <script>
 const STORY_PHOTOS = new Map(Object.entries({
   "🌧️ Hep yağmurlu bir şehirde yaşamak / 🏜️ Hep güneşli bir çöl kasabasında yaşamak": [
@@ -2681,7 +2686,7 @@ $("toHome").addEventListener("click", goHome);
 </script>
 <script src="data-turnuva.js?v=20261118a"></script>
 <script src="data-test.js?v=20261118a"></script>
-<script src="data-secim-gorselleri.js?v=5"></script>
+<script src="data-secim-gorselleri.js?v=6"></script>
 <script src="app2.js?v=20261210f"></script>
 <script src="app3.js?v=20261210c"></script>
 <script src="yze-edisyon.js?v=20261210a"></script>

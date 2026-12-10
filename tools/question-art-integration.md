@@ -4,12 +4,12 @@ Bu ek, mevcut soru metinleri, soru kimlikleri, soru tohumları, paket kodları, 
 
 | Görünüm | Bu ek | Toplam kaynak kapsamı |
 | --- | --- | --- |
-| Hızlı seçim | Meyveler, Hayvanlar, Türkiye Şehirleri, Tatil Türleri, İçecekler, Tatlılar: 96 aday görseli, 720 tam ikilem | 24 × 16 aday, 2.880 üretilen ikilem |
+| Hızlı seçim | Meyveler, Hayvanlar, Türkiye Şehirleri, Tatil Türleri, İçecekler, Tatlılar, Çorbalar: 112 aday görseli, 840 tam ikilem | 24 × 16 aday, 2.880 üretilen ikilem |
 | Turnuva | Türk Şehirleri, Türk İçecekleri ve Türk Tatlıları: 48 doğrulanmış aday görseli; mevcut Türk Dizileri korunur | 25 × 16 aday |
 | Birlikte | Genel pakette meyve, Türkiye şehirleri, içecek ve tatlı sorularının tüm şıkları | 11 paket, 226 soru, 1.271 şık kullanımı |
 | Testler | Şehir, içecek ve tatlı testlerinin 18 sonuca özgü fotoğrafı; **soru seçenekleri bu dilime dahil değil** | 10 test, 80 soru, 320 şık, 60 sonuç |
 
-112 benzersiz görselin (üretilenler açıkça belirtilerek) site içinde kullanılan kopyaları yerel images/secimler klasöründedir. Diğer 18 Hızlı seçim listesi, 21 turnuva, 222 paket sorusu, 80 test sorusu ve 42 test sonucu sonraki dilimlerin kapsamındadır. Ana anket ve hikâye akışları bu listeden ayrıdır.
+128 benzersiz görselin (üretilenler açıkça belirtilerek) site içinde kullanılan kopyaları yerel images/secimler klasöründedir. Diğer 17 Hızlı seçim listesi, 21 turnuva, 222 paket sorusu, 80 test sorusu ve 42 test sonucu sonraki dilimlerin kapsamındadır. Ana anket ve hikâye akışları bu listeden ayrıdır.
 
 ## Yeni bir dilim
 
