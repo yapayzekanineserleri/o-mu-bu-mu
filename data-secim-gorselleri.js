@@ -446,6 +446,22 @@ const QUESTION_PHOTOS = new Map([
   [["quick", "qkahvalti", "Tost"], "images/secimler/qkahvalti/tost.webp"],
   [["quick", "qkahvalti", "Açma"], "images/secimler/qkahvalti/acma.webp"],
   [["quick", "qkahvalti", "Haşlanmış yumurta"], "images/secimler/qkahvalti/haslanmis-yumurta.webp"],
+  [["quick", "qulke", "Japonya"], "images/secimler/qulke/japonya.webp"],
+  [["quick", "qulke", "İtalya"], "images/secimler/qulke/italya.webp"],
+  [["quick", "qulke", "İspanya"], "images/secimler/qulke/ispanya.webp"],
+  [["quick", "qulke", "Fransa"], "images/secimler/qulke/fransa.webp"],
+  [["quick", "qulke", "Norveç"], "images/secimler/qulke/norvec.webp"],
+  [["quick", "qulke", "İsviçre"], "images/secimler/qulke/isvicre.webp"],
+  [["quick", "qulke", "Brezilya"], "images/secimler/qulke/brezilya.webp"],
+  [["quick", "qulke", "Meksika"], "images/secimler/qulke/meksika.webp"],
+  [["quick", "qulke", "Mısır"], "images/secimler/qulke/misir.webp"],
+  [["quick", "qulke", "Hindistan"], "images/secimler/qulke/hindistan.webp"],
+  [["quick", "qulke", "Kanada"], "images/secimler/qulke/kanada.webp"],
+  [["quick", "qulke", "Avustralya"], "images/secimler/qulke/avustralya.webp"],
+  [["quick", "qulke", "Yunanistan"], "images/secimler/qulke/yunanistan.webp"],
+  [["quick", "qulke", "Güney Kore"], "images/secimler/qulke/guney-kore.webp"],
+  [["quick", "qulke", "İzlanda"], "images/secimler/qulke/izlanda.webp"],
+  [["quick", "qulke", "Fas"], "images/secimler/qulke/fas.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));
