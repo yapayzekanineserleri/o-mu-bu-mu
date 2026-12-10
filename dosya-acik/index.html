@@ -38,7 +38,7 @@ button kbd{min-width:24px;height:22px;font-size:12px;margin-left:6px;vertical-al
 @media (pointer:coarse){#hint{display:none}}
 #hint{font-size:13px;padding:5px 12px;background:#000a}#hint kbd{min-width:20px;height:20px;font-size:11px;padding:0 5px;margin:0 1px;box-shadow:inset 0 -2px 0 #b9ad95}
 @media (prefers-reduced-motion:reduce){#fade{transition:none}}
-.acct{min-height:34px;padding:0 12px;font-size:13px;background:#fbf7ee;color:#2c241c;border-radius:8px;margin-left:auto}#top .t{margin-left:8px!important}.auth input{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid #d6c8b2;padding:0 12px;margin:4px 0 8px}.auth label{display:block;font-weight:700;margin-top:6px}.gbtn{min-height:44px;margin:12px 0 4px;display:flex;justify-content:center}.or{display:flex;align-items:center;gap:10px;color:#6b5d50;font-size:12px;margin:10px 0}.or::before,.or::after{content:'';flex:1;height:1px;background:#ded0bb}.authlogo{height:46px;width:auto;display:block;margin:2px 0 8px}.auth .kick{font:700 11px/1.2 'Onest',sans-serif;letter-spacing:.14em;color:#914526;margin:0 0 4px}.auth p{margin:6px 0}.terfi{background:#265b46;color:#fff;padding:10px 12px;border-radius:10px}
+.acct{min-height:34px;padding:0 12px;font-size:13px;background:#fbf7ee;color:#2c241c;border-radius:8px;margin-left:auto}#top .t{margin-left:8px!important}.auth input{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid #d6c8b2;padding:0 12px;margin:4px 0 8px}.auth label{display:block;font-weight:700;margin-top:6px}.gbtn{min-height:44px;margin:12px 0 4px;display:flex;justify-content:center}.or{display:flex;align-items:center;gap:10px;color:#6b5d50;font-size:12px;margin:10px 0}.or::before,.or::after{content:'';flex:1;height:1px;background:#ded0bb}.amsg{color:#914526;font-weight:600;margin:6px 0 0}.amsg:empty{display:none}.authlogo{height:46px;width:auto;display:block;margin:2px 0 8px}.auth .kick{font:700 11px/1.2 'Onest',sans-serif;letter-spacing:.14em;color:#914526;margin:0 0 4px}.auth p{margin:6px 0}.terfi{background:#265b46;color:#fff;padding:10px 12px;border-radius:10px}
 .lb{margin-top:14px;border-top:1px solid #fff2;padding-top:10px}.lb h4{margin:0 0 6px;font-size:14px;color:#c9a46a}.lb ol{margin:0;padding-left:22px}.lb li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}.lb li span{opacity:.75}
 #rum{width:100%;padding:10px;border-radius:8px;border:1px solid #fff3;background:#0006;color:inherit;font:inherit;margin:4px 0 10px}
 </style>
@@ -195,7 +195,7 @@ function authOpen(why,guest,intro){panel=true;$('pause').hidden=true;
   <div id="gbtn" class="gbtn"></div>
   <div class="or"><span>ya da e-postayla</span></div>
   <div id="mailStep"><label for="mailIn">E-posta adresin</label><input id="mailIn" type="email" autocomplete="email" inputmode="email" placeholder="ornek@mail.com"><div class="row"><button id="kodIste">Kod gönder</button></div></div>
-  <div id="kodStep" hidden><label for="kodIn">E-postana gelen 6 haneli kod</label><input id="kodIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><div class="row"><button id="kodGir">Giriş yap</button><button class="alt" id="kodGeri">Başka e-posta</button></div></div>
+  <div id="kodStep" hidden><label for="kodIn">E-postana gelen 6 haneli kod</label><input id="kodIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><div class="row"><button id="kodGir">Giriş yap</button><button class="alt" id="kodGeri">Başka e-posta</button></div></div><p class="amsg" id="amsg" role="status"></p>
   <div class="row">${guest?`<button class="alt" id="guest">${intro?'Giriş yapmadan göz at':'Misafir olarak devam et'}</button>`:''}${intro?'':'<button class="alt" id="pc">Kapat</button>'}</div>${intro?'<p class="small">Giriş yapmadan karakolu gezebilirsin ama raporunu teslim edemez, sıralamaya giremezsin.</p>':''}`}
  </div></div>`;
  if($('pc'))$('pc').onclick=()=>{afterLogin=null;close()};
@@ -203,9 +203,9 @@ function authOpen(why,guest,intro){panel=true;$('pause').hidden=true;
   $('out').onclick=async()=>{try{await api('/cikis',{})}catch(e){}saveUser('',null);location.reload()};return}
  if(guest)$('guest').onclick=()=>{const f=guest;afterLogin=null;f()};
  $('kodIste').onclick=async()=>{const m=$('mailIn').value.trim();if(!m){toast('E-posta adresini yaz');return}$('kodIste').disabled=true;
-  try{await api('/giris/kod-iste',{email:m});$('mailStep').hidden=true;$('kodStep').hidden=false;$('kodIn').focus();toast('Kod gönderildi, gelen kutunu (ve spam klasörünü) kontrol et')}catch(e){toast(e.msg||'Kod gönderilemedi')}$('kodIste').disabled=false};
+  const A=t=>{$('amsg').textContent=t};A('Kod gönderiliyor…');try{await api('/giris/kod-iste',{email:m});$('mailStep').hidden=true;$('kodStep').hidden=false;$('kodIn').focus();A('Kod '+m+' adresine gönderildi. Gelmediyse spam klasörüne bak.')}catch(e){A(e.msg||'Kod gönderilemedi')}$('kodIste').disabled=false};
  $('kodGeri').onclick=()=>{$('mailStep').hidden=false;$('kodStep').hidden=true};
- $('kodGir').onclick=async()=>{try{const r=await api('/giris/kod-dogrula',{email:$('mailIn').value.trim(),kod:$('kodIn').value});loggedIn(r)}catch(e){toast(e.msg||'Giriş olmadı')}};
+ $('kodGir').onclick=async()=>{try{const r=await api('/giris/kod-dogrula',{email:$('mailIn').value.trim(),kod:$('kodIn').value});loggedIn(r)}catch(e){$('amsg').textContent=e.msg||'Giriş olmadı'}};
  $('kodIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('kodGir').click()});
  $('mailIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('kodIste').click()});
  gsiRender()}

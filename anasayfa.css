@@ -456,3 +456,14 @@ html.light .pcount.hot { color: #8f462c; }
 #home .case-play:hover{color:#fff}
 html.light #home .case-play{color:#fff;background:#265b46;border:0;border-radius:8px;padding:6px 12px;display:inline-block;margin:2px 0}
 html.light #home .case-play:hover{color:#fff;background:#1d4a38}
+
+#home .case-access{grid-template-columns:1fr 1fr}
+#home .case-hesap{grid-column:1 / -1}
+#home .case-hesap .hs-row{display:flex;gap:6px;margin-top:6px}
+#home .case-hesap input{flex:1;min-width:0;min-height:36px;border-radius:8px;border:1px solid #d6c8b2;padding:0 10px;font:inherit;font-size:14px;background:#fff;color:#2c241c}
+#home .case-hesap button{min-height:36px;border:0;border-radius:8px;padding:0 12px;background:#265b46;color:#fff;font-weight:700;cursor:pointer}
+#home .case-hesap .hs-link{background:none;color:#733e26;padding:0;min-height:0;text-decoration:underline;font-weight:600;margin-top:4px}
+#home .case-hesap .hs-g{margin-top:6px;min-height:40px}
+#home .case-hesap .hs-msg{color:#a8231c;min-height:0;margin:4px 0 0}
+#home .case-hesap .hs-msg.ok{color:#265b46}
+#home .case-hesap .hs-msg:empty{display:none}
