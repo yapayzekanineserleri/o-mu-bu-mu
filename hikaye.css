@@ -7,3 +7,23 @@
 .storymode .story-picked { margin: 0 0 5px; font-size: .74em; font-weight: 700; }
 .storymode .story-outcome .out { margin: 0; font-size: .9em; filter: none; }
 .storymode .story-option-letter { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; flex: 0 0 auto; color: var(--ink); border: 1px solid currentColor; font-size: 13px; font-weight: 800; }
+/* Son kararın sahnesi ve bitiş özeti ayrı ekranlardır. */
+.story-final-mode .qwho:empty { display: none; }
+.story-final-mode .story-closing { padding: clamp(14px, 3vw, 24px); text-align: left; }
+.story-final-mode .story-closing-title {
+  margin: 0 0 15px;
+  font-size: clamp(27px, 6vw, 39px);
+  line-height: 1.07;
+  text-transform: none;
+}
+.story-final-mode .story-closing-title:focus { outline: none; }
+.story-final-mode .story-closing-action {
+  margin: 0 0 10px;
+  font-size: .79em;
+  font-weight: 600;
+  color: var(--muted);
+}
+.story-final-mode .story-closing-moment { margin: 0; font-size: .95em; font-weight: 650; line-height: 1.43; }
+.story-final-mode .story-closing .story-art[hidden] { display: none; }
+.story-final-mode .story-closing .story-art img { aspect-ratio: 4 / 3; }
+.story-final-mode .story-closing-action p { margin: 0; }
