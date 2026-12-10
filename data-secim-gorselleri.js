@@ -282,6 +282,10 @@ const QUESTION_PHOTOS = new Map([
   [["quick", "qcicek", "Kaktüs"], "images/secimler/qcicek/kaktus.webp"],
   [["quick", "qcicek", "Manolya"], "images/secimler/qcicek/manolya.webp"],
   [["quick", "qcicek", "Hanımeli"], "images/secimler/qcicek/hanimeli.webp"],
+  [["main-poll", "okul20-r2", "A"], "images/secimler/anket-revizyon/okul20-r2-a.webp"],
+  [["main-poll", "okul20-r2", "B"], "images/secimler/anket-revizyon/okul20-r2-b.webp"],
+  [["main-poll", "yasam17-r2", "A"], "images/secimler/anket-revizyon/yasam17-r2-a.webp"],
+  [["main-poll", "yasam17-r2", "B"], "images/secimler/anket-revizyon/yasam17-r2-b.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));

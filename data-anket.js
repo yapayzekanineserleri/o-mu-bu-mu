@@ -471,3 +471,20 @@ Bayram harçlığı, yılbaşı çekilişi :: 🪙 Bayram harçlığı toplamak 
 ];
 
 const MORE = {};
+
+/* Maddi değişiklikler: ana sitede eski cevaplar yeni seçeneklere taşınmaz.
+   RAW, mevcut oda soru arşivinin ve diğer tüketicilerin gönderilmiş bazıdır. */
+const MAIN_POLL_REVISIONS = {
+  okul20: {
+    id: "okul20-r2",
+    replaces: ["Patron hakkındaki mesajı yanlışlıkla patrona atmak", "Toplantıda mikrofonun açık kaldığını fark etmemek"],
+    title: "Tek proje mi, dört küçük görev mi?",
+    choices: ["📐 Konuyu sen seç; dönem notun tek projeden gelsin", "🗂️ Konuları öğretmen seçsin; dönem notun dört küçük göreve bölünsün"]
+  },
+  yasam17: {
+    id: "yasam17-r2",
+    replaces: ["Günde 4 saat uyuyup hiç yorulmamak", "Günde 10 saat uyumak zorunda olmak"],
+    title: "Az uyku mu, esnek saat mi?",
+    choices: ["🌙 4 saat uykuyla dinç kalkmak, ama her akşam 20.00’de yatmak", "🌤️ 10 saat uykuyla dinç kalkmak, ama ne zaman yatacağını seçebilmek"]
+  }
+};
