@@ -14,7 +14,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET") return;
-  if (url.pathname.endsWith("/admin.html") || url.hostname === "api.github.com" || url.hostname.endsWith("goatcounter.com") || url.hostname === "gc.zgo.at") return;
+  if (url.pathname.includes("/dosya-acik/") || url.pathname.endsWith("/admin.html") || url.hostname === "api.github.com" || url.hostname.endsWith("goatcounter.com") || url.hostname === "gc.zgo.at") return;
   const same = url.origin === self.location.origin;
   const font = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
   const staticAsset = same && /\.(png|webp|jpg|svg)$/i.test(url.pathname);
