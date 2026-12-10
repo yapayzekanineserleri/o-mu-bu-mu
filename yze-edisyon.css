@@ -285,3 +285,14 @@ html #home.edition .ed-play-index { color: var(--edition-number); font: 500 28px
   html #home.edition .ed-together .joinrow textarea { padding: 5px 4px; font-size: 16px; }
   html #home.edition .ed-together .joinrow .pill { min-width: 44px; min-height: 44px; padding: 5px; font-size: 12px; }
 }
+
+
+/* The shared tournament directory replaces the visible random-pair shelf. */
+html #home.edition .ed-shelves.turnuva-hub-only { grid-template-columns: minmax(0,1fr); }
+html #home.edition .turnuva-hub-only #sonuc-testleri .ed-directory { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#home #hizli-secim[hidden] { display: none !important; }
+#home .br-archive .br-group-cards { margin-bottom: 12px; }
+#home .ed-tournaments > .photo-credits { margin-top: 14px; }
+@media (max-width: 660px) {
+  html #home.edition .turnuva-hub-only #sonuc-testleri .ed-directory { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

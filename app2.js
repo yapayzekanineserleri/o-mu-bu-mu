@@ -786,7 +786,7 @@ function renderHomeExtra() {
   applyTema();
   if (typeof renderGames === "function") renderGames();
   const quick = $("quick"); quick.innerHTML = "";
-  QCATS.forEach(c => {
+  if (!$("hizli-secim")?.hidden) QCATS.forEach(c => {
     const n = c.qs.filter(q => store.ans[q.id]).length;
     quick.append(tile({ h: c.h, em: c.em, name: c.name, sub: `${n} / ${c.qs.length}`, prog: n / c.qs.length, go: () => start(c) }));
   });

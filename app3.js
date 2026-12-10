@@ -3,7 +3,47 @@
    goHome, quizPlain gibi ortak yardımcıları kullanır. */
 
 /* ---------- Veri ---------- */
-const BRACKETS = (typeof TURNUVA !== "undefined" ? TURNUVA : []).map(b => ({ ...b, list: splitOpts(b.items) })).filter(b => b.list.length >= 2);
+const ORIGINAL_BRACKETS = (typeof TURNUVA !== "undefined" ? TURNUVA : []).map(b => ({ ...b, list: splitOpts(b.items) })).filter(b => b.list.length >= 2);
+const QUICK_BRACKET_CATALOG = new Map((typeof QUICK !== "undefined" ? QUICK : []).map(q => [q.id, { ...q, list: splitOpts(q.items) }]));
+// Quick question IDs remain unchanged for saved answers and outside consumers.
+// Distinct election rules and rosters have independent draft/history keys.
+const QUICK_BRACKET_MATCHES = {
+  yemek: { quickId: "qyemek", name: "Ana Yemekler", edition: "kupa-ana-yemekler-v1", quickOnly: true },
+  tatli: { quickId: "qtatli", name: "Tatlılar", edition: "kupa-tatlilar-v1" },
+  icecek: { quickId: "qicecek", name: "İçecekler", edition: "kupa-icecekler-v1" },
+  sokak: { quickId: "qsokak", name: "Sokak Lezzetleri", edition: "kupa-sokak-v1" },
+  sehir: { quickId: "qtrsehir", name: "Türkiye Şehirleri" },
+  cicek: { quickId: "qcicek", name: "Çiçekler" }
+};
+const BRACKET_LABEL_KEY = label => label.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase("tr");
+function bracketLabelIdentity(quickId, label) {
+  const key = BRACKET_LABEL_KEY(label);
+  return quickId === "qsokak" && key === "nohutlu pilav" ? "nohut pilav" : key;
+}
+function buildBracketCatalog(original, quick) {
+  const mapped = new Set(), classics = [];
+  const cups = original.map(base => {
+    const config = QUICK_BRACKET_MATCHES[base.id], q = config && quick.get(config.quickId);
+    if (!q) return base;
+    mapped.add(q.id);
+    const display = { ...base, name: config.name, quickId: q.id, bracketArtId: base.id };
+    if (!config.edition) return display;
+    const seen = new Set();
+    const list = (config.quickOnly ? q.list : q.list.concat(base.list)).filter(o => {
+      const key = bracketLabelIdentity(q.id, o.x);
+      if (seen.has(key)) return false;
+      seen.add(key); return true;
+    });
+    classics.push({ ...base, quickId: q.id, classicFor: config.name });
+    return { ...display, id: config.edition, head: q.head, list, classicId: base.id };
+  });
+  for (const q of quick.values()) {
+    if (mapped.has(q.id) || q.list.length < 2) continue;
+    cups.push({ ...q, id: `kupa-${q.id}-v1`, quickId: q.id });
+  }
+  return { cups, classics };
+}
+const { cups: BRACKETS, classics: BRACKET_CLASSICS } = buildBracketCatalog(ORIGINAL_BRACKETS, QUICK_BRACKET_CATALOG);
 const TESTS = (typeof TESTLER !== "undefined" ? TESTLER : []).filter(t => t.qs && t.qs.length && t.results && Object.keys(t.results).length);
 // Original editorial images; exactly keyed to existing candidates. Unknown edited candidates keep emoji.
 const SERIES_ART = new Map([
@@ -13,11 +53,25 @@ const SERIES_ART = new Map([
   ["Kardeş Payı","kardes-payi"],["Kuzey Güney","kuzey-guney"],["Gibi","gibi"],["Yalı Çapkını","yali-capkini"]
 ]);
 const BRACKET_GROUPS = [
-  ["Ekran ve popüler kültür",["dizi","film","aktor","aktris","komedi","youtuber","yayinci"]],
-  ["Lezzet ve keşif",["yemek","tatli","sokak","abur-cubur","lezzet-kupasi","icecek","sehir","tatilyeri","tarihi","doga","cicek"]],
-  ["Müzik ve sahne",["pop","rap","rock","efsane"]],
-  ["Spor ve kültür",["futbol","sporcu","padisah","bilgin","kitap","oyunlar"]]
+  ["Ekran ve popüler kültür", ["dizi", "film", "kupa-qfilm-v1", "aktor", "aktris", "komedi", "youtuber", "yayinci"]],
+  ["Lezzet kupaları", ["kupa-ana-yemekler-v1", "kupa-tatlilar-v1", "kupa-sokak-v1", "kupa-icecekler-v1", "kupa-qkahvalti-v1", "kupa-qdondurma-v1", "kupa-qcorba-v1", "kupa-qmeyve-v1", "abur-cubur", "lezzet-kupasi"]],
+  ["Şehirler, doğa ve seyahat", ["sehir", "kupa-qdunyasehir-v1", "kupa-qulke-v1", "tatilyeri", "kupa-qtatil-v1", "tarihi", "doga", "kupa-qmanzara-v1", "cicek", "kupa-qhayvan-v1", "kupa-qarac-v1"]],
+  ["Müzik ve sahne", ["kupa-qmuzik-v1", "kupa-qenstruman-v1", "pop", "rap", "rock", "efsane"]],
+  ["Spor ve oyun", ["kupa-qspor-v1", "futbol", "sporcu", "kupa-qoyun-v1", "oyunlar"]],
+  ["İlgi alanları ve kültür", ["kupa-qhobi-v1", "kupa-qmeslek-v1", "kupa-qteknoloji-v1", "padisah", "bilgin", "kitap"]]
 ];
+function bracketPhoto(b, name) {
+  const series = b.id === "dizi" && SERIES_ART.get(name);
+  if (series) return `images/diziler/${series}.webp`;
+  const artId = b.bracketArtId || b.id;
+  const exactBase = b.bracketArtId && ORIGINAL_BRACKETS.find(o => o.id === artId)?.list
+    .find(o => bracketLabelIdentity(b.quickId, o.x) === bracketLabelIdentity(b.quickId, name));
+  const own = questionPhoto("bracket", artId, name) || (exactBase && questionPhoto("bracket", artId, exactBase.x));
+  if (own) return own;
+  const key = bracketLabelIdentity(b.quickId, name);
+  const quick = QUICK_BRACKET_CATALOG.get(b.quickId)?.list.find(o => bracketLabelIdentity(b.quickId, o.x) === key);
+  return quick ? questionPhoto("quick", b.quickId, quick.x) : undefined;
+}
 const ROUND_NAME = { 0: "Ön Eleme", 2: "Final", 4: "Yarı Final", 8: "Çeyrek Final", 16: "Son 16", 32: "Son 32", 64: "Son 64" };
 const BRACKET_LIMIT = 64;
 
@@ -136,8 +190,7 @@ function renderMatch() {
   pair.forEach(o => {
     const btn = el("button", "opt big" + (BR.pending === o ? " on" : "")); btn.type = "button";
     btn.setAttribute("aria-pressed", String(BR.pending === o));
-    const dizi = BR.b.id === "dizi" && SERIES_ART.get(o.x);
-    const img = dizi ? `images/diziler/${dizi}.webp` : questionPhoto("bracket", BR.b.id, o.x);
+    const img = bracketPhoto(BR.b, o.x);
     if (img) {
       btn.classList.add("series-option");
       const art = el("span", "series-art", o.e);
@@ -200,7 +253,7 @@ function bracketResult() {
   $("result").style.setProperty("--sticker", `hsl(${b.h} 80% 64%)`);
   $("rEyebrow").textContent = `${b.em} ${b.name} · Şampiyon`;
   $("rTitle").textContent = `${champ.e} ${champ.x}`;
-  showQuestionResultPhoto(questionPhoto("bracket", b.id, champ.x));
+  showQuestionResultPhoto(bracketPhoto(b, champ.x));
   $("rDesc").textContent = `${BR.size} aday arasından ${BR.log.filter(m => m.w === champ).length} eşleşme kazanarak şampiyon oldu.` + (prev && prev !== champ.x ? ` Geçen sefer şampiyonun ${prev} olmuştu.` : prev === champ.x ? " Üst üste ikinci kez şampiyon!" : "");
   const facts = $("rFacts"), rows = $("rRows"); facts.innerHTML = ""; rows.innerHTML = "";
   facts.append(fact("Şampiyon", champ.x), fact("Finalist", runner.x));
@@ -310,37 +363,66 @@ quizPlain = function () {
 $("qExit").addEventListener("click", () => {
   clearTimeout(brTimer); clearTimeout(tsTimer);
   if (BR && BR.saved) {
-    const returnTo = Array.from($("brackets").querySelectorAll("[data-bracket-id]")).find(card => card.dataset.bracketId === BR.b.id);
+    const cards = Array.from($("brackets").querySelectorAll("[data-bracket-id]"));
+    const visibleId = BRACKETS.find(b => b.classicId === BR.b.id)?.id || BR.b.id;
+    const returnTo = cards.find(card => card.dataset.bracketId === visibleId);
     if (returnTo) returnTo.focus();
   }
   BR = null; TS = null;
 });
 
 /* ---------- Ana sayfa ---------- */
+function organizeBracketHome() {
+  const former = $("hizli-secim"), hub = $("turnuvalar");
+  if (!former || !hub) return;
+  const credits = former.querySelector(".photo-credits");
+  if (credits) hub.append(credits);
+  former.hidden = true;
+  former.parentElement.classList.add("turnuva-hub-only");
+}
+function jumpToBracketHubForLegacyLink() {
+  if (["#hizli-secim", "#hizli-baslik"].includes(location.hash) && !$("home").hidden) $("turnuvalar")?.scrollIntoView();
+}
 function renderGames() {
   const tr = lsGet("omubumu-tr", {}), ts = lsGet("omubumu-test", {});
   const bx = $("brackets"), tx = $("tests"); if (!bx || !tx) return;
   bx.innerHTML = ""; tx.innerHTML = "";
+  organizeBracketHome();
+  const byId = new Map(BRACKETS.map(b => [b.id, b]));
   const known = new Set(BRACKET_GROUPS.flatMap(g => g[1]));
   const groups = BRACKET_GROUPS.concat([["Diğer turnuvalar", BRACKETS.filter(b => !known.has(b.id)).map(b => b.id)]]);
+  const withProgress = draft => draft && (draft.picks.length || draft.waiting != null);
+  function bracketTile(b, classicName = null) {
+    const last = (tr[b.id] || []).slice(-1)[0], size = bracketSize(b.list.length);
+    const draft = readBracketDraft(b);
+    const classic = BRACKET_CLASSICS.find(c => c.id === b.classicId);
+    const classicDraft = classic && readBracketDraft(classic);
+    const current = withProgress(draft) ? b : withProgress(classicDraft) ? classic : b;
+    const progress = current === b ? draft : classicDraft;
+    const sub = withProgress(progress)
+      ? `${current === classic ? "Klasik kadroya devam et" : "Devam et"} · ${progress.picks.length}/${current.list.length - 1} eşleşme`
+      : `${size} aday · ${size - 1} eşleşme${last ? ` · Son şampiyon: ${last}` : ""}`;
+    const card = tile({ h: b.h, em: b.em, name: classicName || b.name, sub, go: () => playBracket(current) });
+    card.dataset.bracketId = b.id;
+    if (b.id === "dizi") { card.classList.add("dizi-tile"); card.prepend(el("span", "home-tile-label", "Öne çıkan turnuva")); }
+    return card;
+  }
   groups.forEach(([name, ids]) => {
-    const entries = ids.map(id => BRACKETS.find(b => b.id === id)).filter(Boolean);
+    const entries = ids.map(id => byId.get(id)).filter(Boolean);
     if (!entries.length) return;
     const group = el("div", "br-group"), cards = el("div", "br-group-cards");
     group.append(el("h3", null, name), cards);
-    entries.forEach(b => {
-      const last = (tr[b.id] || []).slice(-1)[0];
-      const size = bracketSize(b.list.length), draft = readBracketDraft(b);
-      const hasProgress = draft && (draft.picks.length > 0 || draft.waiting != null);
-      const sub = hasProgress ? `Devam et · ${draft.picks.length}/${size - 1} eşleşme`
-        : `${size} aday · ${size - 1} eşleşme${last ? ` · Son şampiyon: ${last}` : ""}`;
-      const card = tile({ h: b.h, em: b.em, name: b.name, sub, go: () => playBracket(b) });
-      card.dataset.bracketId = b.id;
-      if (b.id === "dizi") { card.classList.add("dizi-tile"); card.prepend(el("span", "home-tile-label", "Öne çıkan turnuva")); }
-      cards.append(card);
-    });
+    entries.forEach(b => cards.append(bracketTile(b)));
     bx.append(group);
   });
+  if (BRACKET_CLASSICS.length) {
+    const old = el("details", "ed-directory-details br-archive"), cards = el("div", "br-group-cards");
+    const summary = el("summary", null, "Klasik kadrolar ve eski kayıtlar");
+    const indicator = el("span"); indicator.setAttribute("aria-hidden", "true"); summary.append(indicator);
+    old.append(summary, el("p", "secnote", "Klasik kadrolardaki yarım turlar ve şampiyonlar burada korunur."), cards);
+    BRACKET_CLASSICS.forEach(b => cards.append(bracketTile(b, `${b.classicFor} · Klasik`)));
+    bx.append(old);
+  }
   TESTS.forEach(t => {
     const last = ts[t.id];
     tx.append(tile({ h: t.h, em: t.em, name: t.name, sub: last ? `Sonucun: ${last}` : `${t.qs.length} soru`, go: () => playTest(t) }));
@@ -349,3 +431,6 @@ function renderGames() {
   $("tsCount").textContent = `${TESTS.length} test`;
 }
 renderGames();
+if (document.readyState === "complete") requestAnimationFrame(jumpToBracketHubForLegacyLink);
+else window.addEventListener("load", jumpToBracketHubForLegacyLink, { once: true });
+window.addEventListener("hashchange", jumpToBracketHubForLegacyLink);
