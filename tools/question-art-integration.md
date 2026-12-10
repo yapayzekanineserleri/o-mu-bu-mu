@@ -4,12 +4,12 @@ Bu ek, mevcut soru metinleri, soru kimlikleri, soru tohumları, paket kodları, 
 
 | Görünüm | Bu ek | Toplam kaynak kapsamı |
 | --- | --- | --- |
-| Hızlı seçim | Meyveler, Hayvanlar, Türkiye Şehirleri, Tatil Türleri: 64 gerçek fotoğraf, 480 tam ikilem | 24 × 16 aday, 2.880 üretilen ikilem |
-| Turnuva | Türk Şehirleri: 16 aynı-aday şehir fotoğrafı; mevcut Türk Dizileri korunur | 25 × 16 aday |
-| Birlikte | Genel pakette meyve ve Türkiye şehirleri sorularının tüm şıkları | 11 paket, 226 soru, 1.271 şık kullanımı |
-| Testler | Hangi Türk şehrisin? testinin 6 sonuca özgü fotoğrafı; **soru seçenekleri bu dilime dahil değil** | 10 test, 80 soru, 320 şık, 60 sonuç |
+| Hızlı seçim | Meyveler, Hayvanlar, Türkiye Şehirleri, Tatil Türleri, İçecekler: 80 gerçek fotoğraf, 600 tam ikilem | 24 × 16 aday, 2.880 üretilen ikilem |
+| Turnuva | Türk Şehirleri ve Türk İçecekleri: 32 doğrulanmış aday görseli; mevcut Türk Dizileri korunur | 25 × 16 aday |
+| Birlikte | Genel pakette meyve, Türkiye şehirleri ve içecek sorularının tüm şıkları | 11 paket, 226 soru, 1.271 şık kullanımı |
+| Testler | Şehir ve içecek testlerinin 12 sonuca özgü fotoğrafı; **soru seçenekleri bu dilime dahil değil** | 10 test, 80 soru, 320 şık, 60 sonuç |
 
-65 benzersiz fotoğrafın site içinde kullanılan kopyaları yerel images/secimler klasöründedir. Diğer 20 Hızlı seçim listesi, 23 turnuva, 224 paket sorusu, 80 test sorusu ve 54 test sonucu sonraki dilimlerin kapsamındadır. Ana anket ve hikâye akışları bu listeden ayrıdır.
+85 benzersiz fotoğrafın ve ayrıca üretilmiş olarak belirtilen 3 görselin site içinde kullanılan kopyaları yerel images/secimler klasöründedir. Diğer 19 Hızlı seçim listesi, 22 turnuva, 223 paket sorusu, 80 test sorusu ve 48 test sonucu sonraki dilimlerin kapsamındadır. Ana anket ve hikâye akışları bu listeden ayrıdır.
 
 ## Yeni bir dilim
 
