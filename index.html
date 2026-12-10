@@ -287,7 +287,7 @@ button.ptile:hover { transform: translateY(-3px); }
 </style>
 <link rel="stylesheet" href="anasayfa.css?v=20261210b">
 <link rel="stylesheet" href="yze-edisyon.css?v=20261210c">
-<link rel="stylesheet" href="yze-sade.css?v=20261210b">
+<link rel="stylesheet" href="yze-sade.css?v=20261210c">
 <link rel="stylesheet" href="secim-gorselleri.css?v=1">
 <script src="data-tema.js?v=20261118a"></script>
 <script>
@@ -359,9 +359,9 @@ function applyLook(name, remember) {
   <main id="home-content" tabindex="-1">
     <div class="edition-lead">
       <section class="edition-intro" aria-labelledby="home-title">
-        <p class="home-kicker edition-label">Anket ve oyun</p>
+        <p class="home-kicker edition-label">Anketler ve oyunlar</p>
         <h1 id="home-title"><span id="brandT1">O mu,</span> <span class="bu" id="brandT2">bu mu?</span></h1>
-        <p class="edition-intro-deck">İki seçenekten birini seç. Tek başına oyna ya da aynı soruları bir arkadaşınla çöz.</p>
+        <p class="edition-intro-deck">İki seçenek.<br> Karar senin.</p>
         <p class="notice" id="notice" hidden></p>
         <div class="edition-start">
           <button class="cta ed-button" type="button" id="mix">Karışık başla</button>
@@ -375,13 +375,13 @@ function applyLook(name, remember) {
       </section>
 
       <figure class="edition-spot edition-random" id="rastgele">
-        <figcaption class="ed-caption"><span>Rastgele anket</span></figcaption>
+        <figcaption class="ed-caption"><span>Öne çıkan ikilem</span><span aria-hidden="true">A / B</span></figcaption>
         <button class="teaser ed-poll" type="button" id="teaser" aria-label="Rastgele anketyla başla">
           <span class="ed-art-row" aria-hidden="true"><span class="th" id="tA"></span><span class="th" id="tB"></span></span>
           <span class="ed-poll-content"><span id="tT"></span>
             <span class="ed-poll-options"><span><i aria-hidden="true">A</i><span id="tTa"></span></span><span><i aria-hidden="true">B</i><span id="tTb"></span></span></span>
-            <span class="ed-poll-go">Soruyu aç <span aria-hidden="true">→</span></span>
           </span>
+          <span class="ed-poll-go"><span>Bu soruyla başla</span><span aria-hidden="true">→</span></span>
         </button>
       </figure>
     </div>
