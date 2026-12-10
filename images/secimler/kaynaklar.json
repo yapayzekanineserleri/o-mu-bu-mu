@@ -1559,6 +1559,166 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "description": "Bondinho do Pão de Açúcar, Rio de Janeiro - RJ - Brasil"
+    },
+    "images/secimler/qenstruman/gitar.webp": {
+      "scope": "qenstruman",
+      "label": "Gitar",
+      "file": "Classical09front.jpg",
+      "author": "Jonathan Woolf",
+      "source": "https://commons.wikimedia.org/wiki/File:Classical09front.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "description": "Marchione Classical Guitar- Cedar and Indian Rosewood, 650mm scale length"
+    },
+    "images/secimler/qenstruman/piyano.webp": {
+      "scope": "qenstruman",
+      "label": "Piyano",
+      "file": "Steinway & Sons Grand Piano.jpg",
+      "author": "David Maiolo",
+      "source": "https://commons.wikimedia.org/wiki/File:Steinway_%26_Sons_Grand_Piano.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Steinway & Sons Grand Piano Black"
+    },
+    "images/secimler/qenstruman/keman.webp": {
+      "scope": "qenstruman",
+      "label": "Keman",
+      "file": "Violin front.jpg",
+      "author": "A. Kniesel",
+      "source": "https://commons.wikimedia.org/wiki/File:Violin_front.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "The front side of a violin."
+    },
+    "images/secimler/qenstruman/davul.webp": {
+      "scope": "qenstruman",
+      "label": "Davul",
+      "file": "Drum set with cymbals and microphones in a music studio.jpg",
+      "author": "Shixart1985",
+      "source": "https://commons.wikimedia.org/wiki/File:Drum_set_with_cymbals_and_microphones_in_a_music_studio.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "A drum set stands ready for a recording session in a music studio. Cymbals shine under studio lights, while microphones are positioned nearby for capturing sound."
+    },
+    "images/secimler/qenstruman/baglama.webp": {
+      "scope": "qenstruman",
+      "label": "Bağlama",
+      "file": "Cura cogur baglama divan saz.jpg",
+      "author": "Sven Kraus",
+      "source": "https://commons.wikimedia.org/wiki/File:Cura_cogur_baglama_divan_saz.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "The instruments shown are (from the left): the cura, the çöğür, the bağlama (longneck) and the divan saz."
+    },
+    "images/secimler/qenstruman/ney.webp": {
+      "scope": "qenstruman",
+      "label": "Ney",
+      "file": "Istanbul Galata Mevlevihanesi Musical instruments Neys in 2016 3132.jpg",
+      "author": "Dosseman",
+      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Galata_Mevlevihanesi_Musical_instruments_Neys_in_2016_3132.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Neys. Wikipedia: The ney (Persian: نی / نای‎‎), is an end-blown flute that figures prominently in Middle Eastern music. In some of these musical traditions, it is the only wind instrument used. The ney has been played continuously for 4,500–5,000 years, making it one of the oldest musical instruments still in use."
+    },
+    "images/secimler/qenstruman/ud.webp": {
+      "scope": "qenstruman",
+      "label": "Ud",
+      "file": "Ūd MET DP340079.jpg",
+      "author": "The Metropolitan Museum of Art, Open Access; çalgı: Manol (Emmanuel Venios)",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%AAd_MET_DP340079.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "Turkish; Ūd; Chordophone-Lute-plucked-unfretted"
+    },
+    "images/secimler/qenstruman/kanun.webp": {
+      "scope": "qenstruman",
+      "label": "Kanun",
+      "file": "Qānūn - MET 89.4.330.jpg",
+      "author": "The Metropolitan Museum of Art, Open Access",
+      "source": "https://commons.wikimedia.org/wiki/File:Q%C4%81n%C5%ABn_-_MET_89.4.330.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "qānūn; Turkish"
+    },
+    "images/secimler/qenstruman/flut.webp": {
+      "scope": "qenstruman",
+      "label": "Flüt",
+      "file": "Western Concert Flute.jpg",
+      "author": "Thea Paraskevaides",
+      "source": "https://commons.wikimedia.org/wiki/File:Western_Concert_Flute.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "This is an assembled concert flute with c-foot. It's a silver-plated student flute by Beaumont"
+    },
+    "images/secimler/qenstruman/saksafon.webp": {
+      "scope": "qenstruman",
+      "label": "Saksafon",
+      "file": "Altsaxophon.jpg",
+      "author": "Kku",
+      "source": "https://commons.wikimedia.org/wiki/File:Altsaxophon.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Altsaxophon, , Februar 2004"
+    },
+    "images/secimler/qenstruman/cello.webp": {
+      "scope": "qenstruman",
+      "label": "Çello",
+      "file": "Cello front side.jpg",
+      "author": "Georg Feitscher",
+      "source": "https://commons.wikimedia.org/wiki/File:Cello_front_side.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Cello, front and side view"
+    },
+    "images/secimler/qenstruman/akordeon.webp": {
+      "scope": "qenstruman",
+      "label": "Akordeon",
+      "file": "PianoAccordeon.jpg",
+      "author": "Arent, Infrogmation",
+      "source": "https://commons.wikimedia.org/wiki/File:PianoAccordeon.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "description": "Piano accordion; Weltmeister, 48 bass, 3 reed-rows"
+    },
+    "images/secimler/qenstruman/darbuka.webp": {
+      "scope": "qenstruman",
+      "label": "Darbuka",
+      "file": "Darbuka do Cairo.jpg",
+      "author": "Siffert80",
+      "source": "https://commons.wikimedia.org/wiki/File:Darbuka_do_Cairo.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Derbak, instrument from Egypt, mainly used in folkloric traditional music from Egypt and Magreb region. Also very popular in belly dancers live exhibitions."
+    },
+    "images/secimler/qenstruman/bas-gitar.webp": {
+      "scope": "qenstruman",
+      "label": "Bas gitar",
+      "file": "Fender Precision bass.jpg",
+      "author": "Tim Patterson from Austin, TX, United States",
+      "source": "https://commons.wikimedia.org/wiki/File:Fender_Precision_bass.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "My old Fender Precision bass. Bought it back in 1990."
+    },
+    "images/secimler/qenstruman/kemence.webp": {
+      "scope": "qenstruman",
+      "label": "Kemençe",
+      "file": "Lypenidis Kemenche.jpg",
+      "author": "Catlemur",
+      "source": "https://commons.wikimedia.org/wiki/File:Lypenidis_Kemenche.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Pontic kemenche crafted by Ioannis Lypenidis in 1900, Museum of Greek Folk Instruments in Athens."
+    },
+    "images/secimler/qenstruman/mizika.webp": {
+      "scope": "qenstruman",
+      "label": "Mızıka",
+      "file": "Harmonica (2168420757).jpg",
+      "author": "eurok from Paris, France",
+      "source": "https://commons.wikimedia.org/wiki/File:Harmonica_(2168420757).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "Harmonica"
     }
   },
   "choices": [
@@ -3457,6 +3617,134 @@
         "Teleferik"
       ],
       "path": "images/secimler/qarac/teleferik.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Gitar"
+      ],
+      "path": "images/secimler/qenstruman/gitar.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Piyano"
+      ],
+      "path": "images/secimler/qenstruman/piyano.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Keman"
+      ],
+      "path": "images/secimler/qenstruman/keman.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Davul"
+      ],
+      "path": "images/secimler/qenstruman/davul.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Bağlama"
+      ],
+      "path": "images/secimler/qenstruman/baglama.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Ney"
+      ],
+      "path": "images/secimler/qenstruman/ney.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Ud"
+      ],
+      "path": "images/secimler/qenstruman/ud.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Kanun"
+      ],
+      "path": "images/secimler/qenstruman/kanun.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Flüt"
+      ],
+      "path": "images/secimler/qenstruman/flut.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Saksafon"
+      ],
+      "path": "images/secimler/qenstruman/saksafon.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Çello"
+      ],
+      "path": "images/secimler/qenstruman/cello.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Akordeon"
+      ],
+      "path": "images/secimler/qenstruman/akordeon.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Darbuka"
+      ],
+      "path": "images/secimler/qenstruman/darbuka.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Bas gitar"
+      ],
+      "path": "images/secimler/qenstruman/bas-gitar.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Kemençe"
+      ],
+      "path": "images/secimler/qenstruman/kemence.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qenstruman",
+        "Mızıka"
+      ],
+      "path": "images/secimler/qenstruman/mizika.webp"
     }
   ]
 }
