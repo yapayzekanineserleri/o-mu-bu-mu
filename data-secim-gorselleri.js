@@ -202,6 +202,22 @@ const QUESTION_PHOTOS = new Map([
   [["quick", "qcorba", "Sebze"], "images/secimler/qcorba/sebze.webp"],
   [["quick", "qcorba", "Lahana"], "images/secimler/qcorba/lahana.webp"],
   [["quick", "qcorba", "Tutmaç"], "images/secimler/qcorba/tutmac.webp"],
+  [["quick", "qmanzara", "Deniz kıyısı"], "images/secimler/qmanzara/deniz-kiyisi.webp"],
+  [["quick", "qmanzara", "Dağ zirvesi"], "images/secimler/qmanzara/dag-zirvesi.webp"],
+  [["quick", "qmanzara", "Orman"], "images/secimler/qmanzara/orman.webp"],
+  [["quick", "qmanzara", "Göl"], "images/secimler/qmanzara/gol.webp"],
+  [["quick", "qmanzara", "Şelale"], "images/secimler/qmanzara/selale.webp"],
+  [["quick", "qmanzara", "Çöl"], "images/secimler/qmanzara/col.webp"],
+  [["quick", "qmanzara", "Yayla"], "images/secimler/qtatil/yayla.webp"],
+  [["quick", "qmanzara", "Karlı vadi"], "images/secimler/qmanzara/karli-vadi.webp"],
+  [["quick", "qmanzara", "Lavanta tarlası"], "images/secimler/qmanzara/lavanta-tarlasi.webp"],
+  [["quick", "qmanzara", "Tropik ada"], "images/secimler/qmanzara/tropik-ada.webp"],
+  [["quick", "qmanzara", "Kanyon"], "images/secimler/qmanzara/kanyon.webp"],
+  [["quick", "qmanzara", "Kuzey ışıkları"], "images/secimler/qmanzara/kuzey-isiklari.webp"],
+  [["quick", "qmanzara", "Şehir ışıkları"], "images/secimler/qmanzara/sehir-isiklari.webp"],
+  [["quick", "qmanzara", "Çay bahçeleri"], "images/secimler/qmanzara/cay-bahceleri.webp"],
+  [["quick", "qmanzara", "Peribacaları"], "images/secimler/qmanzara/peribacalari.webp"],
+  [["quick", "qmanzara", "Gün batımı"], "images/secimler/qmanzara/gun-batimi.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));
