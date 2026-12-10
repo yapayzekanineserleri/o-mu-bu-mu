@@ -287,6 +287,7 @@ button.ptile:hover { transform: translateY(-3px); }
 </style>
 <link rel="stylesheet" href="anasayfa.css?v=20261210b">
 <link rel="stylesheet" href="yze-edisyon.css?v=20261210c">
+<link rel="stylesheet" href="yze-sade.css?v=20261210a">
 <link rel="stylesheet" href="secim-gorselleri.css?v=1">
 <script src="data-tema.js?v=20261118a"></script>
 <script>
@@ -338,100 +339,97 @@ function applyLook(name, remember) {
 </head>
 <body>
 
-<div class="wrap edition" id="home">
+<div class="wrap edition refinery" id="home">
   <a class="home-skip" href="#home-content">İçeriğe geç</a>
   <header class="edition-header">
-    <div class="bar home-mast">
-      <a class="home-signature" href="#home" aria-label="YZEAnket ana sayfası">
-        <span class="edition-mark" aria-hidden="true"><i></i><i></i></span>
-        <span class="edition-identity"><b>YZE<span>ANKET</span></b><span class="edition-byline"><span id="brandHandle">@yapayzekanineserleri</span> <span id="brandSub">anketleri</span></span></span>
-      </a>
-      <span class="baracts">
-        <span class="total" id="total"></span>
-        <button class="chip" type="button" id="installBtn" hidden>Uygulamayı yükle</button>
-        <span class="lookwrap">
-          <button class="chip home-look" type="button" id="lookBtn" aria-haspopup="true" aria-expanded="false">Tema</button>
-          <span class="lookmenu" id="lookMenu" role="menu" hidden></span>
-        </span>
-      </span>
-    </div>
+    <a class="home-signature" href="#home" aria-label="YZEAnket ana sayfası">
+      <span class="edition-mark" aria-hidden="true"><i></i><i></i></span>
+      <span class="edition-identity"><b>YZEAnket</b></span>
+    </a>
     <nav class="home-nav" aria-label="Ana sayfa bölümleri">
       <a href="#konular">Anketler</a>
-      <a href="#birlikte" aria-label="Birlikte oyna"><span class="ed-nav-full">Birlikte oyna</span><span class="ed-nav-short" aria-hidden="true">Birlikte</span></a>
-      <a href="#dosya-acik">Dosya Açık</a><a href="#diger-oyunlar">Hikâyeler</a>
-      <a href="#turnuvalar" aria-label="Turnuvalar"><span class="ed-nav-full">Turnuvalar</span><span class="ed-nav-short" aria-hidden="true">Turnuva</span></a>
-      <a href="#hizli-secim" aria-label="Hızlı seçim"><span class="ed-nav-full">Hızlı seçim</span><span class="ed-nav-short" aria-hidden="true">Hızlı</span></a>
+      <a href="#birlikte">Birlikte oyna</a>
+      <a href="#diger-oyunlar">Hikâyeler</a>
+      <a href="#turnuvalar">Turnuvalar</a>
     </nav>
   </header>
-  <div class="iosnote" id="iosNote" hidden>
-    <span><b>Telefonuna uygulama olarak ekle:</b> Safari'de alttaki <b>Paylaş</b> düğmesine dokun, ardından <b>Ana Ekrana Ekle</b>'yi seç.</span>
-    <button class="link" type="button" id="iosClose">Kapat</button>
-  </div>
 
   <main id="home-content" tabindex="-1">
-    <section class="edition-lead" aria-labelledby="home-title">
-      <div class="edition-intro">
-        <p class="home-kicker edition-label"><span></span> Anketler ve oyunlar</p>
+    <div class="edition-lead">
+      <section class="edition-intro" aria-labelledby="home-title">
+        <p class="home-kicker edition-label">Anket ve oyun</p>
         <h1 id="home-title"><span id="brandT1">O mu,</span> <span class="bu" id="brandT2">bu mu?</span></h1>
+        <p class="edition-intro-deck">İki seçenekten birini seç. Arkadaşınla aynı soruları yanıtla, cevaplarınızı karşılaştır.</p>
         <p class="notice" id="notice" hidden></p>
-        <p class="edition-intro-deck">İki seçenek.<br> Karar senin.</p>
-        <p class="edition-index-note" id="leadCount"></p>
         <div class="edition-start">
           <button class="cta ed-button" type="button" id="mix">Karışık başla</button>
-          <div class="modes" id="modes" role="group" aria-label="Anket oyun biçimi">
-            <button class="mode" type="button" data-mode="solo" title="Kendi hızında, tek kişilik tur"><b>Tek kişi</b></button>
-            <button class="mode" type="button" data-mode="duel" title="İkiniz de aynı soruları yanıtlayın"><b>Düello</b></button>
+          <a class="ed-together-link" id="togetherEntry" href="#birlikte">Birlikte oyna <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="modes" id="modes" role="group" aria-label="Anket oyun biçimi">
+          <button class="mode" type="button" data-mode="solo" title="Kendi hızında, tek kişilik tur"><b>Tek kişi</b></button>
+          <button class="mode" type="button" data-mode="duel" title="İkiniz de aynı soruları yanıtlayın"><b>Düello</b></button>
+        </div>
+        <p class="edition-index-note" id="leadCount"></p>
+      </section>
+
+      <section class="case-feature" id="dosya-acik" aria-labelledby="case-title">
+        <a class="case-feature-media" href="dosya-acik/" tabindex="-1" aria-hidden="true"><img width="1200" height="675" src="images/anasayfa/dosya-acik-vitrin.webp" alt="" fetchpriority="high"></a>
+        <div class="case-feature-copy">
+          <span class="case-label">Dedektiflik oyunu <span aria-hidden="true">·</span> Dosya 01</span>
+          <h2 id="case-title">Dosya Açık</h2>
+          <p class="case-lead">Moda Antika’da kilitli vitrinden bir altın saat kayboldu. Delilleri incele, şüphelileri sorgula.</p>
+          <div class="case-feature-actions">
+            <a class="case-play" href="dosya-acik/">Dosyayı aç <span aria-hidden="true">→</span></a>
+            <details class="case-fold" id="case-ranks">
+              <summary>Sıralama</summary>
+              <div class="case-fold-body" id="dosya-acik-bilgi">
+                <strong id="case-lb-top">Sıralama yükleniyor…</strong>
+                <p id="case-lb-list"></p>
+              </div>
+            </details>
+            <details class="case-fold" id="case-account">
+              <summary>Hesap</summary>
+              <div class="case-hesap case-fold-body" id="case-hesap"></div>
+            </details>
           </div>
         </div>
-        <a class="ed-together-link" id="togetherEntry" href="#birlikte"><span>Birlikte oyna</span><span aria-hidden="true">↓</span></a>
-      </div>
-      <figure class="edition-spot">
-        <figcaption class="ed-caption"><span>Öne çıkan ikilem</span><span aria-hidden="true">A / B</span></figcaption>
-        <button class="teaser ed-poll" type="button" id="teaser" aria-label="Öne çıkan soruyla başla">
-          <span class="ed-art-row" aria-hidden="true"><span class="th" id="tA"></span><span class="th" id="tB"></span></span>
-          <span class="ed-poll-content"><span id="tT"></span>
-            <span class="ed-poll-options"><span><i aria-hidden="true">A</i><span id="tTa"></span></span><span><i aria-hidden="true">B</i><span id="tTb"></span></span></span>
-          </span>
-          <span class="ed-poll-go"><span>Bu soruyla başla</span><span aria-hidden="true">→</span></span>
-        </button>
-      </figure>
-    </section>
+      </section>
+    </div>
 
     <section class="home-section ed-together" id="birlikte" tabindex="-1" aria-labelledby="birlikte-baslik">
-      <div class="section-head ed-section-head"><div><p class="home-kicker">Kodla eşleş</p><h2 id="birlikte-baslik">Birlikte oyna</h2></div><span>Bir oyun seç ya da sana gelen kodu gir.</span></div>
+      <div class="section-head ed-section-head"><div><h2 id="birlikte-baslik">Birlikte oyna</h2></div><span>Farklı telefonlardan, aynı oyunda.</span></div>
       <div class="pair">
-        <a class="ptile live" href="canli/" id="liveEntry"><span class="ed-play-index live-badge" aria-hidden="true">Canlı</span><b>Canlı oda · iki telefon</b><small>Odayı aç, bağlantıyı arkadaşına gönder. Aynı soru ikinizde aynı anda açılır; cevaplar ancak ikiniz de seçince görünür. 432 anket ve 2.880 Hızlı Seçim.</small></a>
-        <button class="ptile know" type="button" id="pairT"><span class="ed-play-index" aria-hidden="true">01.</span><b>Beni ne kadar tanıyor?</b><small>12 soruyu kendin için cevapla. Kodunu gönder, o da cevaplarını tahmin etsin.</small></button>
-        <button class="ptile match" type="button" id="pairU"><span class="ed-play-index" aria-hidden="true">02.</span><b>Uyum testi</b><small>İkiniz de kendiniz için cevaplayın. Kaç cevabınız aynı?</small></button>
-        <button class="ptile fam" type="button" id="grpNew"><span class="ed-play-index" aria-hidden="true">03.</span><b>Aile ve grup anketi</b><small>Davet kodunu paylaş, cevapları birleştir ve ortak kararınızı gör.</small></button>
-        <form class="ptile join" id="joinForm">
-          <b>Kodun mu var?</b><small>Oyun kodunu ya da gruptaki cevapları buraya yapıştır.</small>
-          <div class="joinrow"><textarea id="joinCode" rows="2" autocomplete="off" spellcheck="false" placeholder="Kod…" aria-label="Oyun kodu"></textarea><button class="pill solid" type="submit">Aç</button></div>
-          <small class="err" id="joinErr" hidden></small>
-        </form>
-      </div>
-    </section>
-
-    <section class="case-feature" id="dosya-acik" aria-labelledby="case-title">
-      <div class="case-feature-copy">
-        <p class="home-kicker edition-label"><span></span> Dedektiflik oyunu · Dosya 01</p>
-        <h2 id="case-title">Dosya Açık<span>.</span></h2>
-        <p class="case-lead"><strong>Moda Antika’da Kayıp Saat.</strong> Kilitli vitrinden kaybolan antika saatin izini sür, delilleri bir araya getir.</p>
-        <div class="case-access" id="dosya-acik-bilgi">
-          <div><span class="case-label">Oyun</span><strong><a class="case-play" href="dosya-acik/">Dosyayı aç <span aria-hidden="true">→</span></a></strong><p>3D karakol, gerçek delil fotoğrafları ve rütbe sistemi. Çaylak olarak başlarsın.</p></div>
-          <div><span class="case-label">Sıralama · Çaylak ligi</span><strong id="case-lb-top">Henüz sonuç yok</strong><p id="case-lb-list">İlk çözen sen ol.</p></div>
-          <div id="case-hesap" class="case-hesap"></div>
-        </div>
+        <a class="ptile live" href="canli/" id="liveEntry"><b>Canlı oda</b><small>Bir bağlantı paylaşın, aynı soruları eşzamanlı cevaplayın.</small></a>
+        <button class="ptile know" type="button" id="pairT"><b>Beni ne kadar tanıyor?</b><small>12 soruyu cevapla, arkadaşın seçimlerini tahmin etsin.</small></button>
+        <button class="ptile match" type="button" id="pairU"><b>Uyum testi</b><small>İkiniz de cevaplayın, kaç seçiminiz aynı görün.</small></button>
+        <button class="ptile fam" type="button" id="grpNew"><b>Aile ve grup anketi</b><small>Davet koduyla cevapları toplayın, ortak kararınızı görün.</small></button>
+        <details class="ptile join join-fold">
+          <summary>Oyun kodum var</summary>
+          <form id="joinForm">
+            <div class="joinrow"><textarea id="joinCode" rows="2" autocomplete="off" spellcheck="false" placeholder="Oyun kodunu yapıştır" aria-label="Oyun kodu"></textarea><button class="pill solid" type="submit">Aç</button></div>
+            <small class="err" id="joinErr" hidden></small>
+          </form>
+        </details>
       </div>
     </section>
 
     <section class="home-section ed-topics" id="konular" aria-labelledby="konular-baslik">
-      <div class="section-head ed-section-head"><div><p class="home-kicker">Anket kütüphanesi</p><h2 id="konular-baslik">Konular</h2></div><span>Bir konu seç, turu başlat.</span></div>
+      <div class="section-head ed-section-head"><div><h2 id="konular-baslik">Anketler</h2></div><span>Bir konu seç, turu başlat.</span></div>
+      <figure class="edition-spot">
+        <figcaption class="ed-caption"><span>Öne çıkan soru</span></figcaption>
+        <button class="teaser ed-poll" type="button" id="teaser" aria-label="Öne çıkan soruyla başla">
+          <span class="ed-art-row" aria-hidden="true"><span class="th" id="tA"></span><span class="th" id="tB"></span></span>
+          <span class="ed-poll-content"><span id="tT"></span>
+            <span class="ed-poll-options"><span><i aria-hidden="true">A</i><span id="tTa"></span></span><span><i aria-hidden="true">B</i><span id="tTb"></span></span></span>
+            <span class="ed-poll-go">Soruyu aç <span aria-hidden="true">→</span></span>
+          </span>
+        </button>
+      </figure>
       <div class="cats home-topics" id="cats"></div>
     </section>
 
     <section class="home-section ed-stories" id="diger-oyunlar" aria-labelledby="hikaye-baslik">
-      <div class="section-head ed-section-head"><div><p class="home-kicker">Seçimli hikâyeler</p><h2 id="hikaye-baslik">Hikâyeni seç</h2></div><span id="storyCount"></span></div>
+      <div class="section-head ed-section-head"><div><h2 id="hikaye-baslik">Hikâyeni seç</h2></div><span id="storyCount"></span></div>
       <div class="ed-story-feature" id="editionStories" hidden></div>
       <details class="ed-directory-details">
         <summary>Tüm hikâyeler <span aria-hidden="true"></span></summary>
@@ -440,19 +438,19 @@ function applyLook(name, remember) {
     </section>
 
     <section class="home-section ed-tournaments" id="turnuvalar" aria-labelledby="turnuva-baslik">
-      <div class="section-head ed-section-head"><div><p class="home-kicker">Eleme turları</p><h2 id="turnuva-baslik">Turnuvalar</h2></div><span id="brCount"></span></div>
+      <div class="section-head ed-section-head"><div><h2 id="turnuva-baslik">Turnuvalar</h2></div><span id="brCount"></span></div>
       <p class="secnote">Her eşleşmede birini seç. Sonunda senin şampiyonun belli olsun.</p>
       <div class="cats home-brackets" id="brackets"></div>
     </section>
 
     <div class="ed-shelves">
       <section class="home-section ed-quick" id="hizli-secim" aria-labelledby="hizli-baslik">
-        <div class="section-head ed-section-head"><div><p class="home-kicker">Kısa ikilemler</p><h2 id="hizli-baslik">Hızlı seçim</h2></div><span id="quickCount"></span></div>
+        <div class="section-head ed-section-head"><div><h2 id="hizli-baslik">Hızlı seçim</h2></div><span id="quickCount"></span></div>
         <div class="cats small ed-directory" id="quick"></div>
       <p class="photo-credits"><a href="gorsel-kaynaklari.html">Görsel kaynakları ve lisanslar</a></p>
       </section>
       <section class="home-section ed-tests" id="sonuc-testleri" aria-labelledby="testler-baslik">
-        <div class="section-head ed-section-head"><div><p class="home-kicker">Yanıtlarını karşılaştır</p><h2 id="testler-baslik">Sonuç testleri</h2></div><span id="tsCount"></span></div>
+        <div class="section-head ed-section-head"><div><h2 id="testler-baslik">Sonuç testleri</h2></div><span id="tsCount"></span></div>
         <div class="cats ed-directory" id="tests"></div>
       </section>
     </div>
@@ -476,8 +474,21 @@ function applyLook(name, remember) {
       <h3>Bize ulaş</h3>
       <a class="mail" id="fMail" href="mailto:yapayzekanineserleri@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg><span id="fMailText">yapayzekanineserleri@gmail.com</span></a>
     </div>
+    <div class="fcol site-prefs">
+      <h3>Tercihler</h3>
+      <span class="lookwrap">
+        <button class="chip home-look" type="button" id="lookBtn" aria-haspopup="true" aria-expanded="false">Görünüm</button>
+        <span class="lookmenu" id="lookMenu" role="menu" hidden></span>
+      </span>
+      <button class="chip" type="button" id="installBtn" hidden>Uygulamayı yükle</button>
+    </div>
   </footer>
+  <div class="iosnote" id="iosNote" hidden>
+    <span>Safari’de <b>Paylaş</b> düğmesine dokun, ardından <b>Ana Ekrana Ekle</b>’yi seç.</span>
+    <button class="link" type="button" id="iosClose">Kapat</button>
+  </div>
   <div class="foot">
+    <span class="total" id="total"></span>
     <span>Anket cevapların yalnızca bu tarayıcıda saklanır.</span>
     <button class="link" type="button" id="reset">İlerlemeyi sıfırla</button>
   </div>
@@ -2671,18 +2682,10 @@ $("toHome").addEventListener("click", goHome);
 <script src="data-turnuva.js?v=20261118a"></script>
 <script src="data-test.js?v=20261118a"></script>
 <script src="data-secim-gorselleri.js?v=5"></script>
-<script src="app2.js?v=20261210e"></script>
+<script src="app2.js?v=20261210f"></script>
 <script src="app3.js?v=20261210c"></script>
 <script src="yze-edisyon.js?v=20261210a"></script>
-<script>
-(function(){var API='https://dosya-acik-api.yapayzekanineserleri.workers.dev';if(API.indexOf('__')===0)return;
-fetch(API+'/siralama?lig=caylak').then(function(r){return r.json()}).then(function(j){var l=(j.liste||[]).slice(0,3);if(!l.length)return;
- var e=function(t){return String(t).replace(/[<&]/g,'')};
- document.getElementById('case-lb-top').textContent='1. '+l[0].ad+' · '+l[0].puan+' puan';
- document.getElementById('case-lb-list').innerHTML=l.slice(1).map(function(x,i){return (i+2)+'. '+e(x.ad)+' · '+x.puan}).join('<br>')||'Sıralamaya gir, ikinci sen ol.';
-}).catch(function(){});})();
-</script>
+<script src="yze-sade.js?v=20261210a" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "adec79fba5254d5884ee5acb022c88b4"}'></script>
-<script src="dosya-acik/giris.js?v=1" defer></script>
 </body>
 </html>
