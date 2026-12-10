@@ -130,7 +130,7 @@ export default {
         const own = img.acik ? null : await owner(db, req, img.set_id);
         if (!img.acik && !own) return fail(404, 'Görsel yok.');
         const bytes = img.veri instanceof ArrayBuffer ? new Uint8Array(img.veri) : Uint8Array.from(img.veri); // D1 BLOB'u sayı dizisi olarak döndürür
-        return new Response(bytes, { headers: headers(origin, { 'Content-Type': img.tur, 'Cache-Control': img.acik ? 'public, max-age=300' : 'private, no-store', 'Content-Security-Policy': "default-src 'none'" }) });
+        return new Response(bytes, { headers: headers(origin, { 'Content-Type': img.tur, 'Cache-Control': img.acik ? 'no-cache' : 'private, no-store', 'Content-Security-Policy': "default-src 'none'" }) });
       }
 
       if (p[0] !== 'set') return fail(404, 'Bu işlem yok.');
