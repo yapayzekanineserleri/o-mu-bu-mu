@@ -14,14 +14,15 @@ const SERIES_ART = new Map([
 ]);
 const BRACKET_GROUPS = [
   ["Ekran ve popüler kültür",["dizi","film","aktor","aktris","komedi","youtuber","yayinci"]],
-  ["Lezzet ve keşif",["yemek","tatli","sokak","icecek","sehir","tatilyeri","tarihi","doga","cicek"]],
+  ["Lezzet ve keşif",["yemek","tatli","sokak","abur-cubur","lezzet-kupasi","icecek","sehir","tatilyeri","tarihi","doga","cicek"]],
   ["Müzik ve sahne",["pop","rap","rock","efsane"]],
   ["Spor ve kültür",["futbol","sporcu","padisah","bilgin","kitap","oyunlar"]]
 ];
-const ROUND_NAME = { 0: "Ön Eleme", 2: "Final", 4: "Yarı Final", 8: "Çeyrek Final", 16: "Son 16", 32: "Son 32" };
+const ROUND_NAME = { 0: "Ön Eleme", 2: "Final", 4: "Yarı Final", 8: "Çeyrek Final", 16: "Son 16", 32: "Son 32", 64: "Son 64" };
+const BRACKET_LIMIT = 64;
 
 function shuffleArr(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function bracketSize(n) { return Math.min(32, n); }
+function bracketSize(n) { return Math.min(BRACKET_LIMIT, n); }
 function bracketCore(n) { return 2 ** Math.floor(Math.log2(n)); }
 function bracketStages(n) {
   const core = bracketCore(n), stages = core < n ? [0] : [];
@@ -33,11 +34,13 @@ function bracketStageRail(phase) {
   let rail = $("brStage");
   if (!rail) {
     rail = el("ol", "br-stage"); rail.id = "brStage";
-    rail.setAttribute("aria-label", "Turnuva turları");
+    rail.setAttribute("role", "list"); rail.setAttribute("aria-label", "Turnuva turları");
     $("qWho").before(rail);
   }
   rail.hidden = false;
   const stages = bracketStages(BR.size), active = stages.indexOf(phase);
+  rail.style.setProperty("--br-stage-count", stages.length);
+  rail.classList.toggle("has-many", stages.length > 5);
   rail.replaceChildren(...stages.map((k, i) => {
     const step = el("li", i < active ? "is-past" : i === active ? "is-current" : null, ROUND_NAME[k]);
     if (i === active) step.setAttribute("aria-current", "step");
@@ -47,18 +50,70 @@ function bracketStageRail(phase) {
 
 /* ---------- Turnuva ---------- */
 let BR = null, brTimer = null;
-function playBracket(b) {
+function bracketDraftKey(b) { return `omubumu-tr-session-v1:${b.id}`; }
+function bracketCatalog(b) { return JSON.stringify(b.list.map(c => [c.e, c.x])); }
+function readBracketDraft(b) {
+  const saved = lsGet(bracketDraftKey(b), null), size = bracketSize(b.list.length);
+  if (!saved || saved.catalog !== bracketCatalog(b)) return null;
+  const { seed, order, picks, waiting } = saved;
+  if (!Array.isArray(seed) || seed.length !== size ||
+      !seed.every(i => Number.isInteger(i) && i >= 0 && i < b.list.length)) return null;
+  const roster = new Set(seed);
+  if (roster.size !== size || !Array.isArray(order) || order.length !== size ||
+      new Set(order).size !== size || !order.every(i => roster.has(i))) return null;
+  if (!Array.isArray(picks) || picks.length >= size - 1 ||
+      !picks.every(i => i === 0 || i === 1) || ![0, 1, null].includes(waiting)) return null;
+  return saved;
+}
+function saveBracketDraft(br) {
+  const { b, seed, tieOrder, log, pending } = br;
+  try {
+    localStorage.setItem(bracketDraftKey(b), JSON.stringify({
+      catalog: bracketCatalog(b), seed, order: tieOrder,
+      picks: log.map(m => m.w === m.a ? 0 : 1),
+      waiting: pending == null ? null : pending === br.round[br.i * 2] ? 0 : 1
+    }));
+    br.saved = true;
+  } catch (e) { br.saved = false; }
+}
+function clearBracketDraft(b) { try { localStorage.removeItem(bracketDraftKey(b)); } catch (e) {} }
+
+function seedBracket(b, seed, tieOrder) {
+  const size = seed.length, core = bracketCore(size);
+  const candidates = seed.map(i => b.list[i]), opening = (size - core) * 2;
+  // Only the surplus plays an opening match; all candidates remain eligible.
+  return { b, seed, tieOrder, round: opening ? candidates.slice(0, opening) : candidates,
+    next: opening ? candidates.slice(opening) : [], prelim: opening > 0,
+    i: 0, log: [], hist: [], pending: null, size, saved: false,
+    order: new Map(tieOrder.map((i, index) => [b.list[i], index])) };
+}
+function playBracket(b, fresh = false) {
   clearTimeout(brTimer);
   P = null; S = null; TS = null;
-  const size = bracketSize(b.list.length), core = bracketCore(size);
-  const candidates = shuffleArr(b.list).slice(0, size), opening = (size - core) * 2;
-  // A smaller power-of-two field is reached by a randomly seeded play-in.
-  // Every candidate still enters the tournament; no votes are added for byes.
-  BR = { b, round: opening ? candidates.slice(0, opening) : candidates, next: opening ? candidates.slice(opening) : [],
-    prelim: opening > 0, i: 0, log: [], hist: [], pending: null, size,
-    order: new Map(shuffleArr(candidates).map((candidate, index) => [candidate, index])) };
+  const draft = fresh ? null : readBracketDraft(b);
+  const seed = draft ? draft.seed : shuffleArr(b.list.map((_, i) => i)).slice(0, bracketSize(b.list.length));
+  BR = seedBracket(b, seed, draft ? draft.order : shuffleArr(seed));
+  if (draft) {
+    draft.picks.forEach(side => advanceBracket(BR, side));
+    if (draft.waiting != null) BR.pending = BR.round[BR.i * 2 + draft.waiting];
+  }
+  saveBracketDraft(BR);
   track(`turnuva/${b.id}`, `Turnuva: ${b.name}`);
   showOnly("quiz"); renderMatch();
+}
+function bracketSessionActions() {
+  let restart = $("brRestart");
+  if (!restart) {
+    restart = btn("Baştan başla", "pill br-restart", () => {
+      if (!BR) return;
+      clearTimeout(brTimer);
+      if (window.confirm("Bu turnuvadaki ilerlemen silinecek. Baştan başlamak istiyor musun?")) playBracket(BR.b, true);
+    });
+    restart.id = "brRestart";
+    $("qNext").after(restart);
+  }
+  restart.hidden = !BR.hist.length && !BR.pending;
+  $("qExit").textContent = BR.saved ? "‹ Kaydet ve çık" : "‹ Çık";
 }
 function renderMatch() {
   clearTimeout(brTimer);
@@ -67,6 +122,8 @@ function renderMatch() {
   const phase = bracketPhase(), matches = BR.round.length / 2;
   const stages = bracketStages(BR.size), nextRound = stages[stages.indexOf(phase) + 1];
   const roundName = ROUND_NAME[phase];
+  const nextLabel = phase === 2 ? "Şampiyonu ilan et ›"
+    : BR.i + 1 === matches ? `Sonraki tur: ${ROUND_NAME[nextRound]} ›` : "Sonraki eşleşme ›";
   $("qMode").textContent = `${BR.b.em} ${BR.b.name}`;
   $("qCount").textContent = `${BR.log.length + 1} / ${BR.size - 1}`;
   const played = BR.log.length; $("qTrack").style.width = (played / (BR.size - 1) * 100) + "%";
@@ -76,7 +133,7 @@ function renderMatch() {
   $("qText").textContent = BR.b.head || "Hangisi?";
   const box = $("qOpts"); box.innerHTML = ""; box.classList.add("vs");
   const pair = [BR.round[BR.i * 2], BR.round[BR.i * 2 + 1]];
-  pair.forEach((o, k) => {
+  pair.forEach(o => {
     const btn = el("button", "opt big" + (BR.pending === o ? " on" : "")); btn.type = "button";
     btn.setAttribute("aria-pressed", String(BR.pending === o));
     const dizi = BR.b.id === "dizi" && SERIES_ART.get(o.x);
@@ -93,35 +150,46 @@ function renderMatch() {
       box.querySelectorAll(".opt").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
       btn.classList.add("on"); btn.setAttribute("aria-pressed","true");
       $("qWho").textContent = `${status}. Seçimini değiştirebilirsin.`;
-      $("qNext").hidden = false; $("qNext").textContent = phase === 2 ? "Şampiyonu ilan et ›"
-        : BR.i + 1 === matches ? `Sonraki tur: ${ROUND_NAME[nextRound]} ›` : "Sonraki eşleşme ›";
+      $("qNext").hidden = false; $("qBack").hidden = false; $("qBack").textContent = "‹ Seçimi geri al";
+      saveBracketDraft(BR); bracketSessionActions();
       clearTimeout(brTimer); brTimer = setTimeout(commitMatch, 900);
     });
     box.append(btn);
   });
-  $("qBack").hidden = !BR.hist.length; $("qBack").textContent = "‹ Önceki eşleşme";
-  $("qNext").hidden = !BR.pending; $("qNext").onclick = commitMatch;
+  $("qBack").hidden = !BR.hist.length && !BR.pending; $("qBack").textContent = BR.pending ? "‹ Seçimi geri al" : "‹ Önceki eşleşme";
+  $("qNext").hidden = !BR.pending; $("qNext").textContent = nextLabel; $("qNext").onclick = commitMatch;
+  bracketSessionActions();
+}
+// The same state transition runs for a new choice and when replaying a saved draft.
+function advanceBracket(br, side) {
+  const a = br.round[br.i * 2], b = br.round[br.i * 2 + 1], w = side === 0 ? a : b;
+  br.hist.push({ round: br.round.slice(), next: br.next.slice(), prelim: br.prelim, i: br.i, log: br.log.length });
+  br.log.push({ a, b, w, size: br.prelim ? 0 : br.round.length });
+  br.next.push(w); br.i++; br.pending = null;
+  if (br.i * 2 >= br.round.length) {
+    if (br.next.length === 1) return true;
+    br.round = br.prelim ? br.next.slice().sort((a, b) => br.order.get(a) - br.order.get(b)) : br.next;
+    br.next = []; br.prelim = false; br.i = 0;
+  }
+  return false;
 }
 function commitMatch() {
   clearTimeout(brTimer);
   if (!BR || !BR.pending || $("quiz").hidden) return;
-  const a = BR.round[BR.i * 2], b = BR.round[BR.i * 2 + 1], w = BR.pending;
-  BR.hist.push({ round: BR.round.slice(), next: BR.next.slice(), prelim: BR.prelim, i: BR.i, log: BR.log.length });
-  BR.log.push({ a, b, w, size: bracketPhase() });
-  BR.next.push(w); BR.i++; BR.pending = null;
-  if (BR.i * 2 >= BR.round.length) {
-    if (BR.next.length === 1) return bracketResult();
-    BR.round = BR.prelim ? BR.next.slice().sort((a, b) => BR.order.get(a) - BR.order.get(b)) : BR.next;
-    BR.next = []; BR.prelim = false; BR.i = 0;
+  const moveFocus = $("qOpts").contains(document.activeElement) || document.activeElement === $("qNext");
+  if (advanceBracket(BR, BR.pending === BR.round[BR.i * 2] ? 0 : 1)) {
+    clearBracketDraft(BR.b);
+    return bracketResult();
   }
-  renderMatch();
+  saveBracketDraft(BR); renderMatch();
+  if (moveFocus) $("qOpts").querySelector("button").focus({ preventScroll: true });
 }
 function bracketBack() {
   clearTimeout(brTimer);
-  if (BR.pending) { BR.pending = null; return renderMatch(); }
+  if (BR.pending) { BR.pending = null; saveBracketDraft(BR); return renderMatch(); }
   const h = BR.hist.pop(); if (!h) return;
   BR.round = h.round; BR.next = h.next; BR.prelim = h.prelim; BR.i = h.i; BR.log.length = h.log; BR.pending = null;
-  renderMatch();
+  saveBracketDraft(BR); renderMatch();
 }
 function bracketResult() {
   const b = BR.b, final = BR.log[BR.log.length - 1], champ = final.w, runner = final.a === champ ? final.b : final.a;
@@ -144,7 +212,7 @@ function bracketResult() {
   });
   $("rExtra").hidden = true;
   lastText = `O mu, bu mu? “${b.name}” turnuvasında benim şampiyonum: ${champ.x}! Finaldeki rakibi: ${runner.x}.\nSen de oyna: ${location.origin}\n${HANDLE()}`;
-  $("again").textContent = "Yeniden oyna ›"; againFn = () => playBracket(b);
+  $("again").textContent = "Yeniden oyna ›"; againFn = () => playBracket(b, true);
   track(`turnuva-sampiyon/${b.id}`, `${b.name}: ${champ.x}`);
   storyCard({ kicker: `${b.em} ${b.name} · Şampiyonum`, title: champ.x, sub: `Finalde ${runner.x} elendi.` + (semis.length ? ` Yarı finalistler: ${semis.map(s => s.x).join(", ")}.` : ""), h: b.h });
 }
@@ -231,8 +299,22 @@ $("qBack").addEventListener("click", () => {
   if (TS && !P && !S) return testBack();
 });
 const _quizPlain = quizPlain;
-quizPlain = function () { _quizPlain(); const q = $("quiz"); q.classList.remove("vsmode"); $("qOpts").classList.remove("vs"); const rail = $("brStage"); if (rail) rail.hidden = true; };
-$("qExit").addEventListener("click", () => { clearTimeout(brTimer); clearTimeout(tsTimer); BR = null; TS = null; });
+quizPlain = function () {
+  _quizPlain();
+  $("quiz").classList.remove("vsmode"); $("qOpts").classList.remove("vs");
+  $("qExit").textContent = "‹ Çık";
+  const rail = $("brStage"), restart = $("brRestart");
+  if (rail) rail.hidden = true;
+  if (restart) restart.hidden = true;
+};
+$("qExit").addEventListener("click", () => {
+  clearTimeout(brTimer); clearTimeout(tsTimer);
+  if (BR && BR.saved) {
+    const returnTo = Array.from($("brackets").querySelectorAll("[data-bracket-id]")).find(card => card.dataset.bracketId === BR.b.id);
+    if (returnTo) returnTo.focus();
+  }
+  BR = null; TS = null;
+});
 
 /* ---------- Ana sayfa ---------- */
 function renderGames() {
@@ -248,7 +330,12 @@ function renderGames() {
     group.append(el("h3", null, name), cards);
     entries.forEach(b => {
       const last = (tr[b.id] || []).slice(-1)[0];
-      const card = tile({ h: b.h, em: b.em, name: b.name, sub: `${bracketSize(b.list.length)} aday · ${bracketSize(b.list.length) - 1} eşleşme${last ? ` · Son şampiyon: ${last}` : ""}`, go: () => playBracket(b) });
+      const size = bracketSize(b.list.length), draft = readBracketDraft(b);
+      const hasProgress = draft && (draft.picks.length > 0 || draft.waiting != null);
+      const sub = hasProgress ? `Devam et · ${draft.picks.length}/${size - 1} eşleşme`
+        : `${size} aday · ${size - 1} eşleşme${last ? ` · Son şampiyon: ${last}` : ""}`;
+      const card = tile({ h: b.h, em: b.em, name: b.name, sub, go: () => playBracket(b) });
+      card.dataset.bracketId = b.id;
       if (b.id === "dizi") { card.classList.add("dizi-tile"); card.prepend(el("span", "home-tile-label", "Öne çıkan turnuva")); }
       cards.append(card);
     });

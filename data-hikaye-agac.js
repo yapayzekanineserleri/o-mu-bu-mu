@@ -3616,10 +3616,13 @@ const STORY_TREES = {
     }
   },
   "dedektif": {
-    "version": 1,
+    "version": 2,
+    "maxDecisions": 6,
+    "previousVersion": 1,
+    "intro": "İlk dosyan: Mavi Vapur, iki sandık, bir açılış.",
     "nodes": {
       "": {
-        "text": "Müzeden ünlü bir tablo çalındı. Dedektif olarak ilk davan bu. Bu akşam Mavi Vapur'un yüzüncü yıl sergisi açılacak. Limanda iki sandık inceleme için kısa süre bekletiliyor. Asıl tabloyu taşıyanı doğrulayamazsan ikisinin de depolar arası sevki sürecek ve sergi tablosuz açılacak.",
+        "text": "Müzeden ünlü bir tablo kayboldu. Bu akşam Mavi Vapur'un yüzüncü yıl sergisi açılacak. Limanda iki sandık inceleme için kısa süre bekletiliyor. Asıl tabloyu taşıyanı doğrulayamazsan ikisinin de depolar arası sevki sürecek ve sergi tablosuz açılacak.",
         "opts": [
           {
             "label": "Müzede tabloyu ayırt eden izleri araştır",
@@ -3716,11 +3719,12 @@ const STORY_TREES = {
         "opts": [
           {
             "label": "Liman görevlisinden süre iste, arka köşeleri karşılaştır",
-            "out": "İlkinde onarım izi yok. İkinci tuvalde yelken biçimi ve eski doku izi fotoğraftakilerle örtüşüyor. Uzman özgün tuvali doğruluyor."
+            "out": "İlkinde onarım izi yok. İkinci tuvalde yelken biçimi ve eski doku izi fotoğraftakilerle örtüşüyor. Uzman özgün tuvali doğruluyor.",
+            "art": "dedektif-son-aaaa"
           },
           {
             "label": "İlk sandığın yüzü uyuştuğu için onu teslim al",
-            "out": "İmza ve resim örtüşüyor ama uzman bu eşleşmenin kopya için de geçerli olduğunu kayda geçiriyor. İkinci sandığın arka köşesine bakılmadan bekleme süresi doluyor."
+            "out": "İlk sandık müzeye gidiyor; uzman ön yüzün sergi kopyasıyla da örtüştüğünü kayda geçiriyor. İkinci sandığa bakılmadan limandaki bekleme süresi doluyor."
           }
         ]
       },
@@ -3733,7 +3737,7 @@ const STORY_TREES = {
           },
           {
             "label": "Öndeki imzaya dayanıp vakayı kapanmış say",
-            "out": "Koruma görevlisi getirilen tablonun tanıtım kopyası olduğunu belirliyor. 'Eser bulundu' notun geri çekilirken ikinci sandık yola çıkmış oluyor."
+            "out": "Salona “eser bulundu” notu ulaşıyor. Koruma görevlisi getirilen resimde özgün tuvalin izini bulamayınca sana kopyayı gösteriyor; ikinci sandık bu arada yola çıkmış."
           }
         ]
       },
@@ -3742,11 +3746,11 @@ const STORY_TREES = {
         "opts": [
           {
             "label": "Tarihi ve imzası görünen kayıtla inceleme iste",
-            "out": "Görevli bugünkü kartı sandığın iç teslim kaydıyla eşliyor. Uzman tuvali kontrol edince müze asıl eseri teslim alabiliyor."
+            "out": "Görevli bugünkü kartı sandığın iç teslim kaydıyla eşliyor. Uzman tuvali doğruluyor ve sandığı teslim için ayırıyor."
           },
           {
             "label": "Yalnız depo numarasını bildir, müzede bekle",
-            "out": "Liman sorumlusu 6 sayısını hem eski hem yeni kayıt listesinde görüyor. Gönderdiğin numara hangi sandığı ayıracağını göstermiyor."
+            "out": "Liman sorumlusu 6 sayısını hem eski hem yeni kayıt listesinde görüyor. Tam fiş gelmeden iki kaydı ayıramıyor; sandık sevk listesinde kalıyor."
           }
         ]
       },
@@ -3759,7 +3763,7 @@ const STORY_TREES = {
           },
           {
             "label": "Koleksiyoncu adına dayanıp o sandığın durmasını iste",
-            "out": "Görevli güncel sevk kayıtlarında bu kişinin adına rastlamıyor. Yanlış gönderi incelenirken tablonun olabileceği diğer sandık yük listesine giriyor."
+            "out": "Görevli güncel sevk kaydında bu kişinin adına rastlamıyor. Yanlış gönderi incelenirken aradığın tuvalin olabileceği diğer sandık yük listesine giriyor."
           }
         ]
       },
@@ -3768,7 +3772,7 @@ const STORY_TREES = {
         "opts": [
           {
             "label": "Sabah saatini ve uzman fişini birlikte doğrulat",
-            "out": "Liman görevlisi müzedeki 09.20 çıkışına gönderme yapan fişi, uzman da 6 numaralı özgün eser kartını açıyor. İki bilgi de afişsiz sandığın kaydında birleşiyor."
+            "out": "Liman görevlisi müzedeki 09.20 çıkışına gönderme yapan fişi, uzman da 6 numaralı özgün eser kartını açıyor. İki bilgi de afişsiz sandığın kaydında birleşiyor; uzman eseri doğruluyor."
           },
           {
             "label": "Yalnız bekçinin akşam ifadesiyle sandık seç",
@@ -3781,11 +3785,11 @@ const STORY_TREES = {
         "opts": [
           {
             "label": "İki olayın karıştığını kabul et, yeni görüşme aç",
-            "out": "Sergi zamanında kurtulmadı ama yanlış akşam kaydı düzeltiliyor. Sabahki taşıma hâlâ araştırılabilir."
+            "out": "Açılışa yetişecek inceleme süresi tüketildi; yine de yanlış akşam kaydını düzelttiriyor, sabah tanığını yeniden dinlemek istiyorsun."
           },
           {
             "label": "Afişli kopyayı yeterli delil diye dosyala",
-            "out": "Müze kayıtları bunun zaten tanıtım için ayrılmış kopya olduğunu gösteriyor. Sabah taşımasına dair hiçbir kayıt bırakmadığın için sıcak iz kapanıyor."
+            "out": "Müze listesinde tablonun tanıtım kopyası olduğu görülüyor. Dosyaya düşülen notla sandığın içindekini doğrulayan kayıt çelişiyor."
           }
         ]
       },
@@ -3794,11 +3798,11 @@ const STORY_TREES = {
         "opts": [
           {
             "label": "Uzmanın teslimiyle sandığı müzeye döndür",
-            "out": "Uzman eserin arkasındaki bakım izini onaylıyor. Liman görevlisi resmi teslim kaydını tamamlıyor; asıl tablo sergiye geri dönüyor."
+            "out": "Uzman eserin arkasındaki bakım izini onaylıyor. Liman görevlisi resmî teslim kaydını tamamlıyor; asıl tablo müzeye ulaşıyor."
           },
           {
             "label": "Önce basına aç, uzman incelemesini sonraya bırak",
-            "out": "Eserin doğru tablo olduğu anlaşılınca güvenceye alınıyor. Fakat inceleme alanı dağıldığı için teslim kaydı yeniden hazırlanacak; tablo açılışa yetişmiyor."
+            "out": "Basına gösterilen tuval güvene alınıyor, ancak kalabalık dağıldığında inceleme bitmemiş, teslim formu henüz imzalanmamış."
           }
         ]
       },
@@ -3807,111 +3811,490 @@ const STORY_TREES = {
         "opts": [
           {
             "label": "Kopya haberini düzelt, ikinci sandığı aramaya açık bırak",
-            "out": "Haber görüntüsünün kökeni dosyada netleşiyor. Sergi bu akşam asıl tablo olmadan açılacak, ama aramayı 'bulundu' diye kapatmıyorsun."
+            "out": "Haber görüntüsünün kökeni dosyada netleşiyor. Bu akşam özgün eser doğrulanamadı, ama aramayı “bulundu” diye kapatmıyorsun."
           },
           {
             "label": "Haber görüntüsünden asıl tablonun bulunduğunu duyur",
-            "out": "Müzenin uzmanı görüntüdekinin kopya olduğunu söylüyor. Asıl tablo doğrulanamadan zaman bitti; yanlış haber de geri çekiliyor."
+            "out": "Uzman görüntüdekinin kopya olduğunu söylüyor. İlk duyuru çoktan yayımlandı; basın için hazırlanan baskı hâlâ masada."
+          }
+        ]
+      },
+      "aaaa": {
+        "text": "Asıl tuval önünüzde. Biriken nem kenarlardan birini gevşetmiş; uzman, taşıma koşullarını görmeden eserin asılamayacağını söylüyor. Bir yandan da ilk sandığın kartıyla bu sandığın iç fişi uyuşmuyor. Biri şimdi, öbürü müzeye dönünce incelenebilir.",
+        "opts": [
+          {
+            "label": "Tuvalin durumu için uzmanın yanında kal",
+            "out": "Uzman, nemin eski mi yeni mi olduğunu ayırmak için çıkışta çekilmiş durum fotoğrafını ister."
+          },
+          {
+            "label": "İki fişin nerede ayrıldığını teslim listesinde bul",
+            "out": "Liman listesindeki yanlış başlıkla müzenin ayrı koruma kaydı yan yana gelince hangi evrakın fiili teslimi gösterdiği açığa çıkar."
+          }
+        ]
+      },
+      "aaab": {
+        "text": "İlk sandığı alan araç müzeye geldi. Açılınca içinden tanıtım kopyası çıktı. Afişsiz ikinci sandık limandan ayrılmış, ama o gece depoya girecek. Elinde hâlâ yelken biçimli onarımı gösteren fotoğraf var. Depo çalışanları bir dosyayı bu gece incelemeye ayırabilecek.",
+        "opts": [
+          {
+            "label": "Bakım fotoğrafını depodaki uzmana yolla",
+            "out": "Depo uzmanı fotoğrafı sabahki kabul kontrolü için dosyaya ekler; sandık şimdilik yerinde kalır."
+          },
+          {
+            "label": "Sergi salonunun elindeki kopyayı tekrar açtır",
+            "out": "Salon görevlisi yeniden bakınca yelken biçimli onarımın kopyada olmadığını teyit eder. Depoya bildirim gitmez."
+          }
+        ]
+      },
+      "aaba": {
+        "text": "Kopyanın ayrılmasıyla açılışta duvar boş kaldı. Kapıda bekleyenler ne gördüklerini bilmiyor; salonda ise serginin tarihini anlatan notlar hazır. Müze yöneticisi kısa bir karmaşa pahasına bilginin kesin olduğu kadarını vermene izin veriyor.",
+        "opts": [
+          {
+            "label": "Kopyayı tarih notlarıyla birlikte açıkça etiketle",
+            "out": "Kopyanın önüne “tanıtım baskısı” etiketi konur; Mavi Vapur'un aslına ait yer boş kalır."
+          },
+          {
+            "label": "Bu gece kopyayı indirt, ertesi günün arama dosyasını hazırla",
+            "out": "Sergi salonunda kopya da vitrine girmez. Vardiya değişmeden görselin neden özgünlük kanıtı olmadığını iç dosyaya eklersin."
+          }
+        ]
+      },
+      "aabb": {
+        "text": "“Eser bulundu” diye salonu hazırlayanlar müze yöneticisinden kesin bilgi istiyor. Koruma uzmanı tanıtım kopyasını elinde tutuyor; özgün tuval için yeni kanıtın yok. En azından yanlış kararın nereden çıktığını kayda geçirebilirsin.",
+        "opts": [
+          {
+            "label": "Yanlış duyuruyu geri çek ve kullanılan fotoğrafı göster",
+            "out": "Yönetici imzayı gösteren görüntüyü dosyaya alır, duyurunun düzeltilmesini ister."
+          },
+          {
+            "label": "Yanılgının kaynağını belirtmeden dosyayı yönetime bırak",
+            "out": "Uzman kopyayı salondan çıkarır; ilk kararın dayanağı teslim notlarında yer almaz."
+          }
+        ]
+      },
+      "abaa": {
+        "text": "Tarihli fiş doğru sandığı ayırdı. Kabul sırasında koruma görevlisi taşıma izine bakmak istiyor, açılış sorumlusu ise davetlilere kesin saat verme baskısı altında. Eser artık kayıp değil; mesele doğrulanan eserin doğru durumda teslimi.",
+        "opts": [
+          {
+            "label": "Geliş ve çıkış durum raporlarını uzmanla karşılaştır",
+            "out": "İki durumda da aynı eski iz görülür; taşıma gecesi oluşmuş yeni bir hasar saptanmaz. Yine de raporun ziyaretçiye nasıl yansıtılacağına karar vermek gerekir."
+          },
+          {
+            "label": "Açılış saati açıklanmadan önce teslim kaydını tamamlat",
+            "out": "Kesinlik sağlanana kadar program ertelenir; asıl tablo koruma odasında kalır."
+          }
+        ]
+      },
+      "abab": {
+        "text": "Tek başına “6” sayısı yanlış kayıtta da geçiyor. Bekleme süresi doldu, ama bugün kullanılan mavi kartın tam fişi hâlâ elinde. Bir yandan benzer numaralı eski kaydın hangi dosyadan geldiğini açıklaman isteniyor.",
+        "opts": [
+          {
+            "label": "Belgenin bütününü depoya gönder, uzman kontrolü talep et",
+            "out": "Tam makbuz ertesi sabahın ilk kabulüne yetişir ve iki “6” kaydı ayrılır."
+          },
+          {
+            "label": "Eski dosyanın listesinden ikinci bir numara iste",
+            "out": "Arşiv eski ödünç defterini getirir, ancak bu belgenin yeni sevkle hiçbir bağı çıkmaz."
+          }
+        ]
+      },
+      "abba": {
+        "text": "Eski koleksiyoncunun dosyayla ilgisi olmadığı net. Arşiv kapanırken bugüne ait tek imzalı kaydın hangi masa tarafından tutulduğunu araştırabilir ya da teslim saatini bilen çerçeve görevlisinin ifadesini dosyaya alabilirsin. İkisi aynı şeyi çözecek gibi görünmüyor.",
+        "opts": [
+          {
+            "label": "Bugünkü bakım kaydının sorumlusuna ulaş",
+            "out": "Görevli kopya ve asıl için ayrı kabul belgesi tutulduğunu doğrular, fakat kapalı arşivden tam belgeyi sabah çıkarabilecektir."
+          },
+          {
+            "label": "Çerçeve görevlisine ilk çıkış saatini tek başına sordur",
+            "out": "Çerçeve görevlisi sabah provasını hatırlar ama sandığın içini görmediğini özellikle not ettirir."
+          }
+        ]
+      },
+      "abbb": {
+        "text": "Yanlış sandığın açıldığı kayıtlı. Görevli eski koleksiyoncu adını güncel kayda yazmadan önce tutanağı sana uzatıyor. Kayıt kesinleşmeden hatanı düzeltebilir ya da durdurma isteğinin dayanağını değiştirmeden bırakabilirsin.",
+        "opts": [
+          {
+            "label": "Durdurma isteğini geri al, eski belgenin tarihini işaretle",
+            "out": "Görevli yanlış bağlantıyı ayırır. Liman kaydı bugünkü iki sandık için de yeniden taranmak üzere açık tutulur."
+          },
+          {
+            "label": "Eski adı dosyanın ana bağlantısı olarak bırak",
+            "out": "Güncel satırda o isim bulunamadığı için görevli araştırma isteğini kanıtsız olarak kapatır."
+          }
+        ]
+      },
+      "baaa": {
+        "text": "Saat ve koruma fişi aynı sandığı gösteriyor. Uzman, tuvali teslim almadan önce tanıkların adlarına gerek olmadığını, yalnız saat ve kayıt eşleşmesinin açıklanabileceğini söylüyor. Fakat sergi koordinatörü daha ikna edici olsun diye özellikle gece bekçisinin adını açılış notuna koymak istiyor.",
+        "opts": [
+          {
+            "label": "Açılış notuna yalnız doğrulanan saatleri ve eser kaydını geçir",
+            "out": "Müze, kişisel isim kullanmadan düzeltilen sevk sırasını açıklamaya hazır hale gelir."
+          },
+          {
+            "label": "Bekçinin anlatımını ayrı bir ses kaydı olarak belgeye eklemek için bekle",
+            "out": "Bekçi ifadesinin olduğu gibi korunmasını ister. Açılışa yetişecek sergileme süresi bu arada tamamlanır."
+          }
+        ]
+      },
+      "baab": {
+        "text": "Akşamki sandıktan kopya çıktı. Sabah saatini not etmiştin fakat limana teyit için göndermedin. Tek bir gecikmiş görüşme yapabiliyorsun: prova başlangıcını kayda geçiren kişi ya da afişli paketi taşıyan görevli.",
+        "opts": [
+          {
+            "label": "Sabah provasının giriş kaydını iste",
+            "out": "Sergi koordinatörü sabahı gösteren saat kaydını doğrular, depodaki uzman ertesi gün bu saate uyan sandığı ayırır."
+          },
+          {
+            "label": "Afişli paketin akşam teslimini yeniden doğrulat",
+            "out": "Akşam teslimi evrakı tutarlıdır, fakat aynı tanıtım kopyasını anlatır."
+          }
+        ]
+      },
+      "baba": {
+        "text": "Eksik tutanağı kabul ettin. Vardiya değişirken tanığın sabah gördüğünü kendi kelimeleriyle anlatmasına izin verebilirsin. Alternatif olarak, kişiye tekrar ulaşmadan prova takvimi ve kapı çıkış kaydını birlikte isteyebilirsin.",
+        "opts": [
+          {
+            "label": "Sabah tanığını yeniden dinle, önceki ifadeyi de sakla",
+            "out": "Tanık ilk örtüyü gördüğünü, sandığı bekçinin gördüğünü söyler. İki ifade artık ayrı. Depo vardiyası kapanmadan yalnız bir bilgiyi teslim fişindeki satırla eşleştirebilecek."
+          },
+          {
+            "label": "Takvimle kapı kayıtlarının aynı saati gösterip göstermediğine bak",
+            "out": "Kayıtlar sabah taşımasına dönüş sağlayacak zamanı gösterir, ancak hangi sandık içeriğini taşıdığını açıklamaz."
+          }
+        ]
+      },
+      "babb": {
+        "text": "Kopyayı delil diye yazdığın tutanakta sabah taşımasına yer yok. Danışmadaki görevli, dosyayı bırakmadan önce bu yanlışı görünür şekilde düzeltebileceğini söylüyor. İlk kaydı yok saymak, gece vardiyasının senin bıraktığın yanlışa devam etmesi demek.",
+        "opts": [
+          {
+            "label": "Kopyanın neden kanıt olmadığını bir ek tutanakta açıkla",
+            "out": "İki belge aynı dosyada kalır; vardiya ilk yorumun nereden geldiğini ve niçin geçersiz olduğunu görebilir."
+          },
+          {
+            "label": "Yanlış çıkış kaydını düzeltmeden vardiyayı devret",
+            "out": "Sonraki ekip dosyada özgün esere ilişkin bir kayıt açılmadığını fark etmek için akşam paketini baştan inceler."
+          }
+        ]
+      },
+      "bbaa": {
+        "text": "Uzman özgün tuvali doğruladı; teslimi resmen tamamladınız. Açılışa kalan sürede tabloyu yerine asacak ekip hazır. Sergi küratörü, açıklamada bu taşınmanın “hırsızlık” mı yoksa kayıt karışıklığı mı olduğuna dair kesinlik olmadığına dikkat çekiyor.",
+        "opts": [
+          {
+            "label": "Bulunan tabloyu sergile, olayın nedenini açık soru olarak bırak",
+            "out": "Koruma onayı verilen tablo asılır; sergi notunda yalnız nerede ve nasıl doğrulandığı yazılıdır."
+          },
+          {
+            "label": "Olay kaydının bağımsız incelemesi tamamlanana dek tanıtımı durdur",
+            "out": "Sergi notları ve özgün tablo koruma altında tutulur; müze bu akşam özel açılış yapmaz."
+          }
+        ]
+      },
+      "bbab": {
+        "text": "Basına erken gösterim inceleme akışını dağıttı. Uzman özgün tuvali güvene aldı fakat fotoğraflar dolaşımda, bir kısmı tanıtım kopyasına ait. Akşam açıklamasında görüntülerin nereden geldiğini ayırabilir ya da açıklamayı hazır rapora kadar erteleyebilirsin.",
+        "opts": [
+          {
+            "label": "Basınla konuşanların çekim yerlerini saatleriyle ayır",
+            "out": "Bir fotoğrafın eski tanıtımdan, diğerinin limandaki yeni inceleme alanından olduğu belirlenir. Çelişen başlıklardan biri için ek belge gerekir."
+          },
+          {
+            "label": "Kesin durum açıklaması hazır olana kadar açıklamayı ertele",
+            "out": "Müze yalnız eserin uzman gözetiminde olduğunu ve açılışın ertelendiğini duyurur."
+          }
+        ]
+      },
+      "bbba": {
+        "text": "Kopya haberini düzelttin. Gönderilen haber görselinin yer ve saati özgün tabloyu kanıtlamıyor, ama kopyanın hangi sevkten çıktığını doğrulayabilir. Gece vardiyasına bir dosya bırakacaksın.",
+        "opts": [
+          {
+            "label": "Kopyanın sevkini dışlayacak saatli kaydı bırak",
+            "out": "Nöbet ekibi kopya sandığını bir daha incelemek zorunda kalmaz; yeni depoya açık bir arama notu iletilir."
+          },
+          {
+            "label": "Haber görselini yalnız tanıtım arşivine kaldır",
+            "out": "Yanlış haber silinir ama kopyanın sevk bilgisi arama dosyasına gitmez."
+          }
+        ]
+      },
+      "bbbb": {
+        "text": "Yanlış “bulundu” haberi yayılmış, uzman kopyayı belirlemiş. Basın masasındaki hazır baskının önünde bir kararın kaldı: yanlışı canlı yayına yetişen net bir cümleyle düzeltmek ya da etkinliği doğru eser bulunmuş gibi sürdürmeye çalışmak.",
+        "opts": [
+          {
+            "label": "Yayında tanıtım baskısı olduğunu açıkça söyle",
+            "out": "Düzeltme duyulur; kopya kaldırılır ve aramanın sürdüğü belirtilir."
+          },
+          {
+            "label": "Baskının özgün olduğunda ısrar et",
+            "out": "Müze müdürü sonradan yayını keser ve önceden hazırlanan duyuruyu geri çeker."
+          }
+        ]
+      },
+      "aaaaa": {
+        "text": "Çıkıştaki fotoğrafta nem izi yok. Uzman şimdilik tabloyu dikleştirmiyor ve asılı halde taşımanın güvenli olmayacağını söylüyor. Eser güvende; şimdi açık kalacak salona ziyaretçilere ne göstermeyi kabul edeceğin önemli.",
+        "opts": [
+          {
+            "label": "Açılışı açıkla, tabloyu korumaya aldır ve boş yeri koru",
+            "out": "Uzman eseri koşulları denetlenebilen odaya teslim alır; boş duvarın yanında kısa açıklama asılır."
+          },
+          {
+            "label": "Küratörle yalnız arşiv fotoğraflarından oluşan açılışı planla",
+            "out": "Tabloya dokunulmaz; küratör sergiyi koruma sürecini anlatan, fotoğrafla özgün eseri açıkça ayıran geçici bir gösterime dönüştürür."
+          }
+        ]
+      },
+      "abaaa": {
+        "text": "Eserin sergilenmesine engel yok. Ama hatalı sevk fişinin ilk kopyasında, şimdi açılışı koordine eden kişinin adı var. İmza, bir belgeyi teslim aldığını gösteriyor; hatayı yaptığını değil.",
+        "opts": [
+          {
+            "label": "Özgün eseri açılışa yetiştir, hatalı sevkin yorumunu ertele",
+            "out": "İmzalı asıl belge ile hatalı fotokopi ayrı saklanır; açıklamada yalnız doğrulanan teslim sırası yer alır."
+          },
+          {
+            "label": "Teslim imzasını sorumlu ilan etmek için kullan",
+            "out": "Tablo salona ulaşır, fakat görevli kendi adının açıklamada geçmesini duyunca itiraz eder; açıklama çekilir."
+          }
+        ]
+      },
+      "babaa": {
+        "text": "Depo görevlisi iki sabah paketini hatırlıyor: biri 09.20 çıkışlı, diğeri öğlen hazırlanan. Tanığın prova çanını duyması tutanağında, fakat öğle paketiyle aynı nakliye firmasının adı geçiyor.",
+        "opts": [
+          {
+            "label": "Tanığın prova çanını eşleştiren saat kaydını gönder",
+            "out": "Depo uzmanı sabah paketini ayırır. Uzman açınca özgün tuvalin onarımını görür."
+          },
+          {
+            "label": "Yalnız iki paketteki ortak şirket adını dosyaya geçir",
+            "out": "İsim iki pakette de olduğu için depo görevlisi hangisini ayıracağını belirleyemez."
+          }
+        ]
+      },
+      "bbaba": {
+        "text": "Dolaşımdaki yanlış fotoğraf açıkça tanıtım kopyasına ait. Liman çekimi ise doğru eserin uzman yanında bulunduğunu gösteriyor; görüntü teslim belgesinin yerini tutmuyor. Basın bir fotoğrafın yanında kesin durum cümlesi istiyor.",
+        "opts": [
+          {
+            "label": "Düzeltmeye uzman teyidini ve incelemenin sürdüğünü yaz",
+            "out": "Basın yanlış görüntüyü değiştirir. Açıklama, eserin güvende olduğunu ama açılışa hazır olmadığını doğru biçimde ayırır."
+          },
+          {
+            "label": "Liman fotoğrafını teslimin bittiği izlenimiyle yayınlat",
+            "out": "Uzman fotoğrafın yalnız inceleme anını gösterdiğini canlı açıklamada düzeltir; açılış tekrar ertelenir."
           }
         ]
       }
     },
     "endings": {
-      "aaaa": {
-        "title": "Tuvalin Arka Köşesi",
-        "place": "Liman inceleme masası",
-        "scene": "Aynı görüntüyü taşıyan iki tuvali, yalnız aslında bulunan yelken biçimli onarım ayırdı. Mavi Vapur müzeye döndü; artık sergiye özgün eserin geldiği kayıtlı.",
-        "verdict": "success",
-        "art": "dedektif-son-aaaa"
+      "aaaaaa": {
+        "title": "Kurtarılan Tuval, Ertelenen Sergi",
+        "place": "Liman koruma odası",
+        "scene": "Eserin aslı bulundu ve yeni hasara uğramadan teslim edildi. Ziyaretçiler bu akşam boş yeri gördü. Sergiye değil, tuvale öncelik verdin.",
+        "verdict": "cost"
       },
-      "aaab": {
-        "title": "Görüntüsü Tam, Eser Eksik",
-        "place": "Liman teslim çizgisi",
-        "scene": "Bakım dosyasını bulmuştun ama ilk sandığın ön yüzüne razı oldun. Kopya açıldı, diğer sandıktaki tuval görülmeden çıktı. Vaka bu akşam çözülmedi.",
-        "verdict": "failure"
+      "aaaaab": {
+        "title": "Önce Hikâyesi",
+        "place": "Müzenin küçük sergi salonu",
+        "scene": "Ziyaretçiler Mavi Vapur'un kendisini değil, bakım fotoğrafını ve iki sandığın ayrıldığı kaydı gördü. Tuval güvene alındı; açılış, planlanan sergi olmadan da bir anlama kavuştu.",
+        "verdict": "success"
       },
-      "aaba": {
-        "title": "Zamanında Düzeltilen Etiket",
+      "aaaab": {
+        "title": "Yerine Dönen İsim",
+        "place": "Müze teslim masası",
+        "scene": "Açılış salonunda tablonun yeri boş kaldı. Alt kattaysa Mavi Vapur doğru adı ve saatiyle teslim alındı. Kaydın nerede saptığını gösterdin; tuvalin durum raporu tamamlanmadan sergilenmeyecek.",
+        "verdict": "cost"
+      },
+      "aaaba": {
+        "title": "Geceye Kalan Tuval",
+        "place": "Bölge deposunun kabul odası",
+        "scene": "Ertesi sabah sandık açıldığında aynı onarım çizgisi çıkar. Eseri buldun, ama yanlış ilk teslim yüzünden açılış gecesi kaybedildi.",
+        "verdict": "cost"
+      },
+      "aaabb": {
+        "title": "Bir Sandığa İki Kez Bakmak",
         "place": "Müze hazırlık odası",
-        "scene": "Ön yüzü kanıt saymayarak tanıtım kopyasının özgün eser diye asılmasını önledin. Arka köşeye dair kanıtın olmadığı için serginin duvarı boş kaldı.",
+        "scene": "Aynı kopyayı ikinci kez elemiş oldun. Bu sırada ikinci sandık bölge kabulünde kayıt sırasına girdi; özgün eserin yeri dosyada hâlâ doğrulanmadı.",
+        "verdict": "failure"
+      },
+      "aabaa": {
+        "title": "Boş Duvarın Rehberi",
+        "place": "Serginin giriş salonu",
+        "scene": "İlk ziyaretçi neden iki ayrı etiket olduğunu sorunca rehber asıl tablonun henüz bulunmadığını anlatır. Sergi açıldı; dosya kapanmadı.",
         "verdict": "cost"
       },
-      "aabb": {
-        "title": "Benzer İmza",
-        "place": "Sergi salonunun arka odası",
-        "scene": "Tanıtım fotoğrafındaki imza doğruydu; bu, elindeki tuvalin asıl olduğunu göstermiyordu. Vaka kapandı sandığında tablonun bulunabileceği ikinci sandık çoktan çıkmıştı.",
+      "aabab": {
+        "title": "Sabah Ekibine Bir Not",
+        "place": "Koruma arşivi",
+        "scene": "Yeni ekip, açık bıraktığın not sayesinde aramaya doğru soruyla başlar: “Tuvalin arkası nerede doğrulandı?” Açılış iptal edildi, ama yanlış eser ilan edilmedi.",
+        "verdict": "cost"
+      },
+      "aabba": {
+        "title": "Açık Düzeltme",
+        "place": "Müze duyuru panosu",
+        "scene": "Kapıdaki eski duyurunun yerine özgün eserin henüz bulunmadığı yazıldı. Kopya sergilenmedi; güveni onarmak için ilk adımı attın, fakat davayı çözemedin.",
+        "verdict": "cost"
+      },
+      "aabbb": {
+        "title": "İmzasız Açıklama",
+        "place": "Müze yönetim odası",
+        "scene": "Ertesi vardiya hangi görüntünün yanlış eşleşmeye yol açtığını yeniden araştırmak zorunda kaldı. Kayıp tuval bulunmadı ve arama gereksiz yere aynı fotoğrafa döndü.",
         "verdict": "failure"
       },
-      "abaa": {
-        "title": "Bugünkü Mavi Kart",
-        "place": "Altı numaralı sergi deposu",
-        "scene": "Eski etiketle yenisinin rengi aynıydı. İmzalı satırın tarihini de ekleyince görevli doğru sandığı ayırdı ve Mavi Vapur'un tuvali sergiye yetişti.",
+      "abaaaa": {
+        "title": "Mavi Fiş, Açık Dosya",
+        "place": "Müze sergi salonu",
+        "scene": "Mavi Vapur açılışa yetişti. Tablonun niçin yanlış sandıkla ilişkilendiğini başka bir incelemeye bıraktın. Bir imza, sahibinin söylemediği bir şeyi anlatmakta kullanılmadı.",
         "verdict": "success"
       },
-      "abab": {
-        "title": "Numarası Olan, Tarihi Olmayan",
-        "place": "Müze nöbet masası",
-        "scene": "Bugünkü fiş sende kaldı, limana yalnız 6 sayısı ulaştı. İki kayıt aynı numarayı taşıyordu. Böylece elindeki iyi kanıt, çıkışı durdurmaya yetişmedi.",
+      "abaaab": {
+        "title": "Eser Döndü, İtham Kaldı",
+        "place": "Müze toplantı odası",
+        "scene": "Asıl tablo duvara asıldı ama açılışın son konuşması iptal edildi. Teslim imzasını kanıtlayamayacağı bir suçlamaya çevirdin; müze yanlış açıklamayı düzeltmek zorunda kaldı.",
+        "verdict": "cost"
+      },
+      "abaab": {
+        "title": "Saati Değişen Açılış",
+        "place": "Müze koruma odası",
+        "scene": "Fişle bulduğun eser güvenli biçimde müzeye döndü. Konuklar bu akşam yalnız vitrindeki hazırlık notlarını gördü; tablonun sergilenmesi rapor sonrasına kaldı.",
+        "verdict": "cost"
+      },
+      "ababa": {
+        "title": "Gecikmiş Tam Fiş",
+        "place": "Bölge deposu",
+        "scene": "Depo uzmanı imzalı satırı izleyip eseri ikinci sandıkta doğruladı. Tablo döndü, fakat tek sayıya güvendiğin ilk dakika yüzünden açılış onsuz yapıldı.",
+        "verdict": "cost"
+      },
+      "ababb": {
+        "title": "Dosya Geçmişe Takıldı",
+        "place": "Eski ödünç arşivi",
+        "scene": "Bir başka eski numara öğrenmek bugünkü sandığı ayırmadı. Vardiya değiştiğinde yeni depoda hangi eserin aranacağı hâlâ belirsizdi.",
         "verdict": "failure"
       },
-      "abba": {
-        "title": "Beş Yıl Önceki Ödünç",
+      "abbaa": {
+        "title": "Arama Emrindeki Yeni Satır",
         "place": "Müze arşivi",
-        "scene": "Ödünç kaydının eski olduğunu ayırdın ve birini dayanak olmadan suçlamadın. Dosyan daha doğru, fakat tablonun bugünkü adresi hâlâ bilinmiyor.",
+        "scene": "Soru artık eski bir koleksiyoncunun nerede olduğu değil, bugünkü iki belgenin nasıl ayrıldığı. Kimse yanlış yere suçlanmadı; eser ilk gecede bulunmadı.",
         "verdict": "cost"
       },
-      "abbb": {
-        "title": "Yanlış İsmin İzinde",
-        "place": "Liman çıkışı",
-        "scene": "Eski sözleşme bugünkü sevki açıklamadı. Görevli yanlış sandığı kontrol etti; aranan tuval bu bekleme sırasında bulunamadı.",
+      "abbab": {
+        "title": "Tanığın Bildiği Kadar",
+        "place": "Müzenin taş avlusu",
+        "scene": "İlk doğru zaman bilgisi dosyada kaldı. O bilgi hareketi açıklıyor, eserin kimliğini değil. Sabah ekibi artık bir tanıkla, ama henüz bir tablo olmadan başlayacak.",
+        "verdict": "cost"
+      },
+      "abbba": {
+        "title": "Tutanakta Bir Çizgi",
+        "place": "Liman nöbet masası",
+        "scene": "Eski koleksiyoncuya ilişkin yanlış yorum kalıcı kayda girmedi. Açılışa tablo yetişmedi; sabah araması yeni yük kaydından başlatıldı.",
+        "verdict": "cost"
+      },
+      "abbbb": {
+        "title": "Yanlış Adres",
+        "place": "Liman sevk odası",
+        "scene": "Beş yıl önceki ödünç listesine bakılırken doğru sandık başka bir depoya ulaştı. Güncel kanıt toplanmadı; ne eser bulundu ne dosyadaki isim olayı açıkladı.",
         "verdict": "failure"
       },
-      "baaa": {
-        "title": "Saat Dokuzu Yirmi Geçe",
-        "place": "Geçici sergi deposu",
-        "scene": "İki tanığı birleştirmek yerine saatlerini ayırdın. Prova çanı ve uzman fişi aynı sandığa çıktı. Mavi Vapur açılış için müzeye geri verildi.",
+      "baaaa": {
+        "title": "09.20, Son Nokta",
+        "place": "Sergi salonu",
+        "scene": "Kapılar açılırken özgün tuval duvarda, altındaki kısa notta ise yanlış sandığın hangi kayıt farkıyla elendiği yazılıdır. İki tanık da söylemediği bir sözle anılmadı.",
         "verdict": "success"
       },
-      "baab": {
-        "title": "Sabahı Bırakıp Akşama Bakmak",
+      "baaab": {
+        "title": "Ertesi Akşama Kalan Alkış",
+        "place": "Sergi salonunun hazırlık kapısı",
+        "scene": "İki ifadenin doğru kapsamı korundu ve asıl tablo müzede kaldı. Açılışta tablo yerine teslim tutanağının bir kopyası gösterildi; eser ertesi gün asıldı.",
+        "verdict": "cost"
+      },
+      "baaba": {
+        "title": "Dünkü Doğru Saat",
+        "place": "Bölge deposunun inceleme masası",
+        "scene": "Doğru saati kayda geçirmekte geciktin. Sabah bulunan onarım izi özgün eseri geri getirdi, ama açılış gecesinin boş duvarı değiştirilmedi.",
+        "verdict": "cost"
+      },
+      "baabb": {
+        "title": "Akşamın Doğru Cevabı",
         "place": "Liman kabul noktası",
-        "scene": "Sabah taşımasını ortaya çıkarmıştın. Son seçimde akşam ifadesine döndüğün için yalnız tanıtım kopyası açıldı. Asıl eser açılışa yetişmedi.",
+        "scene": "Yanlış soruya kusursuz bir cevap aldın. Akşamki paket tanıtım içindi. Sabah gönderisini ayıracak kayıt istenmedi; tuval bulunmadan liman kapandı.",
         "verdict": "failure"
       },
-      "baba": {
-        "title": "Ayrılan İki İfade",
-        "place": "Bekçi odası",
-        "scene": "Sabah ve akşamı başta birleştirmen inceleme süresini tüketti. Kendi tutanağını düzeltince sabah tanığı yeniden dinlenebilecek; tablo bugün dönmedi.",
+      "babaaa": {
+        "title": "Sabahın İkinci Şansı",
+        "place": "Bölge deposunun koruma tezgâhı",
+        "scene": "Tablo ertesi gün mühürlü kabulde bulundu. Açılış gecesine yetişmedi ve ilk hatan kayıtta kaldı; onu örtmek yerine tanıkları ayırmak eseri geri getirdi.",
         "verdict": "cost"
       },
-      "babb": {
-        "title": "Kayda Girmeyen Sabah",
-        "place": "Müzenin danışma masası",
-        "scene": "Kopyanın müze listesinde olduğu ortaya çıktı. Ona ağırlık verirken özgün taşımayı görmüş olabilecek tanığın saatini not etmedin. İlk davan açık kaldı.",
+      "babaab": {
+        "title": "İki Kutuda Aynı Ad",
+        "place": "Bölge deposu giriş fihristi",
+        "scene": "Sabahı ve akşamı ayırdın ama son belgede doğru paketi ayıran saati kullanmadın. Arama yeni günde de açık, özgün tuval hâlâ doğrulanmadı.",
         "verdict": "failure"
       },
-      "bbaa": {
-        "title": "Afişsiz Sandık",
-        "place": "Müzenin mal kabulü",
-        "scene": "Afişin gösterdiğine değil, küçük koruma kartına baktın. Doğru sandığı uzman ve görevli birlikte teslim etti. Mavi Vapur salonda örtüsünün kaldırılmasını bekliyor.",
+      "babab": {
+        "title": "Sabaha Bırakılan Çapraz Kontrol",
+        "place": "Sergi sahnesinin kulisi",
+        "scene": "İki bağımsız belge aynı çıkışa işaret etti. Bir sabah randevusu ayarlandı, ama hangi sandığın ayrılacağına dair kesin talimat çıkmadı. Açılış iptal edildi.",
+        "verdict": "cost"
+      },
+      "babba": {
+        "title": "Düzeltilen Yanılgı",
+        "place": "Müze danışması",
+        "scene": "Kurtardığın şey tablo değil, aramanın güvenilirliği oldu. Sabahki sevk hâlâ bulunamadı ama ilk tutanak artık kopyayı özgün eser diye göstermiyor.",
+        "verdict": "cost"
+      },
+      "babbb": {
+        "title": "Aynı Yanlışı İki Ekip",
+        "place": "Sergi hazırlık odası",
+        "scene": "Ertesi sabah ilk soru yine tanıtım kopyasının kimliği oldu. Bu sırada kullanılabilecek sabah tanığına ulaşılamadı; dava sonraki vardiyaya eksik geçti.",
+        "verdict": "failure"
+      },
+      "bbaaa": {
+        "title": "Afişsiz Sandığın Ardından",
+        "place": "Müzenin Mavi Vapur salonu",
+        "scene": "Örtü kalktığında ziyaretçiler asıl Mavi Vapur'u gördü. Eseri buldun. Kayboluşun nedeni, suçlu uydurulmadan ayrı incelemeye bırakıldı.",
         "verdict": "success"
       },
-      "bbab": {
-        "title": "Tablo Güvende, Açılış Ertelendi",
+      "bbaab": {
+        "title": "Kapalı Salon, Açık Dosya",
+        "place": "Müze mal kabulü",
+        "scene": "Doğru sandığı bulup özgün eseri teslim aldın. Ancak müze kamuya açıklamayı doğrulanmış olay kaydına bağladığı için konuklar tabloyu o gece göremedi.",
+        "verdict": "cost"
+      },
+      "bbabaa": {
+        "title": "İki Fotoğrafın Gerçeği",
+        "place": "Müzenin basın odası",
+        "scene": "Ziyaretçiler tanıtım kopyasıyla bulunan tuvali karıştırmadı. Eser güvende, açılış ertesi güne kaldı. İkinci açıklama ilk acele kararın zararını büyütmedi.",
+        "verdict": "cost"
+      },
+      "bbabab": {
+        "title": "Teslim Olmadan Çekilen Kare",
+        "place": "Sergi salonunun kapısı",
+        "scene": "Eser kaybolmadı ama kamuya iki kez yanlış kesinlik verildi. Müze kapıları açmadan üçüncü bir düzeltme yayımladı; inceleme gecenin sonuna kaldı.",
+        "verdict": "failure"
+      },
+      "bbabb": {
+        "title": "Örtüsü Kalkan Tek Şey",
         "place": "Müzenin koruma odası",
-        "scene": "Doğru eseri buldun, ama teslimden önce basına göstermek incelemeyi yarıda kesti. Tablo güvende; asıl eser için açılış ertesi güne bırakıldı.",
+        "scene": "Tablo bulundu ama henüz halka gösterilmedi. Vitrine yanlış bir fotoğraf girmedi; bu akşam salona gelenler yalnız erteleme duyurusunu gördü.",
         "verdict": "cost"
       },
-      "bbba": {
-        "title": "Geri Çekilen Başlık",
-        "place": "Sergi girişindeki danışma",
-        "scene": "Görüntüdekinin kopya olduğunu duyurdun ve aramayı açık bıraktın. Yanlış haber düzeldi ama doğru sandığı bugünden teslim almanı sağlayacak fiş yok.",
+      "bbbaa": {
+        "title": "İkinci Sandığa Açık Bir İz",
+        "place": "Sergi danışması",
+        "scene": "Özgün tablo açılışa yetişmedi. Sabah ekipleri aynı kopyanın peşine düşmeden ikinci sevki arayacak; bunun nedeni, bıraktığın saatli kaydın neyi kanıtladığının açık olması.",
         "verdict": "cost"
       },
-      "bbbb": {
+      "bbbab": {
+        "title": "Sessizce Silinen Bir Görsel",
+        "place": "Haber panosunun önü",
+        "scene": "Kamuya dönük yanlış içerik düzeltildi; depoya arama emri ulaşmadı. Gece vardiyası eski görüntüyü dosyada görmeyince aynı kopyayı yeniden sorguladı.",
+        "verdict": "failure"
+      },
+      "bbbba": {
+        "title": "Mikrofon Önünde Düzeltme",
+        "place": "Sergi girişindeki basın alanı",
+        "scene": "İlk haberi geri aldın. Bu, eseri zamanında bulmaya yetmedi; ancak ziyaretçiler kopyayla özgün tablo arasında yanıltılmadan ayrıldı.",
+        "verdict": "cost"
+      },
+      "bbbbb": {
         "title": "Kopyanın Açılışı",
         "place": "Basın masasının önü",
-        "scene": "Haber fotoğrafını koruma kaydının yerine koydun. Uzman kopyayı tanıdı; müze duyuruyu geri çekti. Ziyaretçiler geldiğinde özgün tablo bulunamamıştı.",
+        "scene": "Basın masasında yalnız tanıtım baskısı kaldı, duvardaki yer boştu. Asıl tablo bu akşam bulunmadı ve yanlış haberi müze düzeltmek zorunda kaldı.",
         "verdict": "failure",
         "art": "dedektif-son-bbbb"
       }
