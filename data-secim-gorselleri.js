@@ -186,6 +186,22 @@ const QUESTION_PHOTOS = new Map([
   [["test-result", "tatli", "lokma"], "images/secimler/qtatli/lokma.webp"],
   [["test-result", "tatli", "asure"], "images/secimler/qtatli/asure.webp"],
   [["test-result", "tatli", "trilece"], "images/secimler/qtatli/trilece.webp"],
+  [["quick", "qcorba", "Mercimek"], "images/secimler/qcorba/mercimek.webp"],
+  [["quick", "qcorba", "Ezogelin"], "images/secimler/qcorba/ezogelin.webp"],
+  [["quick", "qcorba", "Yayla"], "images/secimler/qcorba/yayla.webp"],
+  [["quick", "qcorba", "Tarhana"], "images/secimler/qcorba/tarhana.webp"],
+  [["quick", "qcorba", "Domates"], "images/secimler/qcorba/domates.webp"],
+  [["quick", "qcorba", "Tavuk suyu"], "images/secimler/qcorba/tavuk-suyu.webp"],
+  [["quick", "qcorba", "İşkembe"], "images/secimler/qcorba/iskembe.webp"],
+  [["quick", "qcorba", "Kelle paça"], "images/secimler/qcorba/kelle-paca.webp"],
+  [["quick", "qcorba", "Şehriye"], "images/secimler/qcorba/sehriye.webp"],
+  [["quick", "qcorba", "Mantar"], "images/secimler/qcorba/mantar.webp"],
+  [["quick", "qcorba", "Brokoli"], "images/secimler/qcorba/brokoli.webp"],
+  [["quick", "qcorba", "Düğün"], "images/secimler/qcorba/dugun.webp"],
+  [["quick", "qcorba", "Balık"], "images/secimler/qcorba/balik.webp"],
+  [["quick", "qcorba", "Sebze"], "images/secimler/qcorba/sebze.webp"],
+  [["quick", "qcorba", "Lahana"], "images/secimler/qcorba/lahana.webp"],
+  [["quick", "qcorba", "Tutmaç"], "images/secimler/qcorba/tutmac.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));

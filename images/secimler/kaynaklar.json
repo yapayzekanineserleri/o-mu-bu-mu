@@ -1099,6 +1099,166 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "description": "English: Bars of black Swiss Chocolate. From left to right: About 75% cacao; With chili; Normal black chocolate. Deutsch: Von links nach rechts: Hoher Kakaoanteil (um 75%), Mit Chili; Normale schwarze Schokolade."
+    },
+    "images/secimler/qcorba/mercimek.webp": {
+      "scope": "qcorba",
+      "label": "Mercimek",
+      "file": "Mercimek or Turkish lentil soup.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercimek_or_Turkish_lentil_soup.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: \"Mercimek çorbası\" or Turkish lentil soup, in Ankara."
+    },
+    "images/secimler/qcorba/ezogelin.webp": {
+      "scope": "qcorba",
+      "label": "Ezogelin",
+      "file": "Ezo gelin soup.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Ezo_gelin_soup.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Ezogelin (or Ezo gelin) soup from Turkey"
+    },
+    "images/secimler/qcorba/yayla.webp": {
+      "scope": "qcorba",
+      "label": "Yayla",
+      "file": "Yayla corbasi.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Yayla_corbasi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Yayla çorbası, a yogurt-based soup, from the cuisine of Turkey."
+    },
+    "images/secimler/qcorba/tarhana.webp": {
+      "scope": "qcorba",
+      "label": "Tarhana",
+      "file": "Tarhana soup in Ankara.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarhana_soup_in_Ankara.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Tarhana soup in Turkey."
+    },
+    "images/secimler/qcorba/domates.webp": {
+      "scope": "qcorba",
+      "label": "Domates",
+      "file": "Domates çorbası.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Domates_%C3%A7orbas%C4%B1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Domates çorbası (tomato soup or cream) in Turkey."
+    },
+    "images/secimler/qcorba/tavuk-suyu.webp": {
+      "scope": "qcorba",
+      "label": "Tavuk suyu",
+      "file": "Tavuk suyu çorba (Ankara).jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Tavuk_suyu_%C3%A7orba_(Ankara).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Tavuk suyu çorba (chicken clear soup) in Ankara."
+    },
+    "images/secimler/qcorba/iskembe.webp": {
+      "scope": "qcorba",
+      "label": "İşkembe",
+      "file": "Tripe soup and sauces.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Tripe_soup_and_sauces.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Tripe soup and sauces: \"İşkembe\" (sheep stomach) soup with its two traditional sauces, vinegar and garlic. The small plate with turshu is on the house."
+    },
+    "images/secimler/qcorba/kelle-paca.webp": {
+      "scope": "qcorba",
+      "label": "Kelle paça",
+      "file": "Kelle paça çorbası - head and leg soup.jpg",
+      "author": "Jwslubbock",
+      "source": "https://commons.wikimedia.org/wiki/File:Kelle_pa%C3%A7a_%C3%A7orbas%C4%B1_-_head_and_leg_soup.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Kelle paça çorbası - head and leg soup at Nizam Pide"
+    },
+    "images/secimler/qcorba/sehriye.webp": {
+      "scope": "qcorba",
+      "label": "Şehriye",
+      "file": "Tel sehriye soup.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Tel_sehriye_soup.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: \"Tel şehriye çorbası\" is a very common soup on Turkish lunch and dinner tables."
+    },
+    "images/secimler/qcorba/mantar.webp": {
+      "scope": "qcorba",
+      "label": "Mantar",
+      "file": "Mantar çorbası.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Mantar_%C3%A7orbas%C4%B1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Mantar çorbası (soup or -better said- cream of mushroom) in an Ankara restaurant."
+    },
+    "images/secimler/qcorba/brokoli.webp": {
+      "scope": "qcorba",
+      "label": "Brokoli",
+      "file": "Broccoli Soup.JPG",
+      "author": "ParentingPatch",
+      "source": "https://commons.wikimedia.org/wiki/File:Broccoli_Soup.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "English: Broccoli Soup"
+    },
+    "images/secimler/qcorba/dugun.webp": {
+      "scope": "qcorba",
+      "label": "Düğün",
+      "file": "Wedding soup from the Turkish cuisine.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Wedding_soup_from_the_Turkish_cuisine.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: \"Düğün çorbası\" or wedding soup is special Turkish soup served, traditionally, in weddings and other ceremonial gatherings. Based on a \"meyane\" (flour and butter) paste, it has meat and sometimes also grains or any member of the lentils-peas family."
+    },
+    "images/secimler/qcorba/balik.webp": {
+      "scope": "qcorba",
+      "label": "Balık",
+      "file": "Balık çorbası Beykoz Koru Sosyal Tesisleri.JPG",
+      "author": "Benreis",
+      "source": "https://commons.wikimedia.org/wiki/File:Bal%C4%B1k_%C3%A7orbas%C4%B1_Beykoz_Koru_Sosyal_Tesisleri.JPG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "description": "English: Balık çorbası, chowder with fish and vegetables. Photographed in Beykoz Koru Sosyal Tesisleri Istanbul. Deutsch: Balık çorbası, sämige Fischsuppe mit Fisch- und Gemüseeinlage. Fotografiert in Beykoz Koru Sosyal Tesisleri in Istanbul."
+    },
+    "images/secimler/qcorba/sebze.webp": {
+      "scope": "qcorba",
+      "label": "Sebze",
+      "file": "Argentine Homemade Vegetable Soup.jpg",
+      "author": "Horacio Cambeiro",
+      "source": "https://commons.wikimedia.org/wiki/File:Argentine_Homemade_Vegetable_Soup.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "English: Homemade Argentine vegetable soup served hot in a white bowl, prepared with a light golden broth and chopped vegetables, including red bell pepper, onion, and potato. A simple and comforting home-style dish, photographed ready to eat at a dining table in Argentina."
+    },
+    "images/secimler/qcorba/lahana.webp": {
+      "scope": "qcorba",
+      "label": "Lahana",
+      "file": "Pancar soup.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Pancar_soup.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: \"Pancar\" (local name in the central parts of the Black Sea region) or \"kara lahana\" soup from the cuisine of the Black sea region of Turkey, at a restaurant in Ankara. It has red beans and maize as standard ingredients, other than \"pancar / kara lahana\" a sort of chard similar to Galicia's (Spain) \"berza\"."
+    },
+    "images/secimler/qcorba/tutmac.webp": {
+      "scope": "qcorba",
+      "label": "Tutmaç",
+      "file": "Tutmaç soup.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Tutma%C3%A7_soup.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: \"Tutmaç çorbası\" (Tutmaç soup) is a soup from the Turkish cuisine made -generally- with kesme (home-made pasta, or \"eriste\") and legumes like lentils and bulgur. The ingredients may vary from region to region, or even from a city to another."
     }
   },
   "choices": [
@@ -2613,6 +2773,134 @@
         "trilece"
       ],
       "path": "images/secimler/qtatli/trilece.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Mercimek"
+      ],
+      "path": "images/secimler/qcorba/mercimek.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Ezogelin"
+      ],
+      "path": "images/secimler/qcorba/ezogelin.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Yayla"
+      ],
+      "path": "images/secimler/qcorba/yayla.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Tarhana"
+      ],
+      "path": "images/secimler/qcorba/tarhana.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Domates"
+      ],
+      "path": "images/secimler/qcorba/domates.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Tavuk suyu"
+      ],
+      "path": "images/secimler/qcorba/tavuk-suyu.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "İşkembe"
+      ],
+      "path": "images/secimler/qcorba/iskembe.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Kelle paça"
+      ],
+      "path": "images/secimler/qcorba/kelle-paca.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Şehriye"
+      ],
+      "path": "images/secimler/qcorba/sehriye.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Mantar"
+      ],
+      "path": "images/secimler/qcorba/mantar.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Brokoli"
+      ],
+      "path": "images/secimler/qcorba/brokoli.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Düğün"
+      ],
+      "path": "images/secimler/qcorba/dugun.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Balık"
+      ],
+      "path": "images/secimler/qcorba/balik.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Sebze"
+      ],
+      "path": "images/secimler/qcorba/sebze.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Lahana"
+      ],
+      "path": "images/secimler/qcorba/lahana.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcorba",
+        "Tutmaç"
+      ],
+      "path": "images/secimler/qcorba/tutmac.webp"
     }
   ]
 }

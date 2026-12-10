@@ -6600,5 +6600,2392 @@ const STORY_TREES = {
         "verdict": "failure"
       }
     }
+  },
+  "dugun": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Kuzeninin köy düğününün düzeni sana emanet. Davula yarım saat var; pasta yolda devrilmiş. Fırıncının dükkânında, pastadan ayrı hazırladığı avuç içi kadar bir yedek pasta duruyor. Teyzeler yarım saatte baklava tepsileri de dizebilir. Kuzeninin tek isteği, köyden ayrılacak ninesiyle ilk dans öncesi aynı karede olmak. Nineyi taşıyan minibüs yirmi beş dakika sonra meydanda; gökyüzü kararıyor.",
+        "opts": [
+          {
+            "label": "Komşuların baklavalarını düğün tatlısı yap",
+            "out": "Haberi alan teyzeler birkaç evden tepsi çıkarıyor. Ama aynı iki kişi hem tepsileri getirecek hem minibüsten inen yaşlılara eşlik edecekti."
+          },
+          {
+            "label": "Fırıncıdan ayrı kutudaki küçük pastayı iste",
+            "out": "Fırıncı küçük pastayı ayırıyor. Onu getirecek araç, aynı zamanda zurnacıyı yol ayrımından alabilecek tek araç."
+          }
+        ]
+      },
+      "a": {
+        "text": "Baklavalar gelecek ama bir tepsi okulun yanındaki evde; o eve giden araç minibüsün de geçeceği dar yolda. Halay çalgıcılarının yanında tek davulcu var. Köy konağının ana salonu boş, giriş anahtarı muhtarda; yağmur başlamadan kimi nereye yollayacağına karar vermelisin.",
+        "opts": [
+          {
+            "label": "Tepsi sayısını azalt, iki kişiyi minibüse ayır",
+            "out": "Dağıtılacak baklava azaldı ama minibüs iner inmez ninenin yanında biri olacak. Muhtar sana konağın ana kapısının anahtarını uzatıyor."
+          },
+          {
+            "label": "Bütün tepsileri bekle, davulcuyu konukları yönlendirmeye gönder",
+            "out": "Tatlı masası doluyor. Davulcu minibüse giderken elindeki anons kâğıdında hâlâ meydan yazdığını fark ediyor."
+          }
+        ]
+      },
+      "b": {
+        "text": "Fırıncı şoförün kısa yoldan gelirse küçük pastayı beş dakikada bırakabileceğini, zurnacıya uğrarsa üç katı süreceğini söylüyor. Yolda yağmur başladığını da ekliyor. Davulcu burada, köyün çobanı kavalını getirebilir; zurnacı ise çiftin prova ettiği giriş türküsünü biliyor.",
+        "opts": [
+          {
+            "label": "Aracı doğrudan gönder, kavalcının gelmesini iste",
+            "out": "Pasta erkenden geliyor. Çoban türküyü kulaktan çıkarabileceğini söylüyor ama davulcu onun başladığı işareti bilmiyor."
+          },
+          {
+            "label": "Zurnacıyı da aldır, ilk on dakikaya başka bir düzen kur",
+            "out": "Çalgıcıyla pasta aynı araca biniyor. Çift hazırlanıyor ama ilk damlalar davulun boş kaldığı anda masalara iniyor."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Konağın kapısı açıldı. Sedirler taşınırsa girişte ninenin yanında durabileceği yer var. Havada ilk çisenti görünüyor; tepsileri ve davulu içeri çağırabilirsin. Meydanda aile fotoğrafı için çoktan ayrılmış bir yer de var, fakat minibüsün şoförü konağın girişini bilmiyor.",
+        "opts": [
+          {
+            "label": "Şoföre konak kapısını tarif et, töreni içeri taşı",
+            "out": "Minibüs konağın girişinde duruyor. Nine içeri geliyor, ancak meydandaki çalgıcılar hâlâ hangi kapının önünde toplanacağını soruyor."
+          },
+          {
+            "label": "Fotoğrafı meydanda erkene çek, konağı yalnız yemek için aç",
+            "out": "Fotoğrafçı meydana dönüyor. Minibüs görününce konuklar yağmurdan konağa hareket ediyor; çift meydanın orta yerinde bekliyor."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Davulcunun kâğıdı düzeltmesi beş dakika, tepsileri getiren iki kişiyi beklemek on dakika. Meydandaki hoparlörün duyulduğu yer minibüs durağı; köy konağına oradan görünür bir yönlendirme yok. Otobüs şoförü ninenin dönüşü için vaktin kısa olduğunu hatırlatıyor.",
+        "opts": [
+          {
+            "label": "Tek mesajda yeni yeri duyur, bir kişiyi durakta bırak",
+            "out": "Ninenin yanına bir komşu yetişiyor. Davulcu konukları içeri alıyor; dışarıda dizilen bol tepsinin bir kısmı başka bir kapıda kalıyor."
+          },
+          {
+            "label": "Önce tatlı masasını tamamlayıp yeri topluca duyur",
+            "out": "Beşinci tepsi masaya ulaştığında şoför duraktan ayrılıyor. Ninenin meydanda mı, birinin arabasında mı olduğu henüz belli değil."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Çoban davulcunun yanında ilk ezgiyi deniyor. Tempo çiftin provasıyla uyuşmuyor ama ilk taksimi tek başına çalarsa davulcu sonradan katılabilecek. Küçük pasta hazır; fotoğrafçı hem pastayı hem nineyi almak için beş dakika sonra kapıda. Çisenti başlamadan yalnız bir prova yapabilirsin.",
+        "opts": [
+          {
+            "label": "Kavalı tek başına başlat, davulu ikinci bölümde sok",
+            "out": "Ezgiyi duyan çift kapıya geliyor. Nine henüz araçtan inmiş; herkesin gözünün önünde ama yağmur yaklaşıyor."
+          },
+          {
+            "label": "İki müzisyene bildikleri bir halay havasıyla beraber başlat",
+            "out": "Meydana canlı bir ses yayılıyor. Çift giriş türküsünü duymadığı için hâlâ hazırlık odasının kapısında bekliyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Zurnacının arabası geliyor ama sürücü, konağın avlu kapısına döneceğini söylüyor. Minibüsteki nine ise davetiyede ön kapı yazdığı için oraya bakacak. İki kapı arasında içeriden gidilmiyor; dolaşmak süre alacak. Gelin ninesini görmeden sahneye girmek istemiyor.",
+        "opts": [
+          {
+            "label": "Gelinle damadı ön kapıya al, müziği beklet",
+            "out": "Nine ön kapıda beliriyor. Zurnacı hâlâ avluda ama küçük pasta ön kapıya elde taşınabilecek kadar hafif."
+          },
+          {
+            "label": "Zurnacıyı alıp herkesi avluda buluşturmayı dene",
+            "out": "Çalgıcılar avluda yerini alıyor. Ön kapıdan gelen konuklar parçalı gruplar hâlinde; nineyi alan komşu bir telefon numarası istiyor."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Nine konakta başköşede. Damat girişte, gelin elini tutuyor. Çalgıcılara haber ulaştırırsan türkünün ilk bölümüne beş dakika var. Fotoğrafçının ışığını kurması biraz zaman alacak; nine şimdi yola çıksa da minibüse yetişecek kadar yakın, çok beklerse değil.",
+        "opts": [
+          {
+            "label": "Telefonla tek kare çek, sonra giriş müziğini başlat",
+            "out": "Nine eli gelinin elinde görünürken kadraj kapanıyor. Davulcu da kapıya yetişip ilk vuruşu bu kez içeride yapıyor."
+          },
+          {
+            "label": "Fotoğrafçının ışığını bekle, müziği planlandığı saatte aç",
+            "out": "Fotoğrafçı ışığı kurarken müzik başlıyor. Nine şoförü görünce dışarı çıkıyor; çekilen ilk karede boş koltuk kalıyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Meydanda çift hazır, yağmur artıyor. Minibüsteki nine basamakta kalmış; sürücü, konağa dönerse rahat inebileceğini söylüyor. Fotoğrafçı yağmur yüzünden çıkacaksa bir defa deklanşöre basabilecek. Çifte iyi bir kare mi, nineyle birlikte gerçek bir an mı istediğini sormak için yanlarındasın.",
+        "opts": [
+          {
+            "label": "Çifti minibüsün yanına çağır, kareyi orada çek",
+            "out": "Fotoğrafçı minibüs kapısındaki üç kişiyi alıyor. Sonra kutlamayı konağa taşıyorsunuz; planlı meydan dansından vazgeçiliyor."
+          },
+          {
+            "label": "Önce meydandaki geniş kareyi çek, nine için sonra dön",
+            "out": "Geniş kare çekiliyor. Sen minibüse yürürken şoför ön cama “dönüş” yazısını koyuyor ve nineyi arka koltukta görüyorsun."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Çift konağa girince baklavaların yarısı başka girişte kalmış. Nine oturdu, ama dönüş aracı dışarıda. Herkes fotoğrafı takıdan sonra bekliyor; düzeni değiştirecek tek cümle için mikrofon sende.",
+        "opts": [
+          {
+            "label": "Takıyı sonraya al, nineyle ilk dans karesini şimdi çek",
+            "out": "Gelinin elindeki takı kurdelesi masaya bırakılıyor. Davulcu iki vuruşla başlıyor, nine öne çağrılıyor."
+          },
+          {
+            "label": "Sırayı bozma, önce takıya başlayıp fotoğrafı sonra çek",
+            "out": "Takı masasına sıra oluşuyor. Ninenin koltuğuna döndüğünde komşusu yalnızca mendilini almış."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Şoförün duraktan ayrılması henüz köyden çıktığı anlamına gelmiyor; komşu, ninenin fırının önünde olduğunu söylüyor ama onu görmemiş. Diğer komşu minibüse bizzat bindiğini gördü. Çift artık meydanda “ilk dans” anonsunu duyuyor.",
+        "opts": [
+          {
+            "label": "Şoförü ara, ninenin gördüğün son yerini teyit et",
+            "out": "Şoför yoldan geri dönmeyeceğini söylüyor, ama telefonu nineye veriyor. Çift telefondan sesini duyabiliyor; aynı kare mümkün değil."
+          },
+          {
+            "label": "Fırın önüne koş, telefondaki beklemeyi sonraya bırak",
+            "out": "Fırında kimseyi bulamıyorsun. Geri dönene kadar çift müziğe göre iki kez kapıya çıkmış; bekledikleri kişi yine yok."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Kaval duyuldu ve çift kapıda. Nine minibüsten iniyor; hazırladığın giriş kaydını çalarsan kalabalık çifti meydanın ortasına çekecek. Davulcuysa kavalın tek başına çaldığı ezgiyi sonunda tanıdı. Fotoğrafçı iki metre ötede, ana kapının saçağı üçüne de yeter.",
+        "opts": [
+          {
+            "label": "Önce saçağın altına çekil, davulu oradan başlat",
+            "out": "Fotoğrafçı çifti ve nineyi tek karede, davulun ilk vuruşunda yakalıyor. Küçük pasta da aynı anda kapıya geliyor."
+          },
+          {
+            "label": "Hazır parçayı çal, meydana çıkınca nineyi yanınıza alın",
+            "out": "Çift meydana çıkıyor, kalabalık etrafını sarıyor. Nine kapının önünde kalıyor; fotoğrafçı ancak onu kenardan ayrı çekebiliyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Çift yanlış havayı duyup kalkmadı. Fotoğrafçı, havanın daha da kapanmasına bakıp gelinle damadı bir kez kendisinin çağırmasını öneriyor. Ninenin aracı kapıdan kalkmaya hazırlanıyor; yeni bir müzik provasına vakit olmadığını biliyorsun.",
+        "opts": [
+          {
+            "label": "Çifti doğrudan kapıya çağır, müziği bırak",
+            "out": "Hazırlık odasındaki ikisi kapının eşiğinde nineyi buluyor. Zaman yetti; ilk dans evin içinde müziksiz olacak."
+          },
+          {
+            "label": "Türküyü bir kez daha prova ettir, onları doğru ezgiyle çıkar",
+            "out": "Davulcu doğru vuruşa geçiyor ama bu kez kapıdan duyulan başka bir ses var: Ninenin minibüsü."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Nine ön kapıda ve müzik bekliyor. Damat fotoğrafçının konağın öbür ucunda olduğuna bakıyor; oraya yürütürsen dönüş zamanı geçecek. Nine bastonuyla ayakta ama gelinin yanında oturmaya razı. Kendi telefonunda çiftin sevdiği türkü kayıtlı.",
+        "opts": [
+          {
+            "label": "Nineyi oturt, ilk dansı kapıda telefondan başlat",
+            "out": "Damat gelini bastonun yanına getiriyor. Komşu telefonu çevirip üçünü birlikte çekiyor; küçük pasta sonra aynı yere geliyor."
+          },
+          {
+            "label": "Zurnacıyı ön kapıya getirip asıl avlu düzenini koru",
+            "out": "Zurnacı dolaşıp ön kapıya varıyor, ama ninenin dolu koltuğu o sırada boşalıyor. Gelin ancak kapıdan el sallayabiliyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Konağın avlusunda müzik başladı, ninenin komşusu ön kapıda. Çift birbirine bakıp duruyor; şimdi müziği kapatırsan ne olduğunu açıklamak zorunda kalacaksın. Havaya rağmen avlu dolu ve şoför birazdan hareket edecek. Görevli giriş kapısına koşanları yanlışlıkla konuk çıkışı sanıyor.",
+        "opts": [
+          {
+            "label": "Müziği durdur, çifti ve telefonu ön kapıya götür",
+            "out": "Ön kapıya varıyorsunuz. Fotoğrafçı gelmedi ama telefonu uzatan komşu, ninenin gelinin alnına dokunduğu ânı alıyor."
+          },
+          {
+            "label": "Avluda programı sürdür, komşudan nineyi göndermesini iste",
+            "out": "Komşu doğru kapıyı ararken şoför aracını çeviriyor. Avludaki alkışlar sürüyor ama çift kimin beklediğini biliyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Üç El, Bir Kare",
+        "place": "Köy konağının baş sediri",
+        "scene": "Nine gelinin elini tutarken damat sandalyeyi fotoğrafa doğru çeviriyor. Telefonun ekranında üçü yan yana. İçeri aldırdığın davul ilk kez onlara çalıyor.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Işık Kurulduğunda",
+        "place": "Konağın boş döner koltuğu",
+        "scene": "Fotoğrafçının lambası tam yanıyor, sedirin yanındaki koltuk boş. Kalabalık müzikle oyalanıyor ama çift ninenin yerini ikinci kez dolduramıyor.",
+        "verdict": "failure"
+      },
+      "aaba": {
+        "title": "Minibüsün İlk Sırası",
+        "place": "Meydandaki minibüs basamağı",
+        "scene": "Nine oturduğu yerden gelinin elini sıkıyor. Fotoğraf üç kişilik ama prova edilen dansa yağmurda yer kalmadı; konağa bu küçük kareyle giriyorsunuz.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Meydanda İki Kişi",
+        "place": "Boşalan açık hava fotoğraf alanı",
+        "scene": "Fotoğrafçının kartında çift ve arkalarında geniş meydan var. Ninenin minibüsü kadrajın dışından geçiyor. Kuzeninin istediği tek kareyi alamadın.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Takıdan Önce",
+        "place": "Konağın girişteki dans alanı",
+        "scene": "Takı kurdelesi hâlâ masada, baklavaların bazıları hâlâ öteki kapıda. Ama ilk davul vuruşunda ninenin yüzü karede ve çift onun etrafında dönüyor.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Koltuktaki Mendil",
+        "place": "Takı masasının yanı",
+        "scene": "Takı kuyruğu bitince mikrofonu yeniden açıyorsun. Ninenin oturduğu yerde komşusunun unutup bıraktığı mendil var; dans videosunda boşluk kalıyor.",
+        "verdict": "failure"
+      },
+      "abba": {
+        "title": "Telefondaki Dilek",
+        "place": "Konağın anons köşesi",
+        "scene": "Nine ahizeden “İyi olun yavrularım,” diyor ve davulcu bir an duruyor. Çift vedayı duydu ama birbirine söz verdikleri üç kişilik kare yok.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Fırın Kapısı Kapalı",
+        "place": "Düğün meydanına dönen sokak",
+        "scene": "Fırının kepenginde kimse yok. Meydana döndüğünde ilk dans bitmiş, gelin ninesinin neden gelmediğini kardeşine hâlâ soruyor.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Saçak Altında Başladı",
+        "place": "Ön kapının geniş saçağı",
+        "scene": "Davul kavala katılıyor. İlk vuruşta nine iki genci yanına çekiyor; fotoğrafta küçük pastanın kutusu da görünüyor. Yağmur üç adım ötede kalıyor.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "İki Ayrı Fotoğraf",
+        "place": "Meydan ile kapı arasındaki basamaklar",
+        "scene": "Fotoğrafçı çiftin halayını ve ninenin gülüşünü ayrı dosyalarda gösteriyor. İkisini görmek güzel ama ikisi de istenen yan yana an değil.",
+        "verdict": "cost"
+      },
+      "baba": {
+        "title": "Sessiz Dönüş",
+        "place": "Hazırlık odasının kapı eşiği",
+        "scene": "Nine gelinin başını düzeltiyor, damat eğilip üçünü telefon karesine sığdırıyor. Orkestranın provasından geriye bir şey kalmıyor; çift, içeride dizilen sandalyelerin arasında sessizce dönüyor.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Doğru Türkü Geç Kaldı",
+        "place": "Meydanda davulcunun önü",
+        "scene": "Prova sonunda ezgi tam doğru. Gelin çıkıyor, ama minibüs çoktan virajda. Türkünün ilk notasında bakacağı kişi orada değil.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Bir Telefon Yetti",
+        "place": "Konağın ön kapısındaki taş oturak",
+        "scene": "Ninenin bastonu taşta kalıyor, eli gelinin omzunda. Damat ilk dönüşü tamamladığında komşunun telefonunda üçünün yüzü de aynı karede.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Son El Sallayış",
+        "place": "Konağın ön kapı merdiveni",
+        "scene": "Zurnacı dar sokağı dönüp kapıda türküye giriyor. Gelin elini kaldırdığında nine artık camın arkasında. Vedalaştılar ama yan yana gelemediler.",
+        "verdict": "cost"
+      },
+      "bbba": {
+        "title": "Dilek Duyuldu",
+        "place": "Konağın yağmur gören ön eşiği",
+        "scene": "Programı durdurmana kimse ilk anda anlam vermiyor. Sonra nine gelinin alnına dokunuyor, damat kadraja eğiliyor ve avludaki alkışlar kapıya kadar ulaşıyor. Birlikte kare elinizde.",
+        "verdict": "success"
+      },
+      "bbbb": {
+        "title": "Müzik Devam Etti",
+        "place": "Dolu düğün avlusu",
+        "scene": "Avluda türkü kesilmiyor. Çift halayın ortasında dönüp boş kapıya bakıyor. Gecenin en dolu yerinde ikisinin de aradığı tek kişi yok.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "muze": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Okul gezisinin sonunda müzenin dinlenme köşesinde uyuyakaldın. Uyandığında ana kapılar kilitli, salonlar loş. Biletinin arkasında okul otobüsünün arka servis kapısından 19.55’te kalkacağı yazıyor; son yoklamayı orada yapacaklar. Telefonun yüzde üçte. Dinozor salonundan düzenli bir tıkırtı, Mısır salonundan sesler geliyor. Karşındaki danışma masasının küçük ışığı hâlâ yanıyor.",
+        "opts": [
+          {
+            "label": "Danışmaya git ve yerini okul grubuna bildir",
+            "out": "Masadaki telefonun yanında kapanış yönergesi duruyor. Cep telefonun bir çizgi çekiyor; ancak buradan müzenin hangi kanadında olduğunu kestiremiyorsun."
+          },
+          {
+            "label": "Dinozor salonunu dışarıdan gözle, geçitteki bir görevliyi ara",
+            "out": "Tıkırtının, havalandırmayla kıpırdayan boş bir isimlikten geldiğini görüyorsun. Mısır salonunun camında iki siluet var; birinin boynunda kart ya da kart gibi duran bir şey sallanıyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Danışma masa lambasının altında kat planı var; üzerindeki yıldız “Buradasınız” diyor. Kapanış yönergesi bu masanın kısa süre sonra kontrol edileceğini yazmış; kesin saat yok. Öğretmenin kalan şarjla tek görüşme yapabileceğini biliyor ama seni sınıf arkadaşlarının toplandığı arka kapıda sanıyor.",
+        "opts": [
+          {
+            "label": "Kat planından tam yeri okuyup öğretmenine mesaj gönder",
+            "out": "Mesajın yanında gönderildi işareti çıkıyor. Sonra telefonun ekranı kararıyor; cevabı göremiyorsun."
+          },
+          {
+            "label": "Danışmadan müze görevlisini ara, öğretmene onun ulaşmasını iste",
+            "out": "Nöbetçi görevliden yanıt geliyor. Masaya birini yollayabileceklerini söylüyorlar; “Danışma” deyince hangi katta olduğunu soruyor."
+          }
+        ]
+      },
+      "b": {
+        "text": "İki siluetin yanında bir malzeme arabası duruyor. Salon girişinde, “Kapanış sonrası geçici sergi çalışması” yazılı tabela var. Öte yanda halka açık geçitte tanıdık mavi bir yelek görüyorsun; fakat yelek sergi askısında hareketsiz duruyor. Tıkırtının sürmesi buradaki insanların hareketiyle örtüşmüyor.",
+        "opts": [
+          {
+            "label": "Eşikten ayrılmadan iki siluete görevli olup olmadıklarını sor",
+            "out": "Bir kadın açık alana çıkıp kimlik kartını gösteriyor. Çalışma ekibindenmiş; öğrenci çıkışına bir görevli eşliğinde gidebileceğini söylüyor."
+          },
+          {
+            "label": "Kendi yerini kesinleştirmek için halka açık geçitteki salon planına dön",
+            "out": "Yeleğin sergilenen bir üniforma olduğunu anlıyorsun. Planda iki kapının adı yan yana: “Grup Çıkışı” ve “Öğrenci Servis Avlusu.” Bayrak simgesi toplantı salonunun, otobüs simgesi avlunun yanında."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Telefon artık kapalı. Danışma yönergesinde görevlinin seni yerinde bulması için beklemen yazıyor; galeriden duyduğun bir okul anonsunun sonu ise “arka avlu” diye bitiyor. Görevli gelirse seni eşlik ederek çıkarabilir, ama telaşla gidersen mesajda verdiğin yer boş kalacak.",
+        "opts": [
+          {
+            "label": "Mesajda verdiğin masada kal, gelene kadar salona seslen",
+            "out": "Bir nöbetçi danışmaya geliyor. Seni gördüğü yeri telsizde masadaki yıldızla tarif ediyor; başka kanada giden görevli yönünü değiştiriyor."
+          },
+          {
+            "label": "Anonsu izleyip avluya çıkan ziyaretçi holüne geç",
+            "out": "Holde aynı anonsun kayıt olarak dönüp durduğunu duyuyorsun. Önündeki kapı avluyu gösteriyor ama kapalı; danışma masası artık görüş alanının dışında."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Nöbetçi zeminde iki danışma bulunduğunu söylüyor. Masa lambası karşıdaki dinozorun camında yansıyor; Mısır salonundaki maskenin kartına ise buradan yazı seçilmiyor. Duvarın üstünde bir salon adı, kat planının yanında küçük bir danışma numarası var. Telefon kapandıktan sonra bunların hangisini ilettiğin önemli olacak.",
+        "opts": [
+          {
+            "label": "Masa numarasını ve görünür salon adını birlikte oku",
+            "out": "Görevli “Doğru masadasın,” diyor. Bir iş arkadaşının dış gruplara haber verdiğini, kendisinin sana doğru geldiğini söylüyor."
+          },
+          {
+            "label": "Gördüğün maskeyi işaret sayıp “Mısır danışması” de",
+            "out": "Nöbetçi Mısır tarafına bir görevli çağırıyor. Beklerken kat planının üstündeki temsili resimde aynı maskenin karşı kanada da basıldığını fark ediyorsun."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Restorasyon görevlisinin yanında bir teknisyen daha var; ikisinin de kartı var ama öğrenci çıkışına kadar yalnız nöbetçi eşlik edebiliyor. Koridordaki yeşil ışığın açık kapı işareti değil, çalışan havalandırmanın ışığı olduğunu söylüyorlar. Görevliyi telefonla çağırabilirler; okulun adını ve çıkış kapısını bilirsen doğrudan haber gider.",
+        "opts": [
+          {
+            "label": "Görevliye okul adını ve biletteki servis avlusunu göster",
+            "out": "Teknisyen bilgi kartına okul adını yazıyor. Nöbetçi telefonda avlu ekibinin hâlâ otobüsün yanında olduğunu doğruluyor."
+          },
+          {
+            "label": "Tıklayan salondaki gölgeyi önce ayrıntısıyla anlat",
+            "out": "Görevli ekip arkadaşına seslenip ikisinin de kim olduğunu gösteriyor. Çıkış için bağlantı kurana kadar otobüsün kalkışına daha az zaman kalıyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Planın yanında okul gruplarına ait eski bir “çıkış” oku var, altında akşam programında diğer avlunun kullanıldığı yazıyor. “Grup Çıkışı”na doğru ışık var; “Öğrenci Servis Avlusu”na bakan oturma bölümünde bir çağrı zili ve bilet numarası için kısa bir kutu var. Koridorda ziyaretçi dışında kimse görünmüyor.",
+        "opts": [
+          {
+            "label": "Salon adını ve biletini çağrı noktasından görevliye bildir",
+            "out": "Görevli iki girişin bu akşam hangisinin kullanıldığını teyit ediyor. Ondan cevap beklerken camdan okul otobüsünün sarı farları görünüyor."
+          },
+          {
+            "label": "Işığı takip et, Grup Çıkışı’nda bekle",
+            "out": "Işık, boş salona dönük bir sergi spotu. Kapının içindesin; dışarıda gelen giden yok. Duvar bankında arkadaki avluyu gösteren yeni plan var."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Görevli öğretmenine ulaştı. Servis avlusuna iki koridor var; biri normalde daha kısa, ancak kapanışta kapalı. Görevli açık olan halka açık geçitten seni götürüyor. Telefonun kapalı diye otobüse kendi başına kestirmeden gidebileceğini düşünüyorsun; kapalı kapıda bir arama daha kaybettirebilir.",
+        "opts": [
+          {
+            "label": "Görevlinin yanında kal, öğretmenle orada buluş",
+            "out": "Açık geçitten çıkınca öğretmenin, yoklama listesini elinde tutarak seni karşılıyor. Otobüs kapısı açık."
+          },
+          {
+            "label": "Camda otobüsün farını görünce kısa koridora sap",
+            "out": "Kısa geçit camdan gördüğün avluya açılmıyor. Görevli seni geri alıp doğru kapıya götürüyor ama dışarıdaki grup başka araca aktarılmış."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Ziyaretçi holündeki camın ardından iki öğretmen görüyorsun; okulunuzun renklerini taşıyan montları yok. Geride, geldiğin yönde danışma ışığı hâlâ duvara düşüyor. Kayıtlı anons ikinci kez başlayınca kapıyı zorlamanın değil, doğru yerde bulunmanın önemli olduğunu fark ediyorsun.",
+        "opts": [
+          {
+            "label": "Aydınlık danışmaya dön, görevliden el işaretiyle yardım iste",
+            "out": "Nöbetçi seni döndüğün anda görüyor. Okul aracına yetişemiyorsun; görevli öğretmene ulaşıp seni aileden biriyle buluşturuyor."
+          },
+          {
+            "label": "Camın önünde gördüklerin okuldan sanıp orada bekle",
+            "out": "İki öğretmen başka okulun otobüsüne biniyor. Hol boşalınca seni arayan danışma görevlisinin çağrısı öteki kanattan yankılanıyor. Buluşmayı kaçırdın."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Görevli masada. Otobüsün yan kapısına yürürken öğretmen, yoklamadan önce neden bir anda kaybolduğunu soruyor. Uyumadan önce rehberin “Bu oturma köşesinden gezinin sonuna yetişirsiniz,” dediğini hatırlıyorsun, sonra grubunun ayak sesleri kesilmiş. Başka bir öğrenci de aynı köşede ödev yazıyordu.",
+        "opts": [
+          {
+            "label": "Uyuyakaldığını ve köşenin yerini tam olarak anlat",
+            "out": "Öğretmen son yoklamaya adını işaretliyor. Görevli dinlenme köşesini kapanış listesine eklemek için not alıyor."
+          },
+          {
+            "label": "Seni salondan bir çalışanın ayırdığını varsayarak anlat",
+            "out": "Görevli önce bunu doğru sanıp çalışma ekibini arıyor. Sen oturma köşesini hatırladığını söyleyene kadar acil açıklama uzuyor; otobüsün sonraki durağına aileyle yetişeceksin."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Yanlış danışma tarifi yüzünden görevli karşı tarafta. Nöbetçi hatta dönüyor; duvardaki numara çok net. Salondan ayak sesleri senin bulunduğun masaya yaklaşmıyor. Tıklamayı izlemek yerine kesin bir yer söyleyebilirsin, fakat otobüsün sesini de artık duymuyorsun.",
+        "opts": [
+          {
+            "label": "Yanlış tarifini düzelt, masa numarasını verip bekle",
+            "out": "Ekip seni doğru masadan alıyor. Öğretmenin servis avlusunu boşaltmış; resepsiyonda aile teslimi kaydı açılıyor."
+          },
+          {
+            "label": "Görevlinin “Mısır” dediğin diğer masaya gitmeye çalış",
+            "out": "Öteki masayı bulduğunda o görevli seni ilk verdiğin noktada aramak için geri dönmüş. İkiniz de yer değiştirdiğinizden otobüsle buluşma olmuyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Nöbetçi gelmek üzere. Kartlı ekip, gördüklerini tam tarif etmen gerekirse camda iki gölge ve bir arabadan fazlasını bilmediğini hatırlatıyor. Bir görevli seni çıkışa götürebilir; diğer salonun yanlış anlaşılması içinse sadece net bir not yeterli.",
+        "opts": [
+          {
+            "label": "Nöbetçiye yalnız gördüğünü kısaca söyle, sonra onunla çık",
+            "out": "Oda adı ve duyduğun ses kayda geçiyor. Okul çıkışında öğretmenin hâlâ son yoklama için bekliyor."
+          },
+          {
+            "label": "Gölgedeki ikinci kişinin kim olduğunu kendin doğrulana kadar bekle",
+            "out": "Teknisyen geri geliyor ve kendini tanıtıyor. Şüphen giderildi, ama öğrenci servisi bu sırada programdaki saatte ayrıldı."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Telsizde öğretmeninin sesi var; görevli aracı birkaç dakika daha bekletebilir. Restorasyon ekibi yanlış duyulan tıkırtıya bakmak için dinozor salonunun ışığını açmış. Seni de gördüğün yeri göstermek üzere çağırıyorlar ama gitmek zorunda değilsin.",
+        "opts": [
+          {
+            "label": "Tıkırtının geldiği yeri sözle tarif et, görevliden hemen çıkış iste",
+            "out": "Nöbetçi ekibe koridorun adını aktarıyor. Öğretmenin açık avlu kapısında seni sayıyor; bekleyen öğrencilere el ediyor."
+          },
+          {
+            "label": "Birlikte salona dönüp tıkırtıyı baştan dinle",
+            "out": "Havalandırma durunca isimlik de duruyor. Sesin sebebi belli; avluya indiğinde otobüsün yerinde yalnız iki teker izi var."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Camın dışında otobüsün farları kapıda. Görevli, otobüsle aranda yalnız bir avlu varmış gibi görünse de gördüğün camın başka bir girişe baktığını söylüyor. Kısa ad için iki kapı aynı anonsla geçiyor, fakat o senin okulunun çıkışını biliyor.",
+        "opts": [
+          {
+            "label": "Gelen görevliyi bekle, okul adını onunla doğrula",
+            "out": "Görevli sana adıyla sesleniyor ve otobüsün nerede olduğunu elindeki plandan gösteriyor. İki dakika sonra kendi sınıfının yanında duruyorsun."
+          },
+          {
+            "label": "Camın dışındaki aracı kendi okulunun sayıp ön hole dön",
+            "out": "Ön hole varınca camdaki aracın boş tur otobüsü olduğunu anlıyorsun. Nöbetçi seni buluyor ama okul servisi için kapı kaydı kapanmış."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Işıklı çıkışta kimse yok. Yeni planın yönünde bir görevli, banka bakıp elindeki listede öğrenci arıyor. Karşıdaki hoparlörden ise yine “grup çıkışı” kaydı duyuluyor. Görevlinin seni bulması için yerinde kalabilirsin; anonsu takip edersen eski çıkışa doğru yürürsün.",
+        "opts": [
+          {
+            "label": "Görevliye bulunduğun banktan seslen ve bekle",
+            "out": "Görevli adını listede buluyor. Otobüs artık geri dönmeyecek kadar uzakta; aileden biri gelene dek görevli müze salonunda seninle kalıyor."
+          },
+          {
+            "label": "Anonsun geldiği tarafı izle, listeli görevliyi sonra bul",
+            "out": "Anonsun altına vardığında salonun boş olduğunu görüyorsun. Görevli eski bekleme noktanı kontrol edip geçmiş. Sen geldiğinde okul grubu artık avluda değil."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Son Yoklamada Bir Çizgi",
+        "place": "Öğrenci servis avlusundaki otobüs basamağı",
+        "scene": "Öğretmenin listedeki son çizgiyi çekiyor. Ayakkabın otobüsün ilk basamağına vururken arkadaki müze kapısı görevlinin elinde kapanıyor.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Camın Öbür Tarafı",
+        "place": "Kısa geçidin kapalı cam kapısı",
+        "scene": "Nöbetçi iki kola ayrılan planda kapalı geçidi gösteriyor. Otobüsün farı köşeyi döndüğünde kendi gözünle gördüğün araçtan bile uzak kalmışsın. Gezi dönüşünü kaçırdın.",
+        "verdict": "failure"
+      },
+      "aaba": {
+        "title": "Masaya Dönen Öğrenci",
+        "place": "Danışmanın yanan masa lambasının yanı",
+        "scene": "Ailen gelince görevli kayıt defterine dönüş saatini yazıyor. Öğretmenin yolda ulaşabildi, ama sınıf arkadaşlarınla aynı araçta dönemedin.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Yanlış Okul",
+        "place": "Ziyaretçi holündeki uzun cam",
+        "scene": "Öteki grubun montlarını son kez görüyorsun. O otobüste senin adını kimse söylemedi. Nöbetçi sonunda seni holün öbür ucunda buluyor; okul gezisinin buluşması kaçtı.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Köşe de Listeye Girdi",
+        "place": "Servis avlusundaki yoklama çizgisi",
+        "scene": "Otobüse çıkmadan dinlenme köşesinin yerini bir kez daha söylüyorsun. Görevli planı açıp kenara küçük bir işaret koyuyor. Sınıf dönüşte eksik değil.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Yanlış İsim",
+        "place": "Resepsiyonun telefonlu masası",
+        "scene": "Ekip aramasının boşuna olduğu ortaya çıkınca görevli telefonu indiriyor. O sırada öğretmen çoktan diğer durakta; gecenin son bölümünü açıklamayı baştan yaparak ve aracını bekleyerek geçiriyorsun.",
+        "verdict": "cost"
+      },
+      "abba": {
+        "title": "Doğru Numara, Geç Saat",
+        "place": "Numaralı danışma masasının karşısı",
+        "scene": "Nöbetçi sonunda masanın numarasını kendi kâğıdıyla eşleştiriyor. Çıkış tamam, yoklama kapanmış. Bir aile üyesi gelip seni müzeden alıyor.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "İki Boş Masa",
+        "place": "Mısır salonu önündeki ikinci danışma",
+        "scene": "İkinci masanın ışığı yanıyor ama sandalye boş. Seni arayan görevli ilk masaya döndüğünde sen yine burada kalmışsın. O iki boş masa arasında bütün süre geçti; servis köprünün karşısında.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Arabayı Çeken Kimdi?",
+        "place": "Servis avlusundaki kapı önü",
+        "scene": "Otobüse adım atmadan güvenlik görevlisi notunu okuyor: İki gölge, bir tekerlekli araba, tarih ve yer. Gerisini onun araştırmasına bıraktın; son yoklamaya sen de yetiştin.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Kartı Gördün, Servisi Değil",
+        "place": "Restorasyon çıkışındaki bekleme bankı",
+        "scene": "Teknisyen kartını gösterince aklındaki son soru gidiyor. Dışarıda öğretmenin yerine nöbetçi seni aile buluşmasına götürüyor; okul otobüsünde koltuğun boş.",
+        "verdict": "cost"
+      },
+      "baba": {
+        "title": "Ses Arkanda Kaldı",
+        "place": "Arka avludaki okul sırası",
+        "scene": "Öğretmen seni sınıfın en sonuna alıyor. Müzeden artık tıkırtı duymuyorsun; ne gördüğünü doğru söyledin ve neyi onların araştıracağına bıraktın.",
+        "verdict": "success"
+      },
+      "babb": {
+        "title": "Sessizlik Fazla Geç",
+        "place": "Dinozor salonunun yanındaki boş servis girişi",
+        "scene": "Tıkırtının kesildiğini bir tek sen duyuyorsun. Avluda da ses yok, çünkü okul otobüsü çoktan ayrılmış. Bulduğun açıklama seni buluşmaya yetiştirmedi.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "İkinci Aracın Farları",
+        "place": "Avludaki okul otobüsünün açık kapısı",
+        "scene": "Görevli doğru aracın kapısını gösteriyor. Ön camda okulunuzun adı var; öğretmenin elini kaldırınca camdan gördüğün öteki aracı nihayet unutuyorsun.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "İsimsiz Otobüs",
+        "place": "Ön holdeki camın karşısı",
+        "scene": "Ön holün camına yaklaştığında farların karşı sokaktan yansıdığını görüyorsun. Tur otobüsü boş. Nöbetçi yanına geliyor ama okul servisine yetişme şansın bitmiş.",
+        "verdict": "failure"
+      },
+      "bbba": {
+        "title": "Nöbetçi Yanında",
+        "place": "Grup çıkışındaki nöbetçi bankı",
+        "scene": "Görevli montunu bankın üstüne koyup yanında bekliyor. Öğretmenin doğru yerde olduğunu biliyor; geceyi tek başına geçirmiyorsun ama eve sınıfla dönemedin.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Tekrar Eden Anons",
+        "place": "Boş grup çıkışı salonu",
+        "scene": "Aynı iki kelime bir daha yankılanıyor. Önündeki kapıda hiçbir otobüs yok. Eski anonsu seçtiğin için gerçek buluşma noktası boşaldı; nöbetçi seni ancak okul döndükten sonra teslim ediyor.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "kar": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Araba kara oturduğunda camda son virajın kırmızı baklavalı levhası görünüyor. Köy on kilometre aşağıda. Kar nöbetçisi Derya, kısa bir görüşmede bu gece geçide yalnız bir araç çıkarabileceklerini söyledi. Yanındaki Ece konuşmayı yazıya dökmeye çalışırken yol bakım ekibinin turuncu yelekli bir çalışanı yakındaki sayım kulübesine yolcu alıyor. Arabadan ayrılsanız aracın yanına gelecek ekip sizi orada bulamayacak.",
+        "opts": [
+          {
+            "label": "Arabada kal, nöbetçiye bulunduğun yeri kesinleştir",
+            "out": "Telefon kısa bir an çekiyor. Derya aynı viraj numarasının eski yol tabelasında da bulunduğunu, yolun hangi yüzünde olduğunuzu bilmesi gerektiğini söylüyor."
+          },
+          {
+            "label": "Görevliyle birlikte sayım kulübesine geç",
+            "out": "Kulübede yolun iki kolunu gösteren eski bir defter var. İçeri girince görevli, araç yerini bildirdiğin telefon numarasının henüz kulübe listesine eklenmediğini fark ediyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Camın karşısında bir ahşap kulübe ışığı ve daha aşağıda iki sarı ışık var. Kulübe eski yolun doğu cephesinde, iki ışık ise bazen yol aracının, bazen taş ocağının kapısının üstünde görünüyor. Derya ya fotoğrafı alabilecek ya da yol bakım defterinden levha kaydını arayabilecek; mesaj penceresi kapanıyor.",
+        "opts": [
+          {
+            "label": "Camdan kırmızı levhayı ve kulübe ışığını aynı karede gönder",
+            "out": "Fotoğrafta kırmızı işaret net ama kulübenin çatı çizgisi yarım. Derya eski ve yeni yolun kayıtlarını önüne açıyor."
+          },
+          {
+            "label": "Derya’ya levhanın numarasını ver, bakım defterinden baktır",
+            "out": "Defterde iki aynı numara var. Birinin altında “baklavalı”, diğerinin altında “sarı çerçeveli” yazıyor. Kayıtlardan birinin geçerlilik tarihi kar yüzünden kapanan eski yola ait."
+          }
+        ]
+      },
+      "b": {
+        "text": "Sayım kulübesinin kapısında iki kayıt var: “doğu yolunda kalanlar” ve “bakım ekibiyle aşağıya aktarılacaklar”. Çoban Nihat içeriye odun getirmiş; eski yolun kırmızı levhasını her gün görüyor. Görevli ise konumları yol haritasına önden girmeye başladı; kulübenin adı resmî kayıtta “üst konak” geçiyor.",
+        "opts": [
+          {
+            "label": "Görevliye arabadan ayrıldığınızı yazdır, kulübenin resmî adını teyit et",
+            "out": "“Üst konak” konumu işleniyor. Ece’nin ve senin adın aynı kâğıtta; eski araç kaydı henüz silinmemiş."
+          },
+          {
+            "label": "Nihat’tan kırmızı levhanın hangi kolda olduğunu öğren",
+            "out": "Çoban çizdiği krokiye ağıl çatısını da koyuyor. Böylece hat kesilse bile gördüğünüz ışığın köyden değil, hangi yandaki binadan geldiği belli."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Derya fotoğrafta kırmızı işareti tanıdı ama yarım çatı iki farklı binaya benziyor. Fotoğrafın köşesindeki kırık direk, Ece’nin söylediği iki çivili çit ayrıntısıyla aynı yerde. Derya öte yandan sarı ışıkların hangisine vardıklarını soruyor; yanlış kola araç gönderirse dönüşe zaman yok.",
+        "opts": [
+          {
+            "label": "Fotoğraftaki kırık direği tarif et, yarım çatıyı kesin sayma",
+            "out": "Derya bakım kaydında aynı direğin yerini buluyor. Taş ocağından gelen ışığı ayırınca aracın durduğu kol ilk kez tek bir noktaya düşüyor."
+          },
+          {
+            "label": "Yanan sarı ışıkları gelen araç say, yönü ona göre teyit et",
+            "out": "Derya bildirime dayanarak aracı taş ocağı yanına yönlendiriyor. Camdaki iki sarı ışık hiç yer değiştirmiyor."
+          }
+        ]
+      },
+      "ab": {
+        "text": "İki levhadan kırmızı olan gerçekten eski yola ait. Bakım defterinde kapanış notu var ama not yolun tamamını mı, yoksa eski köprü kolunu mu kapsıyor belli değil. Derya nöbetçi haritacıya bunu sorabilir. Uzakta görünen farlar ise konuşma biterse bu vadinin üst kolunu geçecek.",
+        "opts": [
+          {
+            "label": "Derya’ya “kırmızı baklava”yı kesin bilgi olarak ver, açık kolu görevliye sorgulat",
+            "out": "Haritacı kapanışın eski köprüye ait olduğunu söylüyor. Üst kolun ayrı bir adı var ve o isimle ekip hastane yolundan dönüp kontrol edebiliyor."
+          },
+          {
+            "label": "Defterdeki en yeni yol adını seç, farlar dönmeden tek yön ver",
+            "out": "Farların uzaktaki kola ayrıldığı görülüyor. Ece seni son kez düzeltiyor: Yeni satırdaki levha sarı çerçeveliydi."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Üst konak kaydına Ece ile birlikte girmişsiniz, fakat araba hâlâ “iki yolcu içinde” diye işaretli. Nöbetçi listenin bir satırını düzeltebiliyor ya da iki yeri birden açık tutabiliyor. Araca tanımlanan ilk çağrı erken, üst konaktaki servis sıraya alınmış.",
+        "opts": [
+          {
+            "label": "Eski araç satırını kapattır, servis isteğini tek konumda tut",
+            "out": "Bakım ekibi boş aracı aramak yerine kulübeyi yeni listeye alıyor. Derya, yolcuyla bagaj kaydının ayrı tutulduğunu hatırlatıyor."
+          },
+          {
+            "label": "İki çağrıyı da açık bırak, ilk gelen ekip nereye giderse gitsin",
+            "out": "İlk ekip eski araç çağrısını teslim alıyor. Üst konak satırı “aynı iki yolcu” uyarısıyla otomatik beklemeye düşüyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Nihat’ın kâğıdındaki ağıl çatısı, telefondaki haritanın ters cephesinde. Görevli bölgeyi yalnız iki resmî kapı adıyla biliyor; biri kar yükünden bu gece kapalı. Çobanın kroki kâğıdındaki küçük üçgenin ne olduğunu sorabilir ya da onun “kestirme” dediği eski kapı adını deftere geçirebilirsin.",
+        "opts": [
+          {
+            "label": "Krokideki üçgeni görevliye göster, güncel kapıyla eşleştir",
+            "out": "Üçgenin bir bakım panosu olduğu ortaya çıkıyor. Görevli onu açık kapının güncel adıyla eşleştiriyor; o ismi bilen bir ekip yokuşta bekliyor."
+          },
+          {
+            "label": "Çobanın kullandığı eski kapı adını hiç değiştirmeden bildir",
+            "out": "Nihat’ın yıllardır kullandığı ad iki ayrı yerde geçiyor. Nöbetçi birini seçiyor; yazıdaki kayıt bu gece açılmayan kapıya düşüyor."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Ekip doğru kolda. Ece’nin çantası arka koltukta ve araçta daha sonra alınabilecek bir kâğıt var. Derya ekip listesini kapatmadan önce işaret direğinin yanında görünür olan araca mı bakacaklarını, yoksa bagaj için ayrıca bekleyip beklemeyeceklerini soruyor.",
+        "opts": [
+          {
+            "label": "İkinizin adını ekip listesine geçir, araç eşyasını sonraya bırak",
+            "out": "Son farlar kırık direğin önünde gerçekten duruyor. İsimlerinizi okuyup yan yana iki yer açıyorlar."
+          },
+          {
+            "label": "Önce çantanın kaydını tamamlat, yolculuğu ona göre onayla",
+            "out": "Ekip seni ve Ece’yi alıyor, ama masada bagaj fişi çıkana kadar ana köy bağlantısı kapanıyor. Bu gece yol bakım istasyonundasınız."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Taş ocağı ışıklarının çevresinde kimse yok. Derya ikinci bir araç çıkaramıyor; ilk ekip köy yoluna dönmeden konum notunu güncelleyebilir. Ece fotoğrafın başka bir köşesindeki kırık direği hatırlatıyor. Bu konumu daha geç bir arama için kayda aldırabilir ya da o ışıkların az sonra size döneceğini varsayabilirsin.",
+        "opts": [
+          {
+            "label": "Yanlış ışığı kayıttan çıkar, kırık direğin yerini güncelle",
+            "out": "Derya konumu düzeltiyor ve gece nöbetine bırakıyor. Fakat bu akşamki araç doğru kola yetişmiyor."
+          },
+          {
+            "label": "Sarı ışıkların size dönmesini bekle, kaydı değiştirme",
+            "out": "Gece o ışıklar hiç yaklaşmıyor. Derya’nın ekranında konum taş ocağı kapısı olarak kalıyor; beklediğiniz kol aranmıyor."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Üst kolun resmî adı şimdi belli. Telefon zor çekiyor, o yüzden tek satırlık teyit gönderilebiliyor. Ece “üst kapı” diye kısa yazmayı öneriyor ama Derya az önce iki farklı üst kapı olabileceğini söylemişti. Ekip yer tarifiyle birlikte yolcu sayısını bekliyor.",
+        "opts": [
+          {
+            "label": "Açık kolun tam adını ve iki yolcuyu aynı kayda yaz",
+            "out": "Derya isimleri ikinci kez sormuyor. Köye dönen ekip doğru tabeladaki adı görür görmez duruyor."
+          },
+          {
+            "label": "Tek sözcüklü “üst kapı” notunu yolla, yolcu sayısını sonra tamamla",
+            "out": "“Üst kapı” iki kola da ait. Ekip üstteki ilk geçidi sayıyor; sizi bulamayınca konumu kesinleşmedi diye işaretliyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Ekip yanlış yola girmiş. Yine de Derya defterdeki kırmızı levhanın eski adını yazabileceğiniz bir kayıt açıyor. Buna öncelik verirsen yanlış çağrı kapanacak ve görünür bir konum kaydınız kalacak. Ece, farları kaybetmeden eski tahmine bağlı kalmanın daha çabuk sonuç verebileceğini söylüyor.",
+        "opts": [
+          {
+            "label": "Kırmızı levhayı kayda geçir, yanlış çağrıyı iptal ettir",
+            "out": "Doğru nokta haritada duruyor ama ekip dönmüş. Bölge komiserinin sabah listesinde yeriniz var; gece hâlâ bitmedi."
+          },
+          {
+            "label": "Eskiden verdiğin yol adında ısrar et, ekibi orada tut",
+            "out": "Yanlış geçit ikinci kez taranıyor. Son ekip yoldan geri çekildiğinde arabanın nerede olduğu hâlâ teyitsiz."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Kulübe tek adres olarak kabul edildi; sıradaki araçta iki koltuk var. Fakat şoför açık hareket saatini söyleyince içeride sonradan gelen bir yolcunun henüz kayda girmediğini görüyorsun. Görevli yeni adı ayrı satıra alabilir, sen de Ece’yle yerini bırakıp bir sonraki görevi bekleyebilirsin.",
+        "opts": [
+          {
+            "label": "Görevliye yeni yolcuyu göster, kendi teyitli iki yerini koru",
+            "out": "Yeni yolcunun konumu ayrı kayda düşüyor. Sen ve Ece çıkış listesinde okunuyorsunuz; servis sizi köye indiriyor."
+          },
+          {
+            "label": "Bir koltuğunu yeni yolcuya bırak, Ece’yi gönder",
+            "out": "Serviste Ece’nin yanında başka yolcu oturuyor. Sen kulübede görevliyle kalıyorsun. Bakım aracı bu gece bir kez daha çıkmıyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "İlk ekip boş arabayı buldu. Nöbetçi iki çağrının aynı kişiye ait olduğunu şimdi görüyor. Ekip aşağı inmeden üst konak satırını açıklayabilirsin, ama artık oraya kadar gelmesine vakit yok. Dışarıdan görünen ilk sarı ışık için görevli bakım aracınız olmadığını söylüyor.",
+        "opts": [
+          {
+            "label": "Üst konak kaydını tek başına bırak, yanlış araç satırını kapattır",
+            "out": "Ekip aramayı yanlış yerde sürdürmüyor. Kulübedeki görevliye gece kalacağınız bildiriliyor; köye iniş sabaha sarktı."
+          },
+          {
+            "label": "İki kaydı tut, sarı ışık geliyorsa yerinde değişiklik yapma",
+            "out": "Ekip araç kaydını kapanmış sayıyor, kulübe satırı açılmıyor. Gece listesinde sizin doğru adresiniz görünmüyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Bakım panosunu tanıyan ekip açık kapıya geldiğini bildiriyor. Kulübenin camında bu ekibin adının yazdığı duyuru var. Nihat, kayıtsız bir araçla kendince daha çabuk gidebileceğinizi söylüyor; o araç farklı bir kolu kullanacak. Resmî ekibin yolcu sayısında Nihat yok ama ek satır açılabilir.",
+        "opts": [
+          {
+            "label": "Onaylı ekipte kal, Nihat için ayrı kayıt iste",
+            "out": "Görevli Nihat’ı da deftere geçiriyor. Kendi ekibinin adını camdan doğrulayan şoför üçünüzü sayıyor."
+          },
+          {
+            "label": "Nihat’ın söylediği kayıtsız araca yer ayırt, sıradan çık",
+            "out": "Kayıtsız araç açık kapıya değil, ağılın yanına dönüyor. Resmî ekip ayrıldıktan sonra Nihat arabayı geri çağırıyor; bu gece çıkışa yetişmediniz."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Eski kapı adı yüzünden araç kapalı kola gitmiş. Kulübenin kapısındaki yeni harita açık; görevlinin sıradaki ekip için kayıt defteri kapanmak üzere. Kapalı kola ayrı bir araç daha göndermelerine çalışabilir ya da bu gece yerinizden emin olunmasını sağlayabilirsin.",
+        "opts": [
+          {
+            "label": "Güncel haritaya göre kulübe kaydını açtır, orada kalacağını bildir",
+            "out": "Derya kapı adının yanına doğru konumu ekliyor. Geceyi kulübede geçireceksiniz, ama hangi kapıda olduğunuz artık biliniyor."
+          },
+          {
+            "label": "Eski kapı adını bir kez daha ver, gelen aracın dönüşünü bekle",
+            "out": "Liste aynı kapanmış kapıyı gösteriyor. Yokuştaki ekip ayrılınca nöbetçi aramanın teyitsiz kaldığını bildiriyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Kırık Direğin Önünde",
+        "place": "Doğu virajındaki bakım aracının arka koltuğu",
+        "scene": "Camın arkasında az önce fotoğrafta gördüğün kırık direk kayıyor. Ece köyün ışıkları görünür görünmez Derya’ya son bir mesaj yazıyor. Bu gece geçitten çıktınız.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Çanta Durdu, Yol Kaldı",
+        "place": "İlçe bakım istasyonunun boş dinlenme odası",
+        "scene": "Ece’nin çantası ayaklarınızın dibinde, istasyonun kapısı kapalı. Açıkta kalmadınız ama köye giden son araç sizin bagaj kaydınız tamamlanırken ayrıldı.",
+        "verdict": "cost"
+      },
+      "aaba": {
+        "title": "Çifte Lamba",
+        "place": "Arabanın kırağı tutmuş yan camı",
+        "scene": "İki sarı ışığın altında taş ocağı levhası sonunda seçiliyor. Doğru kol nöbet defterine girdi; sizi almaya kimse gelmedi. Gece bitmeden köye inemediniz.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Bekleyen İki Işık",
+        "place": "Doğu cephesindeki kara gömülü araç",
+        "scene": "Sarı lambalar tekerlek sesi olmadan sabaha doğru soluyor. Ece’nin cebindeki ıslak kâğıtta yalnız yanlış kapı adı duruyor. Bu gece arama sizin kola hiç girmedi.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Levhanın Gerçek Adı",
+        "place": "Köyün üst girişindeki sağlık bürosu durağı",
+        "scene": "Aracın sürücüsü camı açıp eski kırmızı işaretin adını son kez söylüyor. Ece aynı adı külüstür deftere yazıyor. İkiniz de bu gece köydesiniz.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "İki Üst Kapı",
+        "place": "Eski köprü yoluna bakan viraj",
+        "scene": "İlk geçidin ekran işareti sönüyor. Sizi arayanlar sadece yanlış üst kapıyı saydı; yeriniz ve gece çıkışınız teyit edilmedi.",
+        "verdict": "failure"
+      },
+      "abba": {
+        "title": "Sabaha Bırakılan Nokta",
+        "place": "Araç içindeki bakım defteri kopyasının yanı",
+        "scene": "Kırmızı levhanın altında açık kolun yeni adı yazıyor. Nöbetçi gelecek sırayı biliyor, ancak o sıranın bugün olmadığı da kesin. Ece camdan çobanın ışığına bakıyor.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Aranmayan Viraj",
+        "place": "Karanlık doğu kolu",
+        "scene": "Telsiz haberi son aracın geri çekildiğini söylüyor. İnsanın durduğu yerle haritanın gönderdiği yer bir türlü örtüşmedi. Köye ulaşamadın; senin bulunduğun viraj aranmadı.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Kulübede Okunan Adlar",
+        "place": "Köy kahvesinin önü",
+        "scene": "Servis köyün önünde durduğunda iki adınızı listeden çiziyor. Sonradan gelen yolcunun adı ise ayrı bir satırda, hâlâ kulübede olarak görünüyor. Kimsenin kaydı karışmadı.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Boş Bir Tabure",
+        "place": "Sayım kulübesinin iç masası",
+        "scene": "Ece’den köye vardığına dair tek bir satır geliyor. Görevli boş tabureyi masaya çekiyor; onun yerine sen kaldın ve bu gece başka araç yok.",
+        "verdict": "cost"
+      },
+      "baba": {
+        "title": "Gece Listesine Doğru Adres",
+        "place": "Üst konak olarak kaydedilen sayım kulübesi",
+        "scene": "Eski “araçta iki kişi” satırı nihayet kapanıyor. İkinizin de nerede olduğu belli. Kapı açılmadığı için köye iniş sabaha kalıyor.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Boş Araba, Boş Satır",
+        "place": "Sayım kulübesinin kayıt penceresi",
+        "scene": "İlk ekip arabayı teyit etmiş, kulübeyi değil. Ekranda iki kişi için tek konum bile görünmüyor. Bu gece sizi arayacak bir ekip kalmadı.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Üç Kişi Sayıldı",
+        "place": "Bakım panosunun yanındaki yolcu aracının içi",
+        "scene": "Nihat duyurudaki ekip adını görünce eski yol defterini kapatıyor. Çıkış sayacı üçe geçiyor. Geçitten kayıtlı araçla ayrılıyorsunuz.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Ağılın Önünde Durdu",
+        "place": "Eski yolun ağıl avlusu",
+        "scene": "Sizi alacağı söylenen araç iki binanın karanlık tarafında durmuş. Resmî aracın dönüş plakası listeden silinmiş. Köy çıkışını bu gece kaybettiniz.",
+        "verdict": "failure"
+      },
+      "bbba": {
+        "title": "Üçgenin Karşısı",
+        "place": "Görevlinin telefonuyla açık tutulan kulübe odası",
+        "scene": "Yeni haritada üçgenin karşısına üç isim yazılıyor. Kimin nerede olduğu belli; dışarıdan araç gelmediği için bu gece burada kalacaksınız.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Kapalı Kapının Adı",
+        "place": "Sayım kulübesinin dışındaki levha",
+        "scene": "Bir kez daha aynı eski ad okunuyor. Aracın izleri kapalı kolun önünde bitiyor. Kendi yolunuz hâlâ kayıtta görünmüyor; yardım bu gece size ulaşmadı.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "balon": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Kapadokya’da gün doğarken bir anda sepet sessizleşiyor. Pilot yere çökmüş. Ekipteki ikinci pilot Dilan onun yerini alırken rüzgâr sizi iki benzer vadi ağzının üstüne sürüklüyor. Aşağıdaki ekip hangi balonun yardıma ihtiyacı olduğunu ve pilotun durumunu henüz bilmiyor. Yolculardan biri sağlık çalışanı; diğeri perde gibi yaklaşan yağmurun önünde kalan iki beyaz yapıyı gösteriyor.",
+        "opts": [
+          {
+            "label": "Sağlık çalışanını pilotla buluştur, yolcuları onun etrafından çek",
+            "out": "Pilot gözlerini açıyor ama cümlesi yarıda kesiliyor. Sağlık çalışanı, yer ekibine bunu kısaca anlatmanı istiyor. Bu sırada Dilan aşağıdaki vadinin adını soruyor."
+          },
+          {
+            "label": "Yer ekibine balon kimliğini ve gördüğün yeri bildir",
+            "out": "Sepetteki turuncu kartta yazan harfler teyit ediliyor. Yer ekibi diğer balonun çağrısını ayırıyor ama hangi vadiyi gördüğünüzden hâlâ emin değil."
+          }
+        ]
+      },
+      "a": {
+        "text": "Pilotun yanında biri var. Dilan’ın önündeki camda iki ad yazılı: Göncü Bağı ve Taş Düzü. İlkinde sağlık aracı bekleyebilir; ikincisi daha geniş ama iki takım orada başka bir balonu karşılıyor. Yer ekibi kısa bir mesaj alacak, sonra yağmur görüş hattını kapatacak.",
+        "opts": [
+          {
+            "label": "Pilotun gözlem bilgisini sağlık aracına ilet, bekleme yerini onlara sor",
+            "out": "Sağlık aracı hazır olduğunu bildiriyor. Ancak onların gösterdiği yerde iki eski bağ evi var; doğru ev kırık beyaz panjurlu."
+          },
+          {
+            "label": "Dilan’la birlikte yerdeki en belirgin işareti bul, konumu doğrulat",
+            "out": "Bir vadi evinin dış duvarında altı niş görünüyor. Bu yapı ekibin çiziminde var ama sağlık aracının erişebileceği yola değil, eski bağ yoluna bakıyor."
+          }
+        ]
+      },
+      "b": {
+        "text": "Yer ekibinde iki benzer vadi fotoğrafı var. Biri mor çiçekli bağın yanındaki kırık beyaz panjurlu ev; diğeri üzüm taşımakta kullanılan sarı gölgelik. Kamera anlık sis yüzünden kapalı. Sepette yolcu Selin, fotoğrafını gösterebilir; sağlık çalışanıysa ilk sağlık kaydının açılmasını bekliyor.",
+        "opts": [
+          {
+            "label": "Selin’in fotoğrafında çatı ve yolun aynı karede kalmasına bak",
+            "out": "Fotoğrafın en altında eski bağ duvarının yarım daire çizgisi görünüyor. Ekibin görüntüsünde bu çizgi iki renkten sadece biriyle birlikte var."
+          },
+          {
+            "label": "Pilotun durumunu sağlık ekibine doğrulat, konumu Dilan’a bırak",
+            "out": "Sağlık çağrısı ayrılıyor. Dilan büyük açıklığı görebiliyor ama o açıklığın iki farklı girişinden hangisinde olduğunu görmüyor."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Sağlık ekibi “beyaz ev”i biliyor ama bu isimle iki ayrı yer işaretli. Sepetteki Selin, ilkinin bütün panjurlarını, ikincisinin sağdaki kırığı kameradan açık seçik görüyor. Yer gözcüsü ise gündoğumu parlaklığında ilk beyaz evin daha önde olduğunu söylüyor. Karşılayacak araç yalnız bir yola girecek.",
+        "opts": [
+          {
+            "label": "Kırık panjuru ikinci bağımsız işaret olarak aktar",
+            "out": "Sağlık aracı ikinci beyaz eve yönlendiriliyor. Oranın bağına açılan toprak cebi gözcü tanıyor, Dilan o alanı ekipten teyit ediyor."
+          },
+          {
+            "label": "İlk görünen beyaz evi seç, aracı hemen oraya gönder",
+            "out": "Araç ilk eve gidiyor. Onun beyaz panjurlarının hepsi sağlam. Dilan bağın diğer ucuna yöneldiğinizi söylediğinde yer ekibi artık başka yolda."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Altı niş açıkça görülüyor ve eski bağ yolu belli. Sağlık aracının erişebileceği geniş alanın konumu yağmur altında belirsiz. Yer gözcüsünün yürüdüğü güvenli karşılama bölgesinde sağlık aracı bulunmayabilir; ikinci fotoğrafı beklemekse yakın bölgenin penceresini daraltacak.",
+        "opts": [
+          {
+            "label": "Gözcünün teyit ettiği bağ bölgesini Dilan’a ilet, sağlık aracı farkını not et",
+            "out": "Dilan bağda karşılayan ekiple konuşuyor. Sağlık görevlisi yanında değil ama doğrulanmış yere ikinci ekip yollanabileceğini söylüyor."
+          },
+          {
+            "label": "İkinci fotoğrafı bekle, geniş alanın sağlık yolunu kesinleştir",
+            "out": "İkinci kare yarısında donuyor. Altı niş gözden çıkıyor; elde geniş alanın girişini ayıracak görüntü yok."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Fotoğrafın altında yarım daire duvar ve üstünde mor çiçekler var. Gözcü ekranda mor çiçekli bağın yanında taş yol görüyor; telsizdeki başka bir ekip “sarı gölgelik çok daha kolay bulunur” diyor. Dilan, iletilen adayın hangi görüntüye dayandığını bilmek istiyor.",
+        "opts": [
+          {
+            "label": "Duvarla çiçeği aynı kareden doğrula, tanımını değiştirme",
+            "out": "Doğru gözcü ikisini de görüp kendi konumunu bildiriyor. Hemen arkasında küçük, boş bir karşılama alanı var."
+          },
+          {
+            "label": "Sarı gölgeliği seç, ayırt edilmesi daha kolay olsun",
+            "out": "Sarı gölgeliğin önüne ekip ulaşıyor ama yarım daire duvar orada yok. Yağmurun içinden sizin balonu kaybettiklerini bildiriyorlar."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Pilotun durumu kayda geçti. Geniş açıklığın bir ucunda iki mavi varil, diğerinde tek kırmızı römork var. Yer ekibi sağlık aracının varillerin olduğu uca, çekim ekibinin ise römorka gittiğini söylüyor. Rüzgâr sizi römorka doğru taşırken Dilan, yere hangi ayrımı bildireceğinizi soruyor.",
+        "opts": [
+          {
+            "label": "Römorkun göründüğünü söyle, sağlık ekibinin yerini ayrı teyit et",
+            "out": "İki ekibin aynı açıklığın ayrı ucunda olduğu doğrulanıyor. Sağlık görevlisi römorka doğru görevlendiriliyor."
+          },
+          {
+            "label": "Bir “geniş açıklık” onayı ver, sağlık aracını varillerde tut",
+            "out": "Sağlık aracı yerinde. Römorkun başındaki ekip sizi görüyor ama beklediğiniz sağlık görevlisi görünmüyor."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Dilan ikinci evin yanındaki alanı yer ekibiyle kabul etti. Sağlık görevlisi “pilot kısa süre önce gözünü açtı” cümlesini teyit etmek istiyor. Yolculardan biri pilotun “iyiyim” dediğini duyduğunu söylüyor; sen cümlenin sonunu işitmedin. Gönderimde tek bilgi satırı kaldı.",
+        "opts": [
+          {
+            "label": "Yalnız gördüğünü söyle, sağlık kaydının açılmasını iste",
+            "out": "Sağlık görevlisi hazır kaydıyla alana geliyor. Dilan’ın yönettiği inişten hemen sonra pilotu teslim alıyor."
+          },
+          {
+            "label": "“İyiymiş” diye aktar, sağlık aracını diğer balona bırak",
+            "out": "Dilan balonu doğrulanmış yerde indiriyor; ancak gelen karşılama takımında sağlık görevlisi yok. Pilot ikinci aracın gelmesini bekliyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "İlk beyaz evdeki araç sizi görmedi. Dilan, bağın ötesinde ekibi olmayan bir açıklığa inmek zorunda kalabileceğini söylüyor. Selin’in telefonunda ikinci evin kırık panjuru ve arkanızda kalan tek kavak aynı karede; yer ekibi bunu şimdi alırsa sizi sonrasında aramak için bir konumu olur.",
+        "opts": [
+          {
+            "label": "Kırık panjur ile kavağı aktar, yanlış ev çağrısını düzelt",
+            "out": "Yer ekibi yeni koordinat bölgesini açıyor. Balon açıklığa inerken orada kimse yok; ama nerede olduğunuz doğrulanmış."
+          },
+          {
+            "label": "Sağlık aracını ilk evde tut, balonun oraya varacağını söyle",
+            "out": "Dilan ilk eve gidemediğinizi bildiriyor. İniş başlamışken çağrı diğer vadide açık kalıyor; verilen söz yardımın daha da uzaklaşmasına yol açıyor."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Bağdaki gözcü hazır ama sağlık ekibi bu bağa kendi aracından doğrudan ulaşamıyor. Pilot hâlâ sersem. Başlangıçtan beri söylenen tek değişmemiş işaret altı niş. Gözcüye o yapıyı içeren konumu aktarabilir ya da sağlık yardımını yeni bir güvenli buluşma teyidi gelene kadar bekletebilirsin.",
+        "opts": [
+          {
+            "label": "Altı nişli yapının karşısındaki gözcüyü sağlık ekibine bağla",
+            "out": "İki ekip aynı yeri doğruluyor. Dilan’ın inişi bitince gözcü sağlık görevlisini kendi bulunduğu alana getiriyor."
+          },
+          {
+            "label": "Sağlık aracına yalnız geniş alan adını ver, teyidi yere bırak",
+            "out": "Rüzgâr içinden bağın yanına iniyorsunuz. Gözcü orada, sağlık aracı geniş alanı bekliyor. Sağlık buluşması gecikiyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Ekran karardı ve yeni görüntü yok. Dilan yakındaki boş bir alana yöneliyor, ama yer ekibi gördüğünüz açıklığın adını bilmiyor. Altı nişi son gördüğün tarafı “geride” olarak tanımlayabilirsin ya da geciken fotoğrafın işinizi göreceğini varsayabilirsin.",
+        "opts": [
+          {
+            "label": "Son güvenilir işareti ve onun artık geride kaldığını bildir",
+            "out": "Gözcü haritadaki aramayı daraltıyor. İniş bittiğinde ilk ekip sizi görmüyor, fakat yanlış açıklığa kilitlenmediler."
+          },
+          {
+            "label": "Fotoğrafın inmesini bekle, konumu şimdilik boş bırak",
+            "out": "Fotoğraf hiç tamamlanmıyor. Sepet boş alana değdiğinde telefon ekranında sadece kapanmış bir bağlantı var; yardım yerinizi bilmiyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Gözcü küçük karşılama alanında sizi görüyor. Ekip temasını kurdu ama ilk başta sizi diğer balonla karıştıran kayıt hâlâ açık. Turuncu kartı okuyup altı yolcu ve iki pilotun tek listede yer almasını isteyebilir ya da kalabalık çağrıda sadece balon rengini tekrarlayabilirsin.",
+        "opts": [
+          {
+            "label": "Turuncu karttaki doğru kimliği ve sekiz kişiyi teyit et",
+            "out": "Gerçek çağrı ayrılıyor. Yer ekibi Dilan’ın inişinden sonra sekiz kişinin de kaydını tamamlıyor; sağlık görevlisi doğrudan pilota ulaşıyor."
+          },
+          {
+            "label": "Rengi teyit et, yolcu sayısını indiniz diye sonra ver",
+            "out": "İki balonun rengi aynı çıktı. İniş tamamlandı ama yanlış ekip önce diğer balonun listesini kapattı; sağlık görevlisi size daha geç geliyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Sarı gölgeliğin önündeki ekip sizi kaybetti. Selin telefonda mor çiçekli ilk fotoğrafı hâlâ gösterebiliyor. Dilan artık o yöne dönmeyeceğinizi söylüyor; fotoğraf yalnız geçmiş konumu gösteren işaret. Bunu yeni yer diye verirsen ekip ilk doğrultuyu yeniden arayacak.",
+        "opts": [
+          {
+            "label": "İlk fotoğrafı geçmiş konum diye etiketle, Dilan’ın teyidini bekle",
+            "out": "Sarı gölgelik kaydı kapatılıyor. İnişte ekip hâlâ ulaşmadı, fakat aramayı yanlış noktadan sürdürmüyor."
+          },
+          {
+            "label": "İlk fotoğrafı son konum diye gönder, aramayı çabuk başlat",
+            "out": "Ekip mor bağın boş alanını tarıyor. Siz ondan çok ötede yere değdiğinizde ilk kayıt hâlâ eski görüntüyü gösteriyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Görevli römorkun başına doğru geliyor. İlk sağlık kaydında çağrı öteki balonun rengiyle açılmıştı. Kayıt kapanmadan biri doğru turuncu kartın harflerini, diğeri gözlemi bildirmek istiyor. İkisini tek mesajda kısa söyleyebilir ya da ekiplerin birbirini bulmasına güvenebilirsin.",
+        "opts": [
+          {
+            "label": "Karttaki kimliği ve güncel sağlık notunu tek çağrıda birleştir",
+            "out": "Görevli kartı doğrulayıp doğrudan sepetin yanına geliyor. İniş tamamlandığında yanlış çağrı kapanmış; yolcular da pilot da doğru ekibin kaydında."
+          },
+          {
+            "label": "Ekiplerin sizi gözleriyle bulduğunu varsay, kimliği sonra ver",
+            "out": "Görevli yerde sizi sonunda görüyor ama elindeki kayıt başka balona ait. Yolcuları teslim alıyorlar; pilot için yeni kayıt bekleniyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Römorkun başındaki ekip sizi gördü; sağlık aracı hâlâ variller tarafında. Yer ekibi son çağrıda bütün ekibin yerini değiştirebilir ya da görüşü olan gözcünün buluşma yerini kayda bağlayabilir. Diğer uç eskisi gibi “geniş düz” diye görünüyor; aradaki mesafe yağmurda kapandı.",
+        "opts": [
+          {
+            "label": "Sağlık ekibine römorku ve gözcünün adını ver",
+            "out": "Dilan yerde görevlilere ulaşınca sağlık aracı doğru uca dönüyor. İlk temasta pilotu karşılayamadılar; kısa süre sonra doğru yerde buluşuyorlar."
+          },
+          {
+            "label": "Buluşma yerini değiştirme, variller tarafına ulaştığınızı varsay",
+            "out": "Dilan, varillere ulaşılmadığını söylüyor. Gözcü dışında ekip yok. Sağlık aracının açık kaydı öteki uçta kaldığı için pilot orada teslim alınmıyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Kırık Beyaz Panjur",
+        "place": "İkinci bağ evinin yanındaki karşılama cebi",
+        "scene": "Camda kırık panjur duruyor, yanında sağlık aracının kapısı açılıyor. Sağlık çalışanı pilotu teslim alan görevliye durumu anlatıyor. Ekip doğru yer ve doğru kişiye yetişti.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "İyi Sandığın Ses",
+        "place": "İkinci bağ evinin önündeki sepet",
+        "scene": "Balon yerde, yolcular gözcünün yanında. Pilot hâlâ yardıma ihtiyaç duyduğunda “iyiyim” diye gönderdiğin not geri okunuyor. Sağlık ekibinin yeniden gelmesini bekliyorsunuz.",
+        "verdict": "cost"
+      },
+      "aaba": {
+        "title": "Kavağın Gerisindeki Yer",
+        "place": "Karşılayanı olmayan bağ açıklığı",
+        "scene": "Dilan sepetin yanındaki toprağı gösteriyor. Ekip bu alanı ekranda artık bulabiliyor ama pilota ilk temas için birkaç kişi daha bekleyeceksiniz.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "İki Beyaz Ev, Tek Yanlış Kayıt",
+        "place": "Öteki vadinin yamaç açıklığı",
+        "scene": "Pilot yerde hâlâ sağlık görevlisi bekliyor. Açık çağrı ilk beyaz evi gösterdiği için o anda hiç kimse bulunduğunuz vadiye gelmiyor.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Altı Nişin Tam Karşısı",
+        "place": "Eski bağın gözcü alanı",
+        "scene": "Gözcü uzaktan geldiğinde arkasındaki görevlinin yeleği ilk kez yağmur perdesinden seçiliyor. Pilot buraya gerçekten ulaşan sağlık ekibine veriliyor.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Doğru İniş, Ayrı Buluşma",
+        "place": "Altı nişli duvarın altındaki servis masası",
+        "scene": "Gözcü sepetin dibinde. Sağlık aracının beklediği geniş alan buradan görünmüyor. Yere ulaştınız ama pilotun teslimi tamamlanmadı.",
+        "verdict": "cost"
+      },
+      "abba": {
+        "title": "Son Görüldüğü Yer",
+        "place": "Bağ ile geniş açıklık arasındaki boş düzlük",
+        "scene": "Gözcünün iletisinde artık “altı nişin sonrası” yazıyor. İlk ekip hâlâ görünmüyor. İniş tamamlandı ama pilot bekliyor ve karşılama kaçtı.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Açılmayan Fotoğraf",
+        "place": "Yağmur perdesindeki boş tarla",
+        "scene": "Yer ekibi gelmedi. Ekran görüntüsünün yarısı siyah, hangi açıklığa indiğinizi gösteren bir kayıt yok. Pilotun yardım çağrısı oraya ulaşmadı.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Sekizinci Kişi",
+        "place": "Mor bağın yanındaki saha masasının önü",
+        "scene": "Görevli kimliği bir kez sesli okuyup son kişiyi işaretliyor. Sekiz kayıt tamamlanıyor; sağlık görevlisi pilotu karşılıyor. Bu kez iki balon birbirine karışmadı.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Aynı Renk",
+        "place": "Mor bağ cephesindeki karşılama çizgisi",
+        "scene": "Diğer balonun listesi yanlış ekibe gidiyor. Siz yerdesiniz, pilotun yanındaki sağlık çalışanı doğru görevliyi tekrar çağırmak zorunda.",
+        "verdict": "cost"
+      },
+      "baba": {
+        "title": "Görüntünün Arkasında Kalan",
+        "place": "Bağdan sonra inilen yağmurlu açıklık",
+        "scene": "İlk fotoğraf geçmiş gözlem olarak saklanıyor. Yere vardığınızda yeni nokta aranıyor ama pilotun ilk teslimi için ortada ekip yok.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Haritada Eski Bir Kare",
+        "place": "Mor bağdan uzaktaki tarlanın başı",
+        "scene": "Telsizde arama eski fotoğrafın yerinde sürüyor. Durduğunuz tarlada ne sağlık aracı ne yer ekibi var. İlk yardım çağrısının hedefi sizden çok uzakta kaldı.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Kırmızı Römorkun Yanında",
+        "place": "Geniş açıklığın kırmızı römorklu ucu",
+        "scene": "Yağmur araçların arasında haleler çizerken görevli turuncu karttaki harfleri tekrar ediyor. Dilan önce pilotu teslim ediyor, sonra yolcuların sonuncusunu sayıyor.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Bir Liste Daha",
+        "place": "Römorkun kapalı yan tarafındaki bekleme yeri",
+        "scene": "İnenler gözcünün yanında toplanıyor. Sağlık görevlisinin elindeki çağrı size ait değil. Pilotla birlikte beklerken yanlış balonun satırı yeni kapanıyor.",
+        "verdict": "cost"
+      },
+      "bbba": {
+        "title": "Açıklığın İki Ucu",
+        "place": "Römorklu alanın yol bağlantısı",
+        "scene": "Gözcü ilk gelen ekip, sağlık aracı onun ardından geliyor. İlk buluşmayı kaçırdınız ama pilot ikinci çağrıyla doğru yerde teslim alınıyor.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Varillerin Olduğu Taraf",
+        "place": "Geniş açıklığın yağmur altında kalan römork ucu",
+        "scene": "Gözcünün telefonu yağmurdan kapanıyor. Alanın öteki ucunda kalan sağlık aracının ışığı yok oluyor. Pilot tam karşılamaya yetişemedi; yardım ilk çağrıda yanlış uçta kaldı.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "kesinti": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Elektrik kesilince şehrin ışıkları sönüyor. Apartmanın en üst katındasın. Telefonun yüzde on gösteriyor. Bir el fenerin var ama ışığı arada zayıflıyor. Sahanlıktan iki ayrı ses geliyor: biri “Buradayım” diye sesleniyor, diğeri kısa kısa kapıya vuruyor. Bina görevlisi girişte; o da hangi binadan ses geldiğini anlamaya çalışıyor.",
+        "opts": [
+          {
+            "label": "“Sesi duyuyorum” de, yerini öğrenmeye çalış",
+            "out": "Sözünü kesmeden bekleyince asansördeki kişi sana adını söylüyor: Cem. İçeride hangi katta olduğunu göremiyor."
+          },
+          {
+            "label": "Feneri al, alt kattaki komşuna uğra",
+            "out": "Sevim Hanım kapıyı açıyor. “Ben iyiyim. Az önce alt kattan bir genç kapıma vurdu; asansörden ses duyup duymadığımı sordu,” diyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Cem, asansör durmadan önce altıncı kat ışığının söndüğünü, ardından katta bir kapının açıldığını duyduğunu söylüyor. Sahanlığın yankısı yüzünden ses, üst kapıdan da alt kapıdan da geliyormuş gibi. Telefonuna bina numarasını soran görevlinin mesajı düşüyor; pil simgesi kırmızı.",
+        "opts": [
+          {
+            "label": "Görevliye adresi ve sesin doğrulanmış kısmını bildir",
+            "out": "Görevli hemen yetkili ekibe haber veriyor. Cem’in adını yazıyor, katı ise kesinleştirmeden bırakıyor."
+          },
+          {
+            "label": "Cem’in anlattığı katı doğrulayabilecek komşuyu bul",
+            "out": "Kapıya vuran gencin ardından üst sahanlığa geliyorsun. Asansör dururken demir kapıyı açan kişinin kendisi olduğunu söylüyor."
+          }
+        ]
+      },
+      "b": {
+        "text": "Sevim Hanım fenerinin ışığında tahtaya iki not yazmış: “Cem asansörde” ve “Ece çıkışta annesini arıyor.” İkisini de görevliye ulaştırmak gerekiyor. Komşun, dışarıda aynı numarayla anılan iki ayrı giriş olduğuna dikkat çekiyor.",
+        "opts": [
+          {
+            "label": "Sevim Hanım’la notları güvenli girişe götür",
+            "out": "Görevliye ulaşınca “B girişinin yanındaki meydan” dediğini duyuyorsun. Sizin bina A girişinin arkasında; karanlıkta aradaki pasaj görünmüyor."
+          },
+          {
+            "label": "Ece’yi bulup aradığı kişiyi doğrula",
+            "out": "Ece alt kat merdiveninde bekliyor. Annesinin beyaz mont giydiğini söylüyor ve cebindeki eski adres kartının iki farklı giriş için kullanıldığını gösteriyor."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Görevli, yetkili ekibin yola çıktığını yazıyor. Yalnızca yanıt gelirse Cem’in yanında birini bekletebileceğini söylüyor. Yoldan gelen bir komşu da Cem’e seslenecek kadar yakın. Telefonun kararıyor; son enerjiyi tek kısa iletiye harcayabilirsin.",
+        "opts": [
+          {
+            "label": "Komşuya Cem’le konuşmasını söyle, ekibe giriş ayrımını ilet",
+            "out": "Komşu içerideki sesi duyduğunu söylerken görevli A girişini doğruluyor. Bir ekip aracı meydana dönüyor."
+          },
+          {
+            "label": "Son mesajı Cem’in kardeşine gönder, burada olduğunu haber ver",
+            "out": "Mesaj gidince ekran kararıyor. Kardeşi Cem’den haber alıyor; ama ilk ekip aynı bina numarasını taşıyan öteki girişte duruyor."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Kapıya vuran Deniz, yanlış daireye gitmemek için cebindeki küçük blok krokisini gösteriyor. “Asansörü son duyduğum yer burası,” diyerek altı ve yedinin arasını işaretliyor. Fenerin tavanı ancak birkaç kez daha aydınlatabilir; görevli aşağıda sizi bekliyor.",
+        "opts": [
+          {
+            "label": "Deniz’i gözlemlediği yerde bırakıp bilgiyi görevliye aktar",
+            "out": "Deniz, Cem’in sesine bir kez karşılık verip yerinde kalıyor. Görevli, ekibe hangi sahanlıktan ses geldiğini kaydediyor."
+          },
+          {
+            "label": "Deniz’in kroki üzerindeki işaretini kesin kat sanıp sahanlığı değiştir",
+            "out": "Daha yukarıda yankı kesiliyor. Ekip gelince Deniz de Cem’i son duyduğu noktayı artık gösteremiyor."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Görevli başka girişte bekleyen ekiple konuşuyor. Sevim Hanım avludan geçmeden de açık sokaktan doğru kapının görülebildiğini söylüyor. Yanındaki iki komşu ise adresi yarım duymuş; öteki girişe doğru yürüyor.",
+        "opts": [
+          {
+            "label": "Görevliye açık sokaktaki A levhasını göster, Sevim Hanım’ı güvenli noktada bırak",
+            "out": "Görevli konuşmayı kesip adresi düzeltiyor. İlk araç, iki girişin aynı bina olmadığını anlıyor."
+          },
+          {
+            "label": "Komşularla B girişine gidip ekibi bizzat oradan getir",
+            "out": "Arka bahçeye varmadan ekip araç değiştirmiş. Karşı girişte beklerken Cem’in binasını bilen görevliyle aranıza bir sıra insan giriyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Ece merdiven boşluğundan beyaz montlu birini gördüğünü sanıyor; açık kapıdaki kumaşın ise rüzgârla kımıldadığı belli. Kartta “B, avlu yanı” yazıyor ama Ece’nin annesinin aramadan önce aldığı son mesajda “A, giriş” var. Sevim Hanım şu an nerede olduğunu bilirse Ece’yle kalabilir.",
+        "opts": [
+          {
+            "label": "Ece’yi Sevim Hanım’a götür, görevliye son mesajın yerini söyle",
+            "out": "Görevli beyaz montlu birinin A girişinde beklediğini söylüyor; Ece’nin anlattığı ayrıntılardan biri daha, yeşil çanta, doğru çıkıyor."
+          },
+          {
+            "label": "Ece’yle beyaz kumaşın görüldüğü avlu girişine bak",
+            "out": "Yaklaşınca kumaşın korkuluğa takılmış eski bir gömlek olduğunu anlıyorsun. Ece annesini son gördüğü yerden şimdi daha uzakta."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Ekip doğru binaya geldi. Aradıkları kişinin adı, içeriden karşılık verdiği yön ve ekip çalışırken boş bırakacakları sahanlık önemli. Komşulardan biri “Ben kırmızı ışığı olan katı biliyorum” deyip kesin konuşuyor ama o ışık ilk kesintiden beri kapalı.",
+        "opts": [
+          {
+            "label": "Cem’in sesini duyan komşuyu ekiple buluştur, tahmini ayrı tut",
+            "out": "Ekip sesin geldiği sahanlığı doğrulayıp kalabalığı girişte bekletiyor. Bir süre sonra Cem kendi adımlarını atarak oraya geliyor."
+          },
+          {
+            "label": "Kat numarasını kesin diye aktar, kalabalığı da o katta topla",
+            "out": "Ekip önce yanlış yerde yanıt arıyor. Aşağıdan gelen Cem’i daha sonra başka komşu duyuruyor; geçen zamanı geri alamıyorsun."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Telefon kapandı. Bir komşunun telefonunda hem Cem’in kardeşinin adı hem de yanlış B girişini tarif eden dolaşımdaki mesaj görünüyor. Düzeltmeyi yapan kişi hangi girişi kendi gözüyle gördü, onu netleştirebilirsin.",
+        "opts": [
+          {
+            "label": "Görevliye yüz yüze ulaş, A girişini ve Cem’in adını tekrar söyle",
+            "out": "Görevli yeni konumu ekibe iletiyor. Bu sırada kardeşi eski konumdan dönerken bina yeniden bulunuyor."
+          },
+          {
+            "label": "Kardeşini B girişinde karşıla, buradaki işi öteki komşuya bırak",
+            "out": "B’ye vardığında kardeşi çoktan A’ya geçmiş. Kimse görevliye tek bir düzeltilmiş bilgi vermediğinden ekip yeniden doğrulama istiyor."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Ekip doğru sahanlığı biliyor. Deniz burada kalıp Cem’le konuşuyor. Tam önlerinde yeni gelen komşuların telefon ışıkları birbirine karışıyor; görevli çalışmaya başlamadan önce alanın açık kalmasını istiyor.",
+        "opts": [
+          {
+            "label": "Deniz’in söylediği son yanıtı aktar, meraklıları girişe yönlendir",
+            "out": "Sahanlık boşalınca Cem’in “Duyuyorum” sözü bu defa herkesin değil, doğru kişilerin kulağına gidiyor."
+          },
+          {
+            "label": "Deniz’den Cem’in kardeşini aramasını iste; ekibe bilgiyi tek başına ver",
+            "out": "Deniz telefondayken Cem yanıt vermeyi kesiyor. Ekip yerini kendi kontrol ediyor; buluşma kardeş dışarıdaki bankta beklerken gecikmeli oluyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Kroki üzerinden gittiğiniz katta kimse karşılık vermiyor. Cem’in en son ses verdiği yerin neresi olduğuna dair Deniz’in tereddütü var; görevli, kanıtlanana kadar iki olasılığı da açık bırakıyor.",
+        "opts": [
+          {
+            "label": "Görevliye krokinin gözlem değil tahmin olduğunu açıkça söyle",
+            "out": "İlk işareti silip iki sahanlığı da kontrol ediyorlar. Bu sırada aşağıda bekleyen Sevim Hanım bir kez daha Cem’i duyuyor."
+          },
+          {
+            "label": "Krokinin doğru olduğunu savun, Deniz’i üst katta tekrar dinlemeye çağır",
+            "out": "Deniz üst katta avucuyla sus işareti yapıyor ama içeriden hiçbir ses gelmiyor. Görevli emin olmadığı noktayı tekrar doğrulamak zorunda kalıyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Ekip A girişine geliyor. Görevli içeri girerken Ece’nin de adını duyuyor ama notta “çıkışta” dışında yer yok. Sevim Hanım Ece’yi merdivende gördüğünü hatırlıyor; üstündeki beyaz şeyi birinin annesi sanması mümkün.",
+        "opts": [
+          {
+            "label": "Ece’nin tarifini ekibe değil görevliye ayrı not olarak ver",
+            "out": "Görevli eşzamanlı iki işi ayırıyor. Ekip Cem’le ilgilenirken Sevim Hanım Ece’nin annesini doğru kapıda karşılıyor."
+          },
+          {
+            "label": "İki ismi tek bir vakaymış gibi aceleyle söyle",
+            "out": "Görevli “Ece de asansörde mi?” diye tekrar soruyor. Yanıt netleşene kadar annesi yanlış girişte oğlunu arayan başka bir aileyi takip ediyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "B girişinin önünde yanlış adres söylentisi büyüyor. Ece’nin annesine benzeyen kişi burada duruyor ama üzerinde yeşil çanta yok. Sevim Hanım görevliden haber bekliyor; net bilgi vermeden Ece’nin bulunduğu yeri kalabalığa göstermek gereksiz.",
+        "opts": [
+          {
+            "label": "Görevliye B’nin yanlış olduğunu teyit et, olduğu yerde kalmasını iste",
+            "out": "Yardımcı görevli mesajı alıyor. Cem ekibi buluyor; sen B’de kaldığın için Ece’nin annesine ilk gelen yanlış bilgi bir süre daha düzelmiyor."
+          },
+          {
+            "label": "Yeşil çanta ayrıntısını görmezden gel, kişiyi Ece’ye götür",
+            "out": "Kişi aradığınız aileden çıkmıyor. Görevliyi bulduğunda Ece başka bir komşuyla çıkışa yönelmiş; kimsenin güncel yeri belli değil."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Görevli doğru kişiyi belirledi, ama kapıda “Cem’in kardeşi de içerideymiş” söylentisi çıkıyor. Sevim Hanım, Ece’nin çıkışta annesiyle buluşacağını duyurabileceğini söylüyor; çıkarılan asansör yolcusunu ise ekip ayrı karşılayacak.",
+        "opts": [
+          {
+            "label": "Ece’yi Sevim Hanım’la doğru kapıya gönder, görevliye yanlış söylentiyi düzelt",
+            "out": "Ece elindeki kartı annesine gösterirken ekipten Cem’in güvenle çıktığı haberi geliyor. İki buluşma birbirinin önünü kesmiyor."
+          },
+          {
+            "label": "Anneyi burada aramaya bırak, önce asansörün başına geri dön",
+            "out": "Anne çıkışta beklerken Ece başka kalabalığın sesini takip ediyor. Cem’in işlemi bitiyor; anneyle kız ise ancak daha sonra buluşabiliyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "B girişindeki beyaz gömlek şimdi tamamen görünür. Ece gözlerinin onu aldattığını fark ediyor. Anne aynı güzergahta tekrar yürüyebilir diye düşünüyorsun; ama kesin elinizdeki tek yer son mesajdaki A girişi.",
+        "opts": [
+          {
+            "label": "Görevliye yanıldığınızı bildir, Ece’yle bilinen buluşma yerine dön",
+            "out": "Sizi Sevim Hanım karşılıyor. Anne doğru girişte sizi beklemiş ama bu gecikmede birkaç kez başka binanın önüne gidip dönmüş."
+          },
+          {
+            "label": "Avluda aynı monta benzeyen birini daha aramaya devam et",
+            "out": "Ece korkuluklardaki iki beyaz beze daha bakıyor. Siz iz sürerken annenin son mesajda beklediği kapıda kimse kalmıyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "İki Ses Doğru Yerde",
+        "place": "A girişinin iç basamakları",
+        "scene": "Cem kapı eşiğinde derin bir nefes alıyor. Görevli listede hem adını hem doğru girişi işaretliyor. İçeride kimse kalmadığından emin olunca komşular bahçede ilk yıldızı fark ediyor.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Yanlış Sahanlık",
+        "place": "Yedinci kat koridoru",
+        "scene": "Yukarıda birbirinize yer açarken ekibin aşağıya indiğini görüyorsun. Cem’in sesi doğru katta yeniden işitildi ama acil ilk aramayı senin kesin diye aktardığın tahmin geciktirdi.",
+        "verdict": "failure"
+      },
+      "aaba": {
+        "title": "B’den A’ya",
+        "place": "İki binanın arasındaki A levhası",
+        "scene": "Kardeşi koşarak A levhasına varıyor. Cem ekiple buluştu; ama iki kapı arasındaki her yanlış uğrak Cem’i içeride biraz daha bekletti.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Israrla Yanlış Kapı",
+        "place": "B girişinin soluk zili",
+        "scene": "İki kişi aynı anda senin olmadığın iki yeri tarif ediyor. Görevli sonunda kapıda buluşmakta ısrar ediyor. Bu arada Cem’e, ilk ekibin neden onun binasına gelmediğini kimse açıklayamıyor.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Sessiz Sahanlık",
+        "place": "Altıncı katın karşılıklı iki kapısı",
+        "scene": "Cem çıkınca önce yanında kalan Deniz’e adını soruyor. Artık ekibin arasında kimse bir yüz aramıyor; aşağıya inerken ilk defa sahanlık tümüyle sessiz.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Bekleyen Kardeş",
+        "place": "Girişteki ahşap bank",
+        "scene": "Cem güvenle çıkıyor, ama kardeşi onun geldiğini ekibin son kontrolü tamamlanınca öğreniyor. Deniz aramaya gittiğinde içerideki kişiye kimin yanıt vereceği belirsiz kaldı.",
+        "verdict": "cost"
+      },
+      "abba": {
+        "title": "Krokideki Soru İşareti",
+        "place": "Merdiven boşluğuna bakan niş",
+        "scene": "Deniz kâğıttaki kesin oku bir soru işaretine dönüştürüyor. Cem doğru yerde bulunuyor; ekibin ikinci araması için harcadığı vakti o kâğıtta görebiliyorsun.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Üst Kata Bakarken",
+        "place": "En üst katın kapalı pencere önü",
+        "scene": "Fenerin sönüyor. Görevli aşağıda kimin son gördüğünü yeniden sorarken sizin baktığınız yerde kimse yanıt vermedi. Cem’i doğru yerde bulan kişi daha sonra Sevim Hanım oldu.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "İki Not da Kapandı",
+        "place": "Bahçeye açılan A girişi",
+        "scene": "Sevim Hanım, tahtadaki iki notun üstünü ayrı ayrı çiziyor. Cem bahçede nefesleniyor; Ece annesiyle yan bankta. Yukarı bakınca şehrin hiç göstermediği kadar çok yıldız var.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Bir Vaka Sanmıştın",
+        "place": "Girişteki ilan panosu",
+        "scene": "Görevli Ece’nin adını asansör notundan çizip ayrı satıra yazıyor. Cem’e ulaşıldı; bu arada yanlış binaya giden anne kızına ancak epey sonra sarılabiliyor.",
+        "verdict": "cost"
+      },
+      "baba": {
+        "title": "İkinci Adres Sabahı",
+        "place": "B girişinin alçak taş duvarı",
+        "scene": "Karşı binada ekip aracının ışığı sönüyor. Cem çıkarılmış ama Ece seni beklerken annenin yerinden emin olmak için Sevim Hanım’la kapıda fazladan bir tur daha atıyor.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Montun İçindeki Yabancı",
+        "place": "B avlusunun tanınmayan bankı",
+        "scene": "Beyaz montlu kişi size iyi geceler dileyip kendi binasına giriyor. Sana verilen iki işaretten yalnız biri uymuştu. Ece’nin annesini bulma işini başkasına bırakmak zorunda kaldın.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Doğru Çanta",
+        "place": "A girişindeki paspas",
+        "scene": "Ece yeşil çantanın sapını tanıyıp annesine koşuyor. Arkada Cem ekipten ayrılıp merdivendeki komşusuna el sallıyor. İki ayrı iz, iki ayrı kişiye doğru ulaştı.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Geç Kalan Sarılma",
+        "place": "Sevim Hanım’ın yarı açık kapısı",
+        "scene": "Anne kapının önünde oturuyor. Ece nihayet onu görüyor; ne yazık ki son mesajın adresine bir daha bakmadan siz yukarı çıktığınız için ayrı geçirdikleri zaman uzadı.",
+        "verdict": "cost"
+      },
+      "bbba": {
+        "title": "Son Mesaj Okundu",
+        "place": "A girişinin duvar lambası",
+        "scene": "Lambanın önünde annesi Ece’yi görünce mesajını yeniden gösteriyor. Birbirlerini buldular, ama bunu yapabilmek için iki ayrı yanlış yerden dönmeleri gerekti.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Yalnız Kumaş",
+        "place": "B’nin dış korkulukları",
+        "scene": "Aynı beyaz gömlek son bir kez rüzgârla kımıldıyor. Ece’nin buluşma yeri şimdi boş; annesine nerede olduğunu görevliden tekrar haber vermen gerekiyor. Önünüzdeki iz hiçbir yere çıkmadı.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "tren": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Gece treninde karşındaki yolcu bir bardak çay almaya gitti ve dönmedi. Yerinde küçük bir bavul ve düzenli bir tıkırtı kaldı. Bavulun tutamağından sarkan eski kartta yalnız “13” ve “tünelden önce” yazıyor. Tren levhasında on iki vagon var. Kondüktör birazdan geçecek; karşı sıradaki kadın yolcuyu görmüş olabilir.",
+        "opts": [
+          {
+            "label": "Bavula dokunmadan kondüktöre bırakılan eşyayı bildir",
+            "out": "Kondüktör yerini kayıt altına alıyor. Bu koltuğun biletini kimsenin kullanmadığını ve 13 numaralı vagon olmadığını söylüyor."
+          },
+          {
+            "label": "Karşı sıradaki kadına yolcunun ne dediğini sor",
+            "out": "Kadın, yolcunun iki ayrı saatten söz ettiğini hatırlıyor: istasyon saati ve “hep on iki dakika önden giden” saat. O sırada kondüktör salona giriyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Kondüktör bavula bakarken son vagonun yolcu salonunda eskiden kalma “13” kabartmasını hatırlıyor. Tren tünele girmeden önce o salonu gözden geçirecek. Bavula iliştirilmiş kartta bir saat çizilmiş; yelkovanın yanında on iki küçük çizgi var.",
+        "opts": [
+          {
+            "label": "Kondüktöre 13’ün yer değil, eski bir saat işareti olabileceğini söyle",
+            "out": "Kondüktör çizimi eski salonun duvarındaki kabartmayla karşılaştırmak için seni yolcu salonuna çağırıyor. Bavul yerinden oynamıyor."
+          },
+          {
+            "label": "Kayıp yolcuyu trenin son görüldüğü ortak salonda tarif etmesini iste",
+            "out": "Kondüktör, yolcuyu çay masasından sonra gören tek kişinin salon görevlisi olduğunu söylüyor. Oraya vardığınızda görevli, yolcunun “iki gölgeli” dediği pencereyi işaret ediyor."
+          }
+        ]
+      },
+      "b": {
+        "text": "Kadın, karşıdaki yolcunun saatini çekip çevirmediğini, yalnız pencereye tutup bir şey beklediğini hatırlıyor. Elindeki eski yolcu çizelgesinde “13”ün yanında yazan isim kadının hatırladığı soyadla aynı. Bunu hızlıca kondüktöre anlatabilir veya kadının kendi gördüğü yeri göstermesini isteyebilirsin.",
+        "opts": [
+          {
+            "label": "Kadının tanıklığını eşyanın yerinden ayrı tutarak kondüktöre aktar",
+            "out": "Kondüktör koltuk numarasını ve duyduğun adı ayrı yazar; sonra o adı taşıyan yolcunun eski salonda bir tanıklığı bıraktığını hatırlıyor."
+          },
+          {
+            "label": "Kadından pencereyi bizzat göstermesini iste, kondüktöre yeri bildir",
+            "out": "Kadın seni son vagondaki aydınlık yolcu salonuna götürüyor. Aynı pencerenin camında bu defa ikiniz iki ayrı saati görüyorsunuz."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Kabartmanın altında bugün kullanılan istasyon saatini gösteren küçük bir çizim var. Trenin iç saati on iki dakika ileri. Karttaki yelkovan ileri olanla eşleşiyor. Uzakta bir tünel ışığı seçiliyor; pencerede sarı bir salon, her iki saatte bir görünüp kayboluyor.",
+        "opts": [
+          {
+            "label": "Kartı hangi saatin doğruladığını not et, o sırada cama bak",
+            "out": "Eski salonun görüntüsü bir süre kalıyor. İçeride yolcuyu görevliden başka kimseye benzemeyen uzun paltosuyla seçiyorsun."
+          },
+          {
+            "label": "Kartın istasyon saatini anlattığını varsay, çizimi o saate göre oku",
+            "out": "Görüntü ışıklı bir salonla boş koridor arasında gidip geliyor. On iki kısa çizginin geri kalanı pencerenin kararan kenarında yitiyor; şimdi yalnız yarısını görebiliyorsun."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Ortak salondaki görevli, tarif ettiğin kişinin kapı yanında konuştuğunu doğruluyor. Camın sarı yansımasında bir koltuk dolu, kırmızısında boş. Yolcu kartın çizimine değil, kendi yansımasına işaret ediyor. Arayacağın kişinin gölgesi bir tarafta ikiye ayrılmış.",
+        "opts": [
+          {
+            "label": "Kondüktörden iki yansımayı ayrı gözlemesini iste",
+            "out": "Görevli ve kondüktör, biri dolu biri boş iki görüntüyü birbirine karıştırmadıklarını anlıyor. Şimdi yolcunun bir sonraki hareketi açıkça seçiliyor."
+          },
+          {
+            "label": "Dolu görünen sarı koltuğa güvenip görevliye yalnız onu tarif et",
+            "out": "Sarı koltuktaki kişi yüzünü çeviriyor: paltosunun yakası farklı. Kayıp yolcunun yansıması bir pencere ileride sönmek üzere."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Eski salon duvarında üstü çizilmiş bir gar adı ve altına sonradan eklenen bir durak adı var. Kondüktör iki adın aynı yere ait olabileceğini söylüyor. Kadın geçen yolcunun “ilk adla çağırırlarsa tanımam” dediğini duymuş. Bavul, görevlinin gözetiminde ilk bulunduğu koltukta.",
+        "opts": [
+          {
+            "label": "Yeni durak adını bir soru olarak kondüktörle birlikte doğrula",
+            "out": "Camda beliren yolcu, yeni ad söylenince başını çeviriyor. Duyduğunu kendi saatiyle değil, pencerenin kenarındaki yazıyı göstererek onaylıyor."
+          },
+          {
+            "label": "Üstü çizilmiş eski gar adını tek kanıt diye yazdır",
+            "out": "Kondüktör camın üstündeki yazıyı eski kayda geçiriyor. Yolcu adının söylenmesini duyuyor ama gösterilen yere hiç bakmıyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Kadın, kendi yansımasındaki saatin on iki dakika ileri olduğunu fark ediyor; seninki de aynı saati gösteriyor ama sadece camın sarı kenarında. Kendi salonunuzun beyaz ışığında saat yok. Tünele birkaç saniye kalmış; kadın, gördüğünüzü çizmek için defterini açıyor.",
+        "opts": [
+          {
+            "label": "İki saati de ayrı çizdir, kondüktöre farkı göster",
+            "out": "Kadın iki çizime de baktığı cam köşesini yazıyor. Kondüktör kenardaki görüntüde yolcunun eski koltuk numarasını okuyor."
+          },
+          {
+            "label": "Yalnız ileri giden saati çizdir, öteki görüntüyü yok say",
+            "out": "Kadın ileri saati çiziyor ama hangi dilden ya da hangi vagondan geldiğini yazamıyor. Camda artık salon yerine yalnız bir masa görünüyor."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Yolcu camın ardından “Beni bulduysan adımı nöbet defterine bırak,” diyor. “Bavul benim değil; sahibinin adı iade kaydında.” Kondüktör ilk cümleyi duydu; ikinci cümleyi yalnız sen seçtin. İkisini tek kişinin hikâyesi sanmak kolay ama koltuğun hiç kullanılmadığını biliyorsun.",
+        "opts": [
+          {
+            "label": "Sözü eksiksiz tekrarla, yolcuyla eşyanın kayıtlarını ayrı tut",
+            "out": "Kondüktör ismi tanık olarak, eşyayı sahibine ulaştırılmak üzere ayrı kaydediyor. Yolcu camın ardından güvenilir bulduğu işareti veriyor."
+          },
+          {
+            "label": "Yolcunun adını bavulun sahibi olarak kaydettir",
+            "out": "Yolcu bunu duyunca elini geri çekiyor. Deftere bir ad yazılmış olsa da yolcu onu kendisi için yazdırmamıştı."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Camdaki görüntünün yarısı tünele doğru kararıyor. Kalan çizgilerden saat farkını son kez teyit edebilirsin. Bir başka yolcu her iki ışığı da istasyon saatine benzetiyor ve ilk gördüğünüzü “yanlış gösterge” diye açıklamak istiyor.",
+        "opts": [
+          {
+            "label": "Saat varsayımını bırak, hangi görüntüyü nerede gördüğünü anlat",
+            "out": "Kondüktör yanlış saat yorumunu çıkartıyor. Bavul kayıt altında kalıyor; sarı salonu ise ikinci kez görecek zaman yok."
+          },
+          {
+            "label": "İlk saat yorumunda ısrar edip boş pencerenin açılmasını bekle",
+            "out": "İki ışığın da sönmesini beklerken tünel camı kararıyor. Kondüktör yalnız boş bir salon gördüğünü doğruluyor."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Yolcu saatini cama yaslayıp iki kez başını sallıyor. İlk hareketi yanlış paltolu kişinin ardından geldi; ikincisinde kondüktöre bakıyor. Görevli onun bıraktığı adın doğru kişiye bağlanıp bağlanmadığıyla ilgili son bir soru sorabilecek.",
+        "opts": [
+          {
+            "label": "Yolcunun adını sor, cevabı kondüktörün duymasını bekle",
+            "out": "İki tanık adı aynı şekilde yazıyor. Paltolu yabancıyı değil, kayboldu sanılan asıl yolcuyu kayda alıyorlar."
+          },
+          {
+            "label": "Tanık aynı yerdeyken önce sarı salona ait saati sor",
+            "out": "Yolcu saatini yeniden kaldırıyor ama adı için fırsat kalmıyor. Görevlinin defterinde iki saatin farkı var; kişinin kimliği yok."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Yanlış paltolu kişi görüntüden çıktığında asıl yolcunun boş sandığınız koltukta oturduğunu fark ediyorsun. Son işaretini kaçırdınız; ama servis masasındaki görevli bir tanık bulduysa kaydı açık tutabilecek.",
+        "opts": [
+          {
+            "label": "Görevliye yanlış tanımlamayı düzelt; kalan görüntüyü tanıkla doğrula",
+            "out": "Görevli artık yanlış kişiyi aramıyor. Asıl yolcunun orada olduğunu iki kişi görüyor, ama adı tünelin sesi altında kayboluyor."
+          },
+          {
+            "label": "İlk tarifin yeterli olduğunu düşünüp koltuğuna dön",
+            "out": "Kondüktör defterde yanlış paltoyu ararken yolcu kendi ışığını söndürüyor. O trende kiminle karşılaştığını bir daha öğrenemiyorsun."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Camdaki yolcu yeni durak adını dudaklarıyla doğruladı. Kadının eski çizelgesindeki isimle duyduğun isim aynı ama yansımanın altında bugünkü tarih değil, eski kalkış günü var. Kendi seferinizde onu arayan bir kayıt açılırsa başka bir yolcuya karışabilir.",
+        "opts": [
+          {
+            "label": "Eski tarihi ayrı kaydet, yorumu değil yolcunun kendi teyidini esas al",
+            "out": "Kondüktör duyduğunuzu olduğu gibi yazıyor. Yolcu, adını bugünün listesine geçirmek yerine onun kendi tarihindeki ayrı sayfada kaldığını görüp gülümsüyor."
+          },
+          {
+            "label": "Adı bu gecenin kayıp yolcusu diye yazdır, tarih farkını atla",
+            "out": "Kondüktör aynı adlı güncel yolcuya ulaşıyor. Yansıma hâlâ önünüzdeyken yanlış kişinin trende olduğunu öğreniyorsunuz."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Yolcu eski adı açıkça reddediyor. Kadın yeni adı hatırlıyor ama senin tek yazılı izinin üstü çizili olan ad olduğu ortada. Kondüktör kaydı kesinleştirmek yerine iki ayrı şeyi not edebilecek kadar vaktiniz olduğunu söylüyor.",
+        "opts": [
+          {
+            "label": "Eski adı geçersiz diye işaretle, kadının duyduğu yeni adı ayrı yazdır",
+            "out": "Yansımadaki yolcu iki isim ayrılınca eliyle yeni adı gösteriyor; tünel başlamadan başka hiçbir söz vermiyor."
+          },
+          {
+            "label": "Yazılı olan eski adı son cevap sayıp defteri kapattır",
+            "out": "Camda bir an yolcunun başını çevirdiğini görüyorsun. Görevli artık eski durağa bakıyor; o yerdeki hiç kimse seni tanımıyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Saati ileri giden camda yolcu kendi koltuğunu değil, senin bu geceden kalan biletini gösteriyor. Kadın kendi çizimini yolcuya göstermek istiyor. Sizin biletinizle onun saatinin aynı seferi anlatmadığı artık yazıyla da belli.",
+        "opts": [
+          {
+            "label": "İki kaydın farkını göster, yolcunun çizelgesini ayrıca okumasını iste",
+            "out": "Yolcu eski çizelgedeki adını gösteriyor; senin biletini geri itiyor. Üçünüz farklı seferleri birbirine katmadan aynı kişiyi buluyorsunuz."
+          },
+          {
+            "label": "Kendi biletini camdaki saate uydurup tek bir sefer numarası ver",
+            "out": "Kondüktör birleşik numarayı iletiyor ama bu numara yolcunun hiç kullanmadığı tarihte doğmuş. Dışarıdaki ışık sönüyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Masada iki bardak çay duruyor. Biri boş, diğeri buhar çıkarıyor; tek çizdiğiniz saatin yansıması buhara karışıyor. Kadın kendi gördüğünü tam teyit edemiyor. Duvara yansıyan saat dışında elinizde bavula dokunmadan alınmış ilk kart görüntüsü var.",
+        "opts": [
+          {
+            "label": "Kartın görüntüsünü ve belirsiz tanıklığı ayrı ayrı bırak",
+            "out": "Kondüktör ikisini birbirine kanıt saymıyor. Kayıt sürüyor, ama on üçüncü vagonun penceresi karardığında kimliği not etmeye yetişmediniz."
+          },
+          {
+            "label": "Buhardaki saati kesin kanıt sayıp eksik çizimi imzala",
+            "out": "Aynı buhar kıvrımı saatin iki farklı konumda belirmesine yol açıyor. Kesin işaret diye verdiğin çizim hiçbir durakla eşleşmiyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "İsim Ayrı, Eşya Ayrı",
+        "place": "Son vagonun nöbet masası",
+        "scene": "Kondüktör defterde iki satır açıyor. Camın gerisindeki yolcu kendi satırını gördüğünde camdan çekiliyor. Tünel sonunda iki tanığın aynı adı yazdığı sayfa ve yanlış kişiye verilmemiş bir bavul kalıyor.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Yanlış İade Adı",
+        "place": "Tutanak kâğıdının durduğu katlanır masa",
+        "scene": "Görevli tutanağı imzalamadan önce yolcunun reddini not alıyor. Bavul emin ellerde, ama onu yanlış kişiye bağladığın için karşılaşmanın son sözü itiraz oldu.",
+        "verdict": "failure"
+      },
+      "aaba": {
+        "title": "Saatleri Ayırdın",
+        "place": "On üçün kabartıldığı ahşap panel",
+        "scene": "Panelin üstüne gerçek saatle görüntünün farkı kurşun kalemle yazılıyor. Bavulun kaydı doğru; seni arayan kişinin kimliğini bir daha göremedin.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Camda Sadece Sen",
+        "place": "Tünele girerken kararan sol cam",
+        "scene": "Dışarıdaki son lamba kayıyor. Camda kondüktörün yüzü ve arkanda boş bir koltuk var. Saat yanlışına tutunduğun için başka bir tanıkla hiçbir şeyi doğrulayamadın.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Paltonun Ardındaki Ad",
+        "place": "Sarı ışıklı camlı bölmenin önü",
+        "scene": "Görevli ismi okuyunca paltolu yolcu kaşını kaldırıp evet diyor. Üzerine tahminler değil, bağımsız iki tanığın aynı cümlesi yazılı kalıyor.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "On İki Dakikanın Kaydı",
+        "place": "Çay pervazındaki saat çizimi",
+        "scene": "Defterde iki zamanın farkı var. Kondüktör saati görmüş, ama o saatin kime ait olduğunu soracak kişi artık camda değil.",
+        "verdict": "cost"
+      },
+      "abba": {
+        "title": "Düzeltilen Palto",
+        "place": "Köşedeki cam sütunu",
+        "scene": "Görevli yanlış paltolu kişiyi nottan çiziyor. Asıl yolcunun nerede göründüğünü doğru yere işaretliyor ama adı için bir boşluk bırakıyor.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Boş Sandığın Koltuk",
+        "place": "Ana kompartımanın karşı sırası",
+        "scene": "Kendi yerine vardığında karşındaki koltuk yine boş. Kondüktörün defterinde senin bile tanımadığın bir palto tarifi var; doğru görüntüye dönmek artık mümkün değil.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Kendi Tarihinde",
+        "place": "Eski kalkış kaydının önündeki cam",
+        "scene": "Yolcu adıyla tarihi aynı satırda görünce elini camdan ayırıyor. Kondüktör karşıdaki koltuğun bu gece boş olduğunu kayda geçirmeyi de unutmuyor. İki farklı zamanın yolcusu birbirine karışmadı.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Karşına Başkası Çıktı",
+        "place": "Bugünkü yolcu listesinin asıldığı cep",
+        "scene": "Aynı adlı güncel yolcu biletini çıkarıp size uzatıyor. Onun doğru salonda oturduğu belli; sizin aradığınız kişi kayıtta başka biri olmuş.",
+        "verdict": "failure"
+      },
+      "baba": {
+        "title": "Durağın Yeni Adı",
+        "place": "Yazılı camın altındaki bank",
+        "scene": "Yeni ad yazılınca camdaki el bir kez sallanıyor. Tünel kapatmadan saptadığınız şey durak oldu. Yolcunun neden döndüğünü ve eşyayı kimin bıraktığını öğrenemediniz.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "O Gar Artık Yok",
+        "place": "Üzeri çizik eski tabela resmi",
+        "scene": "Kondüktör kalemin ucunu eski durağın üstünde tutarken cam tamamen kararıyor. Yazıya güvendin ama yolcunun reddini gördüğünde onsuz devam ettin.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "İki Ayrı Bilet",
+        "place": "Pencereli salonun orta masası",
+        "scene": "Kadın bir elinde bu gecenin biletini, diğerinde eski çizelgeyi tutuyor. Yolcu doğru kâğıda değdiği anda adı saatin yanına yansıyor. Tünelden üç tanıklı bir kayıtla çıkıyorsunuz.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Hiç Kesilmemiş Bilet",
+        "place": "Pencere yanındaki beyaz ışık",
+        "scene": "Kondüktör nottaki seferi arıyor. Bu numarada bilet yok. Tünel sonunda iki ayrı zamanı tek bir kayda sığdırmaya çalıştığınızı ancak şimdi anlıyorsunuz.",
+        "verdict": "failure"
+      },
+      "bbba": {
+        "title": "Kanıt Demeden Önce",
+        "place": "Görevli salonundaki kayıt cebi",
+        "scene": "Kartın görüntüsü bir yerde, kadının belirsiz diye yazdığı gözlem başka yerde. Kimse kesinmiş gibi konuşmadı; bu yüzden bavul güvenle kayıtta, karşılaşma ise tamamlanmamış kaldı.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Buhar Çekilince",
+        "place": "Camın dibindeki çay bölmesi",
+        "scene": "Buhar azalınca saati de kaybediyorsun. İmza kalmış ama çizim hiçbir kişinin, durak adının ya da tarihin karşılığı değil. İlk görüntüyü tekrar doğrulayacak kimse yok.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "okul": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Yeni şehir, yeni okul, ilk gün. Öğretmen, sınıfın gösteride yalnız bir sahne sunacağını söylüyor; ekipler son teneffüste kesinleşecek. Herkes sana bakıyor. Öğretmenin masasındaki dosyada bir afiş çizimi, tahtada ise henüz silinmemiş bir prova saati var. “Kendini tanıtır mısın?” diye soruyor.",
+        "opts": [
+          {
+            "label": "Kısaca tanış, sonra dosyadaki afişi kimin çizdiğini sor",
+            "out": "Arka sıradaki bir öğrenci çizimi işaret ediyor: “Selin’in. Ama taslağı pankart sanıp yanlış yere koymuşlar.”"
+          },
+          {
+            "label": "Yeni okulda yanlış sınıfa girme hikâyeni anlat",
+            "out": "Sınıf gülüyor. Gösteriyi hazırlayanlar, anlatımını sevdikleri için seni ilk teneffüste bahçeye çağırıyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "İlk teneffüste kütüphanede satranç masası kuruluyor. Selin orada; masanın altında iki farklı afiş taslağı var. Gösterinin eski hazırlık çizelgesinde de aynı tarih yazıyor ama yeni kâğıdın kenarında mavi bir değişiklik mührü görüyorsun. Selin’e katılmak veya sınıf temsilcisinden hangi çizelgenin yürürlükte olduğunu öğrenmek için vaktin var.",
+        "opts": [
+          {
+            "label": "Kütüphanede Selin’in maçının bitmesini bekle, taslağı ona sor",
+            "out": "Selin iki taslaktan birinde sınıfın adının yanlış olduğunu gösteriyor. Öbürü doğru sınıf ama prova saatini içermiyor."
+          },
+          {
+            "label": "Sınıf temsilcisine duvardaki mavi mühürlü çizelgeyi sor",
+            "out": "Temsilci son teneffüste eskisinden farklı odada sayım yapılacağını söylüyor. Elindeki liste yalnız ön kayıt için."
+          }
+        ]
+      },
+      "b": {
+        "text": "Bahçede iki takım futbol oynuyor. Gösteri ekibinden Deniz, oyuna girersen sonrasında sana boş rolü anlatacak. Bir kenarda sahneyi kuran Efe dizilmiş eşyalara bakıyor; elindeki çizelgede futbol grubunun adları olmadığı hâlde o da gösteri ekibinde. Bir teneffüste yalnız bir grupla kalabilirsin.",
+        "opts": [
+          {
+            "label": "Maça gir, Deniz’le gösteri ekibinin nerede toplanacağını öğren",
+            "out": "Maç bitince Deniz seni “mavi oda”ya çağırıyor. Kapıdaki renk işareti silik; okulda iki mavi oda olduğunu henüz bilmiyor."
+          },
+          {
+            "label": "Efe’ye sahne kurulurken yardım et, neyin gerçekten eksik olduğunu sor",
+            "out": "Efe sana bir kutudan iki farklı sahne planı çıkarıyor. Birinde sağdan giriş, birinde soldan giriş yazıyor; sağ giriş bu hafta kapalı."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Selin yanlış afişin öğle salonuna asılacağını duydu. Doğru afişi tasarlamak için süre var, ama prova saatini öğrenmesi gerek. Masada boş bir kart var; bir arkadaşının elinde prova saatinin bir fotoğrafı var, ancak fotoğrafta tarihin altı kesilmiş.",
+        "opts": [
+          {
+            "label": "Selin’le temsilciye git, doğru afiş ve güncel saati birlikte doğrula",
+            "out": "Temsilci mavi mühürlü çizelgeyi açıyor. Selin’in taslağı doğru, fotoğrafın tarihi ise geçen pazartesi."
+          },
+          {
+            "label": "Fotoğraftaki saati doğru taslağa hemen yaz, öğleye yetiştir",
+            "out": "Afiş zamanında çıkıyor. Üzerinde doğru sınıfı ama eski prova saatini taşıyor; koridordan okuyanlar o saati not alıyor."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Ön kayıt iki sayfa. Birinde oynayacakların, birinde sahne arkasındakilerin adları var; sahne ekibinde yalnız bir boşluk gözüküyor. Öğleden sonra ikisi de güncel odaya taşınacak. Başka biri afişin altına isim toplamaya başlamış ama onun kâğıdı imzasız.",
+        "opts": [
+          {
+            "label": "Sahne arkasındaki boşluğu temsilciyle birlikte teyit et",
+            "out": "Temsilci bir yer kaldığını işaretliyor. Ancak ışık ve dekorun aynı anda yapılmasını tek kişi üstlenemez; gerçekten hangi görevi seçeceğin son provada belli olacak."
+          },
+          {
+            "label": "Afiş yanındaki gönüllü kâğıdına adını yaz, sınıfı gez",
+            "out": "Kâğıtta adın üst sırada duruyor. Öğle arasında gerçek liste başka odaya taşınıyor; senin adın oraya hiç gitmiyor."
+          }
+        ]
+      },
+      "ba": {
+        "text": "İki mavi oda var: biri depo, diğeri çok amaçlı sınıf. Geçen haftanın çizelgesinde depo kodu, en yeni duyuruda zemin kat kodu okunuyor. Deniz senin uğramadığın yeri bekliyor olabilir. Hızlıca kodu teyit edebilir ya da futbol takımının gittiği kapıya yetişebilirsin.",
+        "opts": [
+          {
+            "label": "Yeni koddaki zemin kat odasına Deniz’i de çağır",
+            "out": "Deniz, eski odanın kapısında beklediğini yazıyor. Birlikte yeni odaya girdiğinizde rol denemeleri başlamamış."
+          },
+          {
+            "label": "Takımın eski mavi kapısına git, sıraya girmeyi kaçırma",
+            "out": "Depoda birkaç kişi prova yapıyor gibi görünüyor ama eski ekibin dekorunu topluyorlar. Asıl odanın saati ilerliyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Sahne kurulunca sağ girişin önü kapalı kalıyor. Sol tarafta yer var, fakat yürüyüş yolunu değiştirirsen Efe’nin eski işaretleri yanlış yerde kalacak. Vakitli bir kuru provaya katılabilir ya da aynı sırayı koruyup değişikliği son anda anlatabilirsin.",
+        "opts": [
+          {
+            "label": "Efe’yle soldan girişli kısa kuru provayı yap",
+            "out": "İlk turda oyuncu eski işarete dönüyor. Herkes oradayken yeni işareti yan yana gösteriyorsunuz; bir kişi sahne dışında kalıyor ve bunu fark ediyor."
+          },
+          {
+            "label": "Yeni yolu kâğıda çiz, prova süresini sahne görevine ayır",
+            "out": "Sahneye yakın olman için bir sandalye ayrılıyor. Oyuncular sol yolu henüz birlikte yürümüş değil; herkeste başka bir plan var."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Güncel afiş öğle panosunda doğru saati taşıyor. Selin kalabalık önünde konuşmak istemiyor ama çiziminin adıyla anılmasını istediğini söyledi. Temsilci senden rol denemesi ve afiş sunumundan yalnız birini istiyor; afişi Selin’in sesine zorlamadan sunabilirsin.",
+        "opts": [
+          {
+            "label": "Afişi Selin’in adıyla sun, ardından onunla görev çizelgesini tamamla",
+            "out": "Çizim yerini buluyor, ekip yeni saatte geliyor. İkinize de sahne arkası için ayrı görev yazılıyor."
+          },
+          {
+            "label": "Afişi hızlıca kendi çalışman gibi gösterip rol denemesine koş",
+            "out": "Rol denemesi bitince çizimin kime ait olduğu soruluyor. Selin orada ama senin adına istenen ikinci onayı vermiyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Koridordaki afişte yanlış saati artık herkes görüyor. Temsilci güncel saati sana söyledi. İki dakikada afişin üstüne okunaklı bir düzeltme yetişir ama rol seçmelerini kaçırabilirsin. Yalnız kendi grubuna söylersen diğerlerinin hatalı afişte kalması olası.",
+        "opts": [
+          {
+            "label": "Afişi açıkça düzeltip eski saati çiz, sınıfa haber ver",
+            "out": "Herkes doğru saati görmeye başlıyor. Sen seçme odasına vardığında rol listesi kapanmış."
+          },
+          {
+            "label": "Sadece yakınındakilere yeni saati söyle, seçmelere yetiş",
+            "out": "Seçme odasında grubunun bir kısmı yok. Eski saatte gelenler dağıldığında sahne eksik üye yüzünden başlatılamıyor."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Doğru listede yerin var; Efe “ışık” sütununda, Selin “dekor” sütununda farklı bir görev istiyor. Öğretmen boş kalan son iş için sahne giriş işaretini öneriyor. Işığı da aynı anda üstlenirsen iki işaret aynı ana geliyor.",
+        "opts": [
+          {
+            "label": "Yalnız giriş işaretini üstlen, diğerlerini ekip arkadaşlarına bırak",
+            "out": "İşaretin provadaki yeri açık. Efe ışığı, Selin dekoru tutarken sen oyuncuya soldan girişini hatırlatıyorsun."
+          },
+          {
+            "label": "Işığı da senden istediler sanıp iki işi birlikte üstlen",
+            "out": "Son prova ikisini aynı anda gerektiriyor. Bir saniye kime bakacağını seçerken giriş kaçıyor; öğretmen görevleri yeniden paylaştırıyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Gerçek listeye yazılmadığını öğrendin. İlk teneffüste konuştuğun temsilci kapıda. Sabahki yanlış kâğıdı gösterebilir ve ancak kalan küçük iş varsa isteyebilirsin. Listenin tepesinde adını göstermek tek başına katılım hakkı vermiyor.",
+        "opts": [
+          {
+            "label": "Yanlış kâğıdı kabul et, sahne dışındaki kalan işe yazıl",
+            "out": "Programları dağıtacak biri bulunamamış. Gösteri kadrosunda değilsin ama temsilci seni izleyici girişine alıyor."
+          },
+          {
+            "label": "Afiş kâğıdındaki sıranı gerçek kayıt diye öne sür",
+            "out": "Temsilci iki kâğıdı yan yana koyuyor. Senin sayfanda görev, oda ve imza yok. Son boşluk başkasına veriliyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Doğru odada Deniz iki kişilik bir metin getiriyor. Öğretmen tek bir sahneye izin veriyor; metnin ilk kısmı daha önce prova edilmiş, sonu ise teneffüste yazılmış. Deniz yeni sona çok güveniyor ama ikiniz de ikinci repliği henüz birlikte okumadınız.",
+        "opts": [
+          {
+            "label": "Yeni sonu kenara al, bildiğiniz kısa sahneyi anlaşarak oyna",
+            "out": "Deniz ilk işaretini tanıyor. Kısa sahneyi ikiniz de tamamlayınca öğretmen gösteri kadrosuna adlarınızı yazıyor."
+          },
+          {
+            "label": "Yeni sonu ilk kez sınıfın önünde dene, etkiyi kaybetme",
+            "out": "Deniz ikinci repliğin kendisine ait olduğunu bilmiyor. Uzun sessizlikte öğretmen sonraki ekibe geçiyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Asıl odanın kapısı önünde “son iki dakika” yazıyor. Yanlış yerde bekleyenlerin arasında Deniz var ve eliyle gelmeni işaret ediyor. Onu alıp dönersen birlikte seçmeye yetişmeyebilirsiniz; şimdi girersen yalnız oynama denemesi mümkün.",
+        "opts": [
+          {
+            "label": "Deniz’i yönlendir, seçme kapanırsa birlikte yedek iş iste",
+            "out": "Doğru kapıya geldiğinizde son sahne bitmiş. Temsilci ertesi prova için yedek yazıyor; bugünkü kadro sizsiz kapanıyor."
+          },
+          {
+            "label": "Deniz’i beklemeden yalnız rol iste",
+            "out": "Öğretmen iki oyuncuya yazılmış metni eline alıyor. Deniz’in sırasına geldiğinde karşıdan ses gelmiyor; o tek rol size ayrılmamış."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Kuru provada Efe, sahne dışına kalan öğrencinin görev işaretini değiştirebileceğinizi söylüyor. Gösteriyi başlatmadan bir tek deneme kalmış; yeni işareti o öğrenci koyarsa herkesin önünde netleşecek. Eski işaret bir kez tutmuştu, ama sağ giriş artık tamamen kapalı.",
+        "opts": [
+          {
+            "label": "Dışarıda kalanın yeni işareti koymasını iste, bir kez beraber dönün",
+            "out": "Öğrenci kendi yerini gösteriyor. Dönüşte herkes aynı çizgiyi takip edip sahneye soldan çıkıyor."
+          },
+          {
+            "label": "Eski zamanlamayı koru, o öğrenci arkadan yetişir diye başlat",
+            "out": "Eski işarete bakıp bekliyor; kimse ona sıra olduğunu söylememiş. Öğretmen eksik bölümü atlayıp kısa sürümü geçiriyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Senin çizdiğin sol plan ile oyuncuların eski kroki notu farklı. Çıkış bölümündeki tek boş vakitte bütün sahneyi değil, yalnız girişleri yerinde gösterebilirsin. Ön sırada kalmak istiyorsan planı sahne başında sözle tarif etmek yeterli görünse de sana ilk işaret çoktan verilmiş.",
+        "opts": [
+          {
+            "label": "Ön sıradan vazgeç, giriş değişimini yerinde göster",
+            "out": "Ekip geçişi anlıyor. Gösteri başlayabiliyor; yeni planı göstermek için çıktığında kendi küçük rolünü başka biri alıyor."
+          },
+          {
+            "label": "Ön sıradan planı sesle tarif et, eski krokiler toplansın diye bekleme",
+            "out": "İkinci oyuncu eski notundan dönüyor. Prova saati bittiğinde sahne iki ayrı girişten bölünmüş kalıyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Adı Afişte",
+        "place": "Gösteri hazırlık panosunun önü",
+        "scene": "Selin, çiziminin altında kendi adını ve yeni prova saatini birlikte görüyor. Afişin önünde ekip eksiksiz toplanıyor. İlk gün sonunda listenin içinde yerin var.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Çizginin Kime Ait Olduğu",
+        "place": "Rol seçmelerinin koridoru",
+        "scene": "Selin afişin ucunu tutup kendi adını arıyor. Öğretmen başvurunu sıraya almıyor; çalışmayı tek başına yaptığını söylediğin an yeni tanışıklığı da kaybediyorsun.",
+        "verdict": "failure"
+      },
+      "aaba": {
+        "title": "Saati Kurtardın",
+        "place": "Öğle panosu ve kapalı seçme odası",
+        "scene": "Eski saat çizilmiş. Uzaktan grup güncel kapıya dönüyor. Sen kapıyı açtığında ise adlı roller kapanmış; başkaları zamanında geldi, sen seçmeye yetişemedin.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Bir Kısmı Eski Saatte",
+        "place": "Gösteri odasının yarım sırası",
+        "scene": "Sandalyelerin yarısı boş. Öğretmen ilk sahnenin kaydını silip diğer sınıfa yer açıyor. Geri kalanların çektiği afiş fotoğrafında hâlâ eski saat var.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Üç Ayrı İşaret",
+        "place": "Okul sahnesinin sol kanadı",
+        "scene": "Senin elin kalkıyor, Efe’nin ışığı yanıyor, Selin’in çizdiği duvar yerinde. Perde ilk provada kesintisiz açılıyor; üçünüzün işi de kayda giriyor.",
+        "verdict": "success",
+        "art": "okul-son-abaa"
+      },
+      "abab": {
+        "title": "İki İş Aynı Anda",
+        "place": "Işık masasıyla kulis arasındaki çizgi",
+        "scene": "Işık yanana dek oyuncu doğru işareti bekliyor. Öğretmen birini senin yerine koyarken seni deneme gününe yazıyor. Ekiple temas kurdun, bugünkü görevi bitirmedin.",
+        "verdict": "cost"
+      },
+      "abba": {
+        "title": "Programı Elinde Tutan",
+        "place": "Okul salonunun giriş masası",
+        "scene": "İlk gelen velinin eline programı sen veriyorsun. Rolün listede yok; buna rağmen günün sonunda iki kişi durup sana adınla teşekkür ediyor.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "İmzasız Kâğıt",
+        "place": "Sınıf temsilcisinin kayıt klasörü",
+        "scene": "İsmin üstte duruyor ama yanlış sayfada. Klasör kapanıyor. Bugün ne bir görev aldın ne ekipte prova yapabildin.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "İkinci Repliği Biliyordu",
+        "place": "Çok amaçlı sınıfın alçak sahnesi",
+        "scene": "Deniz öbür cümleyi tam sırasında söylüyor. Son bir nefeslik sessizlik bu kez planladığınız yerde. Öğretmen kadroyu yazarken ikiniz de aynı sayfaya bakıyorsunuz.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Kimin Sırasıydı",
+        "place": "İki sandalyeli seçme köşesi",
+        "scene": "Boş kalan replik bir kez daha bekleniyor. Öğretmen saati gösterip sonraki ekibi çağırıyor. Yeni sonunuz ne kadar iyiyse de kimse duymadı.",
+        "verdict": "failure"
+      },
+      "baba": {
+        "title": "Bir Sonraki Prova",
+        "place": "Zemin katın yedek listesi",
+        "scene": "Deniz’le aynı çizelgede adlarınızı görüyorsun. Bugünkü kısa liste üst tarafta kapanmış; ikiniz ancak sonraki prova için başvurabildiniz.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Karşı Sandalye Boş",
+        "place": "Tek kişilik kalan seçme alanı",
+        "scene": "Metnin ortasında bakışını boş sandalyeye çeviriyorsun. Deniz kapıya vardığında öğretmen son çizgiyi çekmiş. Ayrı ayrı da birlikte de rol alamadınız.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Soldan Gelen Dördüncü",
+        "place": "Sahnenin açık sol girişi",
+        "scene": "Yeni işareti çizen öğrenci ilk çıkan oluyor. Sen çıktığında sağ taraftaki kapının kapalı olduğunu izleyici hiç fark etmiyor. Gösteri kadrosu tam.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Atlanan Giriş",
+        "place": "Eski sağ kanat çizgisi",
+        "scene": "Bir kişinin adımı gelmeyince sahne yarım dönüyor. Öğretmen kısa sürümü geçiriyor. Grubun işini bitirdi ama yer vermediğiniz ekip arkadaşı dışarıda kaldı.",
+        "verdict": "cost"
+      },
+      "bbba": {
+        "title": "Yerini Başkası Aldı",
+        "place": "Sol geçide açılan perde aralığı",
+        "scene": "Senin gösterdiğin işaretten herkes içeri giriyor. Kendi cümleni başka birinin ağzından duyuyorsun. Gösteri devam etti; sen sahneye çıkmadın.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "İki Giriş Birden",
+        "place": "Salonun iki farklı zemin izi",
+        "scene": "Bir oyuncu sağa, bir oyuncu sola dönüyor; perdedeki boşluk büyüyor. Öğretmen prova çizelgesini kapattığında ekibiniz o sahneyi gösteriye götüremiyor.",
+        "verdict": "failure",
+        "art": "okul-son-bbbb"
+      }
+    }
+  },
+  "yayin": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "İlk büyük yayınındasın. İzleyici sayısı beş bine çıktı; bağımsız oyun festivali finalini kendi sayfasında canlı göstermek istiyor. Öne çıkarılan yayın süren 22.00’de bitecek. Festivale, seçtiğin zorlukta kesilmeden oynanmış tek bir tur borçlusun. Sohbet en zor modu istiyor. Normal modda bir çıkış yolunu biliyorsun, en zor modda ise yardım ekranı kapalı.",
+        "opts": [
+          {
+            "label": "Festival slotuna en zor modla gir",
+            "out": "İlk iki turda geriye dönemediğin yerleri buluyorsun. Saat ilerliyor; baştan alınırsa en fazla iki tur daha var."
+          },
+          {
+            "label": "Normal modda bir ısınma turu aç, sonra karar ver",
+            "out": "İlk odaları hızlı okuyorsun. Canlı sürenin önemli bir kısmı duruyor, ama bitirdiğin turu tekrar oynayıp farklı bir sonuç göstermen bekleniyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Tanıdık bir yayıncı, tek kamera açıp sana katılmayı teklif ediyor. Kurallar ikinci bir oyuncuya izin veriyor ama izleyicinin hangi hamleyi kimin yaptığını açıkça duyması şart. Görüntü yan penceresinde arada gri kareler belirmeye başladı.",
+        "opts": [
+          {
+            "label": "Yayıncıdan ikinci oyuncu değil, sesli gözlemci olmasını iste",
+            "out": "Kabul ediyor. Sen hamleleri yapacaksın; o sana ekranda görmediğin yeni bir şey söylemeden yalnız konuşma sırasını tutabilecek."
+          },
+          {
+            "label": "İzin verilen ortak modu aç, görevleri yayında bölüş",
+            "out": "İkiniz farklı işaretleri görüyorsunuz. Ortak modu başlatınca görüntü önizlemesindeki gri kareler sıklaşıyor."
+          }
+        ]
+      },
+      "b": {
+        "text": "Oyunun normal turunda önceki kaydın son iki odası iyi görünmedi. Sohbette tanınan yayıncı bu iki odayı denetlemek için bir yardımcı teklif ediyor. Festival görevlisi tek tur kimliğini takip ediyor; birlikte prova yapabilirsin ama yarışma turunu onunla başlatırsan önceki ısınma damgası sayılmayacak.",
+        "opts": [
+          {
+            "label": "Yardımı kibarca reddet, bu kez kendi turunu baştan aç",
+            "out": "Tekli tur sayacı yeniden başlıyor. Sohbetten oyunu yöneten üç farklı yanıt gelince arka oda ekranında yanlış renkleri ayırman gerekiyor."
+          },
+          {
+            "label": "Konuğunla kısa prova yap, yarışma turunu sonradan ayır",
+            "out": "Prova ve yarışma etiketleri ayrı kalıyor. Konuk bir kapıyı işaretliyor ama oradaki simgeyi sadece onun ekranı tam gösteriyor."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Gözlemci “dondu” diyor. Oyun penceresi sende çalışıyor, festivalin yayın önizlemesinde ise birkaç saniye geriden tekrar ediyor. Festival görevlisi 22.00’den önce bir kez yeni tur bağlantısı kabul edeceğini yazıyor. Mevcut turda sona yakınsın.",
+        "opts": [
+          {
+            "label": "Aynı oyunu durdur, yeni yayın bağlantısını test edip turu baştan al",
+            "out": "İlk görüntü geri geliyor. Doğrulanmış tek bağlantı sana ait; saatte ancak bir kusursuz turluk zaman kaldı."
+          },
+          {
+            "label": "Mevcut turu yerel kayda al, asıl canlı görüntüyü açık bırak",
+            "out": "Yerel kayıt akıcı. İzleyicinin neyi görebildiğine dair tek işaret ise sağdaki kesik önizleme."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Ortak turda ilk oda geçti. Konuk senin sesinin gecikerek geldiğini söylüyor. İkinizin de önünde aynı sayaç ama onun ekranında sarı, seninkinde beyaz bir çizgi var. Ekranları tek kareye küçültürsen iki çizgi de görünür fakat gecikme tek başına düzelmez.",
+        "opts": [
+          {
+            "label": "Konuşmayı sıraya koy; biriniz onaylamadan öteki hamle yapmasın",
+            "out": "Ortak ekranda bir kayma daha görünüyor; iki onay arasındaki farkı ayrı ayrı duyurabiliyorsunuz."
+          },
+          {
+            "label": "Sohbet temposu düşmesin diye iki hamleyi de eşzamanlı başlat",
+            "out": "İlk düğme senin ekranda sararıyor, konuk diğeriyle devam ettiğini düşünüyor. Kayıt aynı anda iki ayrı sıraya girmiş gibi."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Tek başına girdiğin yeni turda sohbet iki renk söylüyor. Sol işaret sabit, sağdakinin rengi her oda değişiyor. Hangi önerinin eski klipten geldiğini ancak saat etiketinden anlayabilirsin. Karar vermek için son odadan önce bir tek kontrol noktası var.",
+        "opts": [
+          {
+            "label": "Önerilerin saatine bak, bu tura ait işareti odada karşılaştır",
+            "out": "Bir mesajın dünkü klibi tarif ettiğini fark ediyorsun. Sabit sol işaret bu turla uyumlu, sağdaki rengi kapı yeniden belirliyor."
+          },
+          {
+            "label": "En çok tekrar edilen rengi seç, süreyi kontrol için harcama",
+            "out": "Kalabalığın söylediği renk bir önceki klipten geliyor. Kapı ilerliyor ama yanlış tur türüne geçildi işareti yanıyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Prova iyi geçti. Konuk, kendi ekranını canlıya açarsan son simgeyi herkese gösterebilecek. Fakat onun ekranında henüz bitmemiş prova turunun sayacı var; şimdi açarsan izleyici yarışma turu başladığını sanabilir. Tekli pencere açılırsa kendi yolunu kendin tanıyacaksın.",
+        "opts": [
+          {
+            "label": "Prova penceresini kapat, tekli turu yeni etiketle aç",
+            "out": "Ekranda yarışma başlığı ayrı duruyor. Son odadaki işareti sen görüyorsun ama eski provadakine hiç benzemiyor."
+          },
+          {
+            "label": "İki pencereyi birlikte göster, hangisi olduğunu sesle açıkla",
+            "out": "Canlıda iki sayaç birden görünür oluyor. Konuk senin sesini bekliyor ama festival kaydında önce hangi pencerenin başladığı belirleyici."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Yeni bağlantı denemesi temiz. Son oda açılırken sohbet “bir tur daha, uzun yayın!” diye hızlanıyor. Festival sayacı hâlâ açık ama yalnız seksen saniyen var. Bu odada gerekli son hamle oyunun son ekranını getirecek; ikinci deneme ise slotu aşacak.",
+        "opts": [
+          {
+            "label": "Son hamleyi yap, sonuç ekranını gösterip festival turunu kapa",
+            "out": "Bitiriş ekranı sayacın üzerinde beliriyor. Gözlemci aynı anda sonuç kodunu görüyor, canlı bağlantı kesilmiyor."
+          },
+          {
+            "label": "Son hamleyi bırakıp daha iyi başlangıç için oyunu yeniden al",
+            "out": "Yeni tur açılıyor ama üstteki festival saati sıfırlanmıyor. Sen ilk odaya varamadan sayfadaki canlı yer kapanıyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Yerel kayıtta son oda açıldı. Festival önizlemesinde hâlâ bir önceki ekran duruyor. Canlı yayın görevlisi özel etkinlik arşivine kesintili kaydı sonradan alabiliyor ama sana canlı bitiriş rozeti yazamayacak. Şimdi bitti dersen festival bunu kayıtla karşılaştıracak.",
+        "opts": [
+          {
+            "label": "Yerel kaydı sakla, canlı bitişin doğrulanamadığını duyur",
+            "out": "Sohbet kısa bir sessizliğin ardından yarın için bildirim istiyor. Görevli sana arşiv teslimi açıyor."
+          },
+          {
+            "label": "Önizleme çalışmış gibi canlı sonucu kesinleştir",
+            "out": "Festival görevlisi son odayı almadığını bildiriyor. Canlı başlık yandığı hâlde resmi ekrandaki sonuç boş."
+          }
+        ]
+      },
+      "aba": {
+        "text": "İkinizin doğrulaması kayıtta net. Çizgiler ilk kez aynı renkte, ama konuk son işareti kendi başına bastığında kimin bitirdiği karışabilir. Sıra sende; önce sesli işaret verip başlatırsan konuk kendi çizgisine bir tur daha bekleyebilir.",
+        "opts": [
+          {
+            "label": "Kendi sıranı sesle doğrula, konuğun son görüntüsünü bekle",
+            "out": "Her iki çizginin aynı anda durduğu ilk kare kayda giriyor. Kimin hangi hamleyi yaptığı da duyuluyor."
+          },
+          {
+            "label": "Konuğun son işaretini doğrudan zafer say",
+            "out": "Onun saati bitiyor ama seninki açık kalıyor. Festival turu ortak kayıt değil, yarım kalan deneme olarak işaretliyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "İki farklı sıraya geçtiniz. Konuk hâlâ beklediğini söylüyor, senin ekranda tamamlandı yazıyor. Yeni ortak tur için süre yok; eğer bu kaydı özel ders klibi diye ayırırsan yarına saklanabilir. İki çarpışmış yarıyı kesip biçmek ise festivalin tek tur kuralına uymayacak.",
+        "opts": [
+          {
+            "label": "İki kaydı ham hâliyle sakla, ilk doğru birlikte oyunu yarına bırak",
+            "out": "Konuk farklı kareleri yan yana not ediyor. Bugünkü görevi tamamlamadın, fakat iki kayıt neden tekrar denemeniz gerektiğini gösteriyor."
+          },
+          {
+            "label": "İki yarıyı birleştirip tamamlanmış tek tur gibi göster",
+            "out": "Festival görevlisi orta noktada sıfırlanan saati görüyor. Arşiv dosyası ödül ekranı açılmadan geri çevriliyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Doğru turdasın. Son duvardaki sabit sol işaret oyunun bitişini, sağdaki yanıp sönen simge ise bir sonraki tura geçmeyi gösteriyor. Sohbet taze bir izlenme dalgasıyla yeni tur istiyor. Bir hareket sonra canlı görevin tamamlanabilir ya da her şey bir sonraki turla değişebilir.",
+        "opts": [
+          {
+            "label": "Sabit sol işaretle ilk yarışma turunu bitir",
+            "out": "Tur numarası ve bitiş aynı karede okunuyor. Festival penceresi ekranda beyaz bir onay veriyor."
+          },
+          {
+            "label": "İzlenme dalgasına uy, yanıp sönen simgeden yeni tura atla",
+            "out": "İlk turun kapanış anı kayda girmiyor. Yeni tur saati ilerliyor; festival slotu arada kapanıyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Yanlış kapı sana kolayca akan bir ek tur açtı. Girerken sol köşede tur türü farklı bir ad gösterdi. Bunu kural dışı bir deneme diye anlatabilirsin. Finalde bir sayıyı kapatsan bile festival görevlisi baştaki etiketi zaten gördü.",
+        "opts": [
+          {
+            "label": "Neden yanlış turda olduğunu açıkça göster",
+            "out": "Yanlış tavsiyelerin saatini ekrana getiriyorsun. Kayıt bir hata dersine dönüşüyor ama yarışma turunun yerini tutmuyor."
+          },
+          {
+            "label": "Yeni türü kendi turunun adıyla duyur, bitişi öne çıkar",
+            "out": "Son ekran açılıyor, festival daha önce gördüğü giriş başlığını geri yolluyor. Kimse bu sonucu resmi tura yazmıyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Sadece kendi yarışma sayacın açık. Son simge, provada görülen figürün tersi; ilk ipucu panelinde bu turun ters kuralı gösterilmişti. Konuk yayında değil ama mesajında kendi provasındaki şekli yazıyor. Bir deneme hakkın kaldı.",
+        "opts": [
+          {
+            "label": "Bu turun sol üstündeki ters kuralı esas al",
+            "out": "Kendi işaretin açıldığında sayaç kapanıyor. Prova ve yarışma görüntüleri birbirine hiç karışmıyor."
+          },
+          {
+            "label": "Konuğun prova mesajındaki simgeyi seç",
+            "out": "Prova simgesi bu turda geçersiz. Son oda kapanıyor, tekrar denemeye vakit kalmıyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "İki pencerenin görüntüsü kesilince festival görevlisi sana hangisinin yarışma olduğunu soruyor. Sağdaki pencere temiz ama prova; soldaki asıl turda otuz saniye kayıp var. Eksik yayını olduğu gibi açıklayabilir veya daha düzgün görünen provayı seçenek diye sunabilirsin.",
+        "opts": [
+          {
+            "label": "Doğru pencereyi belirt, kayıp bölümü açıkça işaretle",
+            "out": "Görevli kesik pencereyi arşiv notuna alıyor. Canlı turu tamamlayamadın; bir sonraki etkinlik için temiz tek ekran isteyecek."
+          },
+          {
+            "label": "Temiz prova görüntüsünü yarışma diye seç",
+            "out": "Prova sayacındaki eski numara kalıyor. İki pencere aynı anda kapanıyor, festival sorusuna bir sonraki canlı yayıncı cevap veriyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Bitiriş Karesi",
+        "place": "Festivalin canlı sonuç penceresi",
+        "scene": "İlk odaya yeniden girişinden son hamlene kadar tek saat görüldü. Son ekran geldiğinde seyirci sayısı bir an duruyor; festival turu yeşil onayla kapanıyor.",
+        "verdict": "success",
+        "art": "yayin-son-aaaa"
+      },
+      "aaab": {
+        "title": "Yeniden Başlatınca",
+        "place": "Oyunun ilk oda sayacı",
+        "scene": "Oda açılıyor, ama festival sayfasındaki yerin bir sonraki yayına geçmiş. Ekranda iki farklı sayaç var ve seninki buna yetişmiyor.",
+        "verdict": "failure"
+      },
+      "aaba": {
+        "title": "Yerelde Tam, Canlıda Eksik",
+        "place": "Kesik önizleme paneli",
+        "scene": "Oyun kaydında son ışık yanıyor. Festival ekranında bir önceki oda duruyor. Güzel bir kayıt kurtardın ama ilk canlı finalin tamamlanmış sayılmadı.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Kimse Sonu Görmedi",
+        "place": "Festival kontrol odasının gri kutusu",
+        "scene": "Sohbet aynı donmuş kareyi tarif ediyor. Görevli sonucu boş bırakıyor. Doğruluğunu gösteremediğin canlı yayını tamamlanmış diye duyurmuş oldun.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "İki Sıranın Tek Bitişi",
+        "place": "Ortak yayın ekranının ortası",
+        "scene": "Konuk son onayı söylerken senin sayacın da kapanıyor. İlk kez iki duruş aynı görüntüde. Hangi bitirişin kime ait olduğu anlaşılır biçimde festivalde kalıyor.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Bir Yarı Hâlâ Oynuyor",
+        "place": "İki pencerenin ayırma çizgisi",
+        "scene": "Konuğun ekranı tamamlanıyor. Senin çizgin ise bir sonraki hamleyi bekliyor. Turun iki yarısı tek bir sonuca dönüşmedi.",
+        "verdict": "failure"
+      },
+      "abba": {
+        "title": "Ayrı Ayrı Saklanan",
+        "place": "Yayın sonu dosya listesi",
+        "scene": "İki kayıt diskinde yan yana duruyor; ikisi de olduğu gibi. Farkı açıklayabilecek malzeme var, festival finalini ise bu akşam kaçırdınız.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Tam Ortadaki Atlama",
+        "place": "Gönderilen dosyanın önizlemesi",
+        "scene": "Bir karede zaman geri sıçrıyor. Görevli görüntüyü o noktada durduruyor. Ne ortak sonuç sayıldı ne kesilip birleştirilmiş kayıt kabul edildi.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Birinci Turun Sonu",
+        "place": "Tekli canlı yayın kapanışı",
+        "scene": "Sol işaret söndüğünde turu gösteren numara sabit kalıyor. Festival ilk tamamlanan turunu kabul ediyor. Yeni izleyiciler bir sonrakini görmek için yarını bekliyor.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Fırsat Geçti",
+        "place": "Yeni turun giriş ekranı",
+        "scene": "Yeni odada sohbet tekrar coşuyor ama festival işareti gri. Bir anda daha çok kişi seni izlerken asıl davetin bittiğini fark ediyorsun.",
+        "verdict": "cost"
+      },
+      "baba": {
+        "title": "Dünkü Renk",
+        "place": "Yanlış tur kapısının izleme paneli",
+        "scene": "Dünkü klibin saatiyle bugünkü tur saati yan yana duruyor. Hatayı görünür yaptın ve sohbet neden saptığını anladı. Kendi finalin yine de yarım.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Adı Doğru Değil",
+        "place": "Festivale giden sonuç kartı",
+        "scene": "Renkli son kartının altında eski tur türü yazıyor. Alttaki resmi sonuç listesine eklenmiyorsun; kalabalık gerçek bir final görmedi.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Bu Turun Kuralı",
+        "place": "Ters işaretli son oyun odası",
+        "scene": "Sol üstteki kuralın açık olduğu kareyle bitiş aynı kayıtta buluşuyor. Konuğun provası faydalıydı ama final hamlesini kendi ipucunla buldun.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Başkasının Simgesi",
+        "place": "Kapanan tekli oda kapısı",
+        "scene": "Konuğun mesajı hâlâ açık. Üstteki kural o simgeyi kabul etmiyor ve zaman göstergesi kapanıyor. Sana ait tur sona ulaşmadı.",
+        "verdict": "failure"
+      },
+      "bbba": {
+        "title": "Kesinti Notuyla",
+        "place": "Festival arşiv teslim ekranı",
+        "scene": "Görevli yarışma penceresini notuna ekliyor. Kayıt düzenli kalıyor ama ortasındaki boşluk resmi bitirişi engelliyor.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "İki Saat, Hiç Sonuç",
+        "place": "Festivalin sıradaki yayın duyurusu",
+        "scene": "Eski prova numarası altyazı kartında yakalanıyor. Yeni yayın başladığında senin iki ekranın da kapanmış ve resmi bir sonucun yok.",
+        "verdict": "failure"
+      }
+    }
   }
 };
