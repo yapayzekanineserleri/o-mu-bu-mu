@@ -266,6 +266,22 @@ const QUESTION_PHOTOS = new Map([
   [["quick", "qsokak", "Lokma"], "images/secimler/qtatli/lokma.webp"],
   [["quick", "qsokak", "Dondurma"], "images/secimler/qtatli/dondurma.webp"],
   [["quick", "qsokak", "Gözleme"], "images/secimler/qsokak/gozleme.webp"],
+  [["quick", "qcicek", "Gül"], "images/secimler/qcicek/gul.webp"],
+  [["quick", "qcicek", "Lale"], "images/secimler/qcicek/lale.webp"],
+  [["quick", "qcicek", "Papatya"], "images/secimler/qcicek/papatya.webp"],
+  [["quick", "qcicek", "Ayçiçeği"], "images/secimler/qcicek/aycicegi.webp"],
+  [["quick", "qcicek", "Lavanta"], "images/secimler/qcicek/lavanta.webp"],
+  [["quick", "qcicek", "Orkide"], "images/secimler/qcicek/orkide.webp"],
+  [["quick", "qcicek", "Karanfil"], "images/secimler/qcicek/karanfil.webp"],
+  [["quick", "qcicek", "Menekşe"], "images/secimler/qcicek/menekse.webp"],
+  [["quick", "qcicek", "Zambak"], "images/secimler/qcicek/zambak.webp"],
+  [["quick", "qcicek", "Sümbül"], "images/secimler/qcicek/sumbul.webp"],
+  [["quick", "qcicek", "Nergis"], "images/secimler/qcicek/nergis.webp"],
+  [["quick", "qcicek", "Yasemin"], "images/secimler/qcicek/yasemin.webp"],
+  [["quick", "qcicek", "Begonya"], "images/secimler/qcicek/begonya.webp"],
+  [["quick", "qcicek", "Kaktüs"], "images/secimler/qcicek/kaktus.webp"],
+  [["quick", "qcicek", "Manolya"], "images/secimler/qcicek/manolya.webp"],
+  [["quick", "qcicek", "Hanımeli"], "images/secimler/qcicek/hanimeli.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));
