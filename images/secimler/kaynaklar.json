@@ -2749,6 +2749,166 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "description": "Boiled eggs"
+    },
+    "images/secimler/qulke/japonya.webp": {
+      "scope": "qulke",
+      "label": "Japonya · Fujiyoshida’da Chūrei-tō ve Fuji Dağı",
+      "file": "Chuurei-tou Fujiyoshida 17025277650 c59733d6ba o.jpg",
+      "author": "reggiepen (Flickr)",
+      "source": "https://commons.wikimedia.org/wiki/File:Chuurei-tou_Fujiyoshida_17025277650_c59733d6ba_o.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "Chūrei-tō pagoda and Mount Fuji with cherry blossoms in the Arakurayama Sengen Park, Fujiyoshida, Yamanashi, central Japan."
+    },
+    "images/secimler/qulke/italya.webp": {
+      "scope": "qulke",
+      "label": "İtalya · Toskana’da Val d’Orcia",
+      "file": "I cipressi della Val D'Orcia.jpg",
+      "author": "Carlo cattaneo fotografie",
+      "source": "https://commons.wikimedia.org/wiki/File:I_cipressi_della_Val_D%27Orcia.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Cypresses on the gentle hills of San Quirico in Val d’Orcia (Tuscany), UNESCO World Heritage Sites since 2014."
+    },
+    "images/secimler/qulke/ispanya.webp": {
+      "scope": "qulke",
+      "label": "İspanya · Granada’da Elhamra",
+      "file": "Dawn Charles V Palace Alhambra Granada Andalusia Spain.jpg",
+      "author": "Jebulon",
+      "source": "https://commons.wikimedia.org/wiki/File:Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "Dawn on Charles V Palace in Alhambra, Granada, Andalusia (Spain)."
+    },
+    "images/secimler/qulke/fransa.webp": {
+      "scope": "qulke",
+      "label": "Fransa · Normandiya’da Mont-Saint-Michel",
+      "file": "Mont-Saint-Michel vu du ciel.jpg",
+      "author": "Amaustan",
+      "source": "https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Le Mont-Saint-Michel vu du ciel au lever du soleil. Photo prise par un drone."
+    },
+    "images/secimler/qulke/norvec.webp": {
+      "scope": "qulke",
+      "label": "Norveç · Geiranger Fiyordu",
+      "file": "Geirangerfjord .jpg",
+      "author": "Andreas Trepte",
+      "source": "https://commons.wikimedia.org/wiki/File:Geirangerfjord_.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "description": "Geirangerfjord"
+    },
+    "images/secimler/qulke/isvicre.webp": {
+      "scope": "qulke",
+      "label": "İsviçre · İsviçre’nin Valais bölgesinden Matterhorn",
+      "file": "Matterhorn from Domhütte - 2.jpg",
+      "author": "Photo: chil, on Camptocamp.org Derivative work:Zacharie Grossen",
+      "source": "https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "The Matterhorn seen from the Domhütte (Valais). Elevation points from Swisstopo."
+    },
+    "images/secimler/qulke/brezilya.webp": {
+      "scope": "qulke",
+      "label": "Brezilya · Bahia’da Chapada Diamantina",
+      "file": "Chapada Diamantina Panorama.jpg",
+      "author": "Cleide Isabel",
+      "source": "https://commons.wikimedia.org/wiki/File:Chapada_Diamantina_Panorama.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "Chapada Diamantina a partir do Morro do Pai Inácio, Bahia, Brasil."
+    },
+    "images/secimler/qulke/meksika.webp": {
+      "scope": "qulke",
+      "label": "Meksika · Chichén Itzá’da Kukulcán Piramidi",
+      "file": "Chichen Itza 3.jpg",
+      "author": "Daniel Schwen",
+      "source": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "El Castillo (pyramid of Kukulcán) in Chichén Itzá"
+    },
+    "images/secimler/qulke/misir.webp": {
+      "scope": "qulke",
+      "label": "Mısır · Gize Piramitleri",
+      "file": "Pyramids of the Giza Necropolis.jpg",
+      "author": "KennyOMG",
+      "source": "https://commons.wikimedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Pyramids of the Giza Necropolis."
+    },
+    "images/secimler/qulke/hindistan.webp": {
+      "scope": "qulke",
+      "label": "Hindistan · Agra’da Tac Mahal",
+      "file": "Taj Mahal (Edited).jpeg",
+      "author": "Yann; edited by Jim Carter",
+      "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Taj Mahal, Agra. FP on the English Wikipedia."
+    },
+    "images/secimler/qulke/kanada.webp": {
+      "scope": "qulke",
+      "label": "Kanada · Banff’ta Moraine Gölü",
+      "file": "Moraine Lake, north view from Rockpiles 20240823 2.jpg",
+      "author": "DXR",
+      "source": "https://commons.wikimedia.org/wiki/File:Moraine_Lake%2C_north_view_from_Rockpiles_20240823_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "A north view of Moraine Lake, as seen from Rockpiles"
+    },
+    "images/secimler/qulke/avustralya.webp": {
+      "scope": "qulke",
+      "label": "Avustralya · Victoria kıyısında On İki Havari kayalıkları",
+      "file": "The Twelve Apostles 2011.jpg",
+      "author": "Michael J Fromholtz",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Twelve_Apostles_2011.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "The Twelve Apostles, Port Campbell National Park, Victoria, Australia."
+    },
+    "images/secimler/qulke/yunanistan.webp": {
+      "scope": "qulke",
+      "label": "Yunanistan · Meteora manastırları",
+      "file": "Meteora's monastery 2.jpg",
+      "author": "Stathis floros",
+      "source": "https://commons.wikimedia.org/wiki/File:Meteora%27s_monastery_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Meteora rock formation with monasteries on top of them"
+    },
+    "images/secimler/qulke/guney-kore.webp": {
+      "scope": "qulke",
+      "label": "Güney Kore · Gyeongju’da Bulguksa Tapınağı",
+      "file": "Bulguksa temple entrance gate stairs flower bed and blue sky in Gyeongju South Korea.jpg",
+      "author": "Basile Morin",
+      "source": "https://commons.wikimedia.org/wiki/File:Bulguksa_temple_entrance_gate_stairs_flower_bed_and_blue_sky_in_Gyeongju_South_Korea.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Cheongungyo and Baegungyo Stairs at Bulguksa Buddhist temple entrance, flower bed and blue sky, in Gyeongju, South Korea."
+    },
+    "images/secimler/qulke/izlanda.webp": {
+      "scope": "qulke",
+      "label": "İzlanda · Snæfellsnes’te Kirkjufell Dağı",
+      "file": "Kirkjufell in Iceland.jpg",
+      "author": "Anjali Kiggal",
+      "source": "https://commons.wikimedia.org/wiki/File:Kirkjufell_in_Iceland.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "The Kirkjufell mountain in Iceland on a cloudy day."
+    },
+    "images/secimler/qulke/fas.webp": {
+      "scope": "qulke",
+      "label": "Fas · Âyt Ben Haddû köyü",
+      "file": "Aït Ben Haddou, near Ouarzazate in Morocco (29435677730).jpg",
+      "author": "Carrara Guido - And family",
+      "source": "https://commons.wikimedia.org/wiki/File:A%C3%AFt_Ben_Haddou%2C_near_Ouarzazate_in_Morocco_(29435677730).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "Aït Ben Haddou, near Ouarzazate in Morocco"
     }
   },
   "choices": [
@@ -6343,6 +6503,134 @@
         "Haşlanmış yumurta"
       ],
       "path": "images/secimler/qkahvalti/haslanmis-yumurta.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Japonya"
+      ],
+      "path": "images/secimler/qulke/japonya.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "İtalya"
+      ],
+      "path": "images/secimler/qulke/italya.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "İspanya"
+      ],
+      "path": "images/secimler/qulke/ispanya.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Fransa"
+      ],
+      "path": "images/secimler/qulke/fransa.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Norveç"
+      ],
+      "path": "images/secimler/qulke/norvec.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "İsviçre"
+      ],
+      "path": "images/secimler/qulke/isvicre.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Brezilya"
+      ],
+      "path": "images/secimler/qulke/brezilya.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Meksika"
+      ],
+      "path": "images/secimler/qulke/meksika.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Mısır"
+      ],
+      "path": "images/secimler/qulke/misir.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Hindistan"
+      ],
+      "path": "images/secimler/qulke/hindistan.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Kanada"
+      ],
+      "path": "images/secimler/qulke/kanada.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Avustralya"
+      ],
+      "path": "images/secimler/qulke/avustralya.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Yunanistan"
+      ],
+      "path": "images/secimler/qulke/yunanistan.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Güney Kore"
+      ],
+      "path": "images/secimler/qulke/guney-kore.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "İzlanda"
+      ],
+      "path": "images/secimler/qulke/izlanda.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qulke",
+        "Fas"
+      ],
+      "path": "images/secimler/qulke/fas.webp"
     }
   ]
 }
