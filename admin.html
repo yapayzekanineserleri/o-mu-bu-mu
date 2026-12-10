@@ -670,8 +670,9 @@ function blankStory() {
     ends: [{ t: "", x: "" }, { t: "", x: "" }, { t: "", x: "" }] };
 }
 function viewStories(m) {
+  const branchNote = () => el("div", { class: "note small", text: "Dallanan hikâyelerin seçim ağacı ve sonları ayrı hazırlanır. Buradaki klasik sahneleri veya sonları kaydetmek, oyuncunun gördüğü ağacı değiştirmez." });
   if (view.sel == null) {
-    m.append(head("Hikâyeler", "Her hikâye dört bölümden oluşur. Her seçim, sonraki bölüme ayrı bir geçiş açar. Belirlediğin iki bölümdeki kararlara göre üç sondan biri gösterilir."));
+    m.append(head("Hikâyeler", "Klasik hikâyeler dört bölümden oluşur. Belirlediğin iki bölümdeki kararlara göre üç sondan biri gösterilir."), branchNote());
     const g = el("div", { class: "grid" });
     D.stories.forEach((s, i) => g.append(el("button", { class: "tile", type: "button", style: `background:${hueBg(s.h)}`, onclick: () => { view.sel = i; render(); } }, el("span", { class: "em", text: s.em }), el("b", { text: s.title }))));
     g.append(el("button", { class: "tile add", type: "button", onclick: () => { D.stories.push(blankStory()); view.sel = D.stories.length - 1; dirty(); render(); } }, "+ Yeni hikâye"));
@@ -681,6 +682,7 @@ function viewStories(m) {
   m.append(head(s.title, null, el("button", { class: "btn", type: "button", onclick: () => { view.sel = null; render(); } }, "‹ Hikâyeler"),
     view.sel > 0 ? el("button", { class: "btn", type: "button", onclick: () => { const [x] = D.stories.splice(view.sel, 1); D.stories.splice(view.sel - 1, 0, x); view.sel--; dirty(); render(); } }, "↑ Öne al") : null,
     el("button", { class: "btn danger", type: "button", onclick: e => confirmInline(e.currentTarget, "Emin misin? Tekrar bas", () => { D.stories.splice(view.sel, 1); view.sel = null; dirty(); render(); }) }, "Hikâyeyi sil")));
+  m.append(branchNote());
   m.append(el("div", { class: "card" }, el("div", { class: "fields" }, field("Başlık", inp(s, "title")), el("label", { class: "f" }, "Emoji", inp(s, "em", { em: true })), field("Renk tonu (0-360)", inp(s, "h", { type: "number" }))),
     el("div", { style: "margin-top:10px" }, field("Giriş cümlesi (ilk bölümün üstünde görünür)", inp(s, "intro", { area: true, rows: 2 })), field("Sonu belirleyen iki bölüm (ör. 3,4)", inp(s, "pivotal")))));
   s.scenes.forEach((sc, i) => {
