@@ -205,6 +205,7 @@ button.ptile:hover { transform: translateY(-3px); }
 .rows li .q { display: block; color: var(--muted); font-size: 12px; }
 
 .ptile.fam { background: linear-gradient(155deg, #e8590c, #5a1f05); }
+.ptile.live { grid-column: 1 / -1; background: linear-gradient(155deg, #265b46, #0f2a20); text-decoration: none; position: relative; }
 .joinrow textarea { flex: 1; min-width: 0; resize: vertical; background: var(--night); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--ink); font: 700 14px ui-monospace, Menlo, Consolas, monospace; }
 .joinrow textarea:focus-visible, .field:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .joinrow { align-items: flex-end; }
@@ -285,7 +286,7 @@ button.ptile:hover { transform: translateY(-3px); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 <link rel="stylesheet" href="anasayfa.css?v=20261210b">
-<link rel="stylesheet" href="yze-edisyon.css?v=20261210b">
+<link rel="stylesheet" href="yze-edisyon.css?v=20261210c">
 <link rel="stylesheet" href="secim-gorselleri.css?v=1">
 <script src="data-tema.js?v=20261118a"></script>
 <script>
@@ -399,6 +400,7 @@ function applyLook(name, remember) {
     <section class="home-section ed-together" id="birlikte" tabindex="-1" aria-labelledby="birlikte-baslik">
       <div class="section-head ed-section-head"><div><p class="home-kicker">Kodla eşleş</p><h2 id="birlikte-baslik">Birlikte oyna</h2></div><span>Bir oyun seç ya da sana gelen kodu gir.</span></div>
       <div class="pair">
+        <a class="ptile live" href="canli/" id="liveEntry"><span class="ed-play-index live-badge" aria-hidden="true">Canlı</span><b>Canlı oda · iki telefon</b><small>Odayı aç, bağlantıyı arkadaşına gönder. Aynı soru ikinizde aynı anda açılır; cevaplar ancak ikiniz de seçince görünür. 432 anket ve 2.880 Hızlı Seçim.</small></a>
         <button class="ptile know" type="button" id="pairT"><span class="ed-play-index" aria-hidden="true">01.</span><b>Beni ne kadar tanıyor?</b><small>12 soruyu kendin için cevapla. Kodunu gönder, o da cevaplarını tahmin etsin.</small></button>
         <button class="ptile match" type="button" id="pairU"><span class="ed-play-index" aria-hidden="true">02.</span><b>Uyum testi</b><small>İkiniz de kendiniz için cevaplayın. Kaç cevabınız aynı?</small></button>
         <button class="ptile fam" type="button" id="grpNew"><span class="ed-play-index" aria-hidden="true">03.</span><b>Aile ve grup anketi</b><small>Davet kodunu paylaş, cevapları birleştir ve ortak kararınızı gör.</small></button>

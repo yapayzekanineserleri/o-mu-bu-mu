@@ -208,6 +208,10 @@ html #home.edition .ed-together button.ptile::after {
 html #home.edition .ed-together .pair { grid-template-columns: repeat(4,minmax(0,1fr)); }
 html #home.edition .ed-together .ptile { border-radius: 4px; min-height: 126px; background: var(--edition-paper) !important; }
 html #home.edition .ed-together .ptile.join { background: var(--edition-green) !important; }
+html #home.edition .ed-together .ptile.live { grid-column: 1 / -1; min-height: 0; color: var(--ink); border: 2px solid var(--accent); text-decoration: none; }
+html #home.edition .ed-together .ptile.live::after { content: "→"; position: absolute; top: 7px; right: 10px; color: var(--accent); font-size: 15px; }
+html #home.edition .ed-together .ptile.live .live-badge { font: 700 12px/1 var(--font-body, sans-serif); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+html #home.edition .ed-together .ptile.live .live-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2f9e44; }
 html #home.edition .ed-play-index { color: var(--edition-number); font: 500 28px/1 var(--edition-serif); }
 #home.edition .sitefoot { margin-top: 65px; }
 
