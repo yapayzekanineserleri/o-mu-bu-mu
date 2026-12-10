@@ -462,6 +462,22 @@ const QUESTION_PHOTOS = new Map([
   [["quick", "qulke", "Güney Kore"], "images/secimler/qulke/guney-kore.webp"],
   [["quick", "qulke", "İzlanda"], "images/secimler/qulke/izlanda.webp"],
   [["quick", "qulke", "Fas"], "images/secimler/qulke/fas.webp"],
+  [["quick", "qyemek", "Kuru fasulye"], "images/secimler/qyemek/kuru-fasulye.webp"],
+  [["quick", "qyemek", "Mantı"], "images/secimler/qyemek/manti.webp"],
+  [["quick", "qyemek", "İskender"], "images/secimler/qyemek/iskender.webp"],
+  [["quick", "qyemek", "Adana kebap"], "images/secimler/qyemek/adana-kebap.webp"],
+  [["quick", "qyemek", "Lahmacun"], "images/secimler/qyemek/lahmacun.webp"],
+  [["quick", "qyemek", "Pide"], "images/secimler/qyemek/pide.webp"],
+  [["quick", "qyemek", "Karnıyarık"], "images/secimler/qyemek/karniyarik.webp"],
+  [["quick", "qyemek", "Yaprak sarma"], "images/secimler/qyemek/yaprak-sarma.webp"],
+  [["quick", "qyemek", "Hünkârbeğendi"], "images/secimler/qyemek/hunkarbegendi.webp"],
+  [["quick", "qyemek", "Tavuk şiş"], "images/secimler/qyemek/tavuk-sis.webp"],
+  [["quick", "qyemek", "Köfte"], "images/secimler/qyemek/kofte.webp"],
+  [["quick", "qyemek", "Balık ızgara"], "images/secimler/qyemek/balik-izgara.webp"],
+  [["quick", "qyemek", "İçli köfte"], "images/secimler/qyemek/icli-kofte.webp"],
+  [["quick", "qyemek", "Etli nohut"], "images/secimler/qyemek/etli-nohut.webp"],
+  [["quick", "qyemek", "Makarna"], "images/secimler/qyemek/makarna.webp"],
+  [["quick", "qyemek", "Pilav üstü döner"], "images/secimler/qyemek/pilav-ustu-doner.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));
