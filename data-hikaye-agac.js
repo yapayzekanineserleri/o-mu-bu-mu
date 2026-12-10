@@ -1842,7 +1842,7 @@ const STORY_TREES = {
         ]
       },
       "a": {
-        "text": "Satıcı parçayı bir kutuya koymuş. Kutunun içinden birbirine çok benzeyen iki metal parça görünüyor. Durağın kare işaretini iyice hatırlıyorsun, ama satıcı kayıp malın sana ait olduğuna henüz ikna değil.",
+        "text": "Satıcının kutusunda birbirine çok benzeyen iki parça var. Cebinden saatini çıkarıp damgaya bakarken makinenin “eve dönüş” penceresi bir an aydınlanıyor. Satıcı saati fark ediyor: Parçayı hemen vermeyi teklif ediyor, ama karşılığında saatini istiyor.",
         "opts": [
           {
             "label": "Durağın işaretini söyleyip parçayı ayırt etmesini iste",
@@ -3909,6 +3909,2694 @@ const STORY_TREES = {
         "title": "Kopyanın Açılışı",
         "place": "Basın masasının önü",
         "scene": "Haber fotoğrafını koruma kaydının yerine koydun. Uzman kopyayı tanıdı; müze duyuruyu geri çekti. Ziyaretçiler geldiğinde özgün tablo bulunamamıştı.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "kedi": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Müzeyyen Hanım’ın bembeyaz kedisi Pamuk kayıp. Fotoğrafta onu diğer beyaz kedilerden ayıran iki şey var: sağ kulağındaki küçük çentik ve içine ev numarası işlenmiş mavi tasma. Balıkçı iskelede beyaz bir kuyruk gördüğünü söylüyor. Simitçi çay bahçesinden tanıdık bir miyav duymuş. Vapur şimdi kalkacak; çarşı kepenklerini kapatmadan bir saatten az kaldı.",
+        "opts": [
+          {
+            "label": "Vapura bin, beyaz kediyi yakından gör",
+            "out": "Kapı arkanızdan kapanıyor. Beyaz kedi güvertenin öbür ucundaki bankın altına giriyor.",
+            "art": "kedi-1-a"
+          },
+          {
+            "label": "Karada kal, çay bahçesindeki sesi izle",
+            "out": "Bahçeye girerken çatıda mavi bir şey parlıyor. Yerde, dükkânlara canlı balık taşıyan son kamyonet duruyor.",
+            "art": "kedi-1-b"
+          }
+        ]
+      },
+      "a": {
+        "text": "Güvertedeki beyaz kedinin kulağına bakabileceğin tek yer bankın oturduğun taraftaki boşluğu. Bir yolcu da telefonunda az önce iskelede çektiği bir kareyi sana göstermek istiyor. Karşıya varınca vapur hemen geri kalkmayacak; karadaki birine neye bakacağını şimdi söyleyebilirsin.",
+        "opts": [
+          {
+            "label": "Kulağını gör, sonra kesin bilgiyle haber ver",
+            "out": "Kedinin iki kulağı da sağlam; Pamuk değil. İskeleye dönmek yerine orada araştıran komşulara bilgi verebilirsin."
+          },
+          {
+            "label": "Yolcunun iskele fotoğrafını incele",
+            "out": "Fotoğrafın önünde vapura giren beyaz kedi, arka planda ise mavi tasmalı ikinci kedi görünüyor. Arkadaki kediye ait yer işaretini seçmek gerek."
+          }
+        ]
+      },
+      "b": {
+        "text": "Çatıdaki kedi sesini duyunca başını çeviriyor. Sağ kulağındaki çentik görünüyor. Kapalı bahçenin içindeki merdiven restorasyon yüzünden kullanılmıyor. Bahçe sahibi arka avluyu açabilir; aşağıdaki açık kasanın şoförü de kalkmak üzere.",
+        "opts": [
+          {
+            "label": "Bahçe sahibine arka avluyu açtır",
+            "out": "Arka avludan Pamuk’un sana baktığını görüyorsun. O sırada kapıdaki boş kasalar kaldırılmaya başlıyor."
+          },
+          {
+            "label": "Şoföre kediyi gösterip beklemesini iste",
+            "out": "Şoför kasayı boşaltmayı durduruyor. Pamuk, çatının kenarından kasaya iniyor ve örtünün altına saklanıyor."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Simitçi telefonda. Önünde bahçenin açık kamerası var ama görüntü bulanık. Vapurda gördüğün beyaz kedinin kaderine değil, Pamuk’un tasmasına ve kulağına bakması için ne söyleyeceksin? Pamuk’un sahibi evdeki örtüyü getirebilir; ona da tek mesajlık vaktin var.",
+        "opts": [
+          {
+            "label": "Simitçiye sağ kulak ve mavi tasma tarifini ver",
+            "out": "Simitçi çay bahçesinin arka basamağında doğru kediyi seçiyor. Ona yaklaşmadan bahçe sahibine haber veriyor."
+          },
+          {
+            "label": "Müzeyyen Hanım’ı yanlış alarmdan haberdar et, örtüyü iskeleye iste",
+            "out": "Müzeyyen Hanım örtüyle vapur çıkışına gidiyor. Bahçenin kamera görüntüsünü kimse kontrol etmiyor."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Fotoğrafta mavi tasmanın arkasında ters çevrilmiş iki yeşil sandalye ve bir kırmızı servis lambası var. Müzeyyen Hanım sandalye yığınını çay bahçesinden tanıyor. Balıkçı ise aynı renk lambanın karşı iskelede de olduğunu söylüyor. Fotoğrafı ona yollarsan sabit parçaları karşılaştırabilir.",
+        "opts": [
+          {
+            "label": "Kareyi Müzeyyen Hanım’a yolla, iki işareti de doğrulat",
+            "out": "Bahçe sahibi sandalyeleri kendi arka avlusunda doğruluyor. Fotoğraftaki saatle son kamyonetin kalkışı arasında birkaç dakika var."
+          },
+          {
+            "label": "Kırmızı lambayı esas al, karşı iskeleyi kontrol et",
+            "out": "Karşı iskelede aynı lamba var ama sandalyeler metal; fotoğraftaki yer burası değil. Geri dönüş seferi akşam aralığına giriyor."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Bahçe sahibi avlunun içinde kalmana izin veriyor. Pamuk senin sesine tepki veriyor ama kasalar yere her indiğinde geri çekiliyor. Kapıdan geçen şoför kasalarını balık haline götürecek; Müzeyyen Hanım beş dakika uzakta.",
+        "opts": [
+          {
+            "label": "Avluyu sessiz tutup Müzeyyen Hanım’ın gelmesini bekle",
+            "out": "Son boş kasa dışarı alınıyor. Sessizlik olunca Pamuk aşağıdaki minderin yanına iniyor."
+          },
+          {
+            "label": "Pamuk gözden kaybolmadan ona doğru seslen",
+            "out": "Kedi ilk sesi duyunca eğiliyor, ikinci sesle kasaların arkasına atlıyor. Şoför açık kasada bir hareket gördüğünü söylüyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Pamuk örtünün altında; şoför buna emin. Fare korkusu yüzünden kediyi orada gece boyu tutamaz. Arka avluyu açık tutmak çok kolay, ama kepenk gürültüsünde Pamuk kasadan kendi çıkmayabilir. Veteriner kliniği son kabulü almak üzere.",
+        "opts": [
+          {
+            "label": "Şoförden avlunun dibinde motoru kapatıp beklemesini iste",
+            "out": "Kamyonet sessizce duruyor. Bahçe sahibi avlunun kapısını açık tutuyor; Pamuk örtünün altından dışarı bakıyor."
+          },
+          {
+            "label": "Şoförle kliniğe geçip taşıma kutusu iste",
+            "out": "Klinik görevlisi son müşterisini uğurlarken içeriye boş bir kutu alıyor. Pamuk kasada duruyor ama sahibinin bilgisi olmadan teslim edilmeyecek."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Komşun kediyi gördü ama elinde tanıdık bir şey yok. Kedi avlunun içine sığınmış. Sessiz girişin bahçe tarafında olduğunu öğrendin; vapur kapısındaki kalabalık ikinci yolu dolduruyor.",
+        "opts": [
+          {
+            "label": "Müzeyyen Hanım’ı sessiz avlu girişine yönlendir",
+            "out": "Örtüyü yere serince Pamuk kendi adımlarıyla aşağı geliyor."
+          },
+          {
+            "label": "Simitçiye Pamuk’u iskeleye getirmesini söyle",
+            "out": "Kalabalık dağılmadan Pamuk yerinden ayrılmıyor. Simitçi avluyu kapatıp gece boyunca orada kalmasına izin istiyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Sahibi vapur çıkışında bekliyor. Bahçe kapanıyor ama anahtarı olan kişi balıkçıya komşu. Vapur görevlisi de bulduğun beyaz kedi için bir sahip duyurusu açabilir; iki arama karışabilir.",
+        "opts": [
+          {
+            "label": "Örtüyü bahçeye götürmesini ve anahtarı istemesini söyle",
+            "out": "Bahçe açılıyor; içeride Pamuk’un tasmadaki numarası okunuyor ama kendisi yüksek bir köşede kalıyor."
+          },
+          {
+            "label": "İskele anonsu yaptır, beyaz kedi görüldüğünü belirt",
+            "out": "Birisi vapur kedisinin fotoğrafını yeni görülme diye paylaşıyor. Mahalle yanlış görüntünün peşinden dağılıyor."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Bahçe sahibi fotoğrafın saatinde kasaların yüklenmediğini söylüyor. Şoför ise son kasanın üzerinden mavinin parladığını gördüğünü hatırlıyor; o kasayı hâlâ çarşının arka kapısında tutuyor. Avlu tekrar kapatılmak üzere.",
+        "opts": [
+          {
+            "label": "Şoförden arka kapıdaki tek kasayı birlikte kontrol etmesini iste",
+            "out": "Kasanın içinde mavi tasma kıvrılıyor. Müzeyyen Hanım’ı kamerayla aradığında Pamuk sesine dönüyor."
+          },
+          {
+            "label": "Sadece fotoğraftaki avluyu yeniden arat",
+            "out": "Sandalyelerin altında boş mama kabı var; kedi yok. Şoför kasayı kontrol etmeden kalkıyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Geri dönemiyorsun. Karşı iskele görevlisi, bahçenin eski kapanış fotoğrafını paylaşan mahalle hesabını biliyor. Bir taksi seni iskeleye götürebilir ama arka avlu o zamana dek kilitli olacak.",
+        "opts": [
+          {
+            "label": "Yerini ve fotoğrafın tam karesini mahalle grubuna bırak",
+            "out": "Arka avluda çekilen güncel bir kare geliyor. Bahçe sahibi Pamuk’u gece için içeride tutuyor; sen hâlâ karşıdasın."
+          },
+          {
+            "label": "Kırmızı lambanın çevresinde aramayı sürdür",
+            "out": "Lamba sönüyor. Çektiğin karede yalnızca boş iskele ve metal sandalyeler kalıyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Pamuk minderin dibinde, sahibi dış kapıda. Bahçe sahibi kepengi yavaşça indirebilir ama avlu kapısında çalışanların giriş çıkışı sürüyor. Eve açılan yan geçit sessiz, ana cadde kısa ama kalabalık.",
+        "opts": [
+          {
+            "label": "Müzeyyen Hanım’la sessiz yan geçitten eve dön",
+            "out": "Pamuk örtüsüyle beraber eve kadar geliyor."
+          },
+          {
+            "label": "Kalabalığa bulduğunuzu duyurup ana caddeye çık",
+            "out": "Kepenk sesiyle Pamuk bahçenin içindeki kuru depoya kaçıyor. Sahibi nerede olduğunu biliyor ama bu gece bahçe sahibinin odasında kalması gerekiyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Şoför arka aynadan beyaz bir sırt gördüğünü söylüyor. Pamuk’un tasması hiç görünmemiş. Bahçeden başka bir işçi, kedinin boş kasa yığınının arkasına indiğini söylüyor; elde iki ayrı beyaz kedi olasılığı var.",
+        "opts": [
+          {
+            "label": "Şoför beklerken son görülen kasa yığınını sessizce doğrula",
+            "out": "Yığında mavi tasma ve kıvrık kulak görünüyor. Kamyonetteki beyaz şey bir çuvalmış."
+          },
+          {
+            "label": "Kamyonetteki beyaz sırtı kesin delil sayıp hale git",
+            "out": "Hale vardığında şoför beyaz çuvalı indiriyor. Bahçe kapatılmış, Pamuk’un nerede kaldığı bilinmiyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Pamuk arka kapıya bakıyor fakat aşağıda iki farklı ses var: iç avluda Müzeyyen Hanım, sokakta kamyonet bekleyen çırak. Bahçe sahibi kepengi indirince çırak çıkacak; avlu kapısı şimdiden açık.",
+        "opts": [
+          {
+            "label": "Sahibinden avluya geçip kendi sesiyle çağırmasını iste",
+            "out": "Pamuk iki kez dinliyor, sonra sesi tanıyıp açılan avluya iniyor."
+          },
+          {
+            "label": "Çırağın seslenmesiyle kediyi doğrudan sokağa çek",
+            "out": "Kedi uzağa kaçıyor. Köşedeki ikinci beyaz kedi Pamuk’un izini karıştırıyor; şoför avludan ayrılıyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Görevli tasmadaki ev numarasını okuyor. Müzeyyen Hanım telefonda doğruluyor ama yarım saatten önce gelemeyecek. İstersen Pamuk klinikte bu gece kalabilir. Evin tanıdık kapısına varmak daha kısa sürer; orada seni karşılayacak kimse yok ve otopark kapısı açık.",
+        "opts": [
+          {
+            "label": "Klinikte kayıt açtır, sahibine sabah teslimi ayarla",
+            "out": "Pamuk su kabının yanında sakinleşiyor. Müzeyyen Hanım nöbetçi görevlinin verdiği fotoğrafı alıyor."
+          },
+          {
+            "label": "Pamuk’u tanıdığı ev kapısına götür, sahibini orada bekle",
+            "out": "Otopark demiri kapanınca Pamuk kutunun ağzından fırlıyor. Kapalı klinikten artık yeni kutu alamıyorsun."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Örtünün Ucunda",
+        "place": "Müzeyyen Hanım’ın giriş holü",
+        "scene": "Pamuk örtünün bir ucunu patisiyle evin içine çekiyor. Müzeyyen Hanım kapıyı kapatmadan çentikli kulağını bir kez daha görüyor. Arama sona erdi.",
+        "verdict": "success",
+        "art": "kedi-son-aaaa"
+      },
+      "aaab": {
+        "title": "Bahçede Bir Gece",
+        "place": "Kepengi inmiş çay bahçesi",
+        "scene": "Bahçe sahibi camın gerisinde suyu bırakıyor. Pamuk güvende; sen vapurdan döndüğünde Müzeyyen Hanım kedisini ancak camın ardından görebiliyor.",
+        "verdict": "cost"
+      },
+      "aaba": {
+        "title": "Numara Doğru, Minder Boş",
+        "place": "Çay bahçesinin arka saçağı",
+        "scene": "Müzeyyen Hanım tasmadaki eski numarayı okuyor; örtü yerde açık kalıyor. Pamuk bu gece sığınakta duruyor, eve gelmiyor.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "İkinci Beyaz Kuyruk",
+        "place": "Vapur çıkış turnikeleri",
+        "scene": "Tekrarlanan fotoğraf bir anda üç telefona düşüyor. Hiçbirinde mavi tasma yok. İskele tarandı; Pamuk’un gerçek izi bulunamadı.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Kasadaki Mavi Çizgi",
+        "place": "Çarşının arka yükleme kapısı",
+        "scene": "Müzeyyen Hanım cebine sığan küçük tarakla Pamuk’un başını okşuyor. Kepenk inmeden şoföre el sallayıp Pamuk’la evin yolunu tutuyor.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Fotoğrafta Kalan Yer",
+        "place": "Boş sandalye yığını",
+        "scene": "Karedeki iki yeşil sandalye olduğu yerde, saat artık farklı. Arka kapıdan kamyonetin son lambası uzaklaşıyor. Pamuk kayıp kalıyor.",
+        "verdict": "failure"
+      },
+      "abba": {
+        "title": "Karşıdan Gelen Haber",
+        "place": "Karşı iskeledeki kapalı gişe",
+        "scene": "Telefonundaki yeni fotoğrafta mavi tasma, avludaki su kabının yanında. Pamuk güvende ama arama saatinde eve getiremedin; sen de karşı kıyıda kaldın.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "İki Lambadan Yanlış Olanı",
+        "place": "Karşı iskele servis kapısı",
+        "scene": "Kırmızı ışık sönüyor, metal sandalyelerdeki yansıma da kayboluyor. Aradığın yerde Pamuk’a ait hiçbir iz yok; son geri dönüşü de kaçırdın.",
+        "verdict": "failure",
+        "art": "kedi-son-abbb"
+      },
+      "baaa": {
+        "title": "Sessiz Geçit",
+        "place": "Apartmanın yan girişindeki paspas",
+        "scene": "Pamuk örtüden çıkıp kendi paspasının üstüne basıyor. Son kepenk sesi uzakta kalıyor. Tasmayı çıkarmadan önce Müzeyyen Hanım kedisini içeri alıyor.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Kutlama Erken Geldi",
+        "place": "Çay bahçesinin kuru deposu",
+        "scene": "Sokaktaki alkışlar dinerken deponun altından iki göz bakıyor. Pamuk artık kayıp değil ama gürültüyü sen getirdiğin için bu gece eve dönmüyor.",
+        "verdict": "cost"
+      },
+      "baba": {
+        "title": "Çuval ve Tasma",
+        "place": "Boş kasaların yanındaki avlu",
+        "scene": "Şoför beyaz çuvalı gösterirken Müzeyyen Hanım yerdeki mavi tasmayı tutuyor. Çentikli kulak örtünün içinden çıkınca ikisi de gülüyor.",
+        "verdict": "success"
+      },
+      "babb": {
+        "title": "Hale Kadar Yanlış İz",
+        "place": "Balık hali yükleme rampası",
+        "scene": "Kasadan inen tek beyaz şey kıvrılmış bir çuval. Bahçe sahibini aradığında kepenk inmiş; Pamuk’tan haber yok.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Eve Gelen Ses",
+        "place": "Açık arka avlu",
+        "scene": "Kamyonet susuyor. Pamuk Müzeyyen Hanım’ın dizlerinin orada durup o tanıdık örtüyü kokluyor. Sabahı beklemeye gerek kalmadan eve gidiyorlar.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Sokağa Karıştı",
+        "place": "Çarşının köşe taşları",
+        "scene": "İki beyaz kedi aynı köşeden ayrılıyor, tasmayı artık seçemiyorsun. Sen sesin peşinden gelirken şoför avluyu boş bırakmış. Pamuk kayıp.",
+        "verdict": "failure"
+      },
+      "bbba": {
+        "title": "Sabaha Kadar Güvende",
+        "place": "Kliniğin gece odası",
+        "scene": "Görevli kayıt fişini pencereye asıyor. Pamuk su içtikten sonra kurulanmış battaniyeye kıvrılıyor. Sahibi onu ancak sabah alabilecek.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Eve Bir Kapı Kala",
+        "place": "Apartman otoparkı",
+        "scene": "Müzeyyen Hanım sokağa ulaştığında kutu boş. Bu sefer doğru kediyi buldun, ama sahibine ulaşmadan izini yeniden kaybettin.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "kazi": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Bir arkeoloji kazısında gönüllüsün. Küreğin boş bir odaya açılan taşa çarptı. Taşın ardında bir merdiven görünüyor; ekip şefi şehirde. Akşam yağmurundan önce uzmanlar yeri korumaya alacak. Burası kayıp Üç Kapı kentinden bir parça olabilir, ama bunu söylenti değil, yerinde görülmüş bir iz kanıtlayacak.",
+        "opts": [
+          {
+            "label": "Açıklığı işaretle, yüzeydeki kazı kayıtlarına bak",
+            "out": "Odaya girmeden işareti koyuyorsun. Nöbetçi Meryem eski kazı defterini getiriyor; üzerindeki yarım güneş tanıdık geliyor."
+          },
+          {
+            "label": "Nöbetçiyle izinli çevre yolundan öteki yüzü incele",
+            "out": "Yukarıdaki güvenli işaretlere kadar yürüyorsunuz. İkinci taş ağzın ilerisinde kuru hava, aşağıdaki oyuktan da su sesi geliyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Meryem'e göre alan eskiden pazar, daha eskiden sarnıç ağzı olarak biliniyor. Eski defterde yarım güneşin iki çizimi var. Biri ölçümlü kazı krokisi, diğeri bir köylünün hatırladığı duvar resmi. Şef dönene kadar bunlardan birini yerinde karşılaştırabilirsin.",
+        "opts": [
+          {
+            "label": "Ölçümlü kazı krokisini taş ağzıyla karşılaştır",
+            "out": "Krokide yarım güneşin yanında üç çentik var. Açıklığın üstünde de üç çizgi seçiliyor ama güneşin hangi yana döndüğü henüz belli değil."
+          },
+          {
+            "label": "Duvar resmini anlatan eski tanığın ailesini bul",
+            "out": "Tanığın kızı Nergis resmin batıya bakmadığını hatırlıyor. «Akşam güneşi duvara vurmazdı, onu sarnıcın yanında görmüştüm» diyor."
+          }
+        ]
+      },
+      "b": {
+        "text": "Çevre yolundan iki açıklık görünüyor: sarnıca bakan eski taş ağız ve serin hava gelen arka sahanlık. Nöbetçi şeridin dışına çıkmadan birine daha yakından bakabileceğini söylüyor. Öteki yönden kazı fotoğrafçısı dönüyor.",
+        "opts": [
+          {
+            "label": "Nöbetçiyle sarnıç ağzını dışarıdan incele",
+            "out": "Suyun üstünde taş bir kemer görünüyor. Yanındaki duvarda iki işaretin yarısı var; biri güneşe, biri ters dönmüş bir kayığa benziyor."
+          },
+          {
+            "label": "Arka sahanlığı kazı fotoğrafçısıyla karşılaştır",
+            "out": "Fotoğrafçı dün aynı sahanlığı çekmiş. Bugün hafif çisenin ardından çizgili harcın yanında küçük, koyu bir taş daha beliriyor."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Krokide üç çizginin yanında doğu oku var; taşın üstündeki çizgiler aynı ama toprağın altında kalan bölüm görünmüyor. Akşam koruyucu örtü gelmeden fotoğrafçı yalnız bir kayıt alabilecek: açıklığın çevresiyle beraber geniş kare ya da çentiklerin ayrıntısı.",
+        "opts": [
+          {
+            "label": "Üç çentiği ve açıklığın yönünü aynı karede göster",
+            "out": "Fotoğrafçı arka kaya ile üst taşın ilişkisini taşıyan geniş kareyi alıyor. Krokiyi o manzaraya çevirince güneş ve üç çizgi aynı yerde birleşiyor."
+          },
+          {
+            "label": "Çentikleri okunur bir yakın planla belgele",
+            "out": "Üç çizgi net görünüyor. Ama taşın hangi yöne baktığını ve hangi açıklığa ait olduğunu gösteren referanslar kareye girmiyor."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Nergis pazaryeri duvarının akşam aydınlandığını, sarnıç yanındaki duvarınsa hep gölgede kaldığını söylüyor. Masada bir harita, çitte ise iki duvarı aynı anda görebileceğiniz izinli bir seyir yeri var. Akşam gölgesi düşmeye başladı.",
+        "opts": [
+          {
+            "label": "Nergis'le iki duvarı yerinden görüp sözünü doğrula",
+            "out": "Nergis çitin gerisinden gölgede kalan sarnıç duvarına işaret ediyor. Duvarın hemen üstündeki aynı güneş motifi, incelediğiniz açıklığa kadar uzanıyor."
+          },
+          {
+            "label": "Tanığın 'pazar' adını eski haritada ara",
+            "out": "Haritada 'pazar duvarı' yazan yer dedikodudaki fotoğrafa uyuyor. Güneş bu akşam tam oraya vuruyor; Nergis'in asıl tarif ettiği duvar bu değil."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Oyuğun dışından kayanın iki yüzü görülüyor. Kemerdeki yarım güneş ve kayık aynı katmanda olabilir, fakat aşağıdaki suda aynı görüntü bir kez daha beliriyor. Kazı defterine göre Üç Kapı'da iki işaret taşta yan yana durur.",
+        "opts": [
+          {
+            "label": "İki işaretin aynı taş yüzünde olduğunu doğrula",
+            "out": "Nöbetçiyle açı değiştirince yansıma kayboluyor, iki işaret kemerde kalıyor. Aralarındaki küçük ayırıcı çizgi de görünür oluyor."
+          },
+          {
+            "label": "Suda daha net görünen şekli asıl işaret diye kaydet",
+            "out": "Suda ikisi kusursuz görünürken taşta biri ters kaldı. Nöbetçi bunun rüzgârla yer değiştirdiğini söyleyince görselin dayanağı zayıflıyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Fotoğrafçının dünkü karesinde ilginç olan taş değil, çizgili harcın onun çevresinde de görünmesi. Küçük koyu taşın çevresinden oyukta bir maden parıltısı seçiliyor. Daha geniş çekim katmanı gösterebilir, yakın çekim ise parlak ayrıntıyı.",
+        "opts": [
+          {
+            "label": "Dünkü kareyle bugünkü taşın çevresini karşılaştır",
+            "out": "Aynı harç çizgileri dünkü karede de var. Fotoğrafçı, sahanlıktaki katmanın bulduğun açıklığın duvarında da sürdüğünü gösteriyor."
+          },
+          {
+            "label": "Parıltıyı fotoğraflat, çevreyi sonraya bırak",
+            "out": "Parıltı kayda giriyor ama küçücük karede taban ve duvar yok. Nesnenin sahanlığa mı, oyuk içindeki daha yeni bir dolguya mı ait olduğu belli değil."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Geniş kare açıklığı krokinin doğu işaretiyle doğruladı. Bir yandan yağmur örtüsü geliyor, diğer yandan çitin gerisinde yabancı sesler duyuluyor. Şefe yer bilgisini yalnız yetkili dosyadan gönderirsen nöbetçi ikisini birlikte yönetebilir. Köy grubundaki herkese gönderince daha çabuk ulaşabilir ama kayıt henüz resmî değil.",
+        "opts": [
+          {
+            "label": "Yönü gösteren kareyi yalnız şefe ve nöbetçiye ver",
+            "out": "Nöbetçi doğru bölümün korunmasını istiyor. Şef değişik açılardan yeni ölçüm için bulguyu alan planına işliyor."
+          },
+          {
+            "label": "Daha hızlı duyulsun diye fotoğrafı köy grubuna gönder",
+            "out": "Şef kayda ulaşıyor ama aynı fotoğraf başka gruplara da gidiyor. Koruyucular alanı incelemek yerine meraklıları uzak tutmak zorunda kalıyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Çentik fotoğrafın iyi. Ancak şef, aynı üç çizginin yüzeydeki başka taşlarda da görüldüğünü söylüyor. Örtü kurulmadan eksik yönü bildirebilir, konumu açıkça belirsiz bıraktırabilirsin. Yakın planı tek başına kesin diye yollamak daha kolay.",
+        "opts": [
+          {
+            "label": "Çentiklerin kaydını ver, konumunu doğrulanmadı yaz",
+            "out": "Şef fotoğrafı araştırma notlarına alıyor. Alan korunacak, fakat yön karşılaştırması daha sonraya kalacak."
+          },
+          {
+            "label": "Yakın planı kentin kesin işareti diye sun",
+            "out": "Şef yönü sorunca fotoğraftan gösteremiyorsun. Fotoğraftaki taş hangi duvara ait anlaşılmadan örtü kapanıyor."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Nergis sarnıç duvarını işaret ettiğinde Meryem açıklığın onunla aynı hizada olduğunu görüyor. Akşam yağmurunun gölgeyi silmesine az kaldı. Haritada nereye baktığınızı ve kimin neyi hatırladığını ayrı ayrı yazabilirsin; kısaca anlatırsan haber hızlı yayılır ama iki eski duvar yine karışabilir.",
+        "opts": [
+          {
+            "label": "Tanıklığı ve gölgede kalan duvarı ayrı kaydet",
+            "out": "Şef Nergis'in sözünü tek kanıt saymıyor; duvar, motif ve açıklığın aynı sırada olduğunu yerinde doğruluyor."
+          },
+          {
+            "label": "Yer adı olarak yalnız 'eski pazar'ı haber ver",
+            "out": "Kısa haber hızlı ulaşıyor. Ekip pazar duvarını örtüyor; Nergis'in işaret ettiği sarnıç bölümü için plan yeniden açılmak zorunda."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Akşam güneşi eski pazar duvarını aydınlatıyor. Nergis'in tarifinde ise duvar gölgede kalıyordu. Haritanın pazar duvarını kesin olarak ayırdığını not edebilir veya eski adı yeni açıklığa yakıştırabilirsin. Doğru duvara yeniden yürümeye zaman kalmadı.",
+        "opts": [
+          {
+            "label": "Pazar duvarını ele ve tanığın sözünü ayrı tut",
+            "out": "Şef iki yerin artık birbirine karıştırılmaması için kaydı düzeltiyor. Sarnıç duvarına ait görseli sonra tamamlayacaksınız."
+          },
+          {
+            "label": "Pazar duvarını yeni şehrin girişi diye işaretle",
+            "out": "Güneş yanlış duvarda. Uzman, söylediğin yerle tanığın tarifinin birbirini tutmadığını görünce bu işareti kullanamıyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "İki işaretin ve ayırıcı çizginin gerçek olduğunu gördün. Kemerin sarnıca açıldığını gösteren dış çekim de var. Nöbetçi bu aşamada yalnız işaretleri saklamakla, tüm dış bağlamı şefe vermenin farklı sonuçları olacağını söylüyor.",
+        "opts": [
+          {
+            "label": "İşaretleri, kemeri ve su çizgisini birlikte kaydet",
+            "out": "Şef resmin tümünü görünce bunun kent planındaki sarnıç ağzı olduğunu yerinde kontrol ediyor."
+          },
+          {
+            "label": "İşaretlerin adını ver, ayrıntılı kaydı ertesi güne bırak",
+            "out": "Nöbetçi kemeri koruma listesine geçiriyor. Fotoğrafın bağlamı dosyaya gitmeyince tam yer ve tür kaydı yağmurdan sonraya kalıyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Suyun yüzündeki şekiller rüzgârla ayrılıyor. Bu, elindeki görüntünün taş kaydı olmadığını gösteriyor. Bildirimi geri çekersen nöbetçi emin olduğunuz kemeri kapatabilir. Yansımayı çizime geçirirsen ekip görmediği bir işaretin peşine düşecek.",
+        "opts": [
+          {
+            "label": "Fotoğrafı yansıma olarak ayır, kemeri korumaya aldır",
+            "out": "Yanlış işareti kanıt saydırmadın. Kemer korunuyor ama Üç Kapı'nın plandaki sarnıcıyla bağlantısı henüz kurulmadı."
+          },
+          {
+            "label": "Yansımanın iki şeklini özgün taş çizimi diye ver",
+            "out": "Şef çizimdeki yönü gerçek duvarda bulamıyor. Çalışma alanının açık kaldığı süre yanlış bir işareti aramakla geçiyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Dünkü ve bugünkü kareleri üst üste koyunca aynı harç sıraya giriyor. Uzman bunun tek bir duvarın devamı olduğunu onaylayabilir. Parıltı hâlâ dikkat çekiyor fakat ne olduğu bilinmiyor. İkisine de yetişmeyecek; kayıtta hangisinin öncelikli olduğunu söylemelisin.",
+        "opts": [
+          {
+            "label": "Sahanlık ve açıklığın aynı duvarı paylaştığını göster",
+            "out": "Şef iki kareyi ölçüm yerinde karşılaştırıyor. Sahanlığın, kent planındaki doğu girişinin devamı olduğu anlaşılıyor."
+          },
+          {
+            "label": "Önce parıltının ne olduğunu ilan et",
+            "out": "Uzman gösterilen yerin yakın planında kesin bir nesne seçemiyor. Duvar ilişkisini incelemek için seçilen süreyi parıltı görüntüsü alıyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Parlayan ayrıntı için birisi 'altın maske' diyor. Ne fotoğrafçı ne nöbetçi şekli seçebildi. Bu söylenti doğru olmasa da insanları çite çekiyor. Kayıt bir görüntü olarak saklanabilir, ama ondan çıkarmadığın bir sonucu yayınlaman kimseye yardım etmeyecek.",
+        "opts": [
+          {
+            "label": "Parıltıyı belirsiz kaydet, söylentiyi durdur",
+            "out": "Nöbetçi görüntünün tek başına nesne göstermediğini açıklıyor. Alan kalabalıklaşmadan korunuyor; oda için yeterli bağlam yok."
+          },
+          {
+            "label": "Altın maske bulunduğunu kesinmiş gibi duyur",
+            "out": "Meraklılar kazı çitine geliyor, ekip çalışmayı askıya alıyor. Fotoğraf incelendiğinde yalnız ışık yansıması olduğu ortaya çıkıyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Güneşe Bakan Üç Çizgi",
+        "place": "Doğu taş ağzı",
+        "scene": "Çentikleri çevresinden koparmadın. Şef yönü, motifi ve açıklığı aynı yerde doğruladı; Üç Kapı'nın girişi kazı planına işlenip korundu.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Herkese Giden Kare",
+        "place": "Kazı çitinin önü",
+        "scene": "Yerini doğru belirledin ama fotoğrafı erkenden yaydın. Kalabalık yüzünden uzman incelemesi yarına kaldı; giriş korundu, doğrulama aynı gün tamamlanmadı.",
+        "verdict": "cost"
+      },
+      "aaba": {
+        "title": "Yönü Eksik Kayıt",
+        "place": "Kazı defteri masası",
+        "scene": "Üç çentik belgelendi ve taş korundu. Yakın çekim konumu göstermediği için Üç Kapı bağlantısı rapora kesin bilgi olarak giremedi.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Nereye Ait Üç Çizgi?",
+        "place": "Koruyucu örtünün kenarı",
+        "scene": "Aynı çizgiler üç taşta vardı. Konumu kayda almadan birini kesin işaret saydın. Uzman doğru taşı ve kenti ilişkilendiremeden alan kapandı.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Akşam Gölgesindeki Duvar",
+        "place": "Sarnıç duvarının üstü",
+        "scene": "Nergis'in hatırladığı gölgeyi yerinde sınadın. Duvarın üzerindeki güneş açıklığa kadar izlenebildi. Kayıp kentin parçası olduğu doğrulanan bölüm koruma planına alındı.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Sözü Duyulan, Yeri Karışan Duvar",
+        "place": "Eski pazar duvarı",
+        "scene": "Nergis doğru duvarı tarif etti, ama sen iletirken ikisinin eski adını birleştirdin. Tanıklığı kaybetmedin; ekip doğru bölümü ancak sonraki incelemede ele alacak.",
+        "verdict": "cost"
+      },
+      "abba": {
+        "title": "Eski Pazar Yerinde Kaldı",
+        "place": "Pazar sırtı",
+        "scene": "Işık, haritadaki pazar duvarının yanlış aday olduğunu gösterdi. Bir yanlış iz kalmadı; sarnıç tarafındaki asıl bağ bugün kayda giremedi.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Gölge Tutmadı",
+        "place": "Pazar duvarının önü",
+        "scene": "Tanığın anlattığı gölgeyle uyuşmayan yeri kesin diye işaretledin. Uzman işareti geçersiz saydı; yağmur gelmeden yeni bir kayıt hazırlayamadınız.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Sarnıcın İki İşareti",
+        "place": "Sarnıç kemerinin karşısı",
+        "scene": "Yansımaya değil, taş yüzüne baktın. Güneşle kayığın kemerdeki yerini gösterince şef kent planındaki sarnıcı doğruladı. Oda ve su yolu birlikte korumaya alındı.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Kemerin Geçici Kalkanı",
+        "place": "Sarnıç gözetleme yeri",
+        "scene": "Gerçek işaretleri buldun ve kemer örtüldü. Ama işaretlerin kemerdeki konumunu gösteren kayıt gitmeyince sarnıcın kimliği bugün kesinleşmedi.",
+        "verdict": "cost"
+      },
+      "baba": {
+        "title": "Taş Yüzündeki Şüphe",
+        "place": "Sarnıç kıyısındaki güvenli seyir noktası",
+        "scene": "Yansımayı zamanında ayırdın. Ekip kemeri korudu; yağmurdan önce motifleri yeniden belgelemeye yetişemedi. Şehrin adı henüz rapora girmedi.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Suyla Dönen İşaret",
+        "place": "Kazı çizim panosu",
+        "scene": "Taş yerine suyu çizince iki şekil yerde arandı ve bulunamadı. Örtü kurulduğunda hem işaretin kaynağını hem girişin doğru yerini doğrulama fırsatı bitmişti.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Dünden Kalan Çizgi",
+        "place": "Arka sahanlık",
+        "scene": "Dünkü ve bugünkü harç çizgilerini karşılaştırınca çıkışın ayrı bir oda değil aynı girişin devamı olduğu görüldü. Şef kayıp kentin doğu girişini tek planla korumaya aldı.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Parlak Yerin Peşinde",
+        "place": "Arka sahanlığın açıklığı",
+        "scene": "Duvar ilişkisini fark ettin ama en parlak ayrıntıyı kesin bulgu diye öne sürdün. Ona ayrılan süre dolarken girişin bağlantısını doğrulayacak inceleme yapılamadı.",
+        "verdict": "failure"
+      },
+      "bbba": {
+        "title": "Maske Diye Yazılmadı",
+        "place": "Nöbetçi kulübesi",
+        "scene": "Ne gördüğünüzü abartmadın ve çit boş kaldı. Alan güvende, ama bağlamı çeken ikinci fotoğraf olmadığı için odanın kimliği bekleyecek.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Yağmurdan Önce Son Haber",
+        "place": "Kazı giriş çiti",
+        "scene": "Altın maskeyi hiç kimse doğrulamamıştı. Kalabalık gelince fotoğrafçı çalışmayı bıraktı; koruma örtüsünden önce odayı belgeleyemediniz.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "robot": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Gece vardiyasında robot fabrikasında stajyersin. Bir robot kendi kendine çalışmaya başladı. Sana dönüp «Benim görevim ne?» diyor. İzleme ekranında 'Tanımsız davranış' uyarısı var. Sabah vardiyası başlamadan müdür, robotun davranışının kayda değer bir deneme mi yoksa denetimsiz bir hata mı olduğuna karar verecek. Fabrika hattına dokunmadan ne olduğunu göstermek için gece boyunca tek bir gözetimli prova hakkın var.",
+        "opts": [
+          {
+            "label": "Robotun ne yapmak istediğini sor",
+            "out": "Robot bir çiçeğin yarısını çiziyor. «Böyle bir şeyi tek başıma bitirebiliyorum. Bir başkası ne ekleyecek, onu merak ediyorum.»"
+          },
+          {
+            "label": "Kılavuzdaki standart işi oku, değişen yanı gözle",
+            "out": "Robot eğitim masasında boş kutuları sıraya koyuyor. Son kutuyla işi bitince bir daha yük taşımıyor. «Yardım istenirse ne yapacağım?» diye soruyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Mühendis Derya telefonla, sergi odasındaki düşük güçlü gösteri robotlarının ayrı denetlenebildiğini söylüyor. Kendi kendine başlayan robot, çizimi bir başka robotla tamamlamak ya da ritimle ona ne zaman söz vereceğini öğrenmek istiyor. Derya gözetebileceği tek prova ayırdı.",
+        "opts": [
+          {
+            "label": "Çiçeği ikinci robotla tamamlamak için izin iste",
+            "out": "Derya sergi odasında yanında kalıyor. İkinci gösteri robotu kâğıdın karşısına geçiyor ama çizime kendi başına başlamıyor."
+          },
+          {
+            "label": "Ritimle sıra alma denemesini hazırla",
+            "out": "Fabrika şefi sana eski gösteride kullanılan küçük, hazır bir müzik kutusu getiriyor. Robot komutun sessizlikte mi, parça bitince mi geldiğini öğrenmek istiyor."
+          }
+        ]
+      },
+      "b": {
+        "text": "Mühendis Derya standart işi gördüğünü, ama yeni davranışın henüz anlaşılmadığını söylüyor. Eğitim kutularıyla daha kolay erişilen bir masa düzeni denenebilir. Sergi odasında ise kuralları belli bir satranç gösterisi var. Üretim alanı her iki durumda da kapalı kalacak.",
+        "opts": [
+          {
+            "label": "Kutuları kimin kullanacağını öğren, eğitim masasında kal",
+            "out": "Gece vardiyasındaki paket görevlisi Ada geliyor. Kutu sırasının, alçak raftan çalışırken son iki etiketi ulaşılmaz bıraktığını söylüyor."
+          },
+          {
+            "label": "Gösteri robotunu satranç odasında gözle",
+            "out": "İkinci gösteri robotu aynı satranç açılışını yıllardır oynuyor. Gece robotu ise taşlar dizilince «Rakibim istemezse başlamam» diyor."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Derya, robotun zaten çizdiği ilk çiçeği ve karşı robotun boş sayfasını gösteriyor. Eski gösteride ikisi de aynı çiçeği kopyalıyordu. Bu kez ya tek bir yarım dal bırakıp karşısındakinin neyi tamamladığını kaydedeceksin ya da en iyi görünen bitmiş resmi seçip sergileyeceksin.",
+        "opts": [
+          {
+            "label": "Yarım dalı bırak, ikinci robotun katkısını ayrı kaydet",
+            "out": "İlk robot bekliyor. Karşı robot aynı çiçeği kopyalamak yerine dalın ucuna çiçek değil kuş ekliyor. Derya katkının nerede başladığını not alıyor."
+          },
+          {
+            "label": "Bitmiş çiçeği seç, ikinci robotu yanına al",
+            "out": "İki robot bitmiş resmin önünde duruyor. Güzel bir sergi karesi oluşuyor, ancak ikinci robotun resme katkısı yok."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Müzik kutusunda kısa parça ile uzun parça aynı melodiyle başlıyor. Robot melodinin bitişini anladığını söylüyor. Yalnız tanıdık parçayı çalarsan daha düzgün bir sunum çıkar; başka uzunlukta ikinci bir parça seçersen beklemeyi gerçekten öğrenip öğrenmediği ortaya çıkar.",
+        "opts": [
+          {
+            "label": "İki farklı uzunlukta parça seç",
+            "out": "Robot kısa parçanın sonunda da, uzun parçanın sonunda da bekleyip diğerine dönüyor. Derya ikinci parçada sabit süreye dayanmadığını not ediyor."
+          },
+          {
+            "label": "Sadece iyi bildiği kısa parçayı prova et",
+            "out": "Robot beklediğiniz saniyede başlıyor. Şef bunun melodinin sonu mu, eski gösterideki sabit bekleme mi olduğunu ayırt edemiyor."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Ada aynı kutu düzeninin sayım işine yaradığını ama alt rafta erişimi zorlaştırdığını söylüyor. Şef, düzgün görünen bir rafın sergiye daha uygun olduğunu öne sürüyor. Ada'yla, fabrikanın zaten deneme için ayırdığı eğitim masasında ya iki düzeni sırayla karşılaştırırsın ya da estetik bir sunum yaparsın.",
+        "opts": [
+          {
+            "label": "Ada'dan eski düzeni ve yeni düzeni aynı işte denemesini iste",
+            "out": "Ada artık iki son etikete de ulaşabiliyor. Robot sırayı Ada'nın tarif ettiği kadar değiştiriyor; kutu sayısı aynı kalıyor."
+          },
+          {
+            "label": "En simetrik kutu sırasını gösteri için düzenle",
+            "out": "Kamera önünde sıra çok düzgün. Ama Ada iki etikete yine ulaşamıyor; yeni fotoğraf sorunu çözmüş olduğunuzu göstermiyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Satranç odasında beyaz taşların yanında eski gösteri kartı var: robot, oyun başlar başlamaz hazır olan ilk hamleyi oynar. Şimdi karşı robotun seçimini beklediğini iddia ediyor. Önce siyah ve beyazı değiştirirsen gerçek bir sınama olur; eski dizilimle oyun daha güzel akar.",
+        "opts": [
+          {
+            "label": "Robotlara bu kez karşılıklı renk seçtir",
+            "out": "Gece robotu siyahı seçiyor ve hemen oynamıyor. Diğer robot yeni bir ilk hamle yapınca sen ve Derya ikisinin aynı diziyi tekrarlamadığını görüyorsunuz."
+          },
+          {
+            "label": "Eski gösteri dizilimini olduğu gibi kur",
+            "out": "Taşlar kusursuz oynanıyor ve erken bir şah geliyor. Ancak seyirci kartındaki eski gösterinin ilk beş hamlesiyle hepsi aynı."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Derya'nın defterinde yarım dal ve ikinci robotun kuşu ayrı ayrı kayıtlı. Çiçeği tek başına gösterirsen görüntü saklanabilir; katılımı göstermek için yarım daldan sonraki birkaç dakikayı da ayırman gerek. Müdür vardiya toplantısında yalnız bir dosyaya vakit ayırabiliyor.",
+        "opts": [
+          {
+            "label": "İki katkının sırasını gösteren dosyayı sun",
+            "out": "Müdür ikinci robotun ilk resmi kopyalamadığını görüyor. Derya, üretimden ayrı bir çalışma saati açılmasını öneriyor."
+          },
+          {
+            "label": "Çiçeği sabah sergisine yetiştir",
+            "out": "Resim gösteri duvarına yetişiyor. Müdür, hangi robotun ne yaptığını göremediği için bunu bir sonraki denemenin dayanağı saymıyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Elinde güzel bir resim ve iki robotun çekimi var. İkinci robotun yanında durması ortak çizim yaptığını kanıtlamıyor. Sergi fotoğrafını saklayıp eksik denemeyi kabul edebilir ya da ortak çizim diye sunabilirsin. Sabah kapanışı yaklaştı.",
+        "opts": [
+          {
+            "label": "Resmi sakla, ortak çizimin yapılmadığını yaz",
+            "out": "Müdür resmi sergi seçkisine alıyor. Nasıl çizildiğini ayrı bir gün göstermen gerekecek."
+          },
+          {
+            "label": "Yan yana durduklarını ortak çizim kanıtı diye sun",
+            "out": "Derya senin kaydında ikinci robotun çizmediğini gösteriyor. Bu iki robotun aynı çalışmaya katıldığını söyleyemiyorsun."
+          }
+        ]
+      },
+      "aba": {
+        "text": "İki farklı uzunluk, robotun duraklamayı ezberlemediğini gösterdi. Müdüre yalnız en pürüzsüz parça ya da iki sınama ile başta gözlenen hata birlikte sunulabilir. İkinci dosya daha uzun ama sıranın gerçekten öğrenildiğini gösteriyor.",
+        "opts": [
+          {
+            "label": "İki parçayı ve ilk tereddüdü peş peşe göster",
+            "out": "Müdür ikinci parçanın uzun olmasına rağmen robotun doğru anda karşısındakine döndüğünü görüyor."
+          },
+          {
+            "label": "Tek kusursuz kısa parçayla ilgi çekmeye çalış",
+            "out": "Müdür parçayı sergiye uygun buluyor. Zamanlamanın eski gösteridekiyle aynı olup olmadığını bu kayıttan anlayamıyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Kısa parçadaki başlangıç eski gösteri saniyesiyle aynı. Elde bir gösteri var ama yeni davranışın kanıtı yok. Tekrar deneme vaktiniz dolduğu için sınırı açıkça söyleyebilir veya bu benzerliği öğrenme diye yorumlayabilirsin.",
+        "opts": [
+          {
+            "label": "Kısa parçayı arşivle, zamanlamayı doğrulanmamış yaz",
+            "out": "Derya dosyayı ikinci denemenin hazırlığı olarak tutuyor. Müdür yeni deneye izin vermese de kaydı inceleme için saklıyor."
+          },
+          {
+            "label": "Kısa parçadan ritmi öğrenmiş olduğunu ilan et",
+            "out": "Fabrika şefi eski gösterideki aynı başlangıcı açıyor. Yeni sonuç diye sunduğun şey önceki gösteriden ayrılmıyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Ada yeni düzende iki etikete ulaşabildi. Çizelge sayıyı, Ada'nın sözleri erişimi gösteriyor. Müdür karşılaştırmayı kabul ederse eğitim masasında devam edebilirsiniz. Standart işe geçtiğinizi söylemek daha etkileyici, ama üretim alanında hiç provanız olmadı.",
+        "opts": [
+          {
+            "label": "Ada'nın karşılaştırmasını ve deneme sınırını birlikte anlat",
+            "out": "Müdür yeni sıranın Ada'nın işine yaradığını ve yalnız eğitim masasında denendiğini anlıyor. Derya'nın gözetiminde bir sonraki prova için izin yazıyor."
+          },
+          {
+            "label": "Eğitim masasındaki sonucu tüm hat için yeterli göster",
+            "out": "Müdür üretimde deneme olmadığını görünce geniş onayı durduruyor. Ada'nın elde ettiği iyi sonuç tek bir masa düzeni olarak kalıyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Simetrik sıra fotoğrafta iyi ama Ada etiketlere ulaşamamıştı. Bunu rapora yazarsan gerçek ihtiyaç kaybolmayacak. Fotoğrafı tek başına 'iş kolaylaştı' diye sunarsan sonraki tasarım toplantısı yanlış bir sonuçla başlayacak.",
+        "opts": [
+          {
+            "label": "Ada'nın erişemediği iki etiketi rapora ekle",
+            "out": "Müdür yeni düzeni onaylamıyor ama Ada'nın ihtiyacını tasarım notuna alıyor. Robotun yararlı olabileceği sınama başka vardiyaya kaldı."
+          },
+          {
+            "label": "Düzenli raf fotoğrafını onaya sun",
+            "out": "Ada gösteriyi izleyip yine aynı iki etiketi alamadığını söylüyor. Fotoğrafın gösterdiği düzgünlük, sorunu çözdüğünüzü kanıtlamıyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Bu kez hem renk hem ilk hamle değişti. Robot eski açılışı yapmak yerine rakibini bekledi; sonrasında yeni sırayı sürdürebildi. Müdüre farkı gösterebilir ya da yalnız son şahın görüntüsünü gönderip oyunun kendi kendine anlatmasını bekleyebilirsin.",
+        "opts": [
+          {
+            "label": "Renk seçimini ve beklediği ilk hamleyi göster",
+            "out": "Müdür eski gösteri kartında olmayan seçimi görüyor. Derya sabah için ayrı bir gözlem oyunu düzenleyebiliyor."
+          },
+          {
+            "label": "Yalnız yeni oyunun sonundaki şahı göster",
+            "out": "Müdür son hamleyi izliyor ama oyunun nasıl değiştiğini görmüyor. Yeni bir davranış gördüm diye imza atmıyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Eski satranç gösterisinin ilk beş hamlesi tekrarlandı. Elindeki kayıt yine de robotun başka bir gösteri robotuyla masada kalabildiğini gösteriyor. Bunu dar kapsamda bildirebilir ya da hazır oyunu yeni bir karar verme becerisi diye sunabilirsin.",
+        "opts": [
+          {
+            "label": "Gördüğün denetimli tekrarın sınırını yaz",
+            "out": "Müdür eski gösterinin sürdürülebildiğini kabul ediyor. Robotun yeni kararlar almasına ilişkin çalışma henüz onaylanmıyor."
+          },
+          {
+            "label": "Eski hamleleri yeni karar diye sun",
+            "out": "Derya eski gösteri kartını yanına koyuyor. Hamlelerin tek tek aynı olduğunu görünce müdür kaydı yeni davranış kanıtı olarak reddediyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Dalın Ucunda Kuş",
+        "place": "Gösteri odasındaki çizim masası",
+        "scene": "İlk çiçeğin nerede bittiğini ve ikinci robotun nerede başladığını kaydettin. Müdür üretimden ayrı bir ortak çizim çalışması açtı. İki robotun katkısı da dosyada.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Çerçevede Tek Çiçek",
+        "place": "Fabrika sergi duvarı",
+        "scene": "Bitmiş resim duvara asıldı. Yarım daldan sonrasını göstermediğin için iki robotun gerçekten birlikte çalıştığı kanıtlanmadı. Deneme izni çıkmadı.",
+        "verdict": "cost"
+      },
+      "aaba": {
+        "title": "Biri Çizdi, İkisi Baktı",
+        "place": "Hazırlık odasının resim rafı",
+        "scene": "Resmi kurtardın, katkı yapmayan robota yapılmamış bir işi de yazmadın. Çalışma korunuyor ama yeni ortak deneme için bir kanıtınız yok.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Yan Yana Durmak",
+        "place": "Kontrol masasının ekranı",
+        "scene": "Bitmiş resmi seçtiğin anda ikinci robotun katkısını sınama fırsatını kaçırdın. Yan yana durdukları görüntü raporu kurtarmadı; müdür ortak çalışma dosyasını kapattı.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "İki Farklı Son",
+        "place": "Sergi odasının müzik köşesi",
+        "scene": "Beklemeyi iki ayrı uzunlukta sınadın ve aradaki farkı gösterdin. Robotun sırayı sabit süreden değil parçanın sonundan öğrendiği kayda geçti. Gözetimli provalar sürecek.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Kusursuz Tek Parça",
+        "place": "Sergi duvarının küçük ekranı",
+        "scene": "Gösteri beğenildi. Ama ikinci sınamayı kesip atınca müdür yeni beceriyi öncekinden ayıramadı. Resmî izne dönüşen bir kayıt olmadı.",
+        "verdict": "cost"
+      },
+      "abba": {
+        "title": "Bir Sonraki Prova İçin",
+        "place": "Mühendis odası",
+        "scene": "Sabit sürenin işe karışmış olabileceğini rapora yazdın. Kayıt yarın için bir başlangıç, bu akşam için gösteri izni değil.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Aynı Saniye",
+        "place": "Vardiya teslim masası",
+        "scene": "İkinci bir parça seçmedin, birinciyi de olduğundan fazla yorumladın. Eski gösteriyle farkı kanıtlayamayınca kayıt reddedildi ve deneme sona erdi.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Ada'nın Eriştiği İki Etiket",
+        "place": "Eğitim masası",
+        "scene": "Robotun dizisinin yalnız güzel değil işe yarar olduğunu Ada'yla sınadın. Müdür iki etiketin yerini ve değişmeyen sayımı gördü. Eğitim odasında yeni deneme onaylandı.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Bir Masanın Dışına Çıkmak",
+        "place": "Fabrika sorumlusunun odası",
+        "scene": "Ada'nın erişim sorunu testte çözüldü, ama denemediğiniz hat için de geçerli dedin. Müdür büyük onayı vermedi; elde yalnız kullanışlı bir prova düzeni var.",
+        "verdict": "cost"
+      },
+      "baba": {
+        "title": "Düzgün Sıra, Açık İhtiyaç",
+        "place": "Eğitim raflarının yanı",
+        "scene": "Simetri işe yaramadı ama Ada'nın sözünü raporda tuttun. Gerçek ihtiyaç kaybolmadı; robotun yeni davranışıyla çözüldüğüne dair bir sonuç çıkmadı.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Fotoğrafın Dışında Kalan El",
+        "place": "Vardiya toplantı masası",
+        "scene": "Ada'nın neye ulaşamadığını ölçmek yerine güzel rafı gösterdin. Ada aynı engeli masada gösterince iyileştirme iddian reddedildi ve o gece yeni prova açılmadı.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Siyahla Bekleyen Robot",
+        "place": "Satranç odası",
+        "scene": "Yeni rengi ve ilk hamleyi kaydettin; robot ezberdeki açılışı değil rakibinin seçimini bekledi. Müdür Derya'nın gözetiminde açık satranç gösterisine izin verdi.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Yalnız Son Hamle",
+        "place": "Satranç ekranının arkası",
+        "scene": "Yeni oyunu gerçekten oynadılar. Başını göstermeyince izleyenler onun eski oyundan farkını bilemedi. Kaydın var ama yeni çalışmaya izin çıkmadı.",
+        "verdict": "cost"
+      },
+      "bbba": {
+        "title": "Eski Açılışın Yeri",
+        "place": "Gösteri arşivi",
+        "scene": "Denetimli tekrarın çalıştığını belgeledin. Renkleri ve ilk hamleyi değiştirmediğin için yeni karar verildiğini gösteremedin. Standart gösteri devam edecek.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "İlk Beş Hamle",
+        "place": "Gösteri odasının çıkışı",
+        "scene": "Eski dizilimi baştan kurup aynı oyunu yeni gibi sundun. Derya kartı açınca fark kalmadı. Müdür kayıt dosyasını yeni deneme açmadan kapattı.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "denizalti": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Araştırma denizaltısında derinlik göstergesi üç bin metreyi geçmiş. Dalışı bitirmeden önce bir keşfi konumuyla kayda almanız gerek. Farların kıyısında dört nokta yanıp sönüyor; aynı anda soldaki çamurdan eski bir gemi çanı beliriyor. Yüzey ekibi son veri alımına hazırlanıyor. Biri giderse diğerine dönmeye vakit yok.",
+        "opts": [
+          {
+            "label": "Dört ışığa yaklaş, canlının yakın görüntüsünü al",
+            "out": "Dev kalamar camın önünden geçiyor. Işıklarından biri sönük; yakın çekimde bu ayrıntı görünüyor ama çekim yerini gösteren işaret kadrajın dışında."
+          },
+          {
+            "label": "Çanın bulunduğu noktada kal, geniş kadrajı koru",
+            "out": "Canlı uzaklaşıyor. Aynı dört ışık çanın yanında yeniden yanıyor; biri hep sönük. Bir yanda metal gövde net, öbür yanda yalnızca ışıklar seçiliyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Kalamarın ilk kaydı bulanık ama çıplak gözle gördüğün sönük ışık görüntüde var. Kameracı Nil, aynı canlı tekrar çanın önünden geçerse görüntüyü bir yere bağlayabileceğinizi söylüyor. Öte yandan karanlıkta beliren parlak damarlar hiç kayda geçmemiş bir deniz tabanı oluşumu olabilir.",
+        "opts": [
+          {
+            "label": "Çanın önünden geçeceği anı bekle",
+            "out": "Dört ışık çanın üzerinde kayıyor. Nil geniş çekimi bitirirken görüntüde çanın yanındaki mavi boya izini de yakalıyor."
+          },
+          {
+            "label": "Canlı kaydını olduğu gibi bırak, parlak damarları belgele",
+            "out": "Damarları yakın çekime alınca ışık kendiliğinden sönüyor. Kayıttaki parlaklığın taşta mı yoksa üzerinde dolaşan canlıda mı olduğu belirsiz."
+          }
+        ]
+      },
+      "b": {
+        "text": "Geniş çekimde metal gövdenin bir parçası sürüklenmiş gibi duruyor. Çanın üstündeki küçük oyuk ekibin aradığı geminin eski fotoğrafındaki oyuğa benziyor. Geminin ileri tarafında ise çandan bağımsız, düzgün bir kanyon ağzı var. Elinizde yalnız bir doğrulama çekimi kalmış.",
+        "opts": [
+          {
+            "label": "Çandaki oyuğu geminin eski fotoğrafıyla karşılaştır",
+            "out": "Eski fotoğrafta çanın hemen altında üç kısa iz var. Kamerada birinci ve üçüncü iz görünüyor; orta izin yerinde bir gölge var."
+          },
+          {
+            "label": "Kanyon ağzını gemi görüntüsünden ayrı kayda al",
+            "out": "Kanyonun girişindeki iki yuvarlak taş ve içe uzanan çatlak görüntüye giriyor. Haritada bu tarafta başka bir oyuk daha olduğu işaretli."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Çanlı geniş çekim ve kalamarın sönük ışığını gösteren yakın çekim elinizde. Yüzeye tek paket yetişecek. Nil görüntülerin ortak birkaç saniyesini ayırabilir. Müdürse belgesel ekibine sadece temiz yakın çekim sözü vermiş; öyle yollarsan canlı çok daha belirgin görünüyor.",
+        "opts": [
+          {
+            "label": "Ortak saniyeleri birleştir, iki kanıtı aynı pakete koy",
+            "out": "Nil çanla canlının aynı karede olduğu anı yakalıyor. Kesitte kalamarın son hareketi yok ama sönük ışık seçiliyor."
+          },
+          {
+            "label": "Kesilmemiş yakın çekimi gönder, geniş görüntüyü dönüşe bırak",
+            "out": "Canlının gövdesi baştan sona görünüyor. Çanı gösteren görüntü araçta kalıyor; bu paketten bile bakan biri hangi dalışta çekildiğini doğrulayamıyor."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Parlak damarlar sönünce arkalarında çamurlu bir taş kalıyor. Nil ilk kalamar çekiminin zamanının araç günlüğünde durduğunu hatırlatıyor; içeriğe sonradan eklemeniz gerek. Öte yandan birkaç saniye daha beklediğinizde aynı damar bir taş ötede yeniden parlıyor.",
+        "opts": [
+          {
+            "label": "Kalamar kaydını araç günlüğündeki zamanla eşleştir",
+            "out": "Zamanlar tutuyor. Aynı anda batığın kenarını gören sabit kamera da çalışıyormuş; kısa görüntüsü önüne düşüyor."
+          },
+          {
+            "label": "Bir sonraki parıltıyı izle, oluşumun taşla bağını kontrol et",
+            "out": "Parıltının aslında tabana yakın yüzen küçük bir canlı sürüsüyle yer değiştirdiği ortaya çıkıyor. Anı kaydettin, ama ilk kalamarın kayıt sırası şimdi uzak."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Üç izin ortasındaki gölge hafifçe açılıyor. Sağda gemi bordasına ait iki perçin de görünüyor; perçinlerin düzeni aynı yıllarda birkaç gemide ortak. Bir yandan yüzey ekibi tek bir kesin kimlik ya da ayrıntılı bir aday kaydı istiyor.",
+        "opts": [
+          {
+            "label": "Orta izin görünmesini bekle, üçü de seçilirse kimliği yaz",
+            "out": "Çamur bulutu dağılıyor. Orta iz de ortaya çıkıyor ama sandığından kısa; eski fotoğrafın çekildiği açı izi olduğundan uzun gösteriyormuş."
+          },
+          {
+            "label": "Bordadaki perçinleri ikinci kanıt say, gönderime hazırlan",
+            "out": "İki perçin eski fotoğraftaki sıraya uyuyor. Fakat Nil aynı dizilimi hazırlık dosyasındaki ikinci gemide de gösteriyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Kanyon girişindeki taşları haritadaki iki oyukla da eşleştirebiliyorsun. Nil, ana gemiden paylaşılan referans görüntüsünde birinde çatlağın ikiye ayrıldığını görüyor. Diğer oyukta ise içerisi daha geniş; o tarafa bakarsan ilk görüntüdeki çatlağa dönmeye zaman kalmayacak.",
+        "opts": [
+          {
+            "label": "Çatlağın nereye ayrıldığını izle, hangi oyuk olduğunu belirle",
+            "out": "Tabandaki koyu çizginin ikiye ayrıldığı yer ekrana giriyor. Artık yanlış oyuğu elemek mümkün; içerideki ayrım ayrıca bir yan geçidi gösteriyor."
+          },
+          {
+            "label": "Geniş açıklığa bak, ikinci bir keşif noktası kaydet",
+            "out": "Açıklığın duvarı etkileyici görünüyor ama ilk oyukta gördüğün çatlak burada yok. Nil, ikinci çekimin harita etiketinin henüz ayırt edilmediğini söylüyor."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Yüzey ekibi kaydın ilk kısmını görüyor. Canlı ile çanın birlikte olduğu kare sağlam; ancak kapak görselinde dört ışık yerine parlak bir yansıma daha var. Mesaj penceresinde bir metinlik yer kaldı: Bilimsel not ya da belgesel için tek başlık.",
+        "opts": [
+          {
+            "label": "Sönük noktayı ve kapak yansımasını ayrı ayrı not et",
+            "out": "Yüzeydeki gözlemci aynı canlıyı seçip görüntüye “konumu doğrulandı” kaydı düşüyor."
+          },
+          {
+            "label": "Canlıya “beş ışıklı” başlığı koy, belgesel seçkisine yolla",
+            "out": "Yansıma kaydın geri kalanında yok. Paket ilgi görüyor ama yüzeydeki uzman tür tarifini kapak görüntüsünden çıkaramıyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Temiz yakın çekimin izleyicisi var, araştırma karşılığı yok; alıcı dosyanın yerini soruyor. Nil alıcının dijital ön izlemeyi kapatacağını, ama sesli not defterinin biraz daha açık kalacağını söylüyor. Geminin konum dosyası sizde ve yüzeye varana dek gönderime dönülmeyecek.",
+        "opts": [
+          {
+            "label": "Yer belirsizliğini dürüstçe not düş, kayda aday gözüyle bakılmasını iste",
+            "out": "Görüntünün yanında bir uyarı beliriyor. Dönüşte geniş kaydı sunabilirsin, fakat bu akşam kapanan bilim oturumuna dosya yetişmeyecek."
+          },
+          {
+            "label": "Yer hanesini kesinmiş gibi doldurup ilk gösterime yetiştir",
+            "out": "Karelerdeki zemin akışı yazdığın konumla uyuşmuyor. Alıcı, yanlış kayıt yüzünden klibi keşif oturumundan çekiyor."
+          }
+        ]
+      },
+      "aba": {
+        "text": "İki görüntünün zamanı aynı ama sabit kamerada kalamarın yalnız sönük ışığı ve çan seçiliyor. Görüntü yetmiyormuş gibi duruyor; Nil, ışığın sönük kaldığı birkaç ortak kareyi gösterebiliyor. Yüzeyden daha temiz bir görüntü istenmiş.",
+        "opts": [
+          {
+            "label": "Ortak sönük ışığı göster, zayıf kaydı bağlamıyla gönder",
+            "out": "Yüzey ekibi iki karedeki aynı hareketi izliyor ve gözlemi çanın konumuna bağlıyor."
+          },
+          {
+            "label": "Sabit çekimi bırak, yalnız netleştirilmiş yakın görüntüyü yolla",
+            "out": "Görüntünün kenarı netleşirken sönük nokta bütünüyle kayboluyor. İzleyenlerin bölgeyle eşleştirebileceği tek ayırt edici iz siliniyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Taşın kendisi parlamıyor. Küçük sürünün görüntüsü açık ama türü seçilemiyor. Yüzey ekibi kaydı “gözlem” diye arşivleyebilir; katalogda yer açılması için ise kesin sınıflandırma isteniyor.",
+        "opts": [
+          {
+            "label": "Sürüyü “sınıflandırılmamış gözlem” olarak arşivle",
+            "out": "Kayda küçük bir not ekleniyor. Sonraki dalış aynı bölgeye bakabilir; bugün kalamar da sürünün türü de doğrulanmadı."
+          },
+          {
+            "label": "Yeni oluşum bulduk diyerek “parlayan taş” diye kaydet",
+            "out": "Ardışık karelerde ışığın taşlar arasında hareket ettiği görülüyor. Dosya keşif listesine girmeden geri çevriliyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Orta iz artık seçiliyor. Nil fotoğrafı çevirdiğinde görünür üç izin de düzeni tutuyor. Çanda yıllardır kapalı duran çatlaktan bir şerit boya da görünüyor. Yüzey ekibi tek bir sağlam kimliğe razı; belgeselci ayrıca “batmadan önce kırılmış” ayrıntısı istiyor.",
+        "opts": [
+          {
+            "label": "Çandaki izleri sun, hasarın zamanını açık bırak",
+            "out": "Fotoğraf ve canlı çekim yan yana gelince arşivci aynı çanı tanıyor. Geminin yeri deftere ilk kez kesin olarak işleniyor."
+          },
+          {
+            "label": "Kırığın tarihini tahmin et, kimliği bu öykünün üzerinden sun",
+            "out": "Kırığın üzerindeki boya tabakası ekibin sunduğu öyküyle örtüşmüyor. Kimlik kanıtı inceleniyor ama isim alanı bugün boş kalıyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Perçinler iki gemiye de uyuyor. Güvertedeki açık kanalda kayıt geri sayıyor; Nil “adaşı da olabilir” notunu yükleyebileceğini söylüyor. Organizasyon ekibinde ilk geminin bulunmasını bekleyen insanlar var.",
+        "opts": [
+          {
+            "label": "İki gemiyi de olası göster, ayrımı ileriki dalışa bırak",
+            "out": "Arşivde iki aday kalıyor. Emeğiniz kayıt altına alınıyor ama aranılan geminin nerede olduğu belirlenemiyor."
+          },
+          {
+            "label": "İlk geminin adını ilan et, kalabalığa net yanıt ver",
+            "out": "Arşivci ikinci geminin aynı perçin fotoğrafını perdeye alıyor. Duyuru iptal ediliyor; rapor sizin kesin iddianızla çelişiyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "İkiye ayrılan çatlak sayesinde oyuk belli oldu. Basit kroki gönderime hazır, ama yan geçidin sonu çekimde görünmüyor. Yüzey ekibi ya görünen sınırla yetinecek ya da birkaç saniyelik ek çekimi bekleyecek; alıcı penceresindeki süre daralıyor.",
+        "opts": [
+          {
+            "label": "Haritayı görünen sınırıyla gönder, yan geçidi açık uçlu bırak",
+            "out": "Kroki ve iki taşın görüntüsü aynı paketle yüzeye ulaşıyor. Bir sonraki dalış ilk kez doğru girişe yönlendirilebilecek."
+          },
+          {
+            "label": "Yan geçidin sonunu da görmeden haritayı gönderme",
+            "out": "Son köşe seçilmeden aktarım penceresi kapanıyor. Hazır olan giriş haritası da toplantıya yetişmiyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "İkinci açıklığın görüntüsü iyi ama koordinat etiketi yok. İlk girişin taşları ise sadece baştaki geniş çekimde görünüyor ve o dosya hazır. Yüzey ekibine bugün doğrulanmış bir harita değil, sınırlı da olsa gözlem yollayabilirsin.",
+        "opts": [
+          {
+            "label": "Yer iddiası olmadan iki farklı açıklığın kaydını bırak",
+            "out": "İki görüntü de korunuyor, ikisinin aynı yer olmadığı not ediliyor. Harita ekibi bu dalış için giriş işareti koyamıyor."
+          },
+          {
+            "label": "İkinci açıklığa birincinin etiketini takıp haritayı yolla",
+            "out": "İlk kayıttaki ayrık taşlar yeni görüntüde yok. Haritacı eşleştirmeyi açıkça reddediyor; kulaklıkta görevin kapandığını duyuyorsun."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Bir Işık Eksik",
+        "place": "Araştırma gemisinin karanlık gösterim odası",
+        "scene": "Yüzeye dönünce iki görüntüyü yan yana izliyorsun. Çan her iki karede sabit; aynı sönük nokta üstünden bir kez geçiyor. İlk kez biri “kalamarı burada gördünüz” diyebiliyor.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Beşinci Işık",
+        "place": "Geminin basın masasındaki bekleme ekranı",
+        "scene": "Canlı ilk yayında büyüleyici görünüyor. Uzman yanlış başlığı silerken keşif listesi kapanıyor; çekim arşivde kalıyor ama tür kaydı çıkarılamıyor.",
+        "verdict": "cost"
+      },
+      "aaba": {
+        "title": "Yer Doğrulanacak",
+        "place": "Yüzey gemisinde kayıt sırasının sonu",
+        "scene": "Geniş çekiminiz daha sonra görülmek üzere ayrıldı. Camın arkasındaki toplantı bitiyor. İlk doğrulamanın yapıldığı o akşamın tutanağına gözleminiz girmedi.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Kartı Masadan Aldılar",
+        "place": "Geminin boş projeksiyon duvarı",
+        "scene": "Ekranda kaydın adı bir an görünüp siliniyor. Sorulan konumu kanıtlayamayınca keşif sırasını kaybettiniz; yerin kesin yazılması görüntüyü de şüpheli kıldı.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "İki Kameranın Arasında",
+        "place": "Araştırma kabininin ortak ekranı",
+        "scene": "Geniş görüntüde nokta çanın ardından çıkarken yakın görüntüde kalamarın gövdesi ortaya geliyor. Nil iki pencerenin yanına aynı saati yazıyor. Gözlem doğrulandı.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Düzgün Ama Adsız",
+        "place": "Denizaltının görüntü masası",
+        "scene": "Pürüzsüz kayıtta canlı var, ayırıcı iz artık yok. Yüzeyden “eşleştirilemedi” yanıtı gelince boş kalan koordinat satırına bakıyorsun.",
+        "verdict": "failure"
+      },
+      "abba": {
+        "title": "Sürünün Geçtiği Yer",
+        "place": "Geminin örnek görüntü arşivi",
+        "scene": "Işıkların taştan taşa ilerlediği kısa kesit arşive giriyor. Yeni bir tür ya da oluşum bulunduğu iddiası çıkmadı. İlk kalamarın nerede görüldüğünü de doğrulayamadınız.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Taş Yerinde Kaldı",
+        "place": "Yüzey gemisindeki geri çevrilen kayıt kuyruğu",
+        "scene": "Kayıt masasındaki görevli görüntüyü durduruyor: ışık bir sonraki karede taşın üstünden ayrılıyor. Gönderiminiz yanlış sınıflandırma yüzünden kapanıyor.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Çanın Üç İzi",
+        "place": "Yüzeydeki batık haritasının başı",
+        "scene": "Eski fotoğrafla yeni görüntüde aynı oyuk ve üç iz beliriyor. Arşivci haritadaki boş noktaya batığın adını yazdırıyor. Gövdeye dokunmadan kimliği saptadınız.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Önce mi Sonra mı?",
+        "place": "Geminin doğrulama masası",
+        "scene": "Çanın kaydı önünüzde duruyor ama kırığın tarihini anlatan kart ters çevriliyor. İlk buluntuyu bildirdiniz; ek iddia yüzünden kimliği aynı oturumda kayda geçiremediniz.",
+        "verdict": "cost"
+      },
+      "baba": {
+        "title": "İki Aday Kaldı",
+        "place": "Batıklar arşivinin geçici rafı",
+        "scene": "Arşivci aynı üç iz yerine iki geminin perçin düzenini koyuyor. Konumu belli olan bir batık artık var, ama aradığınız geminin bulunduğunu ilan edemiyorsunuz.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Yanlış Ad",
+        "place": "Geminin sönen duyuru panosu",
+        "scene": "Beklenen geminin adı ekrandan indiriliyor. Perçinlerin ikisine de uyduğu gösterildiğinde kimlik iddianız tümüyle geri alınmış oluyor.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Haritada Açılan Yer",
+        "place": "Yüzey gemisinin dalış planı masası",
+        "scene": "İki kaya ve ayrılan çatlak aynı harita karesinde birleşiyor. Yüzey ekibi ilk geçişi doğru yerden planlıyor; haritada daha önce olmayan gerçek bir giriş var.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Eksik Çizginin Peşinde",
+        "place": "Denizaltının kapanan aktarım ekranı",
+        "scene": "Ekrandaki çizgi son köşeye varamadan pencere kapanıyor. Tamamlanmış giriş kaydını vaktinde paylaşmadığınız için dalış teslimi boş görünüyor.",
+        "verdict": "failure"
+      },
+      "bbba": {
+        "title": "Aynı Olmayan İki Oyuk",
+        "place": "Yüzeydeki inceleme dolabı",
+        "scene": "İki ayrı görüntü yan yana saklanıyor, etiketler “doğrulanmadı”. Keşif ihtimali korunuyor ama ekibe kullanılabilir bir geçit haritası veremediniz.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Kâğıttaki Yanlış Geçit",
+        "place": "Yüzey gemisinin kırmızı işaretli haritası",
+        "scene": "Haritacı yanlış etiketin üstünü kırmızı kalemle çiziyor. Son koordinat doğrulanamadı; sonraki dalış planına sizden gelen hiçbir giriş konmadı.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "yanardag": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Adadaki tatilinin son sabahı pencere tek seferde sarsılıyor. Yanardağın üstündeki gri sütun büyürken otel boşaltılıyor. Son geminin yolcu listesi kapanmadan limana inmen gerek. Ön kapıda belediye otobüsü görünüyor ama neredeyse dolu. Arka avludaki otel servisini görevli henüz bırakmamış; kırmızı panoda liman yolu “yeniden kontrol ediliyor” görünüyor.",
+        "opts": [
+          {
+            "label": "Belediye otobüsünün sırasına gir",
+            "out": "Son boş koltuğa sen oturuyorsun. Görevli camına yolcu kartı yapıştırırken arkandaki çift otobüse sığmıyor."
+          },
+          {
+            "label": "Arka avludaki otel servisini bekle",
+            "out": "Avluda az kişi var. Görevli daha çok yer olduğunu söylüyor, ama yol açılmadan kimseyi götüremiyor. Bu arada sana otelin liman listesini gösteriyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Otobüs yokuşta durunca listeye adının işlendiğini görüyorsun. Şoför bir sonraki durağı soranlara çatlak köprü yüzünden cevabın henüz gelmediğini söylüyor. İlk durakta inersen oradaki liman görevlisinin danışma masasına ulaşırsın; otobüste kalırsan bir koltuğun garanti ama süresi belirsiz.",
+        "opts": [
+          {
+            "label": "Otobüste kal, yönlendirme gelince devam et",
+            "out": "Otobüs kontrol noktasında bekliyor. Şoför ön camdaki kartı çıkarıp görevliye veriyor; kartta önceki limanın adı var."
+          },
+          {
+            "label": "İlk duraktaki liman danışmasına git",
+            "out": "Otobüs kalkınca durakta otelden tanıdığın Nevin ile Ekrem’i görüyorsun. Araçları yolda kalmış, adları ise kimsenin elindeki yolcu çizelgesinde yok."
+          }
+        ]
+      },
+      "b": {
+        "text": "Otelin yazdırdığı liman listesi kapı açılmadan önce tutulmuş. Sırada iki çanta ve daha az yolcu var. Resepsiyondaki memur ek kayıtları ana irtibata iletebilir; avlu görevlisi ise kısa süre içinde yedek geçit için onay beklediğini söylüyor. İkisini de bekleyecek kadar zamanın yok.",
+        "opts": [
+          {
+            "label": "Yeni yolcu listesini resepsiyonla doğrula",
+            "out": "Resepsiyondaki ekranda bir çocuğun adı iki defa var. Görevli bir kaydın ilk otobüse, diğerinin otel servisine yazıldığını fark ediyor."
+          },
+          {
+            "label": "Avlu görevlisiyle kal, onaylı servis hareketini kaçırma",
+            "out": "Sana küçük bir yolcu fişi veriliyor. Fişte limanın arka kapısı ve aracın adı var. Birazdan yeni gelenlere dağıtılan fişlerde kapı numarası değişiyor."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Ön camdaki kart eski güzergâha ait. Yeni açılan servis yolu yalnız adları önceden gönderilmiş araçları alıyor. Otobüsün kendi listesi var; kontrol görevlisi bu listeyi yeni kapıyla eşleştirebilir. Karşı yoldaki başka bir otobüste ise birkaç kişi inmeye hazırlanıyor; sürücüsünün hangi iskelede duracağı henüz yazılı değil.",
+        "opts": [
+          {
+            "label": "Kendi otobüsünün listesini kontrol görevlisine göster",
+            "out": "Görevli otobüse yer açıyor; yeni kartta “küçük iskele” yazıyor. Vardığınızda ana kapıda aynı anda biniş alınmadığı söyleniyor."
+          },
+          {
+            "label": "Karşı otobüse geç, bekleme sırasını atla",
+            "out": "Yeni otobüs hızla kalkıyor ama yolcularını ana iskeledeki eski bekleme alanına bırakıyor. Senin adın küçük iskelenin otobüs listesinde kalmış."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Danışmadaki görevli Nevin ile Ekrem’in ek kayıt fişini doldurabilir. Masanın yanından limana giden son kısa servis kalkacak; şoför seni şahsen görürse bir koltuğu tutabilir. Çiftin kimlikleri çantada fakat araçla birlikte yolda kalan telefonlarında otel kaydı var.",
+        "opts": [
+          {
+            "label": "Çifti görevliye tanıt, bir sonraki araç listesine birlikte gir",
+            "out": "Görevli oteli arayıp adları doğrulatıyor. Üç kişiye bilezik veriliyor. Son araçta üç yer olduğu söylense de liman fişi araç listesiyle aynı belge değil."
+          },
+          {
+            "label": "Kısa servisteki koltuğunu al, çifti danışmaya bırak",
+            "out": "Servis seni kıyıya indiriyor. Danışmadaki masanın numarası sende; buradaki ekranda Nevin ile Ekrem henüz görünmüyor."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Çocuk ilk otobüsten inmemiş gibi kayda düşmüş ama otelin avlusunda olduğuna dair görüntü yeni. Üzerindeki yeşil okul çantası ayırt edici. Limanda bir yakını bekliyor; servis hareket etmeden iki kaydı birleştirebilir veya boş koltuğuna geçip otel görevlisinin yazılı bildirimi beklemesini isteyebilirsin.",
+        "opts": [
+          {
+            "label": "Tek kaydı görevliyle düzelt, çocuğun yerini kesinleştir",
+            "out": "Görevli avludaki çocukla listedeki kaydın aynı olduğunu doğruluyor. Yeni servis listesinde ikinizin adı var; limanda teslim masasına da bilgi gidiyor."
+          },
+          {
+            "label": "Koltuk boşken bin, karışıklığı otelin yazılı bildirimine bırak",
+            "out": "Servis seni götürüyor. Avluda son gördüğün yeşil çanta açılan otel kapısının önünde kalıyor; vardığında iki kayıt hâlâ ayrı."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Eski fiş “arka kapı 2” diyor; onaylı yeni fişlerde “arka kapı 4” var. Senin servisindeki görevlilerden biri ilk duyurunun kalktığını, öteki ise kapı değişse de aracınızın aynı kaldığını söylüyor. Ön kapıya koşan turistler açık bir gişe gördüklerini söylüyor.",
+        "opts": [
+          {
+            "label": "Avlu görevlisine iki fişi de göster, kendi aracının güncel kapısını sor",
+            "out": "Aracın adı değişmemiş, ancak indirileceğiniz kapı artık 4. Görevli eski fişe yeni numarayı basıp servisi yola çıkarıyor."
+          },
+          {
+            "label": "İlk fişinle öndeki açık gişeye git",
+            "out": "Açık gişe biniş değil, eski kapıya gelenleri sayıyor. Hareket eden son servisi camdan görüyorsun; seni alan yeni bir kayıt yok."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Küçük iskelede otobüsten önce inen bir çocuk, bileziğindeki grubun ana kapıda olduğunu söylüyor. Görevlinin masasında kırmızı ipi olan bir teslim panosu var; biniş turnikesinin düdüğü ise şimdi çalıyor. Senin ismin güncel listede.",
+        "opts": [
+          {
+            "label": "Görevliye çocuğun bileziğini göster, ardından kendi sırana geç",
+            "out": "Görevli aileyi hangi kapıda beklettiğini kayıttan görüyor. Sen sırayı kaybetmeden teslim çağrısı anons ediliyor."
+          },
+          {
+            "label": "Ana kapıda ailesini bulmak için sıradan ayrıl",
+            "out": "Ana kapıda aile yerine kapanmış bir gişe var. Geri döndüğünde çocuk görevlinin yanında ama geminin yolcu listesi mühürlenmiş."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Eski ana iskelede iki sıra oluşmuş. Uzun olan sıranın tepesinde biniş değil, “itiraz kaydı” yazıyor. Görevli küçük iskeleden yolcu teyidi alabilirse adını aktarabilir. Boştaki görevlide ise bir gece kalacakların listesi duruyor.",
+        "opts": [
+          {
+            "label": "Teyit masasında otobüs kartını okut, aktarım iste",
+            "out": "Otobüs kartı tanınıyor fakat aktarımın tamamlanmasını beklerken gemi açılıyor. İsmin doğru kayda alınıyor ve kapalı salona giriyorsun."
+          },
+          {
+            "label": "Kalabalığın oluşturduğu sırayı biniş sanıp yerini tut",
+            "out": "Önün açıldığında gişeden bilet değil form veriliyor. İskeleden ayrılan gemide senin eski otobüs kartınla açılmış bir koltuk yok."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Araç sizi kıyıya getiriyor ama biniş görevlisi bilezikten ayrı bir onay istiyor. Danışma kaydını ekranda gösterebiliyor; Ekrem’in adı soyadının ilk harfinde farklı yazılmış. Gişenin yanındaki görevlide düzeltme ekranı, turnikede ise hareket çağrısı var.",
+        "opts": [
+          {
+            "label": "Ekrem’in adını görevliyle düzelt, üç onayı birlikte göster",
+            "out": "Nevin ile Ekrem’in onayı aynı ekrana düşüyor. Üçünüz, kapanacak son grupta içeri alınıyorsunuz."
+          },
+          {
+            "label": "Kendi doğru fişinle geç, çiftin düzeltmesini görevliye bırak",
+            "out": "Sen gemiye geçerken Ekrem ile Nevin’in adları düzeltme masasında kalıyor. Görevli ikisini kapalı bekleme salonuna alıyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Kıyıda bileziğin kabul ediliyor. Danışma masası telefonda, çifti kayda almak için otel adını ve kimin yanına gideceklerini tekrar soruyor. Kısa bir cevapla doğru masayı tarif edebilir ya da turnikeden çıkıp çifti bizzat arayabilirsin; bir kez çıkarsan sıran yanacak.",
+        "opts": [
+          {
+            "label": "Danışmaya otel adını ve kayıt görevlisinin masasını söyle",
+            "out": "Görevli çifti doğru çizelgeye alıyor ama onlar gemiye yetişemiyor. Sen geçiyorsun; Nevin telefonla kapalı salona kabul edildiklerini söylüyor."
+          },
+          {
+            "label": "Turnikeden dışarı çıkıp çifti kendin ara",
+            "out": "Danışma masası boşaltılmış. Çiftin başka kayıt noktasına alındığını öğrenene kadar geri dönüş kapısı da kapanıyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Limanın teslim masasında yeşil çantalı çocuğu bekleyen teyzesinin adı yazıyor. Bir görevli onay bekliyor, öbürü senin numaranı biniş için okuyor. Çocuğun ilk kartı geçersiz; güncel listeyi gönderen otel görevlisinin kaşesi yeni kâğıtta.",
+        "opts": [
+          {
+            "label": "Yeni listeyi teslim masasına bırak, kendi çağrına dön",
+            "out": "Masadaki görevli çocuğun doğru kayıtla teyzesine teslim edildiğini bildiriyor. Biniş sırasında isimleri yeniden okunuyor; üçünüz de güvertedesiniz."
+          },
+          {
+            "label": "Çocuğu da yanına kat, tek kartla birlikte turnikeye yönel",
+            "out": "Turnike ikinci kişiyi kabul etmiyor. Çocuk teslim masasına dönüyor ama sen uygun sırayı geri aldığında listen kapanmış."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Kıyıdaki ekranda iki kayıt yüzünden çocuk “açık” görünüyor. Bir görevli hatayı tarif edersen otelle aranda teyit alabilir. Yan taraftaki hızlanan sırada ise gönüllüler arayıp çocuğun gemiden inmiş olabileceğini söylüyor. Teyit henüz gelmedi.",
+        "opts": [
+          {
+            "label": "Yeşil çantayı ve avludaki son görülüşü görevliye bildir",
+            "out": "Otel teyidi geliyor: çocuk avludaki sorumluda. Sen gemiye biniyorsun, teyzesi kapalı karşılama salonuna yönlendiriliyor."
+          },
+          {
+            "label": "Gönüllülerin sırasına katıl, çocuğu kıyıda aramaya başla",
+            "out": "Aranan kayıt kıyıda hiç kullanılmamış. Sıradan ayrıldığın sürede adın okunuyor; döndüğünde kendi binişin de kapanmış."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Arka kapı 4’te araç fişin geçerli. Yalnız iki yolcu bavullarıyla birlikte eski 2 numaralı kapıda sizi bekliyor. Görevli listedeki adları görürse onları çağırabilir; ama sen yolcu numaranı teslim etmeden kapılar arasındaki koridora geçersen biniş çağrını kaçırabilirsin.",
+        "opts": [
+          {
+            "label": "Kapı görevlisine listedeki iki boş sırayı göster, burada kal",
+            "out": "Görevli isimleri anons ediyor. Yolcular yönleri doğrulayıp geliyor; senin numaran okunduktan hemen sonra son grup birlikte biniyor."
+          },
+          {
+            "label": "İki yolcuyu bulmak için eski kapıya kendin dön",
+            "out": "Onlara rastlıyorsun ama yeniden 4’e döndüğünüzde yürüyüş koridoru kapatılmış. Elinizdeki doğru fişler bir sonraki listeye kalıyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Eski kapıdaki gişe kayıt alıyor ama senin fişin başka araca ait. Yetkili, yeni biniş kapandıktan sonra kapalı bekleme salonu için adını alabileceğini söylüyor. Açık görünen kıyı şeridinde başka bir biniş girişinin olduğunu söyleyenler de var; gişe panosunda ikinci gemi yok.",
+        "opts": [
+          {
+            "label": "Elindeki eski fişi gösterip kapalı salon kaydına gir",
+            "out": "Gişe adını gece listesine alıyor. Son gemiyi kaçırdığın kesin; içerideki görevliler yatak ayrılacağını bildiriyor."
+          },
+          {
+            "label": "Kıyıdaki boş girişe git, başka bir gemi olabileceğine güven",
+            "out": "Orada yalnızca karaya çekilmiş servis botunun brandası var. Gişeye dönünce kayıt penceresinin kapandığını görüyorsun."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Son Sırada Üç İsim",
+        "place": "Küçük iskeleyi yeni geçmiş geminin güvertesi",
+        "scene": "Çocuğun bileziği artık ailesinin bilekleri yanında. Görevli küçük iskele çizelgesinin son satırına üçünü işaretliyor. Sen de kıyıdan ayrılıyorsun.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Mühür Vuruldu",
+        "place": "Küçük iskelenin biniş turnikesi",
+        "scene": "Kapı görevlisi çocuğun ailesine ulaşıldığını söylüyor. Ama kırmızı mühür sen dönmeden basılmış. Son gemi sen kıyıdayken açılıyor.",
+        "verdict": "failure"
+      },
+      "aaba": {
+        "title": "Sonraki Çizelge",
+        "place": "Eski ana iskelenin kapalı yolcu salonu",
+        "scene": "Görevli otobüs kartını gece çizelgesine iliştiriyor. Kapalı, güvenli bir yere girdin; bugün gemiyle adadan çıkamadın.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Bilet Değil Form",
+        "place": "Ana iskeledeki itiraz gişesi",
+        "scene": "Sıra bittiğinde elindeki kâğıdın üzerinde “itiraz” yazıyor. Gemi kalktı ve bekleme listesine de geçirilmedin.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Üçüncü Bilezik",
+        "place": "Son geminin giriş rampası",
+        "scene": "Nevin, Ekrem’in düzeltilmiş fişini sıkıca tutuyor. Görevli üç bileziği peş peşe okuttuğunda kahramanlık anonsu yok; üç kişi de doğru gemiye biniyor.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "İki İsim Karada",
+        "place": "Geminin kıyıya bakan yan sırası",
+        "scene": "İskeleden uzaklaşırken danışma ekranında iki tanıdık adın soluk kaldığını görüyorsun. Adayı terk ettin; Nevin ile Ekrem bu gemide değil, görevli salonunda bekliyor.",
+        "verdict": "cost"
+      },
+      "abba": {
+        "title": "Kapalı Salondan Arama",
+        "place": "Son geminin telefon çekmeye başlayan baş tarafı",
+        "scene": "Telefon açıldığında Nevin, hangi masanın onları kapalı salona aldığını anlatıyor. Sen adadan ayrıldın, onlar için tahliye bu akşam tamamlanmadı.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Dönmeye Yetmeyen Yol",
+        "place": "Liman danışmasının boş masası",
+        "scene": "Masadaki kâğıtlarda çiftin yönlendirildiği yer var, masanın kendisi boş. Dışarı çıktığında biniş sırasına dönüş kapalı; sen de çift de bu gemiye yetişmediniz.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Tek Kayıt",
+        "place": "Güvertedeki aile karşılama bankı",
+        "scene": "Yeşil çanta teyzesinin omzuna asılı. Görevli ikinci ismi çizelgeden silip kapatıyor; hem çocuk ailesinde hem sen gemidesin.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Kaçan Numara",
+        "place": "Dördüncü kapının turnike yanı",
+        "scene": "Görevli çocuğu teslim masasına götürürken senin numaran son kez okunuyor. Kartın elinde kaldı. Gemi sensiz çıktı.",
+        "verdict": "failure"
+      },
+      "baba": {
+        "title": "Yerini Biliyorlar",
+        "place": "Gemideki biniş listesi panosu",
+        "scene": "Görevli telefonla çocuğun oteldeki yerini teyit ediyor. Sen geçtin, teyzesi bekleme salonuna alındı; buluşma bugün gerçekleşmedi.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Kıyıda Aranan Avlu",
+        "place": "Limanın boş karşılama koridoru",
+        "scene": "Ekranda çocuğun avluda bulunduğu yeni kayıt açılıyor. Onu yanlış yerde ararken kendi adın silinmiş; gemiye yetişemedin.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "İki Boş Satır Doldu",
+        "place": "Dördüncü kapının gemiye açılan geçidi",
+        "scene": "Görevli listedeki boş iki satıra işaret koyuyor. İkisi de doğru kapıya geldi; son grubun arkasından geçince gemi ağır ağır hareket ediyor.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Fiş Doğru, Kapı Kapalı",
+        "place": "İki iskele arasındaki kapanmış koridor",
+        "scene": "Eski kapıdaki iki yolcu yanında, fişleriniz geçerli. Ama zamanında geçilmemiş gişeler sessiz. Bu sefer hiçbiriniz son gemiye binemedi.",
+        "verdict": "failure"
+      },
+      "bbba": {
+        "title": "Geminin Yerine Bir Sandalye",
+        "place": "Eski iskelede açılan gece salonu",
+        "scene": "Fişin arkasına gece kaydı basılıyor. Gemi yok; sana pencereden uzak bir sandalye veriliyor. Bu gece adadasın ama nerede olduğunu biliyorlar.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Branda Sesi",
+        "place": "Boş servis yanaşma yeri",
+        "scene": "Rüzgâr brandayı kaldırınca altındaki küçük botun karada durduğunu görüyorsun. Dönüş yolundaki gişe kapandı; ne gemiye ne kayıtlı salona yetiştin.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "final": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Kupa finalinde skor 1-1. Doksanıncı dakikada oyuna giriyorsun. Hakem dört dakika ekledi; eşitlik bozulmazsa uzatma var. İlk top sana geliyor. İki stoperin arasındaki aralık bir açılıp bir kapanıyor. Sağda Deniz boş, ama sol bekin çoktan hücuma çıktığını görüyorsun: Top kaybında geride yalnız kaptan kalacak.",
+        "opts": [
+          {
+            "label": "Stoperlerin arasına sür",
+            "out": "Aradaki boşluğa ilk adımı atıyorsun. İkinci stoper yetişemeyince seni ceza sahasının hemen dışında durduruyor. Hakem serbest vuruş veriyor."
+          },
+          {
+            "label": "Deniz’e pas verip sağdan hücuma katıl",
+            "out": "Deniz çizgide topu tutuyor. İki stoper seni bırakıp ona doğru kayıyor; arkalarında kalan tek savunmacı eliyle yardım istiyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Ceza yayının sağ ucundasın. Kaleci bir yandan barajı diziyor, bir yandan arka direkteki boşluğa bakıyor. Hakem henüz düdükle beklemeni istemedi; kaptan kısa pas için yanında. Kendi kalenin önünde ise rakibin en hızlı oyuncusu, stoperinin omzunda bekliyor.",
+        "opts": [
+          {
+            "label": "Kaleci hâlâ yer ararken çabuk kullan",
+            "out": "Kaptan topu ayağının altından bırakıyor. İlk savunmacı dengesiz yakalanıyor; ikinci savunmacı kısa pasa dönüyor."
+          },
+          {
+            "label": "Baraj kurulsun, arka direği hedefle",
+            "out": "Rakip beş kişiyi baraja çekiyor. Deniz arka direğin biraz dışında; ona bakan savunmacının gözüyse topta."
+          }
+        ]
+      },
+      "b": {
+        "text": "Deniz sırtında rakibi taşıyor. Kısa pasla tekrar seni bulabilir, ama yanında çıkış yapabileceği boş alan yok. Arkasındaki sağ bek ileri koşuyor; onu kullanmak iki savunmacıyı geçebilir, ancak pas gecikirse rakip koşuyu kapatacak.",
+        "opts": [
+          {
+            "label": "Deniz’den ilk dokunuşta geri pas iste",
+            "out": "Top gelirken Deniz’e çıkan stoperin boşalttığı aralık açılıyor. Kaleye bakan sağ ayağına geldi; kaptanın karşı çaprazda eli havada."
+          },
+          {
+            "label": "Sağ bekin bindirmesini kullan",
+            "out": "Sağ bek topu çizgiye yakın alıyor. Rakip onu geriden takip ediyor; önde bekleyen tek stoper ön direği işaret ediyor."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Çabuk pasla ceza yayına yetiştin. Kaleci ön direğe doğru ağırlık veriyor; uzak köşeyi görüyorsun. Deniz de penaltı noktasına doğru dönmüş ama önünden savunmacı koşuyor. Kısa köşeyi kapatan kaptanın geriye dönüşüne en az birkaç saniye var.",
+        "opts": [
+          {
+            "label": "Kalecinin boş bıraktığı tarafa vur",
+            "out": "Top uzak direğin içine değil, dibine çarpıyor. Yayda kalan topa hem sen hem kaleci yöneliyorsunuz."
+          },
+          {
+            "label": "Deniz’i savunmacının arkasında bulmaya çalış",
+            "out": "Savunmacı topa uzanıp değiyor; Deniz’e giden pas, ters yönde rakibin hızlı oyuncusunun önüne düşüyor."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Hakem düdüğü çaldı. Deniz’in arkasındaki savunmacı topa bakıyor; Deniz koşusuna erken başlarsa bir adım önde kalacak. Ön tarafta iki takım arkadaşın barajdan çıkıp yay çevresine geliyor, kaleci ise ortayı bekleyerek kaleden yarım adım açılmış.",
+        "opts": [
+          {
+            "label": "Ortayı Deniz’in koşuyu geciktirmesini bekleyip kes",
+            "out": "Deniz topa yetişiyor ve kafayla içeri indiriyor. Kaleci arka direğe uzanmış; ağzında bir savunmacı kaleyi tek başına tutuyor."
+          },
+          {
+            "label": "Kaleci açılmışken vuruşu doğrudan kaleye gönder",
+            "out": "Kaleci toparlanıp topu yumrukluyor. Top çizgiye çıkmıyor; ceza yayı dışında kaptanın önüne sekiyor."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Kaptan çaprazda boş, ama topun yanında bekleyen savunmacı yüzünü dönmeye başladı. Vuruş yolunda iki rakip üst üste geldi; ikisi de senin kaleye vuracağını sanıyor. İstediğini yapacak yalnızca bir dokunuşun var.",
+        "opts": [
+          {
+            "label": "Kaptana tek dokunuşla ver",
+            "out": "Kaptan topu kontrol etmeden kaleye gönderiyor. Kaleci topu tam tutamıyor; Deniz kapattığı yönden kaleye koşuyor."
+          },
+          {
+            "label": "Savunmacılara rağmen ilk anda vur",
+            "out": "Şut ilk rakibe takılıyor. Kaptanın sana doğru koştuğu yerden boş kalan orta alanı şimdi rakip dolduruyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Sağ bek çizgide topu kapatıyor. Önde yalnız stoper var; fakat yakınındaki forvet koşuya başladığında rakibin ön direkte ona ayak uydurduğunu görüyorsun. Uzak direkte Deniz ellerini indirip orta yere yanaştı. Arkadaki pas istasyonunu kaptan kapatabilir.",
+        "opts": [
+          {
+            "label": "Çizgiye inip topu geriye çıkarmasını iste",
+            "out": "Pas Deniz’in ilerisine açılıyor; sen ceza sahasına girerken savunmacı hâlâ ön direğe bakıyor."
+          },
+          {
+            "label": "Forvetin ön direk koşusuna erkenden orta iste",
+            "out": "Forvetin önüne çıkan stoper kafayı vuruyor. Top taca çıkmıyor: Sağ bekin bıraktığı boş çizgiden rakip hızlanıyor."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Topu alırsan kale çizgisinde yalnız bir savunmacı kalacak. Sağ ayağın vuruşa uygun, ama kaleci yerden topa uzanırken seni de çizgiye yönlendiriyor. Daha geride Deniz kendini göstermiş; pas yavaş kalırsa kaleci geri dönebilir.",
+        "opts": [
+          {
+            "label": "Topu Deniz’in önüne bırak",
+            "out": "Kaleci sana uzanırken ters yönde kalan Deniz tek vuruşla topu çizgiden geçiriyor."
+          },
+          {
+            "label": "Daralan açıdan seken topa kendin vur",
+            "out": "Top dış ağlara vuruyor. Yakın tribün ses çıkarıyor ama hakem kale vuruşunu gösteriyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Rakibin adamı merkezden koşuyor; solundaki takım arkadaşı ise ceza yayına önce varacak. Kaptan kenarda senin dönmeni bekliyor. Topa hamle edersen tek bir pasla ikiniz de oyun dışında kalabilirsiniz, ama geri dönersen rakip vuruş mesafesine girebilir.",
+        "opts": [
+          {
+            "label": "Kaptana merkezde kalmasını söyle, pas yolunu kapat",
+            "out": "Rakip tek başına vurmak zorunda kalıyor. Kalecin topu iki hamlede kapatıyor, üstünüze koşan kimse kalmıyor."
+          },
+          {
+            "label": "Topa yetiştiğini düşünerek ilk anda öne çık",
+            "out": "Rakip topu ayağından çıkarıyor. Geri döndüğünde diğer oyuncu kaleciyle karşı karşıya kalmış."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Deniz’in indirdiği top sana bel hizasında geliyor. Çizgideki savunmacı omzunu sana verdi; kaptan arkandan gelen topu daha rahat görebilir. Kaleci kalkmadan şansın var, ancak topu bekletirsen çizgi savunması iki kişiye çıkacak.",
+        "opts": [
+          {
+            "label": "Topa dokunmadan kaptanın önünü aç",
+            "out": "Kaptan topu yere iner inmez kaleye yolluyor. Savunmacı hangi ayağa hamle edeceğini anlayamadan ağlar titriyor."
+          },
+          {
+            "label": "Topu havadayken kaleye çevirmeyi dene",
+            "out": "Ayağının dışına çarpan top açılıyor. Döndüğünde rakibin ilk pası doğru oyunu kurmuş bile."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Kaptanın önünde iki rakip toplanıyor. Kaleci hâlâ bir eli yerde; ama Deniz arka direkte vuruş yerine pas bekliyor. Top ikisinin arasından zorlanırsa rakip boş kanada hemen çıkabilir.",
+        "opts": [
+          {
+            "label": "Kaptandan topu yana açmasını, Deniz’den içeri girmesini iste",
+            "out": "İlk pas temiz geçiyor. Deniz köşede topu kapatsa da kaleci yetiştiği için yalnızca korner alabiliyorsunuz."
+          },
+          {
+            "label": "Kaleci kalkmadan kaptana doğrudan şut işareti ver",
+            "out": "Top ilk rakibin ayağına çarpıyor; böldüğünüz dizilişin boş tarafına atılan pas kendi kalenize doğru gidiyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Kalecinin elinden sıyrılan topu Deniz görüyor; aynı anda sağından biri geliyor. Kaptan şut çektiği anda kaleci birkaç adım öndeydi; kaleciyle kale arasında bir savunmacı ve sen vardın. Deniz arkadan geliyor. Seken topa sen gidersen bayrak kalkabilir.",
+        "opts": [
+          {
+            "label": "Topa karışmadan Deniz’e bırak",
+            "out": "Yandan ve geriden yetişen Deniz ayak içiyle vuruyor. Yardımcı hakemin bayrağı aşağıda."
+          },
+          {
+            "label": "Kalecinin toparlanmasını beklemeden topu tamamla",
+            "out": "Topu ağlara vuruyorsun. Sen daha dönmeden yardımcı hakem bayrağını kaldırmış."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Top sizin ceza sahanızın hemen dışında rakipte. Kaptan ara pası engellemek için döndü, kalecin topu görüyor. Rakip şut için durduğu anda önüne atlayabilir veya kalecinin görüşünü açık tutup arkadaki koşuyu karşılayabilirsin.",
+        "opts": [
+          {
+            "label": "Şut yolundan çekilip arkadaki koşuyu karşıla",
+            "out": "Kalecin şutu görüyor ve çekip alıyor. Arkadaki rakip boş yere direğe koşuyor."
+          },
+          {
+            "label": "Şutu önüne atlayıp bedeninle kapatmayı dene",
+            "out": "Top dizine vurup ters tarafa sekiyor. Kalecinin adımları bir tarafa, top diğer tarafa gidiyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Top sana doğru açılıyor. Deniz biraz geride; pası alırsa uzak köşeyi görebilir. Arkadan dönen rakibin adımlarını duyuyorsun. Kaleci ağırlığını yakın direğe vermiş; şutla pas arasında karar vermek için bir dokunuşun var.",
+        "opts": [
+          {
+            "label": "Tek dokunuşla Deniz’e bırak",
+            "out": "Deniz karşı köşeyi görüyor ve topu direğin yanından içeri gönderiyor."
+          },
+          {
+            "label": "Kaleci dönmeden yakın direği dene",
+            "out": "Kaleci ayağını usulca uzatıyor. Top ayağından çıkıp üst fileye konuyor; oyun dışı."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Rakip sağ çizgide koşarken kaptanın topa yakınlığı seninkinden iyi. Asıl tehlike kör taraftan ön direğe gelecek diğer oyuncu; ancak kaptan yetişemezse rakip bu kez kaleye giderek açı bulacak.",
+        "opts": [
+          {
+            "label": "Kaptanı çizgide bırak, ön direğe döneni izle",
+            "out": "Rakip orta yapmak zorunda kalıyor. Döndüğün yerde öndeki oyuncudan önce topa ulaşıyorsun."
+          },
+          {
+            "label": "Toplu oyuncuya yetişmek için kaptanın arkasından çizgiye koş",
+            "out": "Aynı oyuncuyu iki kişi kovalayınca ön direk boş kalıyor. Rakip son adımında topu ortaya çıkarıyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Direkten Doğan Gol",
+        "place": "Rakip kale ağzı",
+        "scene": "Sen yerde kalırken Deniz’in şutuyla arka ağ havalanıyor. Santradan sonra rakibin ileri vurduğu top havadayken düdük geliyor. Kupayı size getiren gol, ilk şutun değdiği direkten çıktı.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Ağın Yan Yüzü",
+        "place": "Rakip kale direğinin dışı",
+        "scene": "File sallandığı için en yakındaki sırada biri gol diye sıçrıyor. Topun ağın dışında olduğunu sen önce görüyorsun. Yetmeyen açı 1-1’i bozmadı; yeniden uzatmaya hazırlanıyorsunuz.",
+        "verdict": "cost"
+      },
+      "aaba": {
+        "title": "Eldiven ile Çim Arasında",
+        "place": "Kendi ceza sahanızın önü",
+        "scene": "Kaleciniz yüzüstü topu ikinci hamlede kavradığında rakip forvet adımını kesiyor. Kaptan skorboarda dönüyor. Golü engellediniz ama erken vuruşta kaybettiğiniz hücum geri gelmedi.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Kaptan Tek Kaldı",
+        "place": "Kendi penaltı noktası",
+        "scene": "Top kalecinin bacaklarının yanından geçtiğinde kaptan hâlâ senin ilk hamle yaptığın yöne bakıyor. Santranın ardından gelen düdükle finali 2-1 kaybediyorsunuz.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Top Gelirken Bırak",
+        "place": "Rakip kale çizgisinin önü",
+        "scene": "Arka direkte Deniz son bir adım daha atmıyor; kaptanın şutunu olduğu yerden izliyor. Bayrak kalkmıyor. Son düdükte kaptan golünü değil, topa dokunmamayı seçtiğin ânı anlatıyor.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Geriden de Kimse Gelmedi",
+        "place": "Kendi ceza sahasının sol yanı",
+        "scene": "Havadaki topa yaptığın vuruş boşa gidince rakip iki pasla sola çıkıyor. Sol bek hâlâ dönüş yolunda. Savunma çizginiz dağınıkken gelen son vuruşla kupa karşı tarafa gidiyor.",
+        "verdict": "failure"
+      },
+      "abba": {
+        "title": "Gönderilemeyen Korner",
+        "place": "Rakip korner yayı",
+        "scene": "Deniz’in kazandığı korneri kullanmak için topu çizgiye koyuyorsun. Hakem saati gösterip doksan dakikayı bitiriyor. Kaleni açmadan topu tuttun, ama final hâlâ 1-1.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Açık Kanadın Bedeli",
+        "place": "Kendi ceza sahasının ters direği",
+        "scene": "Kaptanın vurduğu şutun sesi tribünde kayboluyor; rakibin ters kanada attığı pas ise bir anda herkesi susturuyor. Son dokunuş boş direkte geliyor. Artık eşitliği aramak için zaman yok.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Bayrak Aşağıda",
+        "place": "Rakip kalenin çaprazı",
+        "scene": "Deniz vururken yardımcı hakeme bakıyorsun. Bayrak hareket etmiyor. Top az önce kalecinin kapattığı köşenin tam tersinde ağları buluyor; maç 2-1 bitiyor.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "Ağlar Sayılmaz",
+        "place": "Ceza alanı ile yan hakem çizgisi arasında",
+        "scene": "Topu ağlarda görüp koşmaya başladığın anda hakem iki eliyle beklemeni işaret ediyor. Yardımcı bayrağı hiç indirmemiş. Gol sayılmıyor; yeni fırsat yaratmadan uzatmaya gidiyorsunuz.",
+        "verdict": "cost"
+      },
+      "baba": {
+        "title": "Kalecinin Gördüğü Top",
+        "place": "Kendi kale ağzı",
+        "scene": "Kaleciniz topu göğsünde tutarken sen boşa çıkan koşucuyla birlikte direk çizgisini geçiyorsun. Rakibe ikinci vuruş kalmadı. Senin hücumun da bitti; kupayı bu devrede alamadınız.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Ters Ayakta",
+        "place": "Kendi kale çizgisi",
+        "scene": "Dizine çarpan top kalecinin ilk adımının tersine gidiyor. Kaleci direğe tutunup yön değiştirse de yetişemiyor. Son düdükte skor tabelası rakip adına 2-1.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Ön Direk Tuzaktı",
+        "place": "Rakip penaltı noktası",
+        "scene": "Ön direği tutan stoper dönene kadar Deniz çoktan sevinmeye başlamış. Yakın direğe bakan kaleci, karşı köşede kalan topu çıkaramıyor. Kupa sizin.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Üst Ağ, Dışarı",
+        "place": "Rakip kalenin arkası",
+        "scene": "Top havalanınca Deniz elini kaldırıyor, sonra üst ağın dışına düştüğünü görüyor. Kalecinin ayak ucunun yettiği o vuruş sizin son fırsatınız. Uzatma için tekrar kenara dönüyorsunuz.",
+        "verdict": "cost"
+      },
+      "bbba": {
+        "title": "Ön Direkte Dönüş",
+        "place": "Kendi kale ön direği",
+        "scene": "Topu uzaklaştırınca kaptan çizgiden başparmağını kaldırıyor. Düdük birkaç saniye sonra geliyor. Kazanamadınız ama kazanmaya çalışırken bıraktığınız boşluğu son anda kapattınız.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "İki Kişi Aynı Yöne",
+        "place": "Kendi ceza sahanızın ön direk tarafı",
+        "scene": "Kaptanla yan yana kalıyorsun. Ortadaki rakip ön direğe varıp topa tek dokunuş yapıyor. Santrada topun başına yürürken hakem bitişi çalıyor; finali kaybettiniz.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "yarisma": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Yemek yarışmasının finalindesin. Sepetinde kuzu, patlıcan ve nar; önünde altmış dakikalık sayaç var. Başjüri, “Birinci kaşıkta üç malzemeyi de anlayayım,” diyor. Annenin tarifini ezbere biliyorsun ama onda nar yok. Kendi tabağında nara yer açabilirsin; patlıcanla narın dengesini ise daha önce denemedin.",
+        "opts": [
+          {
+            "label": "Annenin hünkârbeğendisini temel al",
+            "out": "Patlıcanın köz kokusu tam çocukluğundaki gibi çıkıyor. Ama annenin defterinde “az az kat” yazan yerde acele edince beğendinin kıvamı ayrılıyor."
+          },
+          {
+            "label": "Kuzu, köz patlıcan ve narla kendi tabağını kur",
+            "out": "Kuzunun tadı yerinde. Nar, deneme kaşığında o kadar öne çıkıyor ki patlıcanın köz kokusunu ancak en sonda duyuyorsun."
+          }
+        ]
+      },
+      "a": {
+        "text": "Kırk dakikan var. Tencerede beğendi kenarlardan yağ bırakmaya başlamış. Kenarda ayırdığın köz patlıcanın tadı iyi ve miktarı üç jüri kaşığına yeter. Tenceredeki beğendiyi korursan annenin dokusuna yaklaşabilirsin; yeniden başlarsan sunum için ancak tek prova kalacak.",
+        "opts": [
+          {
+            "label": "Ayrılan beğendiyi bırak, ayırdığın közle yeniden kur",
+            "out": "İkinci beğendi düzgün ama daha sade. Duvardaki sayaç ilerlerken yan tezgahtaki rakibin ocağı sönüyor."
+          },
+          {
+            "label": "Ayrılan kısmı ayırıp kalan beğendiyi tat",
+            "out": "Kalan kısım düzgün görünüyor; ne var ki soğudukça ağızda yağlı bir his bırakıyor. Annenin defterinde bir kenar notu arıyorsun."
+          }
+        ]
+      },
+      "b": {
+        "text": "Narın fazla baskın olduğunu ilk lokmada anladın. Elinde bir avuç köz patlıcan var; bir kısmı bütün ve dilimlenmiş, kalanı ezilmiş. Yan taraftaki rakibin ocağı sönünce görevli bir ortak ocak gözü gösteriyor: Sırayla kullanabilirsiniz, ama orada geçirdiğin her dakika servis provasından düşecek.",
+        "opts": [
+          {
+            "label": "Narı azaltıp patlıcan dilimine başrol ver",
+            "out": "Dilimler tabağa yan yana duruyor; nar artık uzaktan kırmızı bir dokunuş. Sıcak deneme kaşığı dengeli; ikinci kaşığın servis tepsisinde nasıl kalacağını bilmiyorsun."
+          },
+          {
+            "label": "Narı ayrı tut, bileşenleri servis anında birleştir",
+            "out": "Üç tadın da kendi yeri var. Ama ayrı hazırladığın son parça, fark etmediğin bir anda nem çekmeye başlıyor."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Yeniden kurduğun beğendi narın keskinliğini taşıyor, ama ocaktan uzakta beklerse koyulaşacak. Rakibin pişirdiği bir parça hazır; onun eksik olanı kısa bir son dokunuş. Hakem ocak paylaşımına izin veriyor. On beş dakika kaldı.",
+        "opts": [
+          {
+            "label": "Ocak gözünü rakibinle sırayla paylaş",
+            "out": "Rakip teşekkür edip zamanında çekiliyor. Senin beğendin beklerken koyulaşmış; servis provasına iki dakika kaldı."
+          },
+          {
+            "label": "Kendi kıvamını koru; rakibi görevlinin ocağına yönlendir",
+            "out": "Rakip ortak göz için sıraya giriyor. Senin tabağın zamanında yürüyecek; jüri kaşığına koyduğun narın çekirdekleri tadı bölüyor."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Defterin arka sayfasında annenin küçük bir işareti var: İlk lokma yağlıysa eski tarifi kurtarmaya çalışmak yerine közün tadına güven. Elde kalan köz az; yağlı kısımla karıştırırsan üç iri tabak çıkar, ayrı kullanırsan üç küçük tadım ancak yetişir.",
+        "opts": [
+          {
+            "label": "Kalan közü ayırıp tadım porsiyonuna geç",
+            "out": "Üç küçük kaşığın hepsi doldu. Patlıcan belirgin, kuzu yerinde; son provada narı nereye koyacağını seçmek kaldı."
+          },
+          {
+            "label": "Yağlı beğendiyi közle birleştirip üç tam porsiyon çıkar",
+            "out": "Tabakların dolu. Jüri tepsisine yaklaştığında üçüncü tabağın kenarına ince bir yağ halkası çıkıyor."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Patlıcan dilimi kenarda bekledikçe suyunu bırakıyor. Sunum görevlisi son beş dakikada tepsiyi bir kez alacağını söylüyor. Erken verirsen süre garanti, ama en son kaşık beklemiş olacak. Beklersen yalnız bir deneme yapabilirsin; rakip o anda ocak sırasında.",
+        "opts": [
+          {
+            "label": "Tepsiyi erkenden ver, süreyi garantiye al",
+            "out": "Tabağın jürinin ön sırasında bekliyor. Altından yayılan koyu iz, ilk dilimin dokusunu değiştirmeye başlamış."
+          },
+          {
+            "label": "Tek prova yapıp son tepsiyi bekle",
+            "out": "Bir dilimi bölünce sağlam olan ortayı, yumuşayan kenardan ayırabiliyorsun. Servis çağrısı gelmek üzere."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Nemlenen kıtırı düzeltmek için hazırlanmış yeni bir parça yok. Bir kenarda patlıcanın közlü kısmı, öbüründe ayrı nar birikintisi var. Rakibin ocağı çalışmıyor; ortak gözde son rezervasyon ise senin adına. Sırayı bırakırsan ilk fikrinden vazgeçebilirsin ama tabağı mevcut üç tatla bitirebilirsin.",
+        "opts": [
+          {
+            "label": "Ocak sırasını rakibe bırak, tabağı eldekiyle yeniden düşün",
+            "out": "Kıtırı çıkardığında fikir daha yalın duruyor. Rakip hazır tabağını taşırken senin üç tadını birbirine bağlayan tek kaşığın eksik olduğunu görüyorsun."
+          },
+          {
+            "label": "Sırayı kullanıp üç ayrı dokuyu da yetiştirmeye çalış",
+            "out": "Nemli parça kenarda duruyor. Yeni parçayı yetiştirmeden de sunabilirsin; kırmızı süre ışığı yanmaya başladı."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Paylaşılan ocak yüzünden beğendin koyulaştı ama ilk kaşıkta kuzu ve köz hâlâ seçiliyor. Üç tabağa ince bir kat sürebilir, fazla kısmı geride bırakabilirsin. Annenin tarifindeki kalın görünümü korursan beğendi diğer tatları örtebilir.",
+        "opts": [
+          {
+            "label": "Az beğendiyle üç eşit lokma hazırla",
+            "out": "Üç tabakta da kuzu görülebiliyor. Nar sonda kalıyor; üçüncü jüri üyesi ilk lokmayı yutunca bir kez daha kaşığına bakıyor."
+          },
+          {
+            "label": "Beğendiyi kalın bırakıp üstünü narla kapat",
+            "out": "Narın parlaklığı tabağı kurtarmış gibi görünüyor. İlk kaşıkta ise jüri, koyu beğendinin altındaki etin tadını bulamıyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Tabağın zamanında. Nar çekirdeği deneme kaşığındaki yumuşak dokuyu bölüyor, ama başjüri asitli sonu beğenecek mi belli değil. Narı küçük bir alanda tutarsan her kaşıkta değil, ikinci lokmada karşılaşacaklar. En son anda ayıklarsan sunum kenarlarını düzeltmeye zaman yok.",
+        "opts": [
+          {
+            "label": "Narı küçük bir iz olarak bırak",
+            "out": "İlk jüri üyesi közün kokusunu alıyor; ikinci lokmada narın nereden geldiğini anlamak için tabağın kenarına dönüyor."
+          },
+          {
+            "label": "Narı tamamen çıkar ve tabağı sade ver",
+            "out": "Tadımda herkes közle kuzuyu ayırt ediyor. Üçüncü jüri üyesi sepetteki kırmızı meyveyi sorunca tezgâhına dönüp bakıyorsun."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Tadım kaşıklarında birbirine benzeyen üç küçük porsiyon var. Narın yalnız süs olarak kaldığını ilk provada fark ettin. Tamamlanmış tadımın kenarına küçük bir nar dokunuşu eklemek mümkün; ama kıt közün üstünü örtersen ikinci bir deneme yok.",
+        "opts": [
+          {
+            "label": "Narı yalnız son lokmanın yanına taşı",
+            "out": "İlk kaşık anne tarifini hatırlatıyor, sonrasında gelen nar tadı koyu dokuyu kesiyor. Jüri üç tabağın da aynı çıktığını görüyor."
+          },
+          {
+            "label": "Küçük porsiyonları daha iddialı göstermek için narlı bir katman ekle",
+            "out": "Son kat ilk iki tadı kapatıyor. İlk tabak canlı görünüyor ama jürinin elindeki üç kaşık da neredeyse aynı tadı veriyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Yağ halkası genişliyor. Hazır üç tabaktan en az biri kurtarılabilir; öteki ikisini küçük tadıma çevirmek için süre yetersiz. Bunları aynen gönderirsen herkes tadabilir, fakat her birinin kıvamı farklı. Yarışma kuralı üç eşit sunumu istiyor; tek başarılı tabağın ödülü karşılamayacağını biliyorsun.",
+        "opts": [
+          {
+            "label": "En iyi tabağı göster, diğer ikisini kendin geri çek",
+            "out": "Başjüri tek tabağa bir kaşık uzatıyor. Sonuç kâğıdında lezzet notu kalıyor ama tam servis puan hanesi boş."
+          },
+          {
+            "label": "Üç tabağı da gönder, tadın kıvamı telafi etmesini um",
+            "out": "İlk tabağın üstü düzgün, ikincisi göllenmiş, üçüncüsü ise jürinin kaşığında ayrılıyor. Üç ayrı not gelince umut sönüyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Tepsi erken gitti. Bekleyen patlıcan yumuşamış, tabağa yayılan nar suyu da tadı değiştirmeye başlamış. Servis görevlisi, kimse dokunmadan tepsiyi geri alabileceğini söylüyor. Şimdi aldırırsan son çağrıya kalacaksın.",
+        "opts": [
+          {
+            "label": "Tepsiyi geri alıp patlıcanın sağlam ortasını yeniden sun",
+            "out": "Tepsiyi son anda yetiştiriyorsun. Kuzu ve köz seçiliyor ama üç eşit dilim için en iyi kısmı ayırınca porsiyonlar rakibinkinden küçük kalıyor."
+          },
+          {
+            "label": "Tepsiyi bırak, erken çıkmanın avantajına güven",
+            "out": "Jüri ilk tabağı kaşığıyla böldüğünde patlıcanın altından nar suyu yayılıyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Son tepsi henüz alınmadı. Ayırdığın ortayla üç dengeli lokma hazır. Rakip başlangıçta kullanamadığı gözü yeni boşaltıyor. Yeni ocağa dönersen belki daha parlak bir son dokunuş eklersin, ama görevli son tepsiyi kapıya kadar yürüttü bile.",
+        "opts": [
+          {
+            "label": "Hazır tabakları değiştirmeden tepsiye koy",
+            "out": "Görevli üçünü alıp içeri geçiyor. İlk kaşığı alan başjüri, dilimi çevirip közün rengini inceliyor."
+          },
+          {
+            "label": "Eksik sandığın son dokunuş için ocağa dön",
+            "out": "Tepsinin götürüldüğünü zilin sesiyle anlıyorsun. Elindeki son kaşık, servis masasında yer bulamıyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Kıtırı istemeden çıkardın. Üç malzeme hâlâ hazır; jürinin ihtiyacı ayrı üç lezzet değil, aynı lokmada bir bağlantı. Narın yoğun kısmından çok az bırakabilirsin. Baştaki deneme kaşığında en koyu bölümün her şeyi bastırdığını hatırlıyorsun.",
+        "opts": [
+          {
+            "label": "Üç tadı az narlı tek lokmada birleştir",
+            "out": "Üç jüri üyesi de kaşığa aynı yerden girebiliyor. Köz önde, kuzu arkada, nar ise yuttuktan hemen sonra geliyor."
+          },
+          {
+            "label": "Üç ayrı tadımı olduğu gibi etiketleyip sun",
+            "out": "Her küçük tadım kendi başına anlaşılır. Jüri kaşığıyla ortada hepsini birleştirecek bir yer arıyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Göz senin ama süre neredeyse yok. Elindeki üç bileşen servise hazır; dördüncü doku için bitiş ziline kalma riski var. İlk kuzu parçasının yanında ayrılmış orta lokma hâlâ dengeli, ancak baştan vadettiğin kıtırı sunamayacaksın.",
+        "opts": [
+          {
+            "label": "Kıtır fikrini bırak, üç dengeli lokmayı şimdi sun",
+            "out": "Görevli tepsiyi alıyor. Jüri önündeki tabaklarda denge var; eksik kalan doku masada konuşuluyor."
+          },
+          {
+            "label": "Üç ayrı dokuyla başladığın fikri bitirmeden verme",
+            "out": "Sayaç sıfırı gösterdiğinde son parça tabağa değiyor. Görevli tepsine hiç dokunmuyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Defterin Kenarında",
+        "place": "Başjürinin orta servis tabağı",
+        "scene": "Kupa açıklanmadan hemen önce başjüri üç boş kaşığı yan yana bırakıyor. Rakip kendi tabağını çıkarmış, sen de ödüle uzanan tadı korumuşsun. Annenin defterine ekleyeceğin tek satır belli: Bazen daha azı aynı kokuyu daha uzağa taşır.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Kalın Son",
+        "place": "Jüri masasının sağ ucu",
+        "scene": "Koyu beğendi kaşığın arkasına tam bir tabaka gibi yapışıyor. Köz kokusu geliyor ama et yokmuş gibi kalıyor. Rakip tabağını bitirirken puanının yetmediğini görüyorsun.",
+        "verdict": "failure"
+      },
+      "aaba": {
+        "title": "İkinci Kaşık Narı Buldu",
+        "place": "Jüri masasının ortasındaki çizgili tabak",
+        "scene": "Başjüri ilk lokmadan sonra tabağa geri dönüyor. Nar yalnız son lokmayı değiştirince diğer iki jüri üyesi de yeniden tadıyor. Adın ilk sırada okunuyor.",
+        "verdict": "success"
+      },
+      "aabb": {
+        "title": "Bir Malzeme Dışarıda",
+        "place": "Soğuyan nar kâsesinin yanındaki servis bankosu",
+        "scene": "Köz ve kuzu yüksek not alıyor, ama üçüncü malzemenin eksikliği birinciliğe engel. Başjüri sonuç kâğıdında nar için ayırdığı satırın altını çiziyor. Kupa değil, klasik teknik övgüsü alıyorsun.",
+        "verdict": "cost"
+      },
+      "abaa": {
+        "title": "Üç Küçük, Bir Büyük",
+        "place": "Jürinin üç tadım kaşığı",
+        "scene": "Üç küçük kaşık birer kez masaya değiyor. Hiçbirinde yağ halkası kalmamış; köz, kuzu ve nar üçünde de aynı sırayla geliyor. Kupa anonsunda taşan porsiyon değil, bu tutarlılık konuşuluyor.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Kırmızı Perde",
+        "place": "Tadım masasındaki ortadaki küçük tabak",
+        "scene": "İlk kaşığın bıraktığı kırmızı iz çok belirgin, ama közün hatırlanacak bir yeri kalmamış. Jüri üçüncü lokmaya uzanmadan kâğıtları kapatıyor. Finale çıkmak yetmiş; kupayı alamadın.",
+        "verdict": "failure"
+      },
+      "abba": {
+        "title": "Tek Kalan Tabak",
+        "place": "Tek servis tabağının durduğu değerlendirme köşesi",
+        "scene": "Başjüri bitirdiğin tabağı tadıp sana yağlı kısmı çekme kararının doğru olduğunu söylüyor. Ancak iki boş yer dururken yarışmayı kazanamazsın. Notunu aldın, kupayı kaybettin.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Üç Ayrı Sonuç",
+        "place": "Yan yana üç tam porsiyonun durduğu masa",
+        "scene": "İlk kaşık temiz çıkıyor, ikinci parlak bir yağa batıyor, sonuncusu da beğendiyi parçalıyor. İlk tabağın lehine olsa da diğer ikisi servis puanını düşürdü; ödül rakibine gidiyor.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Son Anda Daralan Tabak",
+        "place": "Son tepsinin bırakıldığı jüri bankosu",
+        "scene": "Sert orta dilim işi toparlıyor; tadı hâlâ sende. Jüri küçük ama dengeli kalan tabakları bitiriyor. Porsiyon ve servis notu birincilikten az farkla düşüyor; ikincisin.",
+        "verdict": "cost"
+      },
+      "baab": {
+        "title": "Bekleme Suyunda",
+        "place": "Jüri bekleme rafının önündeki ilk tabak",
+        "scene": "Patlıcan iyice yumuşayınca narın tadı bütün tabağa yayılıyor. Erken teslim ettiğin için süre notun tam, fakat ilk kaşığın söylediği tek tat yüzünden kupayı rakip alıyor.",
+        "verdict": "failure"
+      },
+      "baba": {
+        "title": "Son Tepsinin Birincisi",
+        "place": "Başjürinin solundaki son tepsi",
+        "scene": "Ortadan aldığın dilim kaşığın üzerinde bozulmuyor. Jüri üyeleri birbirlerine bakıp üç malzemenin adını aynı sırayla söylüyor. Ardından sunucu kupayı kaldırman için seni bir adım öne çağırıyor.",
+        "verdict": "success"
+      },
+      "babb": {
+        "title": "Zilden Sonra",
+        "place": "Boş servis koridoru",
+        "scene": "Bir elinde son dokunuşun var, önünde ise tepsinin boş çerçevesi. Jüri kapısı kapalı. Yetişen iki kişiden birinin adı okunurken senin tabağın hiç değerlendirilmedi.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Kıtır Şart Değilmiş",
+        "place": "Jüri masasında tek lokmalık servis",
+        "scene": "Başjüri tek lokmayı bitiriyor, boş kaşığı çevirip narın ancak sonda hissedildiğini söylüyor. Rakibin ortak ocağı kullanıp yarışmayı bitirdi; kazanan yine sen oldun.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Üç Tat, Tek Boşluk",
+        "place": "Üç bölmeli tadım tabağının önü",
+        "scene": "Her bileşenden iyi bir kaşık çıkıyor ama jüri senin yerine doğru bileşimi kurmak zorunda kalıyor. Menü fikri övgü alıyor, sunum puanı kupaya yetmiyor.",
+        "verdict": "cost"
+      },
+      "bbba": {
+        "title": "Verdin, Ama Vaatten Eksik",
+        "place": "Ortadaki jüri tadım yeri",
+        "scene": "Tepsin süresinde masada. Üç tadın dengesi not alıyor ama vaat ettiğin doku yok; son oy farkını rakibin sunumu yaratıyor. İkincilik belgeni alıyorsun.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Teslim Alınmadı",
+        "place": "Kırmızı ışığın yandığı final tezgâhı",
+        "scene": "İstediğin üç doku aynı tabağa nihayet değiyor. Zil çoktan çaldı, görevlinin elleri boş. Kameralar yana dönerken bu tabağın jüriye hiç gitmeyeceğini anlıyorsun.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "uzayli": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Köyün dışındaki tarlaya parlak bir cisim iniyor. Açılan kapağın önünde küçük bir varlık duruyor. Avucundaki küre kimi zaman iki kısa, kimi zaman tek uzun ışık veriyor. Arkanda köye giden yol, cebinde akşamdan kalma bir elma var. Uzakta ilk siren duyuluyor.",
+        "opts": [
+          {
+            "label": "Toprak çizgisinde kal, elini kaldır",
+            "out": "Varlık aynı yerde durup elini kaldırıyor. Kürede iki kısa ışık yanıyor; tek uzun ışıkta açık kapağa bir adım geri atıyor."
+          },
+          {
+            "label": "Eşiği geçip neye işaret ettiğini yakından gör",
+            "out": "Kapağın içinden geçerken küre tek uzun ışık veriyor. Varlık yolu kapatmıyor; bir eliyle avucunu, diğer eliyle toprağı gösteriyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Varlık küreyi yere, ikinizin arasına bırakıyor. İki kısa ışığı ancak sen hareket etmeyi bırakınca tekrar ediyor. Sen elmaya uzanınca ışık sönmüyor. Köyün ilk aracı kavşağa vardığında camından tarlanın içi görülecek.",
+        "opts": [
+          {
+            "label": "Küreye dokunmadan iki kısa ışığı geri ver",
+            "out": "Küre aynı aralıkla karşılık verip iki boş daire gösteriyor: biri kapağın yanında, biri tarla girişinde."
+          },
+          {
+            "label": "Elmayı aranızdaki toprağa koy, varlığın seçmesini bekle",
+            "out": "Varlık elmayı alıyor, küreden bir tohum çıkarıp elmanın durduğu yere bırakıyor. Kapıdaki ışık bu kez ikişerli yanıyor."
+          }
+        ]
+      },
+      "b": {
+        "text": "Eşiğin içinde iki kabartma var: birinde yere basan ayak, diğerinde tek ayak biçiminin ikiye ayrılması. Varlık küreyi sana uzatırken öteki avucunu açık tutuyor. Küre yaklaştıkça dışarıdaki ışıklar camda kayboluyor.",
+        "opts": [
+          {
+            "label": "Küreyi al, gösterdiği görüntüyü takip et",
+            "out": "Bir an başka bir gökyüzü görüyorsun. Sonra zemine dönen iki ayak izi: biri varlığın, biri senin. Görüntünün sonunda tarlanın girişindeki farlar kadrajı örtüyor."
+          },
+          {
+            "label": "Küreyi alma; elmayı ve boş elini göster",
+            "out": "Varlık elmayı alıyor, küreyi duvara dayıyor. Duvar iki görüntü veriyor: iki kişinin yüz yüze olduğu eşik ve dolunca kapanan kalabalık bir giriş."
+          }
+        ]
+      },
+      "aa": {
+        "text": "İlk araç kavşağın başında duruyor. Yanında bekleyen köy öğretmenini tanıyorsun. Küredeki ikinci boş daire tam onun durduğu tarafta. Musluk kulübesinin camında da iki parlama görüyorsun ama bunlar araç farlarıyla birlikte kımıldıyor.",
+        "opts": [
+          {
+            "label": "Öğretmene dışarıda durmasını söyle, sabit ikinci noktayı işaret et",
+            "out": "Öğretmen eşik çizgisini geçmeden bekliyor. Kürede dairelerden biri doluyor; diğeri toprağın üzerinde sizden karşılık bekliyor."
+          },
+          {
+            "label": "Kulübenin camındaki parlamayı ikinci çağrı sanıp oraya yönel",
+            "out": "Camın önüne vardığında farlardan biri sönüyor, iki parlama da kayboluyor. Elinde yalnız varlığın ilk iki vuruşuna ait kayıt kalıyor."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Tohum tarlanın ışığında soluk, varlığın gölgesinde canlı görünüyor. Varlık tohumu değil, gölgede kalan bir boş toprağı gösteriyor. Yoldan gelen öğretmen seni görüyor ama yabancıyı henüz görmedi.",
+        "opts": [
+          {
+            "label": "Öğretmeni yerinde bırak, tohumu gölgedeki boş toprağa koy",
+            "out": "Varlık ilk kez ikinize de dönüyor. Tohumun yanında iki iç içe halka oluşuyor; öğretmen ışığı ve gölgeyi aynı anda görüyor."
+          },
+          {
+            "label": "Tohumu öğretmene götür; konuşmadan önce somut kanıtı koru",
+            "out": "Tohum gölgeden çıkar çıkmaz sönüyor ama dağılmıyor. Varlık gelirken açtığı kapağı yarıya kadar indiriyor."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Küre elindeyken pencerenin yanında iki farklı görüntü beliriyor. Topraktaki çift ayak izinin hizada olduğu kare sabit kalıyor. Mor deniz ise varlık geriye çekilince bile pencerede oynuyor; eşiğin üzerindeki ışık daralıyor.",
+        "opts": [
+          {
+            "label": "Çift ayak izini işaret edip kendi başına eşiğe geri dön",
+            "out": "Ayağını toprağa basınca kürede köy yolu tekrar beliriyor. Varlık eşiğin iç yanında, sana dönük duruyor."
+          },
+          {
+            "label": "Mor denizin önünde kal, davetin ne olduğunu anlamaya çalış",
+            "out": "Görüntü çok güzel ama artık kendi adımına tepki vermiyor. Sonunda tarlayı gösteren pencere sönerken iç panelde tek bir ayak izi kalıyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Varlık elmanın yarısını bırakıp açık avucunu öğretmenin durduğu yola çeviriyor. Duvar, bir misafir yan yana durduğunda açık; üç şekil üst üste bindiğinde kapalı bir eşik gösteriyor. Yolda ilk gelen aracın arkasında iki motosikletin sesi var.",
+        "opts": [
+          {
+            "label": "Yola çık ve yalnız bir kişinin tanık olmasını iste",
+            "out": "Öğretmen sana katılıyor, diğerleri kavşakta kalıyor. Varlık, elmanın öteki yarısını tam eşiğe koyuyor."
+          },
+          {
+            "label": "Eşiğin içinden elmayı göstererek öğretmeni çağır",
+            "out": "Öğretmen işaretini görüyor; arkasındaki iki kişi de çağrıyı kendilerine sanıyor. Üç adımın sesi üst üste gelince iç duvarda uzun ışık yanıyor."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Öğretmen, telefonunun ışığıyla ikinci noktada bekliyor. Senin de cebinde küçük bir fener var. Kürede iki kısa vuruş arasında belirgin bir bekleme var. Yoldaki araçlar hâlâ uzakta ama ikinci aracın gürültüsünü duymaya başladın.",
+        "opts": [
+          {
+            "label": "Öğretmenin ışığını bekle, cevabını ayrı bir noktadan ver",
+            "out": "Karşılıklı üç çift ışığın ardından varlık kapağı biraz daha açıyor. Küreden ikinize ayrı birer tane görüntü ulaşıyor."
+          },
+          {
+            "label": "Zaman kazanmak için öğretmenle aynı anda işaret ver",
+            "out": "Küre önce iki ışığı tek bir parlama gibi gösteriyor, sonra dolu daireyi siliyor. Öğretmen ilk ışığı neden beklemeniz gerektiğini artık anlıyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "Kulübenin yanında bir ölü nokta var; oradan tarladaki kapak görünmüyor. Elde doğrulanabilir tek şey ilk düzenli vuruşun kaydı. Araca karşı taraftaki kulübenin değil, nerede durduğunun anlaşılmasını sağlayacak sabit işaretleri gösterebilirsin.",
+        "opts": [
+          {
+            "label": "Kaydı ve toprağın yerini ayrı ayrı öğretmene göster",
+            "out": "Öğretmen isteğin üzerine araçları bekletiyor. Varlık uzaklaşıyor ama ikiniz de kalkıştan hemen önce aynı iki ışığı tarlada görüyorsunuz."
+          },
+          {
+            "label": "Önce aracı kulübeye çevir; ikinci parlama döner diye bekle",
+            "out": "Farlar camı baştan aşağı dolduruyor. Tarlaya geri döndüğünde istediğin yönde ışık yok; kupkuru bir iz dışında hiçbir şey seçilmiyor."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Toprakta iki iç içe halka, varlığın ayağının yanında belirginleşiyor. Öğretmen cebinden bir defter çıkarıyor. Tohum yerinden kımıldadığında iç halka küçülüyor; elmanın bırakıldığı noktada sabit kaldığında ikisi aynı boyda.",
+        "opts": [
+          {
+            "label": "Tohumu yerinde bırak; öğretmenle birlikte iki halkayı kaydet",
+            "out": "Varlık elmanın bir parçasını toprağın dışına koyuyor, sana da diğer parçayı uzatıyor. İkiniz sınırı geçmeden karşılık veriyorsunuz."
+          },
+          {
+            "label": "Tam ışık yanmışken tohumu alıp öğretmene uzat",
+            "out": "İç halka küçülüp tamamen kayboluyor. Tohum elinde kalıyor ama varlık ikinci kez eşikten dışarı çıkmıyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Varlık kapağı yarıya indirdi. Tohum avucunda sönük; tarla kenarındaki gölgeye yaklaştırınca zayıf bir çizgi yine beliriyor. Öğretmen ilk araçtakilere nereden görüş alınacağını anlatabilecek durumda.",
+        "opts": [
+          {
+            "label": "Tohumu önceki yerine bırakıp geri çekil; öğretmeni uzakta tut",
+            "out": "Varlık tohumu geri alıyor ve eliyle vedalaşıyor. Öğretmen eşiğin açık olduğunu gördü ama aranızda yeni bir işaret alışverişi kurulmadı."
+          },
+          {
+            "label": "Sönen tohumu ilk gelene göster, daha iyi görmek için tarlaya çağır",
+            "out": "Yeni gelenler neye baktığını anlayamadan etrafı doluyor. Elindeki tohum griye dönüyor; kapak sessizce kapanıyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "Kendi ayak izinin bittiği yerde küre tek kez yanıyor. Varlık, onun ayağının bastığı çizginin gerisinde ayrı bir ışık yakıyor. Öğretmen bu noktadan sizi görebilir. Küre toprakla eşik arasındayken iki kişi de avucunu çekebiliyor.",
+        "opts": [
+          {
+            "label": "Küreyi iki iz arasına koy; birbirinizin hamlesini bekleyin",
+            "out": "Varlık seninle aynı anda elini çekmiyor. Önce bekliyor, sonra dışarı çıkmadan sana baktığında kürede ilk kez köy ve yabancı gökyüzü yan yana duruyor."
+          },
+          {
+            "label": "Yerinde kalacağını varsayıp küreyle yola çık, tanığı yakına getir",
+            "out": "Tarladan çıkınca ekrandaki köy görüntüsü dağılıyor. Öğretmen elindeki ışığı görüyor ama varlık gelmeden kapak kapanıyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Tarlanın penceresi karanlık; yalnız bir çizgide kendi köyünün lambası belli belirsiz yanıyor. Varlık eliyle o çizgiyi, ardından diğer penceredeki mor denizi gösteriyor. Duvar, karaya ait ayak izini karartmadan kısa bir an önce geri verebiliyor.",
+        "opts": [
+          {
+            "label": "Köy ışığını seçip karşılığı almadan karaya dön",
+            "out": "Ayağın yeniden toprağa değiyor. Duvar kapanırken öteki gökyüzüyle ilgili aklında kalan tek görüntü siliniyor."
+          },
+          {
+            "label": "Mor denizi seç, penceredeki kaydın ötesini görmeye çalış",
+            "out": "Gemi yükselmiyor; görüntü kapanıştan önce kalan son kayıtmış. Varlık seni eşikte bırakıyor ve sen dışarı adım atınca kapıyı örtüyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "Elmanın iki yarısından biri eşikte. Öğretmen seni orada görüyor; varlık önce sana, sonra ona bakıyor. Duvar, eşikte tutulan nesneye yanıt veriyor; dışarı taşınan hiçbir nesneye yanıt vermemişti.",
+        "opts": [
+          {
+            "label": "Öğretmenle sırayla karşılık ver; elmayı eşikte bırakın",
+            "out": "Varlık duvara ilk kez başka bir çift halkayı gösteriyor. Öğretmen senin ilk hareketini, varlık onun yeni hareketini tekrar ediyor."
+          },
+          {
+            "label": "Öğretmeni tanık olarak bırak, elmayı cebine alıp aşağı in",
+            "out": "Geri çekilirken iç ışık küçülüyor. Öğretmen varlığı gördüğünü söylüyor ama ikinizin kurduğu ortak işaret duvarda oluşmuyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Kapağın önü doluyor. Duvar üç şekli üst üste çiziyor; dışarıdaki insanlar seni içeride kaldın sanıyor. Sen dışarı çıkınca varlığın önündeki çizgi boş kalabilir. Küreye dönmekse arkandakileri daha da yakına çağırmak anlamına geliyor.",
+        "opts": [
+          {
+            "label": "Dışarı çık, yanlış çağrıyı açıkça düzelt ve eşiği boşalt",
+            "out": "Kalabalık seni dışarıda görünce duruyor. Varlık tek bir ışıkla vedalaşıyor; eşiğin kapanışı sona ermeden kimse bir daha içeri girmiyor."
+          },
+          {
+            "label": "Varlığa dön, küreyi yeniden açmasını iste",
+            "out": "Arkadakiler sana yetişmeye çalışıyor. Varlık beklemeyi bırakıp eşiğin gerisine çekiliyor. Dışarıdaki ışık üzerinde olduğun toprağa erişmez oluyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Aynı Aralık",
+        "place": "Tarlanın iki ışıklı sınırı",
+        "scene": "Öğretmen defterine senin gördüğünden farklı olan kısmı çiziyor. Çizgileri yan yana koyunca iki yarı birbirini tamamlıyor. Varlık da farkı görünce aranızdaki ışığı üçüncü kez kendi başına yakıyor.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "İki Kişi, Tek Parlama",
+        "place": "Sönen ikinci işaret noktası",
+        "scene": "Öğretmen feneri indiriyor; seninkinden gelen ışık tek leke olarak kalıyor. Tarlada tanık var ama ilk yanıtı ikinizin ayrı ayrı verdiğini karşı tarafa gösteremediniz.",
+        "verdict": "failure"
+      },
+      "aaba": {
+        "title": "Tanığın Defteri",
+        "place": "Tarla girişindeki sundurma",
+        "scene": "Öğretmen kayda son iki kısa ışığı kendi gözüyle gördüğünü ekliyor. Küredeki ikinci noktayı hiç dolduramadınız; yine de ilk ışığın bir far olmadığını artık bilen iki kişi var.",
+        "verdict": "cost"
+      },
+      "aabb": {
+        "title": "Yanlış Pencere",
+        "place": "Musluk kulübesinin ıslak camı",
+        "scene": "Farlar kesilince camda kendi yüzünden başka bir şey kalmıyor. Varlık seni bir daha görmeden gitmiş. Ne tarladaki konumu işaretledin ne son ışığı gören bir tanık buldun.",
+        "verdict": "failure"
+      },
+      "abaa": {
+        "title": "Topraktaki Yanıt",
+        "place": "Cismin gölgesindeki iki halka",
+        "scene": "Varlık elma parçasına dokunuyor, sen kendi parçana. Halkalar önce iki farklı ritim tutup sonra eşitleniyor. Öğretmen ikisini ayrı ayrı çizerken varlık elmayı geri istemiyor.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Avuç Dolusu Sessizlik",
+        "place": "Sola bükülen tarla yolu",
+        "scene": "Öğretmen avucundaki tohumu deftere çizerken gölgede kalan eşik sönüyor. Keşfin elle tutulur bir parçası var; karşılıklı yanıt kurma fırsatını ise tohumu kaldırdığın anda bıraktın.",
+        "verdict": "cost"
+      },
+      "abba": {
+        "title": "Geri Verilen Emanet",
+        "place": "Yarı kapanmış ayak eşiği",
+        "scene": "Tohum avucundan gidince, kapağın içindeki el bir an durup el sallıyor. Toprağa düşen son ışık kayboluyor. Nesne geri verildi ama iki tarafın konuşması ilk alışverişte kaldı.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Gri Tane",
+        "place": "Aracın yanındaki açık tarla yolu",
+        "scene": "Yanındakiler sırayla eğilip eline bakıyor. Tohum artık toprağa karışmış sıradan bir parça gibi. Kimse varlığın kendisini görmeden talep ettiğin kanıt da ortadan kalktı.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "İki Gökyüzü Açık",
+        "place": "Küreyle toprak arasındaki eşik",
+        "scene": "Bir yanda mor su kıvrılırken diğer yanda köyün sokak lambası yanıyor. Küre ilk kez ikinize de aynı anda konuşma sırası veriyor. Öğretmen yerinden kıpırdamadan her iki görüntüyü görüyor.",
+        "verdict": "success",
+        "art": "uzayli-son-baaa"
+      },
+      "baab": {
+        "title": "Yola Kadar Taşınan Işık",
+        "place": "Köy yolu ilk kavşağı",
+        "scene": "Öğretmen kürenin ışığının söndüğünü görünce sana bakıyor. Elindeki şey beklediğin kanıt değil; onu eşiğin dışında yalnızca bir kez yanan boş bir ekrana çevirdin.",
+        "verdict": "failure",
+        "art": "uzayli-son-baab"
+      },
+      "baba": {
+        "title": "Karaya Tek Başına",
+        "place": "Tarlanın en iç sürüm çizgisi",
+        "scene": "Tarladaki ilk ayak izine yeniden basıyorsun. Pencere gerinde sönüyor. Varlığa karşılık veremedin, gördüğün yerin neresi olduğunu da artık hatırlamıyorsun; eve boş ama kendi isteğinle dönüyorsun.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Davet Sandığın Kayıt",
+        "place": "Kapalı kabinin dış basamağı",
+        "scene": "Mor dalganın aynı kıvrımı üçüncü kez dönüp ekrandan siliniyor. Sana açılan bir geçiş değilmiş. Varlık arkana dönmene izin veriyor, ama önceki işaretine bir daha karşılık vermiyor.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Üçüncü Hareket",
+        "place": "Elma yarısının durduğu kapı eşiği",
+        "scene": "Öğretmen elini yavaşça indiriyor. Varlık ne seninkini ne öğretmeninkini kopyalıyor; ikisini birleştirip size yeni bir hareket gösteriyor. Bu kez soruyu karşı taraf sordu.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Tanıklık Yetmedi",
+        "place": "Tarla yoluna inen taş basamak",
+        "scene": "Öğretmen gördüklerini anlatabiliyor; elma cebinde olduğu için duvarın size ilk ne söylediğini artık yeniden göremiyorsunuz. İkiniz olaya tanıksınız ama ortak bir cevap çıkaramamışsınız.",
+        "verdict": "cost"
+      },
+      "bbba": {
+        "title": "Önce İnsanları Durdurdun",
+        "place": "Kavşaktan görülen tarla ağzı",
+        "scene": "İlk araçtan inenler ellerini indirince varlık bir çizgi kadar görünüp vedalaşıyor. Kimse çizgiyi aşmıyor; gelişini gördünüz ama gitmeden önce yeni bir temas kuramadınız.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Kapanan Açıklık",
+        "place": "Işığın vurmadığı tarla çizgisi",
+        "scene": "Üç kişi gelip senin yanında durduğunda içeriden bakacak kimse kalmamış. Arkandaki araçlar geldikleri gibi farlarını yakıyor. Varlığın tepkisini kimse doğrulayamadan ilk temas kesildi.",
+        "verdict": "failure"
+      }
+    }
+  },
+  "saray": {
+    "version": 1,
+    "nodes": {
+      "": {
+        "text": "Sarayın genç kâtibisin. Bu gece hazine anahtarının kopyalandığını duydun. Sabah bir devir yapılacak; biri deftere eski tarih atarsa o ana kadar eksilenler resmen hiç kayda geçmemiş sayılacak. Koridorda vezirin adamları var. Cebinde boş bir kâğıt ve sana zimmetli mum mührü.",
+        "opts": [
+          {
+            "label": "Duyduğun cümleyi saatini de yazarak mühürle",
+            "out": "Kâğıda tahminini değil, duyduğun cümleyi geçiriyorsun. Mühürdeki sıra numarası bu geceyi doğruluyor."
+          },
+          {
+            "label": "Sultanın özel kâtibinden yalnız bir görüşme iste",
+            "out": "Kâtip odasına alıyor. Nöbetçi içeri girmiyor ama kapının dışındaki isim çizelgesine seni yazıyor."
+          }
+        ]
+      },
+      "a": {
+        "text": "Ertesi sabah mutfak çırağı avucuna “Sus, ödüllendirilirsin” yazan bir kâğıt sıkıştırıyor. Kâğıdın köşesinde nakil fişlerinden tanıdığın kesik var. Çırak, bir tepsiyi teslim ederek birazdan saraydan çıkacak. Sabah defterinin kendi nüshası hâlâ yanında.",
+        "opts": [
+          {
+            "label": "Çırağa kâğıdı nerede aldığını yalnızken sor",
+            "out": "Çırak arka depo yolunu tarif ediyor. Biri adını bilirse mutfaktan çıkarılmaktan korkuyor; sana bunu açıkça söylüyor."
+          },
+          {
+            "label": "Kâğıdın kesik köşesini nakil fişleriyle karşılaştır",
+            "out": "Erzak defterinde aynı kâğıt var, fakat iki farklı defterci aynı desteyi kullanıyor. Kesik, tek başına isim göstermez."
+          }
+        ]
+      },
+      "b": {
+        "text": "Özel kâtip, hazine anahtarı iddiasını kayda alabilir ama bunun için seni sabah divanında tanık olarak çağırması gerekir. Kapıdaki nöbetçi görüşme listesini vezirin kalemine götürecek. Kâtip, adını geçirmeden bir ön sayım da isteyebilir; o formda duyduğun konuşma yazılamaz.",
+        "opts": [
+          {
+            "label": "Adın yazılsın, sözün resmi kayda girsin",
+            "out": "Kâtip tanıklık formunu kapattığında saat vuruyor. Nöbetçinin listesinde senin adın artık başka bir satıra da eklenmiş."
+          },
+          {
+            "label": "İsimsiz ön sayım iste, önce sandıkları doğrulat",
+            "out": "Kâtip boş sayım kâğıdını hazine görevlisine veriyor. İhbarın içeriği kayda girmiyor; ön sayım teslimden önce bitmeli."
+          }
+        ]
+      },
+      "aa": {
+        "text": "Arka depoda iki sandık yan yana. Soldaki sandığın etiketinde sabahın tarihi, sağdakinde dünün tarihi var; ikisinin yerleri de tebeşir izlerine göre değiştirilmiş. Çırak dış kapıya çıkmadan bir şeye daha tanıklık edebilir ama adını ortaya koymak istemiyor.",
+        "opts": [
+          {
+            "label": "Sandıkları yerinde kaydet, çırağın adını not etme",
+            "out": "Sayıyı, tarihleri ve eski tebeşir izlerini çiziyorsun. Çırak seni arka koridora kadar çıkarıp mutfağa dönüyor."
+          },
+          {
+            "label": "Çıraktan sandığın dünkü yerini imzalı tarif etmesini iste",
+            "out": "Çırak durup imza atıyor. Çizimde eksik kalan eski nokta tamamlanıyor ama kimin konuştuğu artık kâğıtta."
+          }
+        ]
+      },
+      "ab": {
+        "text": "Erzak defteri ve hazine çizelgesi aynı kâğıdı kullanıyor. Fakat nakil fişinde üç sandık yazarken envanter sayfasında dört eşya grubu işaretli. Fişi yazan kişi seni karşı odada bekliyor. Birazdan defterlerin ikisi de teslim edilecek.",
+        "opts": [
+          {
+            "label": "İki defterdeki sayıları yan yana yazdır, nüshaları sakla",
+            "out": "Defterci üç ve dördü yan yana yazıyor. Sana verilen karşı nüshada onun görev mührü var."
+          },
+          {
+            "label": "Notun köşesinden gelen adı fişçiye doğrudan sor",
+            "out": "Fişçi köşenin herkese açık desteden geldiğini söylüyor. Vaktini sorduğun kişiye ayırdığın sırada hazine defteri odadan çıkıyor."
+          }
+        ]
+      },
+      "ba": {
+        "text": "Tanık listesi vezirin kalemine ulaşmış. Seni arayan iki görevli var: hazine envanterini tutan kadın sandık mühürlerini teslimden önce birlikte incelemeyi teklif ediyor; divan habercisi duyduğun cümlenin hemen salonda tekrarlanmasını istiyor. Salon kalabalık ve ilk söz bir daha geri alınamaz.",
+        "opts": [
+          {
+            "label": "Envanter görevlisiyle mühürleri karşılaştır",
+            "out": "Resmi tabloda bir mührün kopyası var ama iki sandığın saati aynı değil; gerçek farkı görevli de görüyor."
+          },
+          {
+            "label": "Devir kapanmadan salona gir ve duyduğunu anlat",
+            "out": "Sözün tutanağa giriyor. Vezir, gecenin konuşmasını tartışmak yerine resmi teslim saatiyle ilgili soru soruyor."
+          }
+        ]
+      },
+      "bb": {
+        "text": "Ön sayım kâğıdı boş döndü. Altında “ambar kapalı” notu, altında da görevliden düşmüş küçük bir çizelge var: ilk teslim doğu çıkışında, ikinci teslim avluda. Sayım isteği resmi olmadığı için elindeki yazı emir yerine geçmiyor.",
+        "opts": [
+          {
+            "label": "Kâtibe iki çıkışı aynı anda saydırmayı teklif et",
+            "out": "Kâtip saat çizelgesini eşliyor: İki yerde birden olmaları mümkün görünmeyen iki sandık kayda girmiş."
+          },
+          {
+            "label": "Yalnız ilk çıkışı gözle, sıra gelince kaydı tamamla",
+            "out": "Doğu çıkışında iki sandık duruyor. Avluda bekletilen bir emanet olduğunu, ikinci taşıyıcının ayrıldığını sonradan duyuyorsun."
+          }
+        ]
+      },
+      "aaa": {
+        "text": "Krokinde eski ve yeni yerler ayrılıyor. Kapalı inceleme isteyebilirsin; bu, vezir gelip görene kadar iki sandığı depoda tutar. Salona ayrılan özet ise beş satır; yer değişikliğini çıkarırsan daha hızlı okunur.",
+        "opts": [
+          {
+            "label": "İki konumu da çizdiğin tam krokiyle kapalı inceleme iste",
+            "out": "İnceleme görevlisi çizgiyi yerdeki izle eşliyor, iki sandığın yanına birer kayıt görevlisi koyuyor."
+          },
+          {
+            "label": "Yer ayrıntısını at, divanda yalnız tarihleri söyle",
+            "out": "Tutanak tarihi kayda geçiriyor. Aynı gün meşru iki sandık daha olduğu için aradaki fark kayboluyor."
+          }
+        ]
+      },
+      "aab": {
+        "text": "İmzalı çizim çırağın sözüyle depodaki izi bağlıyor. Resmî ekte ismini saklayacak bir zarf var; yalnız başkâtip açabiliyor. Divan kopyasındaki imza ise kapının dışındaki listede görülebilir. Hazineyi durdurmak için yer değişikliğini iki tanığın doğrulaması yeterli.",
+        "opts": [
+          {
+            "label": "Çizimi görevliye zarfla ver, depodaki ikinci tanığı çağır",
+            "out": "Başkatip zarfı açıyor; görevli izlerin karşısında imzasını ayrı bir kâğıda atıyor. Çırağın adı dışarı çıkmıyor."
+          },
+          {
+            "label": "İmzayı herkes duysun diye yüksek sesle oku",
+            "out": "Yerler karşılaştırılıp sandıklar tutuluyor. Çırak çıkış listesinde adını görünce tepsisini bir başkasına bırakıyor."
+          }
+        ]
+      },
+      "aba": {
+        "text": "Nüshada üç ve dört yan yana. Defterci bir grubun geçici sergiye ayrıldığını söylüyor; ayrı bir makbuz varsa fark normal. Makbuzları tutan kişi divan salonuna geçmeden kanıtı isteyebilirsin. Yalnız sayıyı ileri sürersen iş sabahki devirle kapanır.",
+        "opts": [
+          {
+            "label": "Eksik makbuzu görevliye arat, yoksa sandık sırasını dondurmasını iste",
+            "out": "Üç gerçek belge var; dördüncünün numarası ikinci sandıkta kullanılmış. Devir kâğıdına işlem durduruldu yazılıyor."
+          },
+          {
+            "label": "Nüshadaki dört işareti dört sandık kabul et, sayıyı ilan et",
+            "out": "Geçici sergi kaydı itirazına karşı gösteriliyor. Tekrar kullanılan numarayı incelemeden talebin reddediliyor."
+          }
+        ]
+      },
+      "abb": {
+        "text": "Aradığın kişi defterden sorumlu değilmiş. Hâlâ dünün kareli mum mührüyle mühürlediğin kendi notun var. Kapalı şikâyet defterine girebilir ama bu, bugünkü teslimi durdurmaz. Fiilî bir kayıt olmadan açık suçlama ise vezire reddetmesi kolay bir hedef verir.",
+        "opts": [
+          {
+            "label": "Kendi gece kaydını kapalı şikâyet defterine bırak",
+            "out": "Mühür saati teyit ediliyor. Olay sonraki denetime giriyor; bugün çıkan sandıkların kaydı tamamlanmış durumda."
+          },
+          {
+            "label": "Kâğıdın kesik köşesini hırsızlığın kanıtı diye sun",
+            "out": "Kalem odasından aynı kâğıttan koskoca bir deste getiriliyor. Sandıkların nerede aranacağı tutanağa bile girmiyor."
+          }
+        ]
+      },
+      "baa": {
+        "text": "İki sandıktaki mühür renkleri uyuyor ama envanter görevlisinin baktığı saat yuvarlağı yalnız birinde tutuyor. Görevli farkı yazılı olarak üstlenebilir. Halkın önünde mühürlerin aynı renkte olduğunu söylemek daha hızlı ama tek başına yanlış sandığı da işaret eder.",
+        "opts": [
+          {
+            "label": "İki kayıttaki saati görevlinin karşı imzasıyla eşleştir",
+            "out": "Divan saati yanlış olan sandığı ayırıyor; doğru sandığın devri devam ediyor."
+          },
+          {
+            "label": "Her iki sandığın da sahte olduğunu ilân et",
+            "out": "Gerçek sandığın doğru saati herkesin önünde okunuyor. Görevlinin diğer sandıkla ilgili notu itiraz dosyasında kalıyor."
+          }
+        ]
+      },
+      "bab": {
+        "text": "Vezir herkesin önünde sana bir soru soruyor: “O anahtarı kendi gözünle mi gördün?” Görmedin. Kapıdaki nöbetçi konuşmanın gerçekten duyulduğunu teyit edebilir ama kopyayı gördüğünü o da söyleyemez. Yetkin olan tek şey gözlem ve ön inceleme istemek.",
+        "opts": [
+          {
+            "label": "Anahtarı görmediğini söyle, tanıklığı yalnız duyduğun cümleyle sınırla",
+            "out": "Nöbetçi aynı cümleyi doğruluyor. Hazine odası açılmadan denetim başlatılıyor; sabahki sevkiyatın biri çoktan tamamlanmış."
+          },
+          {
+            "label": "Salondaki kuşkuyu dağıtmak için anahtarı gördüğünü söyle",
+            "out": "Tutanak hangi anahtar olduğunu soruyor. O saatte görüş çizgisini kapatan paravanı gösterdiklerinde sözün kayıttan düşüyor."
+          }
+        ]
+      },
+      "bba": {
+        "text": "İki çıkışın saatleri çakışıyor ve görevli aynı sıra numarasını iki formda görüyor. İlk sayımı yapanlar çağrılabilir; ikisi de kendi gözlemini imzalarsa bu isimsiz ihbar değil, doğrulanmış envanter farkı olur. Tek form gönderilirse diğer kapı normal çalışır.",
+        "opts": [
+          {
+            "label": "Her iki görevlinin karşı imzasını aynı sayfada topla",
+            "out": "Doğu çıkışı ve avlu aynı deftere bağlanıyor. Mühür saati düzeltilmeden üçüncü sandık teslim edilmiyor."
+          },
+          {
+            "label": "En çabuk yetişen doğu çıkışı kaydını tek başına ver",
+            "out": "Doğu çıkışı duruyor. Avludaki teslimin nüshası inceleme emirleri arasında yok ve taşıyıcı oradan ayrılıyor."
+          }
+        ]
+      },
+      "bbb": {
+        "text": "Doğu çıkışında gördüğün iki sandık normal kayda uyuyor. Arkadan gelen tek not, avlu teslimine ayrılmış sıra numarasını taşıyor; malın kimin eline geçtiği belli değil. Boş sayım formuna “her şey yerinde” yazılırsa başka kayıt açılmayacak.",
+        "opts": [
+          {
+            "label": "Eksik çıkışı açık bırak, avlu teslim kaydını ayrıca iste",
+            "out": "Kâtip sabahı tam kapanış saymıyor. Avluda çıkan sandık geri gelmiyor fakat kime teslim edildiği denetlenecek."
+          },
+          {
+            "label": "Doğu çıkışındaki iki sandıkla bütün devir kaydını tamamla",
+            "out": "Defter kapatılıyor. Avluda çıkan sandığın numarası bir sonraki sayfada da görünmüyor."
+          }
+        ]
+      }
+    },
+    "endings": {
+      "aaaa": {
+        "title": "Tebeşir Çizgisi",
+        "place": "Arka depo taş zemini",
+        "scene": "Görevli eğilip çizgiyi baştan sona izliyor. Tezgâha konan iki mühür de bozulmadan kalıyor. Hazine aynı yerde, tanığın adı kayıtta yok.",
+        "verdict": "success"
+      },
+      "aaab": {
+        "title": "Aynı Güne Ait",
+        "place": "Divanın okunmuş kâğıt masası",
+        "scene": "Bir değil, üç sandığın aynı tarihi taşıdığı anlaşılıyor. Kroki açılmadığı için yanlış taşınan sandık tespit edilmiyor. Devir kapanıyor.",
+        "verdict": "failure"
+      },
+      "aaba": {
+        "title": "Kapalı Zarf",
+        "place": "Başkâtip odasının mühür masası",
+        "scene": "İki gözlem üst üste geldiğinde başkâtip emri imzalıyor. Emanetler yerinde tutuluyor. Zarf kapanınca çırağın adı yalnız içeride kalıyor.",
+        "verdict": "success"
+      },
+      "aabb": {
+        "title": "Boşalan Tepsi",
+        "place": "Mutfak arka koridoru",
+        "scene": "Kayıt memuru iki sandığı yerinde sayıyor. Çırak, başkasının omzundan kendi adını duyup boş tepsisini kapıya bırakıyor. Hazineyi kurtardın, tanığı koruyamadın.",
+        "verdict": "cost"
+      },
+      "abaa": {
+        "title": "Tek Numaraya İki İz",
+        "place": "Hazine teslim masası",
+        "scene": "Aynı numarayı taşıyan iki belge tezgâhta yan yana duruyor. Görevli sahte kayıtla çıkacak sandığı kenara alıyor. Dördüncü emanet bu kez kayıttan düşmüyor.",
+        "verdict": "success"
+      },
+      "abab": {
+        "title": "Yanlış Toplam",
+        "place": "Divan sergi kitaplığı",
+        "scene": "Savunma gerçek sergi fişini masaya yayıyor. Senin dört sandık dediğin şeyin biri bir eşya grubu. İkinci sandığın numarasına bakılmadan kapı açılıyor.",
+        "verdict": "failure"
+      },
+      "abba": {
+        "title": "Gecenin Defteri",
+        "place": "Kapalı şikâyet dolabı",
+        "scene": "Dünkü mühür doğru saatle kayda giriyor. Aynı anda hazine defterinin devir sayfası kapanıyor. İnceleme başlayacak; bugün korunması gereken sandık artık içeride değil.",
+        "verdict": "cost"
+      },
+      "abbb": {
+        "title": "Herkesin Kâğıdı",
+        "place": "Kalem odası servis tezgâhı",
+        "scene": "Destedeki her kâğıdın kesik köşesi sana gösteriliyor. İhbarı bağlayacağın başka kayıt elinde yok. Görevli depoya gitmeden defteri kapatıyor.",
+        "verdict": "failure"
+      },
+      "baaa": {
+        "title": "Vaktinden Ayrılan",
+        "place": "Yan yana iki hazine rafı",
+        "scene": "Görevli saati yanlış olan sandığı yeniden zimmete alıyor. Gerçek teslimin yolu kapanmıyor ve araya karıştırılan emanet depoda kalıyor.",
+        "verdict": "success"
+      },
+      "baab": {
+        "title": "İkinci Saat Okunmadı",
+        "place": "Divanın açık tutanak sırası",
+        "scene": "İlk sandığın gerçek saati salonu ikna ediyor. Başkâtip, öteki saatin yazılı notunu okumaya sıra gelmeden oturumu kapatıyor. İkinci sandık geri dönmüyor.",
+        "verdict": "failure"
+      },
+      "baba": {
+        "title": "Tanıklığın Sınırı",
+        "place": "Hazine salonunun mühürlü kapısı",
+        "scene": "Nöbetçi duyduğun cümleyi kelimesi kelimesine doğruluyor. Bir sandık içeride kalıyor; diğer teslimin makbuzu ise çoktan dış deftere işlenmiş.",
+        "verdict": "cost"
+      },
+      "babb": {
+        "title": "Paravan",
+        "place": "Özel kâtip odasının aralanan kapısı",
+        "scene": "Paravan yeniden önüne sürülünce iddianı savunamıyorsun. Tutanak yalnızca geri çekilen tanıklığı saklıyor. Devir aynı şekilde gerçekleşiyor.",
+        "verdict": "failure"
+      },
+      "bbaa": {
+        "title": "Çifte İmza",
+        "place": "Avlu ile doğu çıkışı arasındaki kayıt masası",
+        "scene": "Son imza, iki ayrı teslimi tek çelişkiye dönüştürüyor. Saray görevlisi üçüncü sandığı emanet rafına çeviriyor. İsimsiz sayım gerçekten işe yarıyor.",
+        "verdict": "success"
+      },
+      "bbab": {
+        "title": "Bir Kapı Açık",
+        "place": "Doğu çıkışının kapalı kayıt kulübesi",
+        "scene": "Demir kapı kapandığında doğu sandıkları içeride. Avludaki görevli boş makbuz kalıbını eline alıp geri dönüyor. Tek çıkışı durdurmak hepsini durdurmadı.",
+        "verdict": "cost"
+      },
+      "bbba": {
+        "title": "Eksik Hane",
+        "place": "Avlu teslim kayıt dolabı",
+        "scene": "Boş hane açık bırakıldı. Bir isim daha sonra eklenebilecek ama sandığın kendisi avluyu geçmiş. İz korunuyor, emanet bugün geri gelmiyor.",
+        "verdict": "cost"
+      },
+      "bbbb": {
+        "title": "Tamam İşareti",
+        "place": "Mühürlenen sabah defteri",
+        "scene": "Son boş kutuyu da dolduruyorsun. Doğudaki sayı doğru, bütün saray için değil. Avludaki sandık bir daha sayılmayacak.",
         "verdict": "failure"
       }
     }
