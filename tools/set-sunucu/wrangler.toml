@@ -1,0 +1,8 @@
+name = "yze-set"
+main = "dist/worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "yze-setler"
+database_id = "88720928-3d3c-47a3-b187-39fcf391d29e"

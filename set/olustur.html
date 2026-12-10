@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://yze-set.yapayzekanineserleri.workers.dev; connect-src 'self' https://yze-set.yapayzekanineserleri.workers.dev; base-uri 'none'; form-action 'none'">
+<title>Kendi setini oluştur · O mu Bu mu</title>
+<meta name="description" content="Arkadaşların, ailen ya da partnerin için fotoğraflı O mu Bu mu seti hazırla, linkle oynat.">
+<meta name="theme-color" content="#f7f6f0">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="set.css?v=1">
+</head>
+<body>
+<main class="sayfa">
+  <header class="ust-cubuk">
+    <a class="geri" href="../">← O mu Bu mu</a>
+    <span class="kayit" id="kayit" hidden>Kaydedildi</span>
+  </header>
+
+  <!-- Başlangıç: yeni set + setlerim -->
+  <section id="baslangic" hidden>
+    <p class="ust-yazi">Kendi setini oluştur</p>
+    <h1>Senin <span>setin</span></h1>
+    <p class="giris">Arkadaşların, ailen ya da partnerin için kendi sorularını yaz, istersen fotoğraf ekle. Linki paylaş, kim açarsa oynasın. Hesap gerekmez.</p>
+
+    <form class="panel" id="yeniForm">
+      <h2 class="bolum-baslik">Yeni set</h2>
+      <label class="etiket" for="yeniAd">Set adı</label>
+      <input type="text" id="yeniAd" maxlength="60" placeholder="Örn. Bizim grup, Kuzenler, İkimiz" autocomplete="off">
+      <label class="etiket" id="sablonEtiket">Nasıl başlayalım?</label>
+      <div class="sablonlar" role="group" aria-labelledby="sablonEtiket" id="sablonlar"></div>
+      <button class="dugme ana tam" type="submit" id="olusturBtn">Seti oluştur</button>
+      <p class="ince alt-not">Şablondaki sorular sadece başlangıç. Hepsini değiştirebilir, silebilir, yenilerini ekleyebilirsin.</p>
+    </form>
+
+    <section class="panel" id="setlerimPanel" hidden>
+      <h2 class="bolum-baslik">Setlerin</h2>
+      <p class="ince">Bu cihazda hazırladığın setler.</p>
+      <ul class="setlerim" id="setlerim"></ul>
+    </section>
+  </section>
+
+  <!-- Düzenleyici -->
+  <section id="duzenleyici" hidden>
+    <div class="duzen">
+      <div>
+        <label class="etiket" for="setAd">Set adı</label>
+        <input type="text" id="setAd" maxlength="60" autocomplete="off">
+        <div class="sorular-ust">
+          <h2 class="bolum-baslik bosluksuz">Sorular <span id="soruSay" class="soru-say"></span></h2>
+          <button class="dugme kucuk mobil-onizle" type="button" id="mobilOnizle">Telefonda gör</button>
+        </div>
+        <ol class="sorular" id="sorular"></ol>
+        <div class="ekle-satir">
+          <button class="dugme" type="button" id="soruEkle">+ Soru ekle</button>
+        </div>
+        <p class="ince alt-not">En fazla 30 soru. Soru başlığı boş kalırsa oyuncu “Hangisi?” görür. Fotoğraf zorunlu değil.</p>
+      </div>
+
+      <aside class="yan">
+        <div class="panel bosluksuz">
+          <h2 class="bolum-baslik">Paylaş</h2>
+          <div class="anahtar">
+            <div><b id="paylasimDurum">Paylaşım kapalı</b><small id="paylasimAcik">Link şu an çalışmıyor. Açınca linki olan herkes oynayabilir.</small></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" id="paylasim" aria-labelledby="paylasimDurum"></button>
+          </div>
+          <div id="linkAlan" hidden>
+            <div class="link-satir">
+              <input type="text" id="paylasimLink" readonly aria-label="Paylaşım linki">
+              <button class="dugme kucuk" type="button" id="kopyala">Kopyala</button>
+            </div>
+            <div class="ekle-satir yakin">
+              <button class="dugme kucuk ana" type="button" id="paylasBtn">Paylaş</button>
+              <a class="dugme kucuk" id="ac" target="_blank" rel="noopener">Oyuncu gibi aç</a>
+            </div>
+            <p class="ince alt-not">Set hiçbir listede ya da aramada görünmez, sadece linki olanlar açabilir.</p>
+          </div>
+          <p class="durum" id="paylasimMesaj" role="status" aria-live="polite"></p>
+          <details class="gizli">
+            <summary>Başka cihazdan düzenle</summary>
+            <p class="ince">Bu bağlantıyla seti başka bir cihazdan da düzenleyebilirsin. Kimseyle paylaşma; bağlantıyı alan herkes seti değiştirebilir ya da silebilir.</p>
+            <div class="link-satir">
+              <input type="text" id="duzenLink" readonly aria-label="Düzenleme bağlantısı">
+              <button class="dugme kucuk" type="button" id="duzenKopyala">Kopyala</button>
+            </div>
+          </details>
+          <details class="gizli">
+            <summary>Seti sil</summary>
+            <p class="ince">Set, soruları ve fotoğrafları kalıcı olarak silinir. Paylaştığın link çalışmaz olur.</p>
+            <button class="dugme kucuk tehlike" type="button" id="sil">Seti kalıcı olarak sil</button>
+          </details>
+        </div>
+
+        <div class="panel onizleme-panel bosluksuz">
+          <h2 class="bolum-baslik kucuk-baslik">Telefonda böyle görünür</h2>
+          <div class="telefon"><div class="telefon-ekran" id="onizleme"></div></div>
+          <div class="onizleme-kontrol">
+            <button class="ikon" type="button" id="onGeri" aria-label="Önceki soru">←</button>
+            <span class="ince" id="onSay"></span>
+            <button class="ikon" type="button" id="onIleri" aria-label="Sonraki soru">→</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <p class="durum" id="durum" role="status" aria-live="polite"></p>
+  <input type="file" id="dosya" accept="image/*" hidden>
+</main>
+<script type="module" src="olustur.js?v=1"></script>
+</body>
+</html>
