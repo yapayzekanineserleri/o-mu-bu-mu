@@ -1855,6 +1855,166 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "description": "Gözleme from Turkish cuisine"
+    },
+    "images/secimler/qcicek/gul.webp": {
+      "scope": "qcicek",
+      "label": "Gül",
+      "file": "Hybrid Tea Rose.jpg",
+      "author": "Louisix98",
+      "source": "https://commons.wikimedia.org/wiki/File:Hybrid_Tea_Rose.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "A stunning early morning photo of my hybrid tea rose, taken while watering my garden in the early morning before the heat of the day. Nature never ceases to amaze."
+    },
+    "images/secimler/qcicek/lale.webp": {
+      "scope": "qcicek",
+      "label": "Lale",
+      "file": "Tulipa suaveolens floriade to Canberra.jpg",
+      "author": "John O'Neill",
+      "source": "https://commons.wikimedia.org/wiki/File:Tulipa_suaveolens_floriade_to_Canberra.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Tulip, 2005 Floriade (Canberra)"
+    },
+    "images/secimler/qcicek/papatya.webp": {
+      "scope": "qcicek",
+      "label": "Papatya",
+      "file": "Bellis perennis closeup.jpg",
+      "author": "LeCardinal",
+      "source": "https://commons.wikimedia.org/wiki/File:Bellis_perennis_closeup.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": "The common daisy, Bellis perennis, is a common European flower often considered the archetype of the Daisy family. Photo taken in Brittany (France)."
+    },
+    "images/secimler/qcicek/aycicegi.webp": {
+      "scope": "qcicek",
+      "label": "Ayçiçeği",
+      "file": "Helianthus annuus FR 2010.jpg",
+      "author": "JLPC",
+      "source": "https://commons.wikimedia.org/wiki/File:Helianthus_annuus_FR_2010.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Sunflower (Helianthus annuus), in a field, Charente, France."
+    },
+    "images/secimler/qcicek/lavanta.webp": {
+      "scope": "qcicek",
+      "label": "Lavanta",
+      "file": "Lavandula angustifolia (English lavender), flower spikes (SaatPilot).jpg",
+      "author": "Steffen Bauer (www.saatpilot.de)",
+      "source": "https://commons.wikimedia.org/wiki/File:Lavandula_angustifolia_(English_lavender),_flower_spikes_(SaatPilot).jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": "Lavandula angustifolia, English or true lavender (German: Echter Lavendel), is a compact, evergreen Mediterranean shrub grown for its fragrant grey-green foliage and dense spikes of purple flowers, which are used in the garden, as a cut flower and for drying. It needs full sun and a very well-drained, even lean or gravelly soil, and it dislikes winter wet. Sow the seed on the surface of a gritty compost, optionally after a short cold period, and keep it lightly moist until it germinates. Pot the seedlings on and plant them out on a bank, in a gravel bed, or in a pot with a mineral mix. Trim lightly after flowering to keep the plants bushy. This closer view shows the dense purple flower spikes.Scientific name: Lavandula angustifolia Mill.Family: LamiaceaeCommon names: English lavender, true lavender, Echter LavendelSeeds of this species: SaatPilot – www.saatpilot.de"
+    },
+    "images/secimler/qcicek/orkide.webp": {
+      "scope": "qcicek",
+      "label": "Orkide",
+      "file": "Pink Phalaenopsis orchid.jpg",
+      "author": "Sally V",
+      "source": "https://commons.wikimedia.org/wiki/File:Pink_Phalaenopsis_orchid.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Rose orchidee, onbekende Phalaenopsis cultivar"
+    },
+    "images/secimler/qcicek/karanfil.webp": {
+      "scope": "qcicek",
+      "label": "Karanfil",
+      "file": "W carnation4051.jpg",
+      "author": "草花写真館",
+      "source": "https://commons.wikimedia.org/wiki/File:W_carnation4051.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "カーネーション 撮影場所：広見町 撮影日：2004年5月23日"
+    },
+    "images/secimler/qcicek/menekse.webp": {
+      "scope": "qcicek",
+      "label": "Menekşe",
+      "file": "Viola odorata fg01.JPG",
+      "author": "Fritz Geller-Grimm",
+      "source": "https://commons.wikimedia.org/wiki/File:Viola_odorata_fg01.JPG",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "description": "Viola odorata, Nied, Frankfurt/Main on pear, Germany"
+    },
+    "images/secimler/qcicek/zambak.webp": {
+      "scope": "qcicek",
+      "label": "Zambak",
+      "file": "Lilium candidum03.jpg",
+      "author": "Meneerke bloem",
+      "source": "https://commons.wikimedia.org/wiki/File:Lilium_candidum03.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Lilium candidum close-up"
+    },
+    "images/secimler/qcicek/sumbul.webp": {
+      "scope": "qcicek",
+      "label": "Sümbül",
+      "file": "Sümbül DSCF0165.jpg",
+      "author": "Yusuf 1907",
+      "source": "https://commons.wikimedia.org/wiki/File:S%C3%BCmb%C3%BCl_DSCF0165.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Sümbül Hyacinth (plant)"
+    },
+    "images/secimler/qcicek/nergis.webp": {
+      "scope": "qcicek",
+      "label": "Nergis",
+      "file": "Narzisse.jpg",
+      "author": "Martin Hirtreiter",
+      "source": "https://commons.wikimedia.org/wiki/File:Narzisse.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "description": "Wild daffodil"
+    },
+    "images/secimler/qcicek/yasemin.webp": {
+      "scope": "qcicek",
+      "label": "Yasemin",
+      "file": "Jasminum officinale.JPG",
+      "author": "B.traeger",
+      "source": "https://commons.wikimedia.org/wiki/File:Jasminum_officinale.JPG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "description": "Flower close up of Jasminum officinale"
+    },
+    "images/secimler/qcicek/begonya.webp": {
+      "scope": "qcicek",
+      "label": "Begonya",
+      "file": "Begonia-tuberhybride Red.jpg",
+      "author": "MaedaAkihiko",
+      "source": "https://commons.wikimedia.org/wiki/File:Begonia-tuberhybride_Red.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Bulbous fortune begonia (Begonia tuberhybride) red flower strain"
+    },
+    "images/secimler/qcicek/kaktus.webp": {
+      "scope": "qcicek",
+      "label": "Kaktüs",
+      "file": "Echinopsis huascha.jpg",
+      "author": "Randy from Newbury Park, California, USA",
+      "source": "https://commons.wikimedia.org/wiki/File:Echinopsis_huascha.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "Cacti bursts forth thier vibrant, pink flowers at the Huntington Gardens in San Marino, California."
+    },
+    "images/secimler/qcicek/manolya.webp": {
+      "scope": "qcicek",
+      "label": "Manolya",
+      "file": "Magnòlia a Verbania.JPG",
+      "author": "Josep Renalias Lohen11",
+      "source": "https://commons.wikimedia.org/wiki/File:Magn%C3%B2lia_a_Verbania.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Magnòlia a Verbania"
+    },
+    "images/secimler/qcicek/hanimeli.webp": {
+      "scope": "qcicek",
+      "label": "Hanımeli",
+      "file": "Lonicera ciliosa 13310.JPG",
+      "author": "Walter Siegmund",
+      "source": "https://commons.wikimedia.org/wiki/File:Lonicera_ciliosa_13310.JPG",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "description": "Orange Honeysuckle"
     }
   },
   "choices": [
@@ -4009,6 +4169,134 @@
         "Gözleme"
       ],
       "path": "images/secimler/qsokak/gozleme.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Gül"
+      ],
+      "path": "images/secimler/qcicek/gul.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Lale"
+      ],
+      "path": "images/secimler/qcicek/lale.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Papatya"
+      ],
+      "path": "images/secimler/qcicek/papatya.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Ayçiçeği"
+      ],
+      "path": "images/secimler/qcicek/aycicegi.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Lavanta"
+      ],
+      "path": "images/secimler/qcicek/lavanta.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Orkide"
+      ],
+      "path": "images/secimler/qcicek/orkide.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Karanfil"
+      ],
+      "path": "images/secimler/qcicek/karanfil.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Menekşe"
+      ],
+      "path": "images/secimler/qcicek/menekse.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Zambak"
+      ],
+      "path": "images/secimler/qcicek/zambak.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Sümbül"
+      ],
+      "path": "images/secimler/qcicek/sumbul.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Nergis"
+      ],
+      "path": "images/secimler/qcicek/nergis.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Yasemin"
+      ],
+      "path": "images/secimler/qcicek/yasemin.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Begonya"
+      ],
+      "path": "images/secimler/qcicek/begonya.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Kaktüs"
+      ],
+      "path": "images/secimler/qcicek/kaktus.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Manolya"
+      ],
+      "path": "images/secimler/qcicek/manolya.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qcicek",
+        "Hanımeli"
+      ],
+      "path": "images/secimler/qcicek/hanimeli.webp"
     }
   ]
 }
