@@ -2015,6 +2015,26 @@
       "license": "CC BY 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
       "description": "Orange Honeysuckle"
+    },
+    "images/secimler/anket-revizyon/okul20-r2-a.webp": {
+      "scope": "main-poll",
+      "label": "Tek proje",
+      "origin": "generated"
+    },
+    "images/secimler/anket-revizyon/okul20-r2-b.webp": {
+      "scope": "main-poll",
+      "label": "Dört küçük görev",
+      "origin": "generated"
+    },
+    "images/secimler/anket-revizyon/yasam17-r2-a.webp": {
+      "scope": "main-poll",
+      "label": "Erken saatte dört saat uyku",
+      "origin": "generated"
+    },
+    "images/secimler/anket-revizyon/yasam17-r2-b.webp": {
+      "scope": "main-poll",
+      "label": "Esnek saatte on saat uyku",
+      "origin": "generated"
     }
   },
   "choices": [
@@ -4297,6 +4317,38 @@
         "Hanımeli"
       ],
       "path": "images/secimler/qcicek/hanimeli.webp"
+    },
+    {
+      "key": [
+        "main-poll",
+        "okul20-r2",
+        "A"
+      ],
+      "path": "images/secimler/anket-revizyon/okul20-r2-a.webp"
+    },
+    {
+      "key": [
+        "main-poll",
+        "okul20-r2",
+        "B"
+      ],
+      "path": "images/secimler/anket-revizyon/okul20-r2-b.webp"
+    },
+    {
+      "key": [
+        "main-poll",
+        "yasam17-r2",
+        "A"
+      ],
+      "path": "images/secimler/anket-revizyon/yasam17-r2-a.webp"
+    },
+    {
+      "key": [
+        "main-poll",
+        "yasam17-r2",
+        "B"
+      ],
+      "path": "images/secimler/anket-revizyon/yasam17-r2-b.webp"
     }
   ]
 }

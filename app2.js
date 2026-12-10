@@ -2,6 +2,22 @@
    index.html içindeki ana betikten sonra yüklenir; oradaki $, opt, start, fact, goHome, store gibi
    yardımcıları kullanır. */
 
+/* Apply explicit editor revisions before any home, deck or progress render.
+   Keep unmodified catalog IDs and images; do not migrate an old vote to a new pair. */
+if (typeof MAIN_POLL_REVISIONS !== "undefined") {
+  const usedMainIds = new Set(ALL.map(q => q.id));
+  for (const q of ALL) {
+    const update = MAIN_POLL_REVISIONS[q.id];
+    if (!update || usedMainIds.has(update.id) ||
+        q.a.x !== update.replaces[0] || q.b.x !== update.replaces[1]) continue;
+    const photos = ["A", "B"].map(side => questionPhoto("main-poll", update.id, side));
+    if (!photos.every(Boolean)) continue;
+    usedMainIds.add(update.id);
+    Object.assign(q, { id: update.id, t: update.title,
+      a: opt(update.choices[0]), b: opt(update.choices[1]), photos });
+  }
+}
+
 /* ---------- Ortak yardımcılar ---------- */
 const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 const setHash = h => { try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) { try { location.hash = h; } catch (e2) {} } };
