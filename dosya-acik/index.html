@@ -12,7 +12,7 @@
    PICTURE: tam ekran birinci şahıs 3D; arayüz kenarlarda
    COLOUR and TYPE: karakol yeşili, sorgu odası koyu gri, mühür kırmızısı; daktilo + Libre Franklin
    LAYOUT: üstte vaka ve sayaç, ortada nişangâh, solda joystick, sağda eylem */
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;color:#efe6d6;font:500 15px/1.5 'Onest',system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
 canvas{display:block}
 button,select,textarea{font:inherit}
@@ -48,6 +48,7 @@ button kbd{min-width:24px;height:22px;font-size:12px;margin-left:6px;vertical-al
 <div id="joy" aria-label="Yürüme joystick'i"><div id="knob"></div></div>
 <button id="act" hidden></button>
 <div id="lock" role="alert" hidden></div>
+<div id="pause" hidden><div class="pbox"><b>Duraklatıldı</b><button id="pzgo">Devam et</button><button class="alt" id="pzdesk">Masadaki dosyalar</button><a class="alt btnlink" id="pzhome" href="/">YZEAnket ana sayfası</a></div></div>
 <div id="hint">Ekrana tıkla, fareyle bakmaya başla · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> yürü · <kbd>E</kbd> etkileşim</div>
 <div id="toast" hidden></div>
 <div id="fade"></div>
@@ -95,6 +96,7 @@ select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid #d6c8b
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.left{margin-left:auto;font-weight:800}
 .sol label{display:block;font-weight:700;margin:12px 0 4px}.sol select{width:100%}
 .res{margin-top:14px;border:1px solid #c9b79c;background:#fff;border-radius:12px;padding:12px}.score{font:800 46px/1 'Barlow Condensed',sans-serif;color:#914526}
+#pause{position:fixed;inset:0;z-index:8;background:#0008;display:grid;place-items:center}#pause[hidden]{display:none}.pbox{background:#fbf7ee;color:#2c241c;border:1px solid #ded0bb;border-radius:14px;padding:20px;display:grid;gap:10px;min-width:260px;box-shadow:0 20px 40px #000a}.pbox b{font:800 30px/1 'Barlow Condensed',sans-serif;margin-bottom:4px}.btnlink{display:grid;place-items:center;min-height:44px;border-radius:9px;border:2px solid currentColor;color:inherit;text-decoration:none;font-weight:700}
 #lock{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:9;width:min(540px,88vw);padding:22px 26px;border:4px solid #fff4e0;outline:6px solid #a8231c;background:#a8231c;color:#fff4e0;text-align:center;box-shadow:0 18px 50px #000c;pointer-events:none}
 #lock.soft{border:1px solid #ded0bb;outline:0;background:#fbf7eef2;color:#2c241c;border-radius:14px}
 #lock b{display:block;font:800 clamp(26px,4.4vw,42px)/1.05 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.02em}#lock span{display:block;margin-top:8px;font-size:15px;opacity:.92}#lock.soft span{margin:0}
@@ -224,7 +226,7 @@ function rRes(){if(!S.done)return;const d=S.done;for(const k in OPT){$(k).value=
 if(!window.THREE){document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;inset:40% 0 auto;text-align:center">3D motoru yüklenemedi, sayfayı yenile.</p>');throw new Error('three')}
 const W=THREE,scene=new W.Scene();scene.background=new W.Color(0x0d0d10);
 const cam=new W.PerspectiveCamera(70,innerWidth/innerHeight,.05,200);cam.rotation.order='YXZ';
-const ren=new W.WebGLRenderer({antialias:true});ren.outputEncoding=W.sRGBEncoding;ren.toneMapping=W.ACESFilmicToneMapping;ren.toneMappingExposure=.85;ren.shadowMap.enabled=true;ren.shadowMap.type=W.PCFSoftShadowMap;ren.setPixelRatio(Math.min(devicePixelRatio,1.5));ren.setSize(innerWidth,innerHeight);document.body.prepend(ren.domElement);
+const ren=new W.WebGLRenderer({antialias:true});ren.outputEncoding=W.sRGBEncoding;ren.toneMapping=W.ACESFilmicToneMapping;ren.toneMappingExposure=.85;ren.shadowMap.enabled=true;ren.shadowMap.type=W.PCFShadowMap;ren.shadowMap.autoUpdate=false;ren.setPixelRatio(Math.min(devicePixelRatio,1.5));ren.setSize(innerWidth,innerHeight);document.body.prepend(ren.domElement);
 if(W.RoomEnvironment){const pm=new W.PMREMGenerator(ren);scene.environment=pm.fromScene(new W.RoomEnvironment(),.04).texture}
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)});
 const mats={},M=(c,e)=>mats[c+'|'+(e||0)]||(mats[c+'|'+(e||0)]=new W.MeshLambertMaterial({color:c,emissive:e||0}));
@@ -244,8 +246,9 @@ function person(col,x,z,ry,seated){const g=new W.Group();const skin=0xd9a77f;
 // ---------- KARAKOL (ChatGPT modelleri + yerleşim dosyası) ----------
 // ofis x:-6.355..-1.555 z:±2.1 · koridor x:±1.5 z:±3.8 · sorgu x:1.545..5.145 z:±1.7
 scene.add(new W.AmbientLight(0x9aa6a4,.08));scene.add(new W.HemisphereLight(0xdfe8ff,0x3a342c,.1));
-const pl=(c,i,x,y,z,d)=>{const l=new W.PointLight(c,i,d||10,2);l.position.set(x,y,z);scene.add(l);return l};
-const sp=(c,i,x,y,z,tx,ty,tz,ang,pen,d,sh)=>{const l=new W.SpotLight(c,i,d||9,ang,pen,1.6);l.position.set(x,y,z);l.target.position.set(tx,ty,tz);scene.add(l);scene.add(l.target);if(sh){l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-.0004;l.shadow.normalBias=.02;l.shadow.camera.near=.2}return l};
+const LG={st:[],shop:[]};let LGRP='st';
+const pl=(c,i,x,y,z,d)=>{const l=new W.PointLight(c,i,d||10,2);l.position.set(x,y,z);scene.add(l);LG[LGRP].push(l);return l};
+const sp=(c,i,x,y,z,tx,ty,tz,ang,pen,d,sh)=>{const l=new W.SpotLight(c,i,d||9,ang,pen,1.6);l.position.set(x,y,z);l.target.position.set(tx,ty,tz);scene.add(l);scene.add(l.target);LG[LGRP].push(l);if(sh){l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-.0004;l.shadow.normalBias=.02;l.shadow.camera.near=.2}return l};
 // ofis: tavan floresanı + masa lambası
 sp(0xe9f1ff,2.2,-3.95,2.7,.2,-3.95,0,-.1,1.25,.7,9,true);pl(0xe6f2ff,.55,-3.95,2.5,0,7);
 sp(0xffc27a,2.6,-4.96,1.35,-.83,-4.6,.75,-.55,.9,.6,3.2,true);pl(0xffb870,.35,-4.9,1.2,-.7,2.5);
@@ -278,7 +281,7 @@ const CHAR={doruk:'karakter_doruk_oturan',selin:'karakter_selin_oturan',kerem:'k
 let seatedFig=null,seatTok=0;function seat(){if(seatedFig)scene.remove(seatedFig);seatedFig=null;const id=curS,tok=++seatTok;
  if(CHAR[id]){if(!LOADED[id])toast(SUS.find(x=>x.id===id).ad+' getiriliyor…');
   const go=n=>getM(CHAR[id]).then(o=>{if(tok!==seatTok)return;if(!o){if(n<2){delete MC[CHAR[id]];setTimeout(()=>go(n+1),800)}else toast(SUS.find(x=>x.id===id).ad+' yüklenemedi, sayfayı yenileyip tekrar çağır.');return}
-   LOADED[id]=1;o.position.set(3.345,.1,-.82+SEATZ);o.rotation.set(0,0,0);o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false}});hairCap(o,id);seatedFig=o;scene.add(o)});go(0);return}
+   LOADED[id]=1;o.position.set(3.345,.1,-.82+SEATZ);o.rotation.set(0,0,0);o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false}});hairCap(o,id);seatedFig=o;scene.add(o);shDirty=2});go(0);return}
  silh()}
 function silh(){seatedFig=person(0x15171a,3.345,-.82,0,true);seatedFig.position.y=.1;seatedFig.traverse(o=>{if(o.isMesh)o.material=M(0x111214)})}
 const SEATZ=0;
@@ -349,7 +352,7 @@ $('fade').textContent='Karakol yükleniyor…';$('fade').classList.add('on');bui
 // ---------- OLAY YERİ: MODA ANTİKA (ChatGPT Paket 2) ----------
 // ön salon x:±2.7 z:-3.575..3.575 · arka oda x:-0.94..2.7 z:-5.84..-3.575 · zemin üstü 0.06
 const OX=100,FY=.06;
-sp(0xffd09a,2.4,OX,2.7,1.,OX,0,.3,1.0,.7,8,true);pl(0xffd9a0,.45,OX,2.4,-2,6);pl(0xffe2b8,.6,OX+.9,2.3,-5,4);pl(0xffcf8a,.3,OX-2,1.8,1,4);
+LGRP='shop';sp(0xffd09a,2.4,OX,2.7,1.,OX,0,.3,1.0,.7,8,true);pl(0xffd9a0,.45,OX,2.4,-2,6);pl(0xffe2b8,.6,OX+.9,2.3,-5,4);pl(0xffcf8a,.3,OX-2,1.8,1,4);
 seg(OX-2.7,-3.575,OX-2.7,3.575);seg(OX+2.7,-5.84,OX+2.7,3.575);seg(OX-2.7,3.575,OX+2.7,3.575);
 seg(OX-2.7,-3.575,OX+.95,-3.575);seg(OX+1.91,-3.575,OX+2.7,-3.575);
 seg(OX-.94,-5.84,OX-.94,-3.575);seg(OX-.94,-5.84,OX+2.7,-5.84);seg(OX+1.02,-4.36,OX+2.7,-4.36);
@@ -397,14 +400,16 @@ const IA=[
  {x:1.2,z:-1.15,r:1.1,get t(){return R.sorgu===true?'Şüpheli panosu: sorguya çağır…':'Şüpheli panosu'},f:()=>R.sorgu===true?cagir():deny(R.sorgu?'Sorguyu Komiser Cemil Ateş yapıyor; soruların ve onun notları mantar panoda.':'Şüphelileri Komiser Cemil Ateş sorguladı. Raporu ofisindeki mantar panoda.')},
  {x:0,z:-3.6,r:1.6,get t(){return R.olay?'Olay yerine ışınlan':'Olay yeri · kilitli'},f:()=>R.olay?tp(OX,2.6,0):deny('OLAY YERİNE GİRİŞ YETKİNİZ YOK','Olay yeri Komiser Yardımcısı rütbesiyle açılır. Olay yeri ekibinin fotoğrafları masanda.')},
  {x:OX,z:.95,r:1.3,t:'Vitrine bak',f:find('foto1')},
- {x:OX,z:-.35,r:1.2,t:'Arka sürgüleri aç, iç rafı incele',f:()=>{OPEN.vitrin=1;setTimeout(find('foto2'),650)}},
- {x:OX+1.7,z:-2.15,r:1.1,t:'Kasa çekmecesini aç',f:()=>{OPEN.cekmece=1;setTimeout(find('cekmece'),650)}},
- {x:OX-2.06,z:-1.95,r:1.1,t:'Temizlik dolabını aç',f:()=>{OPEN.dolap=1;setTimeout(find('dolap'),750)}},
+ {x:OX,z:-.35,r:1.2,t:'Arka sürgüleri aç, iç rafı incele',f:()=>{OPEN.vitrin=1;shDirty=90;setTimeout(find('foto2'),650)}},
+ {x:OX+1.7,z:-2.15,r:1.1,t:'Kasa çekmecesini aç',f:()=>{OPEN.cekmece=1;shDirty=90;setTimeout(find('cekmece'),650)}},
+ {x:OX-2.06,z:-1.95,r:1.1,t:'Temizlik dolabını aç',f:()=>{OPEN.dolap=1;shDirty=90;setTimeout(find('dolap'),750)}},
  {x:OX+1.69,z:-4.75,r:1.0,t:'Arka odadaki telefon',f:find('telefon')},
  {x:OX+1.35,z:3.05,r:1.1,t:'Karakola dön',f:()=>tp(0,-2.6,Math.PI)}
 ];
 new MutationObserver(()=>{if(!FINE)return;for(const[id,k]of[['pb','Esc'],['pc','Esc'],['send','Enter']]){const b=$(id);if(b&&!b.querySelector('kbd'))b.insertAdjacentHTML('beforeend','<kbd>'+k+'</kbd>')}}).observe($('ov'),{childList:true,subtree:true});
 let cur=null;$('act').onclick=()=>cur&&cur.f();const FINE=matchMedia('(pointer:fine)').matches;
+$('pzgo').onclick=()=>{$('pause').hidden=true;const c=ren.domElement;try{const r=c.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+$('pzdesk').onclick=()=>{$('pause').hidden=true;desk()};if(!SITE)$('pzhome').hidden=true;
 function tp(x,z,yaw){$('fade').textContent=x>50?'Olay yerine ışınlanıyor…':'Karakola dönülüyor…';$('fade').classList.add('on');setTimeout(()=>{P.x=x;P.z=z;look.yaw=yaw;$('fade').classList.remove('on')},500)}
 
 // ---------- KONTROLLER ----------
@@ -418,13 +423,13 @@ addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
  const locked=()=>document.pointerLockElement===c;
  c.addEventListener('click',()=>{if(fine&&!panel&&!locked()&&c.requestPointerLock){try{const r=c.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}}});
  document.addEventListener('mousemove',e=>{if(!locked())return;look.yaw-=e.movementX*.0025;look.pitch=Math.max(-1.2,Math.min(1.2,look.pitch-e.movementY*.0022))});
- document.addEventListener('pointerlockchange',()=>{$('hint').innerHTML=locked()?'Fareyle bak · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> yürü · <kbd>E</kbd> etkileşim · <kbd>Esc</kbd> imleci bırak':'Ekrana tıkla, fareyle bakmaya başla · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> yürü · <kbd>E</kbd> etkileşim'});
+ let wasLocked=false;document.addEventListener('pointerlockchange',()=>{if(locked()){wasLocked=true;$('pause').hidden=true}else if(wasLocked&&!panel){$('pause').hidden=false}$('hint').innerHTML=locked()?'Fareyle bak · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> yürü · <kbd>E</kbd> etkileşim · <kbd>Esc</kbd> imleci bırak':'Ekrana tıkla, fareyle bakmaya başla · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> yürü · <kbd>E</kbd> etkileşim'});
  c.addEventListener('pointerdown',e=>{if(locked())return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};c.setPointerCapture(e.pointerId)});
  c.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;look.yaw-=(e.clientX-drag.x)*.005;look.pitch=Math.max(-1.2,Math.min(1.2,look.pitch-(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY});
  const up=e=>{if(drag&&e.pointerId===drag.id)drag=null};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)}
 
 // ---------- DÖNGÜ ----------
-const clock=new W.Clock();let tHud=0,where='',bob=0,stepN=0,flick=0;
+const clock=new W.Clock();let tHud=0,where='',bob=0,stepN=0,flick=0,curArea='',shDirty=3,fpsN=0,fpsT=0,drawnUnder=false,shopMoving=0;const PRMAX=Math.min(devicePixelRatio||1,1.25);ren.setPixelRatio(PRMAX);
 function loop(){const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
  if(panel&&document.pointerLockElement)document.exitPointerLock();
  if(!panel){if(keys.arrowleft)look.yaw+=dt*2;if(keys.arrowright)look.yaw-=dt*2;
@@ -443,7 +448,13 @@ function loop(){const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
  const b=$('act');if(cur&&!panel){b.hidden=false;if(b.dataset.t!==cur.t){b.dataset.t=cur.t;b.innerHTML=(FINE?'<kbd>E</kbd>':'')+'<span></span>';b.lastChild.textContent=cur.t}}else b.hidden=true;
  const w=P.x>50?'OLAY YERİ · Moda Antika':P.x<-1.53?'KARAKOL · Ofisin':P.x>1.52?'KARAKOL · Sorgu odası':'KARAKOL · Koridor';if(w!==where){where=w;$('where').textContent=w}
  if((tHud+=dt)>1){tHud=0;const end=S.done?S.start+S.done.dk*60000:Date.now(),s2=Math.floor((end-S.start)/1000);$('timer').textContent=String(Math.floor(s2/60)).padStart(2,'0')+':'+String(s2%60).padStart(2,'0')}
- ren.render(scene,cam);requestAnimationFrame(loop)}
+ const area=P.x>50?'shop':'st';if(area!==curArea){curArea=area;for(const k in LG)LG[k].forEach(l=>l.visible=k===area);shDirty=2}
+ for(const d of DOORS)if(Math.abs(d.want-d.a)>.002)shDirty=1;
+ if(shDirty>0){ren.shadowMap.needsUpdate=true;shDirty--}
+ // uyarlanır çözünürlük: yavaş cihazda keskinliği biraz düşür
+ fpsN++;fpsT+=dt;if(fpsT>2){const fps=fpsN/fpsT;fpsN=0;fpsT=0;let pr=ren.getPixelRatio();
+  if(fps<40&&pr>.7){ren.setPixelRatio(Math.max(.7,pr-.15))}else if(fps>57&&pr<PRMAX){ren.setPixelRatio(Math.min(PRMAX,pr+.1))}}
+ if(!panel||!drawnUnder)ren.render(scene,cam);drawnUnder=!!panel;requestAnimationFrame(loop)}
 loop();toast('Ofisindesin. Masadaki dosyalara bak, sonra koridora çık.');
 }
 </script>
