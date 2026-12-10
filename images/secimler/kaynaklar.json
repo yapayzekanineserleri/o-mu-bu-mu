@@ -2909,6 +2909,166 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "description": "Aït Ben Haddou, near Ouarzazate in Morocco"
+    },
+    "images/secimler/qyemek/kuru-fasulye.webp": {
+      "scope": "qyemek",
+      "label": "Kuru fasulye",
+      "file": "Kuru Fasulye...JPG",
+      "author": "Miansari66",
+      "source": "https://commons.wikimedia.org/wiki/File:Kuru_Fasulye...JPG",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "description": "Soslu kuru fasulye."
+    },
+    "images/secimler/qyemek/manti.webp": {
+      "scope": "qyemek",
+      "label": "Mantı",
+      "file": "Kayseride bir restoranda Kayseri mantısı (cropped).jpg",
+      "author": "Kızılkum",
+      "source": "https://commons.wikimedia.org/wiki/File:Kayseride_bir_restoranda_Kayseri_mant%C4%B1s%C4%B1_(cropped).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description": "Bir tabak Kayseri mantısı."
+    },
+    "images/secimler/qyemek/iskender.webp": {
+      "scope": "qyemek",
+      "label": "İskender",
+      "file": "İskender Kebap.jpg",
+      "author": "Garrett Ziegler",
+      "source": "https://commons.wikimedia.org/wiki/File:%C4%B0skender_Kebap.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description": "Pide ve yoğurtla servis edilen İskender kebap."
+    },
+    "images/secimler/qyemek/adana-kebap.webp": {
+      "scope": "qyemek",
+      "label": "Adana kebap",
+      "file": "Adana Kebap.jpg",
+      "author": "Garrett Ziegler",
+      "source": "https://commons.wikimedia.org/wiki/File:Adana_Kebap.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description": "Domates ve biberle servis edilen Adana kebabı."
+    },
+    "images/secimler/qyemek/lahmacun.webp": {
+      "scope": "qyemek",
+      "label": "Lahmacun",
+      "file": "Acılı Lahmacun.jpg",
+      "author": "Garrett Ziegler",
+      "source": "https://commons.wikimedia.org/wiki/File:Ac%C4%B1l%C4%B1_Lahmacun.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description": "İnce hamurlu acılı lahmacun."
+    },
+    "images/secimler/qyemek/pide.webp": {
+      "scope": "qyemek",
+      "label": "Pide",
+      "file": "Görele Pidesi-01.jpg",
+      "author": "Kadıoğlu Muhsin",
+      "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6rele_Pidesi-01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description": "Kıymalı ve peynirli Görele pidesi."
+    },
+    "images/secimler/qyemek/karniyarik.webp": {
+      "scope": "qyemek",
+      "label": "Karnıyarık",
+      "file": "Karnıyarık - Lunch at Yanyali Fehmi Lokantasi (6421044715).jpg",
+      "author": "William Neuheisel from DC, US",
+      "source": "https://commons.wikimedia.org/wiki/File:Karn%C4%B1yar%C4%B1k_-_Lunch_at_Yanyali_Fehmi_Lokantasi_(6421044715).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "description": "Kıymalı klasik karnıyarık."
+    },
+    "images/secimler/qyemek/yaprak-sarma.webp": {
+      "scope": "qyemek",
+      "label": "Yaprak sarma",
+      "file": "Vişneli Yaprak Sarma.jpg",
+      "author": "Garrett Ziegler",
+      "source": "https://commons.wikimedia.org/wiki/File:Vi%C5%9Fneli_Yaprak_Sarma.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description": "Vişneli zeytinyağlı asma yaprağı sarması."
+    },
+    "images/secimler/qyemek/hunkarbegendi.webp": {
+      "scope": "qyemek",
+      "label": "Hünkârbeğendi",
+      "file": "Hünkarbeğendi.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:H%C3%BCnkarbe%C4%9Fendi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description": "Patlıcan beğendi üzerinde et."
+    },
+    "images/secimler/qyemek/tavuk-sis.webp": {
+      "scope": "qyemek",
+      "label": "Tavuk şiş",
+      "file": "Tavuk shish.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Tavuk_shish.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description": "Domates ve biberle servis edilen tavuk şiş."
+    },
+    "images/secimler/qyemek/kofte.webp": {
+      "scope": "qyemek",
+      "label": "Köfte",
+      "file": "Sultanahmet Köftesi.jpg",
+      "author": "Tarihi Sultanahmet Köftecisi",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultanahmet_K%C3%B6ftesi.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Tabakta Sultanahmet köftesi."
+    },
+    "images/secimler/qyemek/balik-izgara.webp": {
+      "scope": "qyemek",
+      "label": "Balık ızgara",
+      "file": "Levrek ızgara.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Levrek_%C4%B1zgara.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description": "Izgara izleri görünür şekilde servis edilen levrek."
+    },
+    "images/secimler/qyemek/icli-kofte.webp": {
+      "scope": "qyemek",
+      "label": "İçli köfte",
+      "file": "İçli köfte 20250205.jpg",
+      "author": "Basak",
+      "source": "https://commons.wikimedia.org/wiki/File:%C4%B0%C3%A7li_k%C3%B6fte_20250205.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "description": "Kızartılmış içli köfte."
+    },
+    "images/secimler/qyemek/etli-nohut.webp": {
+      "scope": "qyemek",
+      "label": "Etli nohut",
+      "file": "Nohut yahni.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Nohut_yahni.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description": "Dana etli nohut yahnisi."
+    },
+    "images/secimler/qyemek/makarna.webp": {
+      "scope": "qyemek",
+      "label": "Makarna",
+      "file": "Spaghetti al Pomodoro.JPG",
+      "author": "Benreis",
+      "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_al_Pomodoro.JPG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "description": "Domates soslu spagetti."
+    },
+    "images/secimler/qyemek/pilav-ustu-doner.webp": {
+      "scope": "qyemek",
+      "label": "Pilav üstü döner",
+      "file": "Doner on pilav.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Doner_on_pilav.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description": "Pilav üstüne serilmiş döner dilimleri."
     }
   },
   "choices": [
@@ -6631,6 +6791,134 @@
         "Fas"
       ],
       "path": "images/secimler/qulke/fas.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Kuru fasulye"
+      ],
+      "path": "images/secimler/qyemek/kuru-fasulye.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Mantı"
+      ],
+      "path": "images/secimler/qyemek/manti.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "İskender"
+      ],
+      "path": "images/secimler/qyemek/iskender.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Adana kebap"
+      ],
+      "path": "images/secimler/qyemek/adana-kebap.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Lahmacun"
+      ],
+      "path": "images/secimler/qyemek/lahmacun.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Pide"
+      ],
+      "path": "images/secimler/qyemek/pide.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Karnıyarık"
+      ],
+      "path": "images/secimler/qyemek/karniyarik.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Yaprak sarma"
+      ],
+      "path": "images/secimler/qyemek/yaprak-sarma.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Hünkârbeğendi"
+      ],
+      "path": "images/secimler/qyemek/hunkarbegendi.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Tavuk şiş"
+      ],
+      "path": "images/secimler/qyemek/tavuk-sis.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Köfte"
+      ],
+      "path": "images/secimler/qyemek/kofte.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Balık ızgara"
+      ],
+      "path": "images/secimler/qyemek/balik-izgara.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "İçli köfte"
+      ],
+      "path": "images/secimler/qyemek/icli-kofte.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Etli nohut"
+      ],
+      "path": "images/secimler/qyemek/etli-nohut.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Makarna"
+      ],
+      "path": "images/secimler/qyemek/makarna.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qyemek",
+        "Pilav üstü döner"
+      ],
+      "path": "images/secimler/qyemek/pilav-ustu-doner.webp"
     }
   ]
 }
