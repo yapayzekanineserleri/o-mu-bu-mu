@@ -672,7 +672,7 @@ $("iosClose").addEventListener("click", () => { $("iosNote").hidden = true; });
 /* ---------- Ana sayfanın ek bölümleri ---------- */
 function applyTema() {
   if (typeof TEMA !== "object") return;
-  const set = (id, v) => { if (v) $(id).textContent = v; };
+  const set = (id, v) => { const target = $(id); if (v && target) target.textContent = v; };
   set("brandT1", TEMA.baslik1); set("brandT2", TEMA.baslik2); set("brandHandle", TEMA.hesap); set("brandSub", TEMA.altyazi);
   document.querySelectorAll(".roundN").forEach(e => e.textContent = ROUND);
   const n = $("notice"); n.hidden = !TEMA.duyuru; n.textContent = TEMA.duyuru || "";
@@ -743,7 +743,7 @@ function renderHomeExtra() {
     ? `${STORIES.length} hikâye · ${treeCount} dallanan hikâye`
     : `${STORIES.length} hikâye, her birinde 3 farklı son`;
   $("total").textContent = `${done} / ${total} ikilem cevaplandı`;
-  $("leadCount").textContent = (typeof TEMA === "object" && TEMA.giris) ? TEMA.giris + " " : `${total} ikilem, ${PACKS.reduce((s, p) => s + p.qs.length, 0)} sorulu ${PACKS.length} oyun paketi, ${STORIES.length} seçimli hikâye.`;
+  $("leadCount").textContent = (typeof TEMA === "object" && TEMA.giris) ? TEMA.giris + " " : `${total.toLocaleString("tr-TR")} ikilem · ${STORIES.length} hikâye`;
 }
 
 $("pairT").addEventListener("click", () => openPacks("T"));
