@@ -5,11 +5,11 @@ Bu ek, mevcut soru metinleri, soru kimlikleri, soru tohumları, paket kodları, 
 | Görünüm | Bu ek | Toplam kaynak kapsamı |
 | --- | --- | --- |
 | Hızlı seçim | Meyveler, Hayvanlar, Türkiye Şehirleri, Tatil Türleri, İçecekler, Tatlılar, Çorbalar, Manzaralar, Ulaşım, Enstrümanlar, Sokak Lezzetleri, Çiçekler: 192 eşlenmiş aday, 1.440 tam ikilem | 24 × 16 aday, 2.880 üretilen ikilem |
-| Turnuva | Türk Şehirleri, Türk İçecekleri ve Türk Tatlıları: 48 doğrulanmış aday görseli; mevcut Türk Dizileri korunur | 25 × 16 aday |
+| Turnuva | Türk Şehirleri, Türk İçecekleri, Türk Tatlıları ve Çiçekler: 80 doğrulanmış aday görseli; mevcut Türk Dizileri korunur | 25 × 16 aday + 32 Çiçekler adayı |
 | Birlikte | Genel pakette meyve, Türkiye şehirleri, içecek ve tatlı sorularının tüm şıkları | 11 paket, 226 soru, 1.271 şık kullanımı |
 | Testler | Şehir, içecek ve tatlı testlerinin 18 sonuca özgü fotoğrafı; **soru seçenekleri bu dilime dahil değil** | 10 test, 80 soru, 320 şık, 60 sonuç |
 
-204 benzersiz görselin (üretilenler açıkça belirtilerek) site içinde kullanılan kopyaları yerel images/secimler klasöründedir. Diğer 12 Hızlı seçim listesi, 21 turnuva, 222 paket sorusu, 80 test sorusu ve 42 test sonucu sonraki dilimlerin kapsamındadır. Ana anket ve hikâye akışları bu listeden ayrıdır. Manzaralar ve Tatil Türleri, Yayla için aynı Pokut Yaylası fotoğrafını kullanır. Çorbalar listesindeki Yayla ise ayrı bir çorba fotoğrafıdır. Ulaşım ve Tatil Türleri, Karavan için aynı fotoğrafı kullanır.
+224 benzersiz görselin (üretilenler açıkça belirtilerek) site içinde kullanılan kopyaları yerel images/secimler klasöründedir. Diğer 12 Hızlı seçim listesi, 21 turnuva, 222 paket sorusu, 80 test sorusu ve 42 test sonucu sonraki dilimlerin kapsamındadır. Ana anket ve hikâye akışları bu listeden ayrıdır. Manzaralar ve Tatil Türleri, Yayla için aynı Pokut Yaylası fotoğrafını kullanır. Çorbalar listesindeki Yayla ise ayrı bir çorba fotoğrafıdır. Ulaşım ve Tatil Türleri, Karavan için aynı fotoğrafı kullanır.
 
 ## Yeni bir dilim
 
