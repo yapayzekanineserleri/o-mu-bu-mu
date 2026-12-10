@@ -128,7 +128,7 @@ function startPair(kind, pack) {
   showOnly("quiz"); renderPairQ();
 }
 function quizPlain() {
-  const q = $("quiz"); q.classList.remove("storymode"); q.style.removeProperty("--sticker");
+  const q = $("quiz"); q.classList.remove("storymode", "story-final-mode"); q.style.removeProperty("--sticker");
   $("qStory").hidden = true; $("qNext").hidden = true; $("qText").hidden = false; $("qOpts").hidden = false;
 }
 let pairTimer = null;
@@ -379,16 +379,93 @@ function getStoryEnding(story, picks) {
   const bold = picks.filter(o => o && o.bold).length;
   return bold <= 1 ? 0 : bold === 2 ? 1 : 2;
 }
+const storyPaths = depth => depth === 0 ? [""] : storyPaths(depth - 1).flatMap(path => [path + "a", path + "b"]);
+const STORY_NODE_PATHS = [0, 1, 2, 3].flatMap(storyPaths);
+const STORY_END_PATHS = storyPaths(4);
+const storyText = value => typeof value === "string" && value.trim().length > 0;
+const storyOwn = (obj, key) => !!obj && Object.prototype.hasOwnProperty.call(obj, key);
+function validateStoryTree(tree) {
+  if (!tree || !tree.nodes || !tree.endings) return false;
+  const { nodes, endings } = tree;
+  if (Object.keys(nodes).length !== STORY_NODE_PATHS.length || Object.keys(endings).length !== STORY_END_PATHS.length) return false;
+  for (const path of STORY_NODE_PATHS) {
+    const node = nodes[path];
+    if (!storyOwn(nodes, path) || !storyText(node?.text) || !Array.isArray(node.opts) || node.opts.length !== 2) return false;
+    if (!node.opts.every(o => storyText(o?.label) && storyText(o?.out))) return false;
+    if (node.opts[0].label.trim() === node.opts[1].label.trim()) return false;
+  }
+  // Both choices open a fresh pair, not renamed copies of the same decision node.
+  for (const path of STORY_NODE_PATHS.filter(p => p.length < 3)) {
+    const [a, b] = [nodes[path + "a"], nodes[path + "b"]];
+    if (a.text.trim() === b.text.trim()) return false;
+    const labels = [...a.opts, ...b.opts].map(o => o.label.trim().toLocaleLowerCase("tr").replace(/[.!?…]+$/u, ""));
+    if (new Set(labels).size !== 4) return false;
+  }
+  if (!STORY_END_PATHS.every(path => storyOwn(endings, path) && storyText(endings[path]?.title) && storyText(endings[path]?.scene))) return false;
+  return new Set(STORY_END_PATHS.map(path => endings[path].scene.trim())).size === STORY_END_PATHS.length;
+}
 const STORIES = parseStoryGraph(STORY_RAW);
+const PLAYABLE_STORY_TREES = new Map();
+if (typeof STORY_TREES !== "undefined") {
+  for (const s of STORIES) {
+    if (storyOwn(STORY_TREES, s.id) && validateStoryTree(STORY_TREES[s.id])) PLAYABLE_STORY_TREES.set(s.id, STORY_TREES[s.id]);
+  }
+}
+const TREE_STORY_SEEN = "omubumu-st-tree-v1";
+const LEGACY_STORY_SEEN = "omubumu-st";
+const storyTreeVersion = tree => tree.version ?? 1;
+function storySeen(story, tree) {
+  const all = lsGet(tree ? TREE_STORY_SEEN : LEGACY_STORY_SEEN, {});
+  const entry = all && typeof all === "object" && !Array.isArray(all) && storyOwn(all, story.id) ? all[story.id] : null;
+  if (tree) {
+    return entry?.version === storyTreeVersion(tree) && Array.isArray(entry.paths)
+      ? [...new Set(entry.paths.filter(path => STORY_END_PATHS.includes(path)))] : [];
+  }
+  return Array.isArray(entry) ? [...new Set(entry.filter(i => Number.isInteger(i) && i >= 0 && i < story.ends.length))] : [];
+}
+function markStorySeen(story, tree, key) {
+  const storageKey = tree ? TREE_STORY_SEEN : LEGACY_STORY_SEEN;
+  const previous = lsGet(storageKey, {});
+  const all = previous && typeof previous === "object" && !Array.isArray(previous) ? { ...previous } : {};
+  const seen = storySeen(story, tree);
+  if (!seen.includes(key)) seen.push(key);
+  all[story.id] = tree ? { version: storyTreeVersion(tree), paths: seen } : seen;
+  lsSet(storageKey, all);
+  return seen;
+}
+function getTreeStoryBeat(story, tree, picks, pos) {
+  const incoming = picks[pos - 1] || null;
+  const prefix = incoming?.path || "";
+  const node = tree.nodes[prefix];
+  return {
+    incoming,
+    scene: {
+      text: node.text,
+      opts: node.opts.map((o, i) => {
+        const path = prefix + "ab"[i];
+        return { label: o.label, out: o.out, art: o.art, path, choice: "AB"[i], key: story.id + "-tree-" + path };
+      })
+    }
+  };
+}
+function storyResolvedEnding(run) {
+  const { s, tree, picks } = run;
+  const last = picks[picks.length - 1];
+  if (tree) return { key: last.path, count: STORY_END_PATHS.length, end: tree.endings[last.path] };
+  const key = getStoryEnding(s, picks), legacy = s.ends[key];
+  return { key, count: s.ends.length, end: { title: legacy.t, scene: legacy.x } };
+}
+
 let S = null;
 function playStory(s) {
   clearTimeout(pairTimer);
   track(`hikaye/${s.id}`, `Hikâye: ${s.title}`);
-  S = { s, pos: 0, picks: [] }; P = null;
+  S = { s, tree: PLAYABLE_STORY_TREES.get(s.id) || null, pos: 0, stage: "decision", picks: [] }; P = null;
+  quizPlain();
   showOnly("quiz"); renderScene();
 }
-function storyArt(o) {
-  if (!o || typeof STORY_ART === "undefined" || !STORY_ART.has(o.key)) return null;
+function storyArt(key) {
+  if (typeof key !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(key) || typeof STORY_ART === "undefined" || !STORY_ART.has(key)) return null;
   const frame = el("div", "story-art"), img = el("img");
   frame.hidden = true;
   img.width = 960; img.height = 600;
@@ -396,13 +473,15 @@ function storyArt(o) {
   img.decoding = "async";
   img.addEventListener("load", () => { if (img.naturalWidth) frame.hidden = false; }, { once: true });
   img.addEventListener("error", () => { frame.remove(); }, { once: true });
-  img.src = `images/hikaye/${o.key}.webp`;
+  img.src = `images/hikaye/${key}.webp`;
   frame.append(img);
   return frame;
 }
 function renderScene() {
-  const run = S, { s, pos, picks } = run, n = s.scenes.length, quiz = $("quiz");
-  const { scene: sc, incoming } = getStoryBeat(s, picks, pos);
+  const run = S, { s, tree, pos, picks } = run, n = tree ? 4 : s.scenes.length, quiz = $("quiz");
+  run.stage = "decision";
+  const { scene: sc, incoming } = tree ? getTreeStoryBeat(s, tree, picks, pos) : getStoryBeat(s, picks, pos);
+  quiz.classList.remove("story-final-mode");
   quiz.classList.add("storymode"); quiz.classList.remove("u"); quiz.style.setProperty("--sticker", `hsl(${s.h} 70% 45%)`);
   $("qMode").textContent = `${s.em} ${s.title}`;
   $("qCount").textContent = `Bölüm ${pos + 1} / ${n}`;
@@ -413,9 +492,9 @@ function renderScene() {
   nx.hidden = true; nx.onclick = null;
   $("qBack").hidden = pos === 0; $("qBack").textContent = "‹ Önceki bölüm";
   const st = $("qStory");
-  st.hidden = false; st.dataset.route = incoming ? incoming.key : ""; st.dataset.outcome = ""; st.replaceChildren();
+  st.hidden = false; st.dataset.route = tree ? incoming?.path || "" : incoming?.key || ""; st.dataset.outcome = ""; delete st.dataset.ending; st.replaceChildren();
   const bridge = incoming?.next ? el("p", "story-bridge", incoming.next) : null;
-  const cover = storyArt(incoming);
+  const cover = incoming ? storyArt(tree ? incoming.art : incoming.key) : null;
   if (cover) st.append(cover);
   if (bridge) st.append(bridge);
   st.append(el("p", "story-decision", sc.text));
@@ -424,22 +503,23 @@ function renderScene() {
     const b = el("button", "opt"); b.type = "button";
     b.append(el("span", "story-option-letter", i === 0 ? "A" : "B"), o.label);
     b.addEventListener("click", () => {
-      if (S !== run || S.pos !== pos || S.picks[pos]) return;
+      if (S !== run || quiz.hidden || run.stage !== "decision" || S.pos !== pos || S.picks[pos]) return;
       S.picks[pos] = o;
+      if (pos + 1 === n) return renderStoryClosing(run);
       st.dataset.outcome = o.key;
       box.hidden = true;
       if (cover) cover.remove();
       const outcome = el("div", "story-outcome");
-      const photo = storyArt(o);
+      const photo = storyArt(tree ? o.art : o.key);
       if (photo) outcome.append(photo);
       outcome.append(el("p", "story-picked", o.label), el("p", "out", o.out));
       st.append(outcome);
       $("qBack").hidden = false; $("qBack").textContent = "↩ Seçimi değiştir";
-      nx.hidden = false; nx.textContent = pos + 1 < n ? "Devam et ›" : "Hikâyenin sonunu gör ›";
+      nx.hidden = false; nx.textContent = "Devam et ›";
       nx.onclick = () => {
-        if (S !== run || S.pos !== pos || S.picks[pos] !== o) return;
+        if (S !== run || quiz.hidden || run.stage !== "decision" || S.pos !== pos || S.picks[pos] !== o) return;
         ++S.pos;
-        if (S.pos < n) renderScene(); else storyEnd();
+        renderScene();
       };
       nx.focus({ preventScroll: true });
     });
@@ -447,32 +527,73 @@ function renderScene() {
   });
   quiz.scrollTop = 0;
 }
+function renderStoryClosing(run) {
+  const { s, tree, picks } = run, last = picks[picks.length - 1], { key, end } = storyResolvedEnding(run);
+  run.stage = "closing";
+  const quiz = $("quiz"), st = $("qStory"), nx = $("qNext");
+  quiz.classList.add("story-final-mode");
+  $("qCount").textContent = "Son sahne";
+  $("qTrack").style.width = "100%";
+  $("qWho").textContent = "";
+  $("qOpts").hidden = true;
+  st.dataset.outcome = last.key;
+  st.dataset.ending = String(key);
+  const moment = el("section", "story-closing");
+  moment.setAttribute("aria-labelledby", "storyClosingTitle");
+  const title = el("h2", "story-closing-title", "Son sahne");
+  title.id = "storyClosingTitle";
+  title.tabIndex = -1;
+  moment.append(title);
+  const actionArt = tree ? last.art : last.key;
+  const actionPhoto = end.art && end.art === actionArt ? null : storyArt(actionArt);
+  const closingPhoto = storyArt(end.art);
+  if (actionPhoto || last.out !== end.scene) {
+    const action = el("div", "story-closing-action");
+    if (actionPhoto) action.append(actionPhoto);
+    if (last.out !== end.scene) action.append(el("p", null, last.out));
+    moment.append(action);
+  }
+  if (closingPhoto) moment.append(closingPhoto);
+  moment.append(el("p", "story-closing-moment", end.scene));
+  st.replaceChildren(moment);
+  $("qBack").hidden = false;
+  $("qBack").textContent = "↩ Son seçimi değiştir";
+  nx.hidden = false;
+  nx.textContent = "Bitiş ekranını aç ›";
+  nx.onclick = () => {
+    if (S === run && !quiz.hidden && run.stage === "closing") storyEnd(run);
+  };
+  quiz.scrollTop = 0;
+  title.focus({ preventScroll: true });
+}
 function storyBack() {
   if (!S) return;
   if (S.picks[S.pos]) { S.picks.length = S.pos; return renderScene(); }
   if (S.pos > 0) { S.pos--; S.picks.length = S.pos; renderScene(); }
 }
-function storyEnd() {
-  const { s, picks } = S, n = s.scenes.length, idx = getStoryEnding(s, picks), end = s.ends[idx];
-  const last = picks[n - 1];
-  const seenAll = lsGet("omubumu-st", {}), seen = seenAll[s.id] || [];
-  if (!seen.includes(idx)) seen.push(idx); seenAll[s.id] = seen; lsSet("omubumu-st", seenAll);
+function storyEnd(run) {
+  const { s, tree, picks } = run, { key, count, end } = storyResolvedEnding(run);
+  const last = picks[picks.length - 1];
+  run.stage = "summary";
+  $("qNext").onclick = null;
+  const seen = markStorySeen(s, tree, key);
   showOnly("result"); $("result").scrollTop = 0;
   $("result").style.setProperty("--sticker", `hsl(${s.h} 75% 44%)`);
   const facts = $("rFacts"), rows = $("rRows"); facts.replaceChildren(); rows.replaceChildren();
   $("rEyebrow").textContent = `${s.title} · Hikâyenin sonu`;
-  $("rTitle").textContent = end.t;
-  $("rDesc").textContent = end.x;
-  facts.append(fact("Son kararın", last.label, last.out), fact("Gördüğün sonlar", `${seen.length} / ${s.ends.length}`, seen.length < s.ends.length ? "Farklı seçimlerle diğer sonları keşfet" : "Bu hikâyenin bütün sonlarını gördün"));
+  $("rTitle").textContent = end.title;
+  $("rDesc").textContent = end.scene;
+  if (storyText(end.place)) facts.append(fact("Bitiş yeri", end.place));
+  facts.append(fact("Son kararın", last.label, last.out), fact("Gördüğün sonlar", `${seen.length} / ${count}`, seen.length < count ? "Farklı seçimlerle diğer sonları keşfet" : "Bu hikâyenin bütün sonlarını gördün"));
   picks.forEach((o, i) => {
     const li = el("li"), t = el("span");
     t.append(el("span", "q", `Bölüm ${i + 1}`), o.label, el("span", "q", o.out));
-    li.append(el("span", "m", o.bold ? "🔥" : "🛡️"), t); rows.append(li);
+    li.append(el("span", "m", tree ? o.choice : o.bold ? "🔥" : "🛡️"), t); rows.append(li);
   });
   $("rExtra").hidden = true;
-  lastText = `O mu, bu mu? “${s.title}” hikâyesinde sonum: ${end.t}.\n${HANDLE()}`;
+  lastText = `O mu, bu mu? “${s.title}” hikâyesinde sonum: ${end.title}.\n${HANDLE()}`;
   $("again").textContent = "Farklı seçimlerle oyna ›"; againFn = () => playStory(s);
-  storyCard({ kicker: `${s.em} ${s.title}`, title: end.t, sub: end.x, h: s.h });
+  storyCard({ kicker: `${s.em} ${s.title}`, title: end.title, sub: end.place ? `${end.place} · ${end.scene}` : end.scene, h: s.h });
 }
 
 /* ---------- Hikâye boyutunda sonuç görseli (1080 x 1920) ---------- */
@@ -594,11 +715,18 @@ function renderHomeExtra() {
     const n = c.qs.filter(q => store.ans[q.id]).length;
     quick.append(tile({ h: c.h, em: c.em, name: c.name, sub: `${n} / ${c.qs.length}`, prog: n / c.qs.length, go: () => start(c) }));
   });
-  const seen = lsGet("omubumu-st", {}), st = $("stories"); st.innerHTML = "";
-  STORIES.forEach(s => st.append(tile({ cls: "tale", h: s.h, em: s.em, name: s.title, badge: `${(seen[s.id] || []).length} / ${s.ends.length} son`, go: () => playStory(s) })));
+  const st = $("stories"); st.innerHTML = "";
+  STORIES.forEach(s => {
+    const tree = PLAYABLE_STORY_TREES.get(s.id);
+    const count = tree ? STORY_END_PATHS.length : s.ends.length;
+    st.append(tile({ cls: "tale", h: s.h, em: s.em, name: s.title, badge: `${storySeen(s, tree).length} / ${count} son`, go: () => playStory(s) }));
+  });
   const total = ALL.length + QALL.length, done = ALL.filter(q => store.ans[q.id]).length + QALL.filter(q => store.ans[q.id]).length;
   $("quickCount").textContent = `${QCATS.length} liste, ${QALL.length} ikilem`;
-  $("storyCount").textContent = `${STORIES.length} hikâye, her birinde 3 farklı son`;
+  const treeCount = PLAYABLE_STORY_TREES.size;
+  $("storyCount").textContent = treeCount
+    ? `${STORIES.length} hikâye · ${treeCount} dallanan hikâye`
+    : `${STORIES.length} hikâye, her birinde 3 farklı son`;
   $("total").textContent = `${done} / ${total} ikilem cevaplandı`;
   $("leadCount").textContent = (typeof TEMA === "object" && TEMA.giris) ? TEMA.giris + " " : `${total} ikilem, ${PACKS.reduce((s, p) => s + p.qs.length, 0)} sorulu ${PACKS.length} oyun paketi, ${STORIES.length} seçimli hikâye.`;
 }
