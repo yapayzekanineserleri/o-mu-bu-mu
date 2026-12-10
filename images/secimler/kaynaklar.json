@@ -1719,6 +1719,142 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "description": "Harmonica"
+    },
+    "images/secimler/qsokak/simit.webp": {
+      "scope": "qsokak",
+      "label": "Simit",
+      "file": "Simit, Istanbul, Turkey (49579014147).jpg",
+      "author": "Andrey Filippov 安德烈",
+      "source": "https://commons.wikimedia.org/wiki/File:Simit,_Istanbul,_Turkey_(49579014147).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "Istanbul, Turkey"
+    },
+    "images/secimler/qsokak/doner.webp": {
+      "scope": "qsokak",
+      "label": "Döner",
+      "file": "Doneristanbul.JPG",
+      "author": "Zaminamina",
+      "source": "https://commons.wikimedia.org/wiki/File:Doneristanbul.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Beef (l) and chicken (r) döner spits in Istanbul, Turkey."
+    },
+    "images/secimler/qsokak/kokorec.webp": {
+      "scope": "qsokak",
+      "label": "Kokoreç",
+      "file": "Kokoreç.JPG",
+      "author": "Ankara",
+      "source": "https://commons.wikimedia.org/wiki/File:Kokore%C3%A7.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Kokoreç in Istanbul."
+    },
+    "images/secimler/qsokak/midye.webp": {
+      "scope": "qsokak",
+      "label": "Midye dolma",
+      "file": "Midye dolma (6).JPG",
+      "author": "Fenerli1978",
+      "source": "https://commons.wikimedia.org/wiki/File:Midye_dolma_(6).JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Midye dolma"
+    },
+    "images/secimler/qsokak/kumpir.webp": {
+      "scope": "qsokak",
+      "label": "Kumpir",
+      "file": "Kumpir - Turkish Cuisine.jpg",
+      "author": "Mervat Salman",
+      "source": "https://commons.wikimedia.org/wiki/File:Kumpir_-_Turkish_Cuisine.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Kumpir is a turkish appetizer, yet a full meal. it consists of baked potato with its skin; potato inside is mixed with cheese while still hot; then topped with different things like corn, black olives, mayo and ketchup. الكمبير هو طبق من تركيا، يتكون من البطاطا المشوية بقشرتها، وتختار القطع الكبيرة لذلك، بعد قطع جزء من البطاطا، يتم مزج المحتوى الداخلي مع الجبنة أو المارغرين فتذوب بسرعة كون البطاطا ساخنة، وتوضع مكونات أخرى كالذرة والزيتون وقطع الملفوف وقطع الشاورما أحيانا، والمايونيز والكتشب حسب الطلب"
+    },
+    "images/secimler/qsokak/islak-hamburger.webp": {
+      "scope": "qsokak",
+      "label": "Islak hamburger",
+      "file": "Wet burger.jpg",
+      "author": "Kurmanbek",
+      "source": "https://commons.wikimedia.org/wiki/File:Wet_burger.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Web burger"
+    },
+    "images/secimler/qsokak/balik-ekmek.webp": {
+      "scope": "qsokak",
+      "label": "Balık ekmek",
+      "file": "Fish sandwich, Istanbul, Turkey.JPG",
+      "author": "User: (WT-shared) Shoestring at wts wikivoyage",
+      "source": "https://commons.wikimedia.org/wiki/File:Fish_sandwich,_Istanbul,_Turkey.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Fish sandwich, one of the signature dishes in Istanbul, Istanbul."
+    },
+    "images/secimler/qsokak/tantuni.webp": {
+      "scope": "qsokak",
+      "label": "Tantuni",
+      "file": "Tantuni sokak yemeği.jpg",
+      "author": "Joquee",
+      "source": "https://commons.wikimedia.org/wiki/File:Tantuni_sokak_yeme%C4%9Fi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Lavaşa sarılmış et tantuni"
+    },
+    "images/secimler/qsokak/cig-kofte.webp": {
+      "scope": "qsokak",
+      "label": "Çiğ köfte",
+      "file": "Turkish çiğ köfte.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Turkish_%C3%A7i%C4%9F_k%C3%B6fte.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "\"Çiğ köfte\" (lit. \"raw meatballs\") from the Turkish cuisine. Similar meze dishes may be found in other countries around Turkey."
+    },
+    "images/secimler/qsokak/kestane.webp": {
+      "scope": "qsokak",
+      "label": "Kestane",
+      "file": "Chestnuts roasted.jpg",
+      "author": "Achromatic",
+      "source": "https://commons.wikimedia.org/wiki/File:Chestnuts_roasted.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "description": "Roasted chestnuts being sold by street vendor"
+    },
+    "images/secimler/qsokak/misir.webp": {
+      "scope": "qsokak",
+      "label": "Haşlanmış mısır",
+      "file": "Corn 01623 Nevit.jpg",
+      "author": "Nevit Dilmen",
+      "source": "https://commons.wikimedia.org/wiki/File:Corn_01623_Nevit.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Istanbul Turkey"
+    },
+    "images/secimler/qsokak/nohut-pilav.webp": {
+      "scope": "qsokak",
+      "label": "Nohut pilav",
+      "origin": "generated",
+      "description": "Nohutlu pilavı gösteren üretilmiş görsel; kaynak fotoğraf değildir."
+    },
+    "images/secimler/qsokak/tavuk-pilav.webp": {
+      "scope": "qsokak",
+      "label": "Tavuk pilav",
+      "file": "Tavuklu pilav.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Tavuklu_pilav.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Tavuklu pilav (Please see File:Muhallebici.jpg for more info.)"
+    },
+    "images/secimler/qsokak/gozleme.webp": {
+      "scope": "qsokak",
+      "label": "Gözleme",
+      "file": "Gözleme.JPG",
+      "author": "Maderibeyza",
+      "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6zleme.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Gözleme from Turkish cuisine"
     }
   },
   "choices": [
@@ -3745,6 +3881,134 @@
         "Mızıka"
       ],
       "path": "images/secimler/qenstruman/mizika.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Simit"
+      ],
+      "path": "images/secimler/qsokak/simit.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Döner"
+      ],
+      "path": "images/secimler/qsokak/doner.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Kokoreç"
+      ],
+      "path": "images/secimler/qsokak/kokorec.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Midye dolma"
+      ],
+      "path": "images/secimler/qsokak/midye.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Kumpir"
+      ],
+      "path": "images/secimler/qsokak/kumpir.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Islak hamburger"
+      ],
+      "path": "images/secimler/qsokak/islak-hamburger.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Balık ekmek"
+      ],
+      "path": "images/secimler/qsokak/balik-ekmek.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Tantuni"
+      ],
+      "path": "images/secimler/qsokak/tantuni.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Çiğ köfte"
+      ],
+      "path": "images/secimler/qsokak/cig-kofte.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Kestane"
+      ],
+      "path": "images/secimler/qsokak/kestane.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Haşlanmış mısır"
+      ],
+      "path": "images/secimler/qsokak/misir.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Nohut pilav"
+      ],
+      "path": "images/secimler/qsokak/nohut-pilav.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Tavuk pilav"
+      ],
+      "path": "images/secimler/qsokak/tavuk-pilav.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Lokma"
+      ],
+      "path": "images/secimler/qtatli/lokma.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Dondurma"
+      ],
+      "path": "images/secimler/qtatli/dondurma.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qsokak",
+        "Gözleme"
+      ],
+      "path": "images/secimler/qsokak/gozleme.webp"
     }
   ]
 }
