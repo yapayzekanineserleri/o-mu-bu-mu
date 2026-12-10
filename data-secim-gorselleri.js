@@ -234,6 +234,22 @@ const QUESTION_PHOTOS = new Map([
   [["quick", "qarac", "Yelkenli"], "images/secimler/qarac/yelkenli.webp"],
   [["quick", "qarac", "At arabası"], "images/secimler/qarac/at-arabasi.webp"],
   [["quick", "qarac", "Teleferik"], "images/secimler/qarac/teleferik.webp"],
+  [["quick", "qenstruman", "Gitar"], "images/secimler/qenstruman/gitar.webp"],
+  [["quick", "qenstruman", "Piyano"], "images/secimler/qenstruman/piyano.webp"],
+  [["quick", "qenstruman", "Keman"], "images/secimler/qenstruman/keman.webp"],
+  [["quick", "qenstruman", "Davul"], "images/secimler/qenstruman/davul.webp"],
+  [["quick", "qenstruman", "Bağlama"], "images/secimler/qenstruman/baglama.webp"],
+  [["quick", "qenstruman", "Ney"], "images/secimler/qenstruman/ney.webp"],
+  [["quick", "qenstruman", "Ud"], "images/secimler/qenstruman/ud.webp"],
+  [["quick", "qenstruman", "Kanun"], "images/secimler/qenstruman/kanun.webp"],
+  [["quick", "qenstruman", "Flüt"], "images/secimler/qenstruman/flut.webp"],
+  [["quick", "qenstruman", "Saksafon"], "images/secimler/qenstruman/saksafon.webp"],
+  [["quick", "qenstruman", "Çello"], "images/secimler/qenstruman/cello.webp"],
+  [["quick", "qenstruman", "Akordeon"], "images/secimler/qenstruman/akordeon.webp"],
+  [["quick", "qenstruman", "Darbuka"], "images/secimler/qenstruman/darbuka.webp"],
+  [["quick", "qenstruman", "Bas gitar"], "images/secimler/qenstruman/bas-gitar.webp"],
+  [["quick", "qenstruman", "Kemençe"], "images/secimler/qenstruman/kemence.webp"],
+  [["quick", "qenstruman", "Mızıka"], "images/secimler/qenstruman/mizika.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));
