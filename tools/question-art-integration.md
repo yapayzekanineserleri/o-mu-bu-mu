@@ -4,12 +4,12 @@ Bu ek, mevcut soru metinleri, soru kimlikleri, soru tohumları, paket kodları, 
 
 | Görünüm | Bu ek | Toplam kaynak kapsamı |
 | --- | --- | --- |
-| Hızlı seçim | Meyveler, Hayvanlar, Türkiye Şehirleri, Tatil Türleri, İçecekler, Tatlılar, Çorbalar, Manzaralar, Ulaşım, Enstrümanlar: 160 eşlenmiş aday, 1.200 tam ikilem | 24 × 16 aday, 2.880 üretilen ikilem |
+| Hızlı seçim | Meyveler, Hayvanlar, Türkiye Şehirleri, Tatil Türleri, İçecekler, Tatlılar, Çorbalar, Manzaralar, Ulaşım, Enstrümanlar, Sokak Lezzetleri: 176 eşlenmiş aday, 1.320 tam ikilem | 24 × 16 aday, 2.880 üretilen ikilem |
 | Turnuva | Türk Şehirleri, Türk İçecekleri ve Türk Tatlıları: 48 doğrulanmış aday görseli; mevcut Türk Dizileri korunur | 25 × 16 aday |
 | Birlikte | Genel pakette meyve, Türkiye şehirleri, içecek ve tatlı sorularının tüm şıkları | 11 paket, 226 soru, 1.271 şık kullanımı |
 | Testler | Şehir, içecek ve tatlı testlerinin 18 sonuca özgü fotoğrafı; **soru seçenekleri bu dilime dahil değil** | 10 test, 80 soru, 320 şık, 60 sonuç |
 
-174 benzersiz görselin (üretilenler açıkça belirtilerek) site içinde kullanılan kopyaları yerel images/secimler klasöründedir. Diğer 14 Hızlı seçim listesi, 21 turnuva, 222 paket sorusu, 80 test sorusu ve 42 test sonucu sonraki dilimlerin kapsamındadır. Ana anket ve hikâye akışları bu listeden ayrıdır. Manzaralar ve Tatil Türleri, Yayla için aynı Pokut Yaylası fotoğrafını kullanır. Çorbalar listesindeki Yayla ise ayrı bir çorba fotoğrafıdır. Ulaşım ve Tatil Türleri, Karavan için aynı fotoğrafı kullanır.
+188 benzersiz görselin (üretilenler açıkça belirtilerek) site içinde kullanılan kopyaları yerel images/secimler klasöründedir. Diğer 13 Hızlı seçim listesi, 21 turnuva, 222 paket sorusu, 80 test sorusu ve 42 test sonucu sonraki dilimlerin kapsamındadır. Ana anket ve hikâye akışları bu listeden ayrıdır. Manzaralar ve Tatil Türleri, Yayla için aynı Pokut Yaylası fotoğrafını kullanır. Çorbalar listesindeki Yayla ise ayrı bir çorba fotoğrafıdır. Ulaşım ve Tatil Türleri, Karavan için aynı fotoğrafı kullanır.
 
 ## Yeni bir dilim
 
@@ -21,3 +21,5 @@ Bu ek, mevcut soru metinleri, soru kimlikleri, soru tohumları, paket kodları, 
 6. Yerel statik sunucu ile tarayıcı kontrolü: python -m http.server 8214; Playwright kullanılabilirken node tools/verify-question-browser.cjs. BASE_URL ve CHROMIUM seçenekleri kullanılabilir. Ana sayfa, oyun, sonuç, kaynakça ve çevrimdışı dönüşü doğrula.
 
 Tercih edilen sıra: önce 16 adayla 120 ikilem açan Hızlı listeler, sonra aynı özneyi paylaşan Turnuva listeleri, ardından aile/çift soruları ve testlerde soru başına tüm şıklar. Böylece genel tema görseli veya emoji sayarak kapsama hatası önlenir.
+
+Tatlılar ve Sokak Lezzetleri, Lokma ve Dondurma için aynı fotoğrafları kullanır.

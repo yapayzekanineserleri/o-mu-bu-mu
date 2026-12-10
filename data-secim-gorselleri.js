@@ -250,6 +250,22 @@ const QUESTION_PHOTOS = new Map([
   [["quick", "qenstruman", "Bas gitar"], "images/secimler/qenstruman/bas-gitar.webp"],
   [["quick", "qenstruman", "Kemençe"], "images/secimler/qenstruman/kemence.webp"],
   [["quick", "qenstruman", "Mızıka"], "images/secimler/qenstruman/mizika.webp"],
+  [["quick", "qsokak", "Simit"], "images/secimler/qsokak/simit.webp"],
+  [["quick", "qsokak", "Döner"], "images/secimler/qsokak/doner.webp"],
+  [["quick", "qsokak", "Kokoreç"], "images/secimler/qsokak/kokorec.webp"],
+  [["quick", "qsokak", "Midye dolma"], "images/secimler/qsokak/midye.webp"],
+  [["quick", "qsokak", "Kumpir"], "images/secimler/qsokak/kumpir.webp"],
+  [["quick", "qsokak", "Islak hamburger"], "images/secimler/qsokak/islak-hamburger.webp"],
+  [["quick", "qsokak", "Balık ekmek"], "images/secimler/qsokak/balik-ekmek.webp"],
+  [["quick", "qsokak", "Tantuni"], "images/secimler/qsokak/tantuni.webp"],
+  [["quick", "qsokak", "Çiğ köfte"], "images/secimler/qsokak/cig-kofte.webp"],
+  [["quick", "qsokak", "Kestane"], "images/secimler/qsokak/kestane.webp"],
+  [["quick", "qsokak", "Haşlanmış mısır"], "images/secimler/qsokak/misir.webp"],
+  [["quick", "qsokak", "Nohut pilav"], "images/secimler/qsokak/nohut-pilav.webp"],
+  [["quick", "qsokak", "Tavuk pilav"], "images/secimler/qsokak/tavuk-pilav.webp"],
+  [["quick", "qsokak", "Lokma"], "images/secimler/qtatli/lokma.webp"],
+  [["quick", "qsokak", "Dondurma"], "images/secimler/qtatli/dondurma.webp"],
+  [["quick", "qsokak", "Gözleme"], "images/secimler/qsokak/gozleme.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));
