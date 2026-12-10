@@ -430,6 +430,22 @@ const QUESTION_PHOTOS = new Map([
   [["quick", "qdunyasehir", "Kahire"], "images/secimler/qdunyasehir/kahire.webp"],
   [["quick", "qdunyasehir", "Seul"], "images/secimler/qdunyasehir/seul.webp"],
   [["quick", "qdunyasehir", "Bakü"], "images/secimler/qdunyasehir/baku.webp"],
+  [["quick", "qkahvalti", "Menemen"], "images/secimler/qkahvalti/menemen.webp"],
+  [["quick", "qkahvalti", "Sucuklu yumurta"], "images/secimler/qkahvalti/sucuklu-yumurta.webp"],
+  [["quick", "qkahvalti", "Simit"], "images/secimler/qsokak/simit.webp"],
+  [["quick", "qkahvalti", "Poğaça"], "images/secimler/qkahvalti/pogaca.webp"],
+  [["quick", "qkahvalti", "Börek"], "images/secimler/qkahvalti/borek.webp"],
+  [["quick", "qkahvalti", "Gözleme"], "images/secimler/qsokak/gozleme.webp"],
+  [["quick", "qkahvalti", "Bal kaymak"], "images/secimler/qkahvalti/bal-kaymak.webp"],
+  [["quick", "qkahvalti", "Beyaz peynir"], "images/secimler/qkahvalti/beyaz-peynir.webp"],
+  [["quick", "qkahvalti", "Kaşar"], "images/secimler/qkahvalti/kasar.webp"],
+  [["quick", "qkahvalti", "Zeytin"], "images/secimler/qkahvalti/zeytin.webp"],
+  [["quick", "qkahvalti", "Reçel"], "images/secimler/qkahvalti/recel.webp"],
+  [["quick", "qkahvalti", "Omlet"], "images/secimler/qkahvalti/omlet.webp"],
+  [["quick", "qkahvalti", "Pişi"], "images/secimler/qkahvalti/pisi.webp"],
+  [["quick", "qkahvalti", "Tost"], "images/secimler/qkahvalti/tost.webp"],
+  [["quick", "qkahvalti", "Açma"], "images/secimler/qkahvalti/acma.webp"],
+  [["quick", "qkahvalti", "Haşlanmış yumurta"], "images/secimler/qkahvalti/haslanmis-yumurta.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));

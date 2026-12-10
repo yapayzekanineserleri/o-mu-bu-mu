@@ -2625,6 +2625,130 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "description": "Bakü’nün İçerişehir bölgesindeki tarihî Kız Kulesi."
+    },
+    "images/secimler/qkahvalti/menemen.webp": {
+      "scope": "qkahvalti",
+      "label": "Menemen",
+      "file": "Menemen in a sahan.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Menemen_in_a_sahan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "\"Menemen\" (Turkish dish whose basic ingredients are eggs and tomatoes) in a \"sahan\" (copper cooking pan with two handles)."
+    },
+    "images/secimler/qkahvalti/sucuklu-yumurta.webp": {
+      "scope": "qkahvalti",
+      "label": "Sucuklu yumurta",
+      "file": "Sucuklu yumurta.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Sucuklu_yumurta.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "\"Sucuklu yumurta\" :Fried eggs and sucuk, from Tuırkey."
+    },
+    "images/secimler/qkahvalti/pogaca.webp": {
+      "scope": "qkahvalti",
+      "label": "Poğaça",
+      "file": "Sade poğaça.jpg",
+      "author": "Samizambak",
+      "source": "https://commons.wikimedia.org/wiki/File:Sade_po%C4%9Fa%C3%A7a.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "plain pogaca"
+    },
+    "images/secimler/qkahvalti/borek.webp": {
+      "scope": "qkahvalti",
+      "label": "Börek",
+      "file": "Börek in Turkey.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:B%C3%B6rek_in_Turkey.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Börek in Turkey"
+    },
+    "images/secimler/qkahvalti/bal-kaymak.webp": {
+      "scope": "qkahvalti",
+      "label": "Bal kaymak",
+      "origin": "generated",
+      "description": "Bal kaymak için üretilmiş, yazısız temsilî görsel."
+    },
+    "images/secimler/qkahvalti/beyaz-peynir.webp": {
+      "scope": "qkahvalti",
+      "label": "Beyaz peynir",
+      "file": "Beyaz peynir.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Beyaz_peynir.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Formatge blanc turc (beyaz peynir)"
+    },
+    "images/secimler/qkahvalti/kasar.webp": {
+      "scope": "qkahvalti",
+      "label": "Kaşar",
+      "origin": "generated",
+      "description": "Kaşar için üretilmiş, yazısız temsilî görsel."
+    },
+    "images/secimler/qkahvalti/zeytin.webp": {
+      "scope": "qkahvalti",
+      "label": "Zeytin",
+      "origin": "generated",
+      "description": "Zeytin için üretilmiş, yazısız temsilî görsel."
+    },
+    "images/secimler/qkahvalti/recel.webp": {
+      "scope": "qkahvalti",
+      "label": "Reçel",
+      "file": "Az-Strawberry jam, making by e-citizen (moonsun1981).JPG",
+      "author": "Moonsun1981",
+      "source": "https://commons.wikimedia.org/wiki/File:Az-Strawberry_jam%2C_making_by_e-citizen_(moonsun1981).JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Strawberry jam. This jam is making by user e-citizen (moonsun1981) from Azerbaijan"
+    },
+    "images/secimler/qkahvalti/omlet.webp": {
+      "scope": "qkahvalti",
+      "label": "Omlet",
+      "file": "FoodOmelete.jpg",
+      "author": "Renee Comet (photographer)",
+      "source": "https://commons.wikimedia.org/wiki/File:FoodOmelete.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "description": "An omelette"
+    },
+    "images/secimler/qkahvalti/pisi.webp": {
+      "scope": "qkahvalti",
+      "label": "Pişi",
+      "origin": "generated",
+      "description": "Pişi için üretilmiş, yazısız temsilî görsel."
+    },
+    "images/secimler/qkahvalti/tost.webp": {
+      "scope": "qkahvalti",
+      "label": "Tost",
+      "file": "Kaşarlı tost - patates.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Ka%C5%9Farl%C4%B1_tost_-_patates.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "\"Kaşarlı tost - patates\": melted cheese \"tost\" (warm sandwich) with French fries in Ankara."
+    },
+    "images/secimler/qkahvalti/acma.webp": {
+      "scope": "qkahvalti",
+      "label": "Açma",
+      "file": "2021-04-04 acma 01 top.jpg",
+      "author": "Meskalam",
+      "source": "https://commons.wikimedia.org/wiki/File:2021-04-04_acma_01_top.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Plain açma (çörek) view from top"
+    },
+    "images/secimler/qkahvalti/haslanmis-yumurta.webp": {
+      "scope": "qkahvalti",
+      "label": "Haşlanmış yumurta",
+      "file": "Boiled eggs.jpg",
+      "author": "Michail Jungierek, Paddy and Crux",
+      "source": "https://commons.wikimedia.org/wiki/File:Boiled_eggs.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Boiled eggs"
     }
   },
   "choices": [
@@ -6091,6 +6215,134 @@
         "Bakü"
       ],
       "path": "images/secimler/qdunyasehir/baku.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Menemen"
+      ],
+      "path": "images/secimler/qkahvalti/menemen.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Sucuklu yumurta"
+      ],
+      "path": "images/secimler/qkahvalti/sucuklu-yumurta.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Simit"
+      ],
+      "path": "images/secimler/qsokak/simit.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Poğaça"
+      ],
+      "path": "images/secimler/qkahvalti/pogaca.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Börek"
+      ],
+      "path": "images/secimler/qkahvalti/borek.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Gözleme"
+      ],
+      "path": "images/secimler/qsokak/gozleme.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Bal kaymak"
+      ],
+      "path": "images/secimler/qkahvalti/bal-kaymak.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Beyaz peynir"
+      ],
+      "path": "images/secimler/qkahvalti/beyaz-peynir.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Kaşar"
+      ],
+      "path": "images/secimler/qkahvalti/kasar.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Zeytin"
+      ],
+      "path": "images/secimler/qkahvalti/zeytin.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Reçel"
+      ],
+      "path": "images/secimler/qkahvalti/recel.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Omlet"
+      ],
+      "path": "images/secimler/qkahvalti/omlet.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Pişi"
+      ],
+      "path": "images/secimler/qkahvalti/pisi.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Tost"
+      ],
+      "path": "images/secimler/qkahvalti/tost.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Açma"
+      ],
+      "path": "images/secimler/qkahvalti/acma.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qkahvalti",
+        "Haşlanmış yumurta"
+      ],
+      "path": "images/secimler/qkahvalti/haslanmis-yumurta.webp"
     }
   ]
 }
