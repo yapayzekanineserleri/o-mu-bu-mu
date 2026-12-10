@@ -339,7 +339,7 @@ addEventListener('pointerdown',()=>sfx.start(),{once:true});addEventListener('ke
 const LD=W.GLTFLoader?new W.GLTFLoader():null,MC={};
 const getM=k=>MC[k]||(MC[k]=new Promise(res=>LD.load('m/'+k.replace('.glb','')+'.json',g=>res(g.scene),undefined,()=>res(null))));
 async function buildStation(){if(!LD){toast('Model yükleyici açılamadı');return}
- let plan;try{plan=await (await fetch('m/_yerlesim.json')).json()}catch(e){toast('Karakol planı yüklenemedi');return}
+ let plan;try{plan=await (await fetch('m/yerlesim.json')).json()}catch(e){toast('Karakol planı yüklenemedi');return}
  const jobs=[];for(const r of Object.values(plan.rooms)){const o=r.origin.translation_m;const room=new W.Group();room.position.set(o[0],o[1],o[2]);scene.add(room);
   for(const part of [...r.parts,r.ceiling]){jobs.push(getM(part.asset).then(m=>{if(!m)return;const c=m.clone();const t=part.translation_m;c.position.set(t[0],t[1],t[2]);c.rotation.y=part.rotation_y_deg*Math.PI/180;room.add(c);dress(c,part.asset);if(part.asset==='kapi_kanadi.glb')addDoor(c,o[0]+t[0],o[2],part.rotation_y_deg)}))}}
  await Promise.all(jobs);if(curS)seat();$('fade').classList.remove('on');
