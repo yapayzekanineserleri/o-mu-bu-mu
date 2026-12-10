@@ -864,6 +864,241 @@
       "scope": "bicecek",
       "label": "Dibek Kahvesi",
       "origin": "generated"
+    },
+    "images/secimler/qtatli/baklava.webp": {
+      "scope": "qtatli",
+      "label": "Baklava",
+      "file": "Baklava from Gaziantep.jpg",
+      "author": "User:Tatlicim",
+      "source": "https://commons.wikimedia.org/wiki/File:Baklava_from_Gaziantep.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Bu gaziantep fıstıkları ile tereyağın harika lezzetinin ve ustalığın birleşerek meydana gelen milli tatlımız BAKLAVA"
+    },
+    "images/secimler/qtatli/kunefe.webp": {
+      "scope": "qtatli",
+      "label": "Künefe",
+      "file": "Künefe - pistachio.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_-_pistachio.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: \"Künefe of Antakya\" from the cuisine of Hatay province, Turkey. It is served with a slice of kaymak and lots of chopped pistachios."
+    },
+    "images/secimler/qtatli/sutlac.webp": {
+      "scope": "qtatli",
+      "label": "Sütlaç",
+      "file": "Firinda sütlaç.jpg",
+      "author": "Sandstein",
+      "source": "https://commons.wikimedia.org/wiki/File:Firinda_s%C3%BCtla%C3%A7.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "English: Baked Turkish rice pudding (firinda sütlaç)."
+    },
+    "images/secimler/qtatli/kazandibi.webp": {
+      "scope": "qtatli",
+      "label": "Kazandibi",
+      "file": "Kazandibi Dessert.jpg",
+      "author": "Garrett Ziegler",
+      "source": "https://commons.wikimedia.org/wiki/File:Kazandibi_Dessert.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Kazandibi or kazan dibi (Turkish: Kazandibi, lit. 'bottom of kazan or cauldron') is a Turkish dessert and a type of caramelized milk pudding."
+    },
+    "images/secimler/qtatli/profiterol.webp": {
+      "scope": "qtatli",
+      "label": "Profiterol",
+      "file": "Chocolate profiterole.jpg",
+      "author": "stu_spivack",
+      "source": "https://commons.wikimedia.org/wiki/File:Chocolate_profiterole.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "description": "chocolate profiterole"
+    },
+    "images/secimler/qtatli/tiramisu.webp": {
+      "scope": "qtatli",
+      "label": "Tiramisu",
+      "file": "DSC 7219 Decadent tiramisu slice topped with whipped cream toasted almond flakes and an edible violet on a white plate.jpg",
+      "author": "PattayaPatrol",
+      "source": "https://commons.wikimedia.org/wiki/File:DSC_7219_Decadent_tiramisu_slice_topped_with_whipped_cream_toasted_almond_flakes_and_an_edible_violet_on_a_white_plate.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "This photo showcases an elegantly plated slice of tiramisu served on a square white plate against a deep red tablecloth background. The classic Italian dessert features its signature dusting of cocoa powder on top, with visible layers of ladyfinger biscuits soaked in coffee. A generous dollop of freshly whipped cream crowns the slice, garnished with a delicate purple edible violet flower and small green leaves for a sophisticated touch. Toasted almond flakes are scattered artfully around and over the dessert, adding texture and a nutty contrast, while a curved ladyfinger cookie stands upright at the back, completing the decadent presentation. The moody lighting enhances the rich, indulgent quality of this beautifully crafted dessert."
+    },
+    "images/secimler/qtatli/cheesecake.webp": {
+      "scope": "qtatli",
+      "label": "Cheesecake",
+      "file": "Cheesecake with strawberries.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Cheesecake_with_strawberries.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Cheesecake with strawberries and strawberry sauce, in Ankara."
+    },
+    "images/secimler/qtatli/waffle.webp": {
+      "scope": "qtatli",
+      "label": "Waffle",
+      "file": "Waffle with strawberries and confectioner's sugar.jpg",
+      "author": "Ralph Daily",
+      "source": "https://commons.wikimedia.org/wiki/File:Waffle_with_strawberries_and_confectioner's_sugar.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "On Thursday Jenny had a Belgian waffle for breakfast in our room. I moved the waffle to the window ledge for the photo using a Gorillapod SLR Zoom for long exposure for depth of field. I had about 30 seconds to do this before Jenny wanted her waffle back."
+    },
+    "images/secimler/qtatli/dondurma.webp": {
+      "scope": "qtatli",
+      "label": "Dondurma",
+      "file": "Ice Cream Scoops.JPG",
+      "author": "Raj Gupta",
+      "source": "https://commons.wikimedia.org/wiki/File:Ice_Cream_Scoops.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Chocolate Ice cream."
+    },
+    "images/secimler/qtatli/lokma.webp": {
+      "scope": "qtatli",
+      "label": "Lokma",
+      "file": "Τσιριχτά.JPG",
+      "author": "Ο Γέργον",
+      "source": "https://commons.wikimedia.org/wiki/File:%CE%A4%CF%83%CE%B9%CF%81%CE%B9%CF%87%CF%84%CE%AC.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Ποντιακά: τσιριχτά Deutsch: Loukoumades English: Loukoumades Ελληνικά: Λουκουμάς Türkçe: Lokma"
+    },
+    "images/secimler/qtatli/revani.webp": {
+      "scope": "qtatli",
+      "label": "Revani",
+      "file": "Revani with lemon zest.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Revani_with_lemon_zest.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Revani with lemon zest"
+    },
+    "images/secimler/qtatli/trilece.webp": {
+      "scope": "qtatli",
+      "label": "Trileçe",
+      "file": "Trileçe - caramel sauce.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Trile%C3%A7e_-_caramel_sauce.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Turkish dessert (version) \"trileçe\" with caramel sauce."
+    },
+    "images/secimler/qtatli/magnolia-ozgun.webp": {
+      "scope": "qtatli",
+      "label": "Magnolia",
+      "origin": "generated"
+    },
+    "images/secimler/qtatli/brownie.webp": {
+      "scope": "qtatli",
+      "label": "Brownie",
+      "file": "Chocolate brownies.jpg",
+      "author": "en:User:Gdr",
+      "source": "https://commons.wikimedia.org/wiki/File:Chocolate_brownies.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Chocolate brownies. First upload to en.wikipedia by its author"
+    },
+    "images/secimler/qtatli/asure.webp": {
+      "scope": "qtatli",
+      "label": "Aşure",
+      "file": "Aşure.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:A%C5%9Fure.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Aşure in Ankara."
+    },
+    "images/secimler/qtatli/tulumba.webp": {
+      "scope": "qtatli",
+      "label": "Tulumba",
+      "file": "Tulumba tatlısı.JPG",
+      "author": "Maderibeyza",
+      "source": "https://commons.wikimedia.org/wiki/File:Tulumba_tatl%C4%B1s%C4%B1.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Tulumba dessert, a kind of dessert from Turkish cuisine"
+    },
+    "images/secimler/btatli/tavuk-gogsu.webp": {
+      "scope": "btatli",
+      "label": "Tavuk Göğsü",
+      "file": "Tavuk Göğsü Dessert.jpg",
+      "author": "Garrett Ziegler",
+      "source": "https://commons.wikimedia.org/wiki/File:Tavuk_G%C3%B6%C4%9Fs%C3%BC_Dessert.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: A sweet, gelatinous, milk pudding dessert quite similar to kazandibi, to which very thinly peeled chicken breast is added to give a chewy texture"
+    },
+    "images/secimler/btatli/sekerpare.webp": {
+      "scope": "btatli",
+      "label": "Şekerpare",
+      "file": "Şekerpare mit Mandel.jpg",
+      "author": "August.Kollmann",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%9Eekerpare_mit_Mandel.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Deutsch: gebackene und gesüßte Şekerpare mit Mandel"
+    },
+    "images/secimler/btatli/kadayif.webp": {
+      "scope": "btatli",
+      "label": "Kadayıf",
+      "file": "Cevizli kadaif.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Cevizli_kadaif.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: \"Tel kadayıf\" from the Turkish cuisine, \"cevizli\" (with walnuts)."
+    },
+    "images/secimler/btatli/gullac.webp": {
+      "scope": "btatli",
+      "label": "Güllaç",
+      "file": "Güllaç with pomegranate.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:G%C3%BClla%C3%A7_with_pomegranate.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Güllaç with pomegranate"
+    },
+    "images/secimler/btatli/katmer.webp": {
+      "scope": "btatli",
+      "label": "Katmer",
+      "file": "Fıstıklı kaymaklı muska katmer.jpg",
+      "author": "YG1",
+      "source": "https://commons.wikimedia.org/wiki/File:F%C4%B1st%C4%B1kl%C4%B1_kaymakl%C4%B1_muska_katmer.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": "Türkçe: Gaziantep yöresine ait fıstıklı ve kaymaklı muska katmer"
+    },
+    "images/secimler/btatli/muhallebi.webp": {
+      "scope": "btatli",
+      "label": "Muhallebi",
+      "file": "Turkish muhallebi.jpg",
+      "author": "E4024",
+      "source": "https://commons.wikimedia.org/wiki/File:Turkish_muhallebi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "English: Turkish muhallebi, normally comes in indivual bowls, but this one was cut as a portion from the larger recipient."
+    },
+    "images/secimler/btatli/hosmerim.webp": {
+      "scope": "btatli",
+      "label": "Höşmerim",
+      "file": "Ev yapımı höşmerim.jpg",
+      "author": "Bilirmehmet",
+      "source": "https://commons.wikimedia.org/wiki/File:Ev_yap%C4%B1m%C4%B1_h%C3%B6%C5%9Fmerim.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Türkçe: Balıkesir Yörük köylerinde yapılan bir höşmerim"
+    },
+    "images/secimler/tatli-ek/cikolata.webp": {
+      "scope": "tatli-ek",
+      "label": "Çikolata",
+      "file": "Dark chocolate bar.jpg",
+      "author": "Simon A. Eugster",
+      "source": "https://commons.wikimedia.org/wiki/File:Dark_chocolate_bar.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "English: Bars of black Swiss Chocolate. From left to right: About 75% cacao; With chili; Normal black chocolate. Deutsch: Von links nach rechts: Hoher Kakaoanteil (um 75%), Mit Chili; Normale schwarze Schokolade."
     }
   },
   "choices": [
@@ -2020,6 +2255,364 @@
         "Ada Çayı"
       ],
       "path": "images/secimler/bicecek/ada-cayi.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Baklava"
+      ],
+      "path": "images/secimler/qtatli/baklava.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Künefe"
+      ],
+      "path": "images/secimler/qtatli/kunefe.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Sütlaç"
+      ],
+      "path": "images/secimler/qtatli/sutlac.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Kazandibi"
+      ],
+      "path": "images/secimler/qtatli/kazandibi.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Profiterol"
+      ],
+      "path": "images/secimler/qtatli/profiterol.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Tiramisu"
+      ],
+      "path": "images/secimler/qtatli/tiramisu.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Cheesecake"
+      ],
+      "path": "images/secimler/qtatli/cheesecake.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Waffle"
+      ],
+      "path": "images/secimler/qtatli/waffle.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Dondurma"
+      ],
+      "path": "images/secimler/qtatli/dondurma.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Lokma"
+      ],
+      "path": "images/secimler/qtatli/lokma.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Revani"
+      ],
+      "path": "images/secimler/qtatli/revani.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Trileçe"
+      ],
+      "path": "images/secimler/qtatli/trilece.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Magnolia"
+      ],
+      "path": "images/secimler/qtatli/magnolia-ozgun.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Brownie"
+      ],
+      "path": "images/secimler/qtatli/brownie.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Aşure"
+      ],
+      "path": "images/secimler/qtatli/asure.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qtatli",
+        "Tulumba"
+      ],
+      "path": "images/secimler/qtatli/tulumba.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Baklava"
+      ],
+      "path": "images/secimler/qtatli/baklava.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Künefe"
+      ],
+      "path": "images/secimler/qtatli/kunefe.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Sütlaç"
+      ],
+      "path": "images/secimler/qtatli/sutlac.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Kazandibi"
+      ],
+      "path": "images/secimler/qtatli/kazandibi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Tavuk Göğsü"
+      ],
+      "path": "images/secimler/btatli/tavuk-gogsu.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Revani"
+      ],
+      "path": "images/secimler/qtatli/revani.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Şekerpare"
+      ],
+      "path": "images/secimler/btatli/sekerpare.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Trileçe"
+      ],
+      "path": "images/secimler/qtatli/trilece.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Lokma"
+      ],
+      "path": "images/secimler/qtatli/lokma.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Tulumba"
+      ],
+      "path": "images/secimler/qtatli/tulumba.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Aşure"
+      ],
+      "path": "images/secimler/qtatli/asure.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Kadayıf"
+      ],
+      "path": "images/secimler/btatli/kadayif.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Güllaç"
+      ],
+      "path": "images/secimler/btatli/gullac.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Katmer"
+      ],
+      "path": "images/secimler/btatli/katmer.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Muhallebi"
+      ],
+      "path": "images/secimler/btatli/muhallebi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatli",
+        "Höşmerim"
+      ],
+      "path": "images/secimler/btatli/hosmerim.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin tatlı",
+        "Baklava"
+      ],
+      "path": "images/secimler/qtatli/baklava.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin tatlı",
+        "Sütlaç"
+      ],
+      "path": "images/secimler/qtatli/sutlac.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin tatlı",
+        "Çikolata"
+      ],
+      "path": "images/secimler/tatli-ek/cikolata.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin tatlı",
+        "Dondurma"
+      ],
+      "path": "images/secimler/qtatli/dondurma.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin tatlı",
+        "Cheesecake"
+      ],
+      "path": "images/secimler/qtatli/cheesecake.webp"
+    },
+    {
+      "key": [
+        "pack",
+        "genel",
+        "En sevdiğin tatlı",
+        "Waffle"
+      ],
+      "path": "images/secimler/qtatli/waffle.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatli",
+        "baklava"
+      ],
+      "path": "images/secimler/qtatli/baklava.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatli",
+        "kunefe"
+      ],
+      "path": "images/secimler/qtatli/kunefe.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatli",
+        "sutlac"
+      ],
+      "path": "images/secimler/qtatli/sutlac.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatli",
+        "lokma"
+      ],
+      "path": "images/secimler/qtatli/lokma.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatli",
+        "asure"
+      ],
+      "path": "images/secimler/qtatli/asure.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatli",
+        "trilece"
+      ],
+      "path": "images/secimler/qtatli/trilece.webp"
     }
   ]
 }
