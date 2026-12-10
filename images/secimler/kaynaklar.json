@@ -2035,6 +2035,166 @@
       "scope": "main-poll",
       "label": "Esnek saatte on saat uyku",
       "origin": "generated"
+    },
+    "images/secimler/bcicek/gelincik.webp": {
+      "scope": "bcicek",
+      "label": "Gelincik",
+      "file": "Papaver rhoeas Lincolnshire 2026.jpg",
+      "author": "Kieran Roy Powell",
+      "source": "https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_Lincolnshire_2026.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": "Flower of Papaver rhoeas, Lincolnshire, England"
+    },
+    "images/secimler/bcicek/sakayik.webp": {
+      "scope": "bcicek",
+      "label": "Şakayık",
+      "file": "Lactiflora1b.UME.jpg",
+      "author": "Ulf Eliasson",
+      "source": "https://commons.wikimedia.org/wiki/File:Lactiflora1b.UME.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Paeonia lactiflora"
+    },
+    "images/secimler/bcicek/ortanca.webp": {
+      "scope": "bcicek",
+      "label": "Ortanca",
+      "file": "(Natural) Hydrangea macrophylla, Iwafune, Isumi, Chiba, Japan 2.jpg",
+      "author": "belvedere04",
+      "source": "https://commons.wikimedia.org/wiki/File:(Natural)_Hydrangea_macrophylla,_Iwafune,_Isumi,_Chiba,_Japan_2.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": "Hydrangea macrophylla, natural wild, Iwafune, Isumi, Chiba, Japan"
+    },
+    "images/secimler/bcicek/kardelen.webp": {
+      "scope": "bcicek",
+      "label": "Kardelen",
+      "file": "Galanthus nivalis close-up aka.jpg",
+      "author": "André Karwath aka Aka",
+      "source": "https://commons.wikimedia.org/wiki/File:Galanthus_nivalis_close-up_aka.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "description": "This image shows a Snowdrop Galanthus nivalis close-up."
+    },
+    "images/secimler/bcicek/cigdem.webp": {
+      "scope": "bcicek",
+      "label": "Çiğdem",
+      "file": "Crocus vernus with bee.jpg",
+      "author": "Generalrelative",
+      "source": "https://commons.wikimedia.org/wiki/File:Crocus_vernus_with_bee.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Crocus vernus being pollinated by a bee; late February in the Pacific Northwest of the United States"
+    },
+    "images/secimler/bcicek/mimoza.webp": {
+      "scope": "bcicek",
+      "label": "Mimoza",
+      "file": "Acacia dealbata-1.jpg",
+      "author": "Eugene Zelenko (talk · contribs)",
+      "source": "https://commons.wikimedia.org/wiki/File:Acacia_dealbata-1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Mimosa, Silver Wattle (Acacia dealbata) in Los Gatos, California"
+    },
+    "images/secimler/bcicek/gardenya.webp": {
+      "scope": "bcicek",
+      "label": "Gardenya",
+      "file": "Gardenia jasminoides flower Argentina.jpg",
+      "author": "Adriel anv00",
+      "source": "https://commons.wikimedia.org/wiki/File:Gardenia_jasminoides_flower_Argentina.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Flower of Gardenia jasminoides in Santa Fe province, Argentina."
+    },
+    "images/secimler/bcicek/acelya.webp": {
+      "scope": "bcicek",
+      "label": "Açelya",
+      "file": "Rhododendron indicum1.jpg",
+      "author": "KENPEI",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhododendron_indicum1.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Rhododendron indicum"
+    },
+    "images/secimler/bcicek/frezya.webp": {
+      "scope": "bcicek",
+      "label": "Frezya",
+      "file": "Freesia.jpg",
+      "author": "The original uploader was Jeantosti at English Wikipedia.",
+      "source": "https://commons.wikimedia.org/wiki/File:Freesia.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "Freesia ×hybrida Freesias Photo by Jean Tosti License GFDL"
+    },
+    "images/secimler/bcicek/sardunya.webp": {
+      "scope": "bcicek",
+      "label": "Sardunya",
+      "file": "Pelargonium hortorum.JPG",
+      "author": "DonBanana",
+      "source": "https://commons.wikimedia.org/wiki/File:Pelargonium_hortorum.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "red geranium or pelargonium hortorum"
+    },
+    "images/secimler/bcicek/yildiz-cicegi.webp": {
+      "scope": "bcicek",
+      "label": "Yıldız Çiçeği",
+      "file": "Red and yellow dahlia.jpg",
+      "author": "Tenthai1",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_and_yellow_dahlia.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "Red and yellow dahlia"
+    },
+    "images/secimler/bcicek/kasimpati.webp": {
+      "scope": "bcicek",
+      "label": "Kasımpatı",
+      "file": "Chrysanthemum.JPG",
+      "author": "Aruna at Malayalam Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Chrysanthemum.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Chrysanthemum in Asteraceae family..shot at Munnar"
+    },
+    "images/secimler/bcicek/kamelya.webp": {
+      "scope": "bcicek",
+      "label": "Kamelya",
+      "file": "Japanese camellia red.jpg",
+      "author": "Saurabh Saha",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_camellia_red.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "An image of Japanese camellia flower"
+    },
+    "images/secimler/bcicek/susen.webp": {
+      "scope": "bcicek",
+      "label": "Süsen (İris)",
+      "file": "Iris Germanica 2012-2.jpg",
+      "author": "User:GinoMM",
+      "source": "https://commons.wikimedia.org/wiki/File:Iris_Germanica_2012-2.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Iris Germanica, Limburg, Netherlands"
+    },
+    "images/secimler/bcicek/leylak.webp": {
+      "scope": "bcicek",
+      "label": "Leylak",
+      "file": "Lilac Flower&Leaves, SC, Vic, 13.10.2007.jpg",
+      "author": "Jjron",
+      "source": "https://commons.wikimedia.org/wiki/File:Lilac_Flower%26Leaves,_SC,_Vic,_13.10.2007.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "A lilac bush (Syringa vulgaris) showing a panicle with multiple flowers in bloom and leaves. Victoria, Australia."
+    },
+    "images/secimler/bcicek/kupe-cicegi.webp": {
+      "scope": "bcicek",
+      "label": "Küpe Çiçeği",
+      "file": "Fuchsia magellanica kz02.jpg",
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "source": "https://commons.wikimedia.org/wiki/File:Fuchsia_magellanica_kz02.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "description": "Fuchsia magellanica near entrance to Alerce Costero Parque Nacional at T-80, Los Rios, Chile"
     }
   },
   "choices": [
@@ -4349,6 +4509,262 @@
         "B"
       ],
       "path": "images/secimler/anket-revizyon/yasam17-r2-b.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Gül"
+      ],
+      "path": "images/secimler/qcicek/gul.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Lale"
+      ],
+      "path": "images/secimler/qcicek/lale.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Papatya"
+      ],
+      "path": "images/secimler/qcicek/papatya.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Ayçiçeği"
+      ],
+      "path": "images/secimler/qcicek/aycicegi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Lavanta"
+      ],
+      "path": "images/secimler/qcicek/lavanta.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Orkide"
+      ],
+      "path": "images/secimler/qcicek/orkide.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Karanfil"
+      ],
+      "path": "images/secimler/qcicek/karanfil.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Menekşe"
+      ],
+      "path": "images/secimler/qcicek/menekse.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Zambak"
+      ],
+      "path": "images/secimler/qcicek/zambak.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Sümbül"
+      ],
+      "path": "images/secimler/qcicek/sumbul.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Nergis"
+      ],
+      "path": "images/secimler/qcicek/nergis.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Yasemin"
+      ],
+      "path": "images/secimler/qcicek/yasemin.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Begonya"
+      ],
+      "path": "images/secimler/qcicek/begonya.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Kaktüs"
+      ],
+      "path": "images/secimler/qcicek/kaktus.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Manolya"
+      ],
+      "path": "images/secimler/qcicek/manolya.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Hanımeli"
+      ],
+      "path": "images/secimler/qcicek/hanimeli.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Gelincik"
+      ],
+      "path": "images/secimler/bcicek/gelincik.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Şakayık"
+      ],
+      "path": "images/secimler/bcicek/sakayik.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Ortanca"
+      ],
+      "path": "images/secimler/bcicek/ortanca.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Kardelen"
+      ],
+      "path": "images/secimler/bcicek/kardelen.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Çiğdem"
+      ],
+      "path": "images/secimler/bcicek/cigdem.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Mimoza"
+      ],
+      "path": "images/secimler/bcicek/mimoza.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Gardenya"
+      ],
+      "path": "images/secimler/bcicek/gardenya.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Açelya"
+      ],
+      "path": "images/secimler/bcicek/acelya.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Frezya"
+      ],
+      "path": "images/secimler/bcicek/frezya.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Sardunya"
+      ],
+      "path": "images/secimler/bcicek/sardunya.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Yıldız Çiçeği"
+      ],
+      "path": "images/secimler/bcicek/yildiz-cicegi.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Kasımpatı"
+      ],
+      "path": "images/secimler/bcicek/kasimpati.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Kamelya"
+      ],
+      "path": "images/secimler/bcicek/kamelya.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Süsen (İris)"
+      ],
+      "path": "images/secimler/bcicek/susen.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Leylak"
+      ],
+      "path": "images/secimler/bcicek/leylak.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "cicek",
+        "Küpe Çiçeği"
+      ],
+      "path": "images/secimler/bcicek/kupe-cicegi.webp"
     }
   ]
 }

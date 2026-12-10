@@ -14,22 +14,49 @@ const SERIES_ART = new Map([
 ]);
 const BRACKET_GROUPS = [
   ["Ekran ve popüler kültür",["dizi","film","aktor","aktris","komedi","youtuber","yayinci"]],
-  ["Lezzet ve keşif",["yemek","tatli","sokak","icecek","sehir","tatilyeri","tarihi","doga"]],
+  ["Lezzet ve keşif",["yemek","tatli","sokak","icecek","sehir","tatilyeri","tarihi","doga","cicek"]],
   ["Müzik ve sahne",["pop","rap","rock","efsane"]],
   ["Spor ve kültür",["futbol","sporcu","padisah","bilgin","kitap","oyunlar"]]
 ];
-const ROUND_NAME = { 2: "Final", 4: "Yarı final", 8: "Çeyrek final", 16: "Son 16", 32: "Son 32" };
+const ROUND_NAME = { 0: "Ön Eleme", 2: "Final", 4: "Yarı Final", 8: "Çeyrek Final", 16: "Son 16", 32: "Son 32" };
 
 function shuffleArr(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function bracketSize(n) { return n >= 16 ? 16 : n >= 8 ? 8 : n >= 4 ? 4 : 2; }
+function bracketSize(n) { return Math.min(32, n); }
+function bracketCore(n) { return 2 ** Math.floor(Math.log2(n)); }
+function bracketStages(n) {
+  const core = bracketCore(n), stages = core < n ? [0] : [];
+  for (let k = core; k >= 2; k /= 2) stages.push(k);
+  return stages;
+}
+function bracketPhase() { return BR.prelim ? 0 : BR.round.length; }
+function bracketStageRail(phase) {
+  let rail = $("brStage");
+  if (!rail) {
+    rail = el("ol", "br-stage"); rail.id = "brStage";
+    rail.setAttribute("aria-label", "Turnuva turları");
+    $("qWho").before(rail);
+  }
+  rail.hidden = false;
+  const stages = bracketStages(BR.size), active = stages.indexOf(phase);
+  rail.replaceChildren(...stages.map((k, i) => {
+    const step = el("li", i < active ? "is-past" : i === active ? "is-current" : null, ROUND_NAME[k]);
+    if (i === active) step.setAttribute("aria-current", "step");
+    return step;
+  }));
+}
 
 /* ---------- Turnuva ---------- */
 let BR = null, brTimer = null;
 function playBracket(b) {
   clearTimeout(brTimer);
   P = null; S = null; TS = null;
-  const size = bracketSize(b.list.length);
-  BR = { b, round: shuffleArr(b.list).slice(0, size), next: [], i: 0, log: [], hist: [], pending: null, size };
+  const size = bracketSize(b.list.length), core = bracketCore(size);
+  const candidates = shuffleArr(b.list).slice(0, size), opening = (size - core) * 2;
+  // A smaller power-of-two field is reached by a randomly seeded play-in.
+  // Every candidate still enters the tournament; no votes are added for byes.
+  BR = { b, round: opening ? candidates.slice(0, opening) : candidates, next: opening ? candidates.slice(opening) : [],
+    prelim: opening > 0, i: 0, log: [], hist: [], pending: null, size,
+    order: new Map(shuffleArr(candidates).map((candidate, index) => [candidate, index])) };
   track(`turnuva/${b.id}`, `Turnuva: ${b.name}`);
   showOnly("quiz"); renderMatch();
 }
@@ -37,11 +64,15 @@ function renderMatch() {
   clearTimeout(brTimer);
   quizPlain();
   const q = $("quiz"); q.classList.add("vsmode"); q.style.setProperty("--sticker", `hsl(${BR.b.h} 72% 52%)`);
-  const n = BR.round.length, matches = n / 2;
+  const phase = bracketPhase(), matches = BR.round.length / 2;
+  const stages = bracketStages(BR.size), nextRound = stages[stages.indexOf(phase) + 1];
+  const roundName = ROUND_NAME[phase];
   $("qMode").textContent = `${BR.b.em} ${BR.b.name}`;
-  $("qCount").textContent = `${ROUND_NAME[n] || n + " kişi"} · ${BR.i + 1}/${matches}`;
+  $("qCount").textContent = `${BR.log.length + 1} / ${BR.size - 1}`;
   const played = BR.log.length; $("qTrack").style.width = (played / (BR.size - 1) * 100) + "%";
-  $("qWho").textContent = BR.pending ? "Yanlışsa diğerine dokun." : (n === 2 ? "Büyük final! Şampiyonu sen seç." : "Hangisi bir üst tura çıksın?");
+  bracketStageRail(phase);
+  const status = phase === 2 ? "Final · Şampiyonu sen seç" : `${roundName} · ${BR.i + 1}/${matches} eşleşme`;
+  $("qWho").textContent = BR.pending ? `${status}. Seçimini değiştirebilirsin.` : status;
   $("qText").textContent = BR.b.head || "Hangisi?";
   const box = $("qOpts"); box.innerHTML = ""; box.classList.add("vs");
   const pair = [BR.round[BR.i * 2], BR.round[BR.i * 2 + 1]];
@@ -61,8 +92,9 @@ function renderMatch() {
       BR.pending = o;
       box.querySelectorAll(".opt").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
       btn.classList.add("on"); btn.setAttribute("aria-pressed","true");
-      $("qWho").textContent = "Yanlışsa diğerine dokun.";
-      $("qNext").hidden = false; $("qNext").textContent = n === 2 ? "Şampiyonu ilan et ›" : "Sonraki eşleşme ›";
+      $("qWho").textContent = `${status}. Seçimini değiştirebilirsin.`;
+      $("qNext").hidden = false; $("qNext").textContent = phase === 2 ? "Şampiyonu ilan et ›"
+        : BR.i + 1 === matches ? `Sonraki tur: ${ROUND_NAME[nextRound]} ›` : "Sonraki eşleşme ›";
       clearTimeout(brTimer); brTimer = setTimeout(commitMatch, 900);
     });
     box.append(btn);
@@ -74,12 +106,13 @@ function commitMatch() {
   clearTimeout(brTimer);
   if (!BR || !BR.pending || $("quiz").hidden) return;
   const a = BR.round[BR.i * 2], b = BR.round[BR.i * 2 + 1], w = BR.pending;
-  BR.hist.push({ round: BR.round.slice(), next: BR.next.slice(), i: BR.i, log: BR.log.length });
-  BR.log.push({ a, b, w, size: BR.round.length });
+  BR.hist.push({ round: BR.round.slice(), next: BR.next.slice(), prelim: BR.prelim, i: BR.i, log: BR.log.length });
+  BR.log.push({ a, b, w, size: bracketPhase() });
   BR.next.push(w); BR.i++; BR.pending = null;
   if (BR.i * 2 >= BR.round.length) {
     if (BR.next.length === 1) return bracketResult();
-    BR.round = BR.next; BR.next = []; BR.i = 0;
+    BR.round = BR.prelim ? BR.next.slice().sort((a, b) => BR.order.get(a) - BR.order.get(b)) : BR.next;
+    BR.next = []; BR.prelim = false; BR.i = 0;
   }
   renderMatch();
 }
@@ -87,7 +120,7 @@ function bracketBack() {
   clearTimeout(brTimer);
   if (BR.pending) { BR.pending = null; return renderMatch(); }
   const h = BR.hist.pop(); if (!h) return;
-  BR.round = h.round; BR.next = h.next; BR.i = h.i; BR.log.length = h.log; BR.pending = null;
+  BR.round = h.round; BR.next = h.next; BR.prelim = h.prelim; BR.i = h.i; BR.log.length = h.log; BR.pending = null;
   renderMatch();
 }
 function bracketResult() {
@@ -198,7 +231,7 @@ $("qBack").addEventListener("click", () => {
   if (TS && !P && !S) return testBack();
 });
 const _quizPlain = quizPlain;
-quizPlain = function () { _quizPlain(); const q = $("quiz"); q.classList.remove("vsmode"); $("qOpts").classList.remove("vs"); };
+quizPlain = function () { _quizPlain(); const q = $("quiz"); q.classList.remove("vsmode"); $("qOpts").classList.remove("vs"); const rail = $("brStage"); if (rail) rail.hidden = true; };
 $("qExit").addEventListener("click", () => { clearTimeout(brTimer); clearTimeout(tsTimer); BR = null; TS = null; });
 
 /* ---------- Ana sayfa ---------- */
@@ -215,7 +248,7 @@ function renderGames() {
     group.append(el("h3", null, name), cards);
     entries.forEach(b => {
       const last = (tr[b.id] || []).slice(-1)[0];
-      const card = tile({ h: b.h, em: b.em, name: b.name, sub: last ? `Son şampiyonun: ${last}` : `${bracketSize(b.list.length)} aday, ${bracketSize(b.list.length) - 1} eşleşme`, go: () => playBracket(b) });
+      const card = tile({ h: b.h, em: b.em, name: b.name, sub: `${bracketSize(b.list.length)} aday · ${bracketSize(b.list.length) - 1} eşleşme${last ? ` · Son şampiyon: ${last}` : ""}`, go: () => playBracket(b) });
       if (b.id === "dizi") { card.classList.add("dizi-tile"); card.prepend(el("span", "home-tile-label", "Öne çıkan turnuva")); }
       cards.append(card);
     });

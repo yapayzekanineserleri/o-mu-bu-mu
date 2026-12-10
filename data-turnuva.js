@@ -1,6 +1,6 @@
 /* Turnuvalar (eleme). Yönetim panelinden düzenlenir.
-   Her turnuvada 16 aday oynar. Listede 16'dan fazla aday varsa her oyunda rastgele 16'sı seçilir,
-   8-15 aday varsa 8'li eleme oynanır. Aday biçimi: "emoji ad", virgülle ayrılır. */
+   Bir oyunda en çok 32 aday katılır. 2–32 kişilik listeler tam kadro oynar; gerekirse ön eleme yapılır.
+   Aday biçimi: "emoji ad", virgülle ayrılır. */
 const TURNUVA = [
 {id:"dizi", name:"Türk Dizileri", em:"📺", h:330, head:"Hangi dizi daha iyi?", items:"🏙️ Avrupa Yakası,🎩 Ezel,🚓 Behzat Ç.,💫 Leyla ile Mecnun,👑 Muhteşem Yüzyıl,🌹 Aşk-ı Memnu,🐺 Kurtlar Vadisi,🔫 Çukur,🍂 Yaprak Dökümü,🌾 Bir Zamanlar Çukurova,🏹 Diriliş Ertuğrul,🏢 Yalan Dünya,👬 Kardeş Payı,🧭 Kuzey Güney,🍻 Gibi,⛵ Yalı Çapkını"},
 {id:"film", name:"Türk Filmleri", em:"🎬", h:20, head:"Hangi film daha iyi?", items:"🏫 Hababam Sınıfı,🎩 Tosun Paşa,🧣 Selvi Boylum Al Yazmalım,🌾 Kibar Feyzo,🍰 Neşeli Günler,👶 Süt Kardeşler,🔫 Eşkıya,👨‍👦 Babam ve Oğlum,👽 G.O.R.A.,📺 Vizontele,🚗 Organize İşler,🤠 Yahşi Batı,👧 Ayla,❄️ Kış Uykusu,🎩 Hokkabaz,🚕 Çiçek Abbas"},
@@ -26,5 +26,6 @@ const TURNUVA = [
 {id:"padisah", name:"Osmanlı Padişahları", em:"👑", h:40, head:"Hangisi daha büyük padişah?", items:"👑 Osman Gazi,👑 Orhan Gazi,👑 I. Murad,👑 Yıldırım Bayezid,👑 II. Murad,👑 Fatih Sultan Mehmet,👑 II. Bayezid,👑 Yavuz Sultan Selim,👑 Kanuni Sultan Süleyman,👑 IV. Murad,👑 Genç Osman,👑 III. Selim,👑 II. Mahmud,👑 Abdülmecid,👑 Abdülaziz,👑 II. Abdülhamid"},
 {id:"bilgin", name:"Bilim ve Sanat İnsanları", em:"📜", h:200, head:"Hangisi daha ilham verici?", items:"📐 Mimar Sinan,🗺️ Piri Reis,🧭 Evliya Çelebi,➗ Cahit Arf,🧬 Aziz Sancar,🧠 Gazi Yaşargil,🔭 Uluğ Bey,🌌 Ali Kuşçu,🪽 Hezarfen Ahmed Çelebi,📖 Yunus Emre,🌀 Mevlânâ,🫏 Nasreddin Hoca,✍️ Nâzım Hikmet,📚 Orhan Pamuk,📚 Yaşar Kemal,📚 Sabahattin Ali"},
 {id:"kitap", name:"Türk Romanları", em:"📚", h:30, head:"Hangisi daha iyi roman?", items:"🧥 Kürk Mantolu Madonna,⛰️ İnce Memed,🐦 Çalıkuşu,⏰ Saatleri Ayarlama Enstitüsü,🌀 Tutunamayanlar,🌹 Aşk-ı Memnu,🎨 Benim Adım Kırmızı,🏺 Masumiyet Müzesi,🌙 Huzur,🌾 Yaban,🔫 Kuyucaklı Yusuf,🏪 Sinekli Bakkal,🏰 Beyaz Kale,🏥 Dokuzuncu Hariciye Koğuşu,🚶 Aylak Adam,🎻 Serenad"},
-{id:"oyunlar", name:"Geleneksel Oyunlar", em:"🎲", h:95, head:"Hangisini oynardın?", items:"🎲 Tavla,🀄 Okey,🃏 Pişti,👑 King,♠️ Batak,🫘 Mangala,⚫ Dokuz Taş,🙈 Saklambaç,🏐 Yakan Top,🙉 Körebe,🏃 İstop,🔢 Seksek,🐸 Birdirbir,🧣 Mendil Kapmaca,🐴 Uzun Eşek,🔮 Misket"}
+{id:"oyunlar", name:"Geleneksel Oyunlar", em:"🎲", h:95, head:"Hangisini oynardın?", items:"🎲 Tavla,🀄 Okey,🃏 Pişti,👑 King,♠️ Batak,🫘 Mangala,⚫ Dokuz Taş,🙈 Saklambaç,🏐 Yakan Top,🙉 Körebe,🏃 İstop,🔢 Seksek,🐸 Birdirbir,🧣 Mendil Kapmaca,🐴 Uzun Eşek,🔮 Misket"},
+{id:"cicek", name:"Çiçekler", em:"🌷", h:330, head:"En güzel çiçek hangisi?", items:"🌹 Gül,🌷 Lale,🌼 Papatya,🌻 Ayçiçeği,💜 Lavanta,🌸 Orkide,🌺 Karanfil,🟣 Menekşe,🤍 Zambak,💠 Sümbül,🟡 Nergis,⭐ Yasemin,🩷 Begonya,🌵 Kaktüs,🌳 Manolya,🍯 Hanımeli,🟥 Gelincik,🌸 Şakayık,💠 Ortanca,❄️ Kardelen,💜 Çiğdem,🌕 Mimoza,🤍 Gardenya,🌺 Açelya,🌼 Frezya,🔴 Sardunya,🌟 Yıldız Çiçeği,🌻 Kasımpatı,🌹 Kamelya,🪻 Süsen (İris),🟣 Leylak,🌸 Küpe Çiçeği"}
 ];
