@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://yze-canli-oda.yapayzekanineserleri.workers.dev wss://yze-canli-oda.yapayzekanineserleri.workers.dev https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Canlı Oda · O mu Bu mu</title>
+<meta name="description" content="İki telefon, aynı soru. Arkadaşınla aynı anda anket çöz; cevaplar ancak ikiniz de seçince açılır.">
+<meta name="theme-color" content="#f7f6f0">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<main>
+  <header class="top">
+    <a class="back" href="../#birlikte">← O mu Bu mu</a>
+    <span class="conn" id="conn" hidden></span>
+  </header>
+
+  <section class="intro" id="intro">
+    <p class="kicker">Birlikte oyna · İki telefon</p>
+    <h1>Canlı <span>oda</span></h1>
+    <p class="lead">Odayı aç, bağlantıyı arkadaşına gönder. Aynı soru ikinizin telefonunda aynı anda açılır; cevaplar ancak ikiniz de seçince görünür.</p>
+  </section>
+
+  <form class="card" id="setup" hidden>
+    <h2>Oda aç</h2>
+    <label for="bank">Soru havuzu</label>
+    <select id="bank"></select>
+    <fieldset class="len" id="lenBox">
+      <legend>Tur uzunluğu</legend>
+      <div class="seg" id="len"></div>
+    </fieldset>
+    <button class="primary" id="create" type="submit">Odayı aç</button>
+    <p class="fine">Hesap gerekmez. Oda 72 saat açık kalır, sonra silinir.</p>
+  </form>
+
+  <section class="card" id="lobby" hidden>
+    <h2>Arkadaşını davet et</h2>
+    <p>Bu bağlantı tek kişiliktir. Arkadaşın açınca ilk soru ikinizde birden gelir.</p>
+    <label for="invite">Davet bağlantısı</label>
+    <input id="invite" readonly>
+    <div class="row">
+      <button class="primary" type="button" id="share">Paylaş</button>
+      <button type="button" id="copy">Kopyala</button>
+    </div>
+    <p class="wait"><span class="dot"></span> Arkadaşın bekleniyor…</p>
+  </section>
+
+  <section class="card" id="joinbox" hidden>
+    <h2>Seni bir odaya çağırdılar</h2>
+    <p id="joinInfo">Katılınca ilk soru ikinizin telefonunda aynı anda açılır.</p>
+    <button class="primary" type="button" id="join">Odaya katıl</button>
+    <p class="fine" id="joinMine" hidden>Bu davet bu cihazda açtığın odaya ait; arkadaşının telefonunda açılmalı.</p>
+  </section>
+
+  <section class="game" id="game" hidden>
+    <div class="meta">
+      <span id="counter"></span>
+      <span class="partner" id="partner"></span>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <h2 id="question"></h2>
+    <div class="choices" id="choices"></div>
+    <p class="verdict" id="verdict" hidden></p>
+    <button class="primary next" type="button" id="next" hidden>Sonraki soru</button>
+  </section>
+
+  <section class="card result" id="result" hidden>
+    <p class="kicker">Tur bitti</p>
+    <p class="big" id="pct"></p>
+    <p id="score"></p>
+    <ol class="hist" id="hist"></ol>
+    <div class="row">
+      <a class="primary btn" href="./">Yeni oda aç</a>
+      <a class="btn" href="../">Ana sayfa</a>
+    </div>
+  </section>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+</main>
+<script src="app.js?v=1" type="module"></script>
+</body>
+</html>
