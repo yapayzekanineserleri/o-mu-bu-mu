@@ -25,6 +25,13 @@ assert.equal(get("BRACKETS.find(b=>b.id==='kupa-ana-yemekler-v1').list.length"),
 assert.equal(get("BRACKETS.find(b=>b.id==='cicek').list.length"),32);
 assert.equal(get("BRACKETS.find(b=>b.id==='lezzet-kupasi').list.length"),64);
 assert.equal(get("BRACKETS.find(b=>b.id==='kupa-sokak-v1').list.filter(o=>bracketLabelIdentity('qsokak',o.x)==='nohut pilav').length"),1);
+const street = json("BRACKETS.find(b=>b.id==='kupa-sokak-v1').list.map(o=>o.x)");
+assert.equal(street.length,18);
+assert(street.includes("Döner")&&street.includes("Çiğ köfte"));
+assert(!street.includes("Döner Dürüm")&&!street.includes("Çiğ Köfte Dürüm"));
+const classicStreet=json("BRACKET_CLASSICS.find(b=>b.id==='sokak').list.map(o=>o.x)");
+assert(classicStreet.includes("Döner Dürüm")&&classicStreet.includes("Çiğ Köfte Dürüm"));
+assert(get(`bracketPhoto(BRACKETS.find(b=>b.id==="kupa-sokak-v1"),"Döner").endsWith("/qsokak/doner.webp")`));
 assert(get(`BRACKETS.find(b=>b.id==="kupa-ana-yemekler-v1").list.every(o=>bracketPhoto(BRACKETS.find(b=>b.id==="kupa-ana-yemekler-v1"),o.x)?.includes("/qyemek/"))`));
 assert(get(`BRACKETS.find(b=>b.id==="sehir").list.every(o=>bracketPhoto(BRACKETS.find(b=>b.id==="sehir"),o.x)?.includes("/qtrsehir/"))`));
 assert(get(`BRACKETS.every(b=>b.list.every(o=>!bracketPhoto(b,o.x)||!bracketPhoto(b,o.x).includes("undefined")))`));

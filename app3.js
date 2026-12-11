@@ -20,6 +20,15 @@ function bracketLabelIdentity(quickId, label) {
   const key = BRACKET_LABEL_KEY(label);
   return quickId === "qsokak" && key === "nohutlu pilav" ? "nohut pilav" : key;
 }
+function mergedRosterIdentity(quickId, label) {
+  const key = bracketLabelIdentity(quickId, label);
+  if (quickId !== "qsokak") return key;
+  // Keep the photographed quick candidate; leave classic labels and their
+  // image matching untouched.
+  if (key === "döner dürüm") return "döner";
+  if (key === "çiğ köfte dürüm") return "çiğ köfte";
+  return key;
+}
 function buildBracketCatalog(original, quick) {
   const mapped = new Set(), classics = [];
   const cups = original.map(base => {
@@ -30,7 +39,7 @@ function buildBracketCatalog(original, quick) {
     if (!config.edition) return display;
     const seen = new Set();
     const list = (config.quickOnly ? q.list : q.list.concat(base.list)).filter(o => {
-      const key = bracketLabelIdentity(q.id, o.x);
+      const key = mergedRosterIdentity(q.id, o.x);
       if (seen.has(key)) return false;
       seen.add(key); return true;
     });
