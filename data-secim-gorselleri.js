@@ -478,6 +478,22 @@ const QUESTION_PHOTOS = new Map([
   [["quick", "qyemek", "Etli nohut"], "images/secimler/qyemek/etli-nohut.webp"],
   [["quick", "qyemek", "Makarna"], "images/secimler/qyemek/makarna.webp"],
   [["quick", "qyemek", "Pilav üstü döner"], "images/secimler/qyemek/pilav-ustu-doner.webp"],
+  [["quick", "qspor", "Futbol"], "images/secimler/qspor/futbol-5e3f0e7991.webp"],
+  [["quick", "qspor", "Basketbol"], "images/secimler/qspor/basketbol-94165d8668.webp"],
+  [["quick", "qspor", "Voleybol"], "images/secimler/qspor/voleybol-f48d3d06bb.webp"],
+  [["quick", "qspor", "Tenis"], "images/secimler/qspor/tenis-48be6e95a0.webp"],
+  [["quick", "qspor", "Yüzme"], "images/secimler/qspor/yuzme-070002b9e5.webp"],
+  [["quick", "qspor", "Koşu"], "images/secimler/qspor/kosu-521c344c57.webp"],
+  [["quick", "qspor", "Bisiklet"], "images/secimler/qspor/bisiklet-5f7ad9792e.webp"],
+  [["quick", "qspor", "Boks"], "images/secimler/qspor/boks-269bd5cb31.webp"],
+  [["quick", "qspor", "Güreş"], "images/secimler/qspor/gures-2ae47b2031.webp"],
+  [["quick", "qspor", "Okçuluk"], "images/secimler/qspor/okculuk-636e72f49e.webp"],
+  [["quick", "qspor", "Kayak"], "images/secimler/qspor/kayak-479feca967.webp"],
+  [["quick", "qspor", "Masa tenisi"], "images/secimler/qspor/masa-tenisi-6713da4629.webp"],
+  [["quick", "qspor", "Jimnastik"], "images/secimler/qspor/jimnastik-b61e5d70b1.webp"],
+  [["quick", "qspor", "Yoga"], "images/secimler/qspor/yoga-bc596ed162.webp"],
+  [["quick", "qspor", "Satranç"], "images/secimler/qspor/satranc-e9dc60d2b8.webp"],
+  [["quick", "qspor", "Dağcılık"], "images/secimler/qspor/dagcilik-83c05f49e2.webp"],
 ].map(([key, path]) => [JSON.stringify(key), path]));
 function questionPhoto(...key) {
   return QUESTION_PHOTOS.get(JSON.stringify(key));
