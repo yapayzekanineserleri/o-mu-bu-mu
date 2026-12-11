@@ -3197,6 +3197,2175 @@
       "source": "https://commons.wikimedia.org/wiki/File:Alpinistes_Aiguille_du_Midi_03.JPG",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "images/secimler/sokak/boyoz-8a2ec933b7.webp": {
+      "file": "Boyoz gösterim.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Boyoz_g%C3%B6sterim.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "ZorCoCuK",
+      "label": "Boyoz"
+    },
+    "images/secimler/sokak/kumru-916256989e.webp": {
+      "file": "Kumru in Çeşme.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kumru_in_%C3%87e%C5%9Fme.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "BSRF",
+      "label": "Kumru"
+    },
+    "images/secimler/classic_food/cig-kofte-72a7c190f2.webp": {
+      "label": "Çiğ Köfte",
+      "origin": "generated"
+    },
+    "images/secimler/classic_food/etli-ekmek-19ce4eb2f5.webp": {
+      "label": "Etli Ekmek",
+      "origin": "generated"
+    },
+    "images/secimler/classic_food/testi-kebabi-4aa924eabe.webp": {
+      "label": "Testi Kebabı",
+      "origin": "generated"
+    },
+    "images/secimler/classic_food/beyti-86897ad486.webp": {
+      "label": "Beyti",
+      "origin": "generated"
+    },
+    "images/secimler/classic_food/menemen-b767c81224.webp": {
+      "label": "Menemen",
+      "origin": "generated"
+    },
+    "images/secimler/classic_food/ali-nazik-96472890ec.webp": {
+      "label": "Ali Nazik",
+      "origin": "generated"
+    },
+    "images/secimler/classic_food/doner-durum-a4add2df69.webp": {
+      "label": "Döner Dürüm",
+      "origin": "generated"
+    },
+    "images/secimler/classic_food/cig-kofte-durum-e205a879e2.webp": {
+      "label": "Çiğ Köfte Dürüm",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/telefon-73ebddfa1a.webp": {
+      "label": "Telefon",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/bilgisayar-ebc680cfb6.webp": {
+      "label": "Bilgisayar",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/tablet-6a833309ea.webp": {
+      "label": "Tablet",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/televizyon-19fb2c3cf1.webp": {
+      "label": "Televizyon",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/kulaklik-e61a90febc.webp": {
+      "label": "Kulaklık",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/akilli-saat-fa933ffdf2.webp": {
+      "label": "Akıllı saat",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/oyun-konsolu-16267f1427.webp": {
+      "label": "Oyun konsolu",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/fotograf-makinesi-0ee5696294.webp": {
+      "label": "Fotoğraf makinesi",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/hoparlor-24c6de0c93.webp": {
+      "label": "Hoparlör",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/e-kitap-okuyucu-9f35095d01.webp": {
+      "label": "E-kitap okuyucu",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/drone-f7fb7b3a89.webp": {
+      "label": "Drone",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/robot-supurge-ce99851b63.webp": {
+      "label": "Robot süpürge",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/kahve-makinesi-dffc62f169.webp": {
+      "label": "Kahve makinesi",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/bulasik-makinesi-066c976017.webp": {
+      "label": "Bulaşık makinesi",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/klima-554c6661a7.webp": {
+      "label": "Klima",
+      "origin": "generated"
+    },
+    "images/secimler/qteknoloji/mikrodalga-8034e62b8d.webp": {
+      "label": "Mikrodalga",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/cikolatali-c2d2de09b6.webp": {
+      "label": "Çikolatalı",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/vanilyali-23313ee5ef.webp": {
+      "label": "Vanilyalı",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/cilekli-ce2083e3e2.webp": {
+      "label": "Çilekli",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/limonlu-5a3a735690.webp": {
+      "label": "Limonlu",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/fistikli-2a59ab7136.webp": {
+      "label": "Fıstıklı",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/karamelli-0119b7f3da.webp": {
+      "label": "Karamelli",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/kavunlu-38ed7e2dc2.webp": {
+      "label": "Kavunlu",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/visneli-a54fe71aaf.webp": {
+      "label": "Vişneli",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/sade-kaymakli-f96ccc28bc.webp": {
+      "label": "Sade kaymaklı",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/kahveli-112c794b05.webp": {
+      "label": "Kahveli",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/muzlu-3b277076c6.webp": {
+      "label": "Muzlu",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/bogurtlenli-724f1bf431.webp": {
+      "label": "Böğürtlenli",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/damla-sakizli-afaf8787b8.webp": {
+      "label": "Damla sakızlı",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/findikli-e6cd0698a4.webp": {
+      "label": "Fındıklı",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/naneli-c31320b3ad.webp": {
+      "label": "Naneli",
+      "origin": "generated"
+    },
+    "images/secimler/qdondurma/biskuvili-03b9354ff5.webp": {
+      "label": "Bisküvili",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/pop-7dffbc2442.webp": {
+      "label": "Pop",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/rock-819b69fc5a.webp": {
+      "label": "Rock",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/rap-326bbc6168.webp": {
+      "label": "Rap",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/turku-15f040b5b2.webp": {
+      "label": "Türkü",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/turk-sanat-muzigi-fb21b9be59.webp": {
+      "label": "Türk sanat müziği",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/arabesk-aaf1b4e720.webp": {
+      "label": "Arabesk",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/klasik-muzik-6326086f9a.webp": {
+      "label": "Klasik müzik",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/caz-75fc6ab9ff.webp": {
+      "label": "Caz",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/elektronik-1bd19567cb.webp": {
+      "label": "Elektronik",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/metal-6e948a9aa4.webp": {
+      "label": "Metal",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/r-b-e2115fa00a.webp": {
+      "label": "R&B",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/blues-6094b36702.webp": {
+      "label": "Blues",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/reggae-39cc8f7e63.webp": {
+      "label": "Reggae",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/latin-9a1defc92f.webp": {
+      "label": "Latin",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/k-pop-766f43b629.webp": {
+      "label": "K-pop",
+      "origin": "generated"
+    },
+    "images/secimler/qmuzik/film-muzikleri-8e063f89ea.webp": {
+      "label": "Film müzikleri",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/doktor-533a08759b.webp": {
+      "label": "Doktor",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/ogretmen-2e90c4c86c.webp": {
+      "label": "Öğretmen",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/pilot-dc85cc2fb3.webp": {
+      "label": "Pilot",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/muhendis-d83e6a137c.webp": {
+      "label": "Mühendis",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/avukat-fdee17c782.webp": {
+      "label": "Avukat",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/sef-ae49ebccb6.webp": {
+      "label": "Şef",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/mimar-647c458378.webp": {
+      "label": "Mimar",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/yazilimci-a7c525b725.webp": {
+      "label": "Yazılımcı",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/muzisyen-c50285418b.webp": {
+      "label": "Müzisyen",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/oyuncu-953d31c1bd.webp": {
+      "label": "Oyuncu",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/futbolcu-af5f442d61.webp": {
+      "label": "Futbolcu",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/astronot-d88c4af076.webp": {
+      "label": "Astronot",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/veteriner-cd4854569f.webp": {
+      "label": "Veteriner",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/gazeteci-457f069fb0.webp": {
+      "label": "Gazeteci",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/fotografci-56ee830443.webp": {
+      "label": "Fotoğrafçı",
+      "origin": "generated"
+    },
+    "images/secimler/qmeslek/ciftci-3b909c513f.webp": {
+      "label": "Çiftçi",
+      "origin": "generated"
+    },
+    "images/secimler/film/hababam-sinifi-b0572e07a8.webp": {
+      "label": "Hababam Sınıfı",
+      "origin": "generated"
+    },
+    "images/secimler/film/tosun-pasa-eff73854c0.webp": {
+      "label": "Tosun Paşa",
+      "origin": "generated"
+    },
+    "images/secimler/film/selvi-boylum-al-yazmalim-6fa2c3ec09.webp": {
+      "label": "Selvi Boylum Al Yazmalım",
+      "origin": "generated"
+    },
+    "images/secimler/film/kibar-feyzo-c0fe9889fe.webp": {
+      "label": "Kibar Feyzo",
+      "origin": "generated"
+    },
+    "images/secimler/film/neseli-gunler-6b5b43e0d6.webp": {
+      "label": "Neşeli Günler",
+      "origin": "generated"
+    },
+    "images/secimler/film/sut-kardesler-d9c7f1ef85.webp": {
+      "label": "Süt Kardeşler",
+      "origin": "generated"
+    },
+    "images/secimler/film/eskiya-44e061c0e2.webp": {
+      "label": "Eşkıya",
+      "origin": "generated"
+    },
+    "images/secimler/film/babam-ve-oglum-9ddd76dee1.webp": {
+      "label": "Babam ve Oğlum",
+      "origin": "generated"
+    },
+    "images/secimler/film/g-o-r-a-1ad0323a2c.webp": {
+      "label": "G.O.R.A.",
+      "origin": "generated"
+    },
+    "images/secimler/film/vizontele-1c05f586d1.webp": {
+      "label": "Vizontele",
+      "origin": "generated"
+    },
+    "images/secimler/film/organize-isler-eac10f2bc4.webp": {
+      "label": "Organize İşler",
+      "origin": "generated"
+    },
+    "images/secimler/film/yahsi-bati-2f2e0f5c92.webp": {
+      "label": "Yahşi Batı",
+      "origin": "generated"
+    },
+    "images/secimler/film/ayla-9397ba8132.webp": {
+      "label": "Ayla",
+      "origin": "generated"
+    },
+    "images/secimler/film/kis-uykusu-a7bb78c1f1.webp": {
+      "label": "Kış Uykusu",
+      "origin": "generated"
+    },
+    "images/secimler/film/hokkabaz-25d9a89fb3.webp": {
+      "label": "Hokkabaz",
+      "origin": "generated"
+    },
+    "images/secimler/film/cicek-abbas-46c49afe97.webp": {
+      "label": "Çiçek Abbas",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/tavla-f9d99fb7cc.webp": {
+      "label": "Tavla",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/okey-1db76b9ad4.webp": {
+      "label": "Okey",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/pisti-79ea89a3b0.webp": {
+      "label": "Pişti",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/king-c298889025.webp": {
+      "label": "King",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/batak-aaf1f9ce92.webp": {
+      "label": "Batak",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/mangala-e9f8742015.webp": {
+      "label": "Mangala",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/dokuz-tas-b5513bd58e.webp": {
+      "label": "Dokuz Taş",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/saklambac-001c261c53.webp": {
+      "label": "Saklambaç",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/yakan-top-f2901a29e3.webp": {
+      "label": "Yakan Top",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/korebe-dcb2dc2dd7.webp": {
+      "label": "Körebe",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/istop-6bf87074c1.webp": {
+      "label": "İstop",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/seksek-aee7a35dd7.webp": {
+      "label": "Seksek",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/birdirbir-5a9d41c058.webp": {
+      "label": "Birdirbir",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/mendil-kapmaca-518343ca90.webp": {
+      "label": "Mendil Kapmaca",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/uzun-esek-a6f47d2af4.webp": {
+      "label": "Uzun Eşek",
+      "origin": "generated"
+    },
+    "images/secimler/oyunlar/misket-f6c9704e07.webp": {
+      "label": "Misket",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/kurk-mantolu-madonna-7aec643b80.webp": {
+      "label": "Kürk Mantolu Madonna",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/ince-memed-8990db4be8.webp": {
+      "label": "İnce Memed",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/calikusu-ab094b8b22.webp": {
+      "label": "Çalıkuşu",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/saatleri-ayarlama-enstitusu-bb015c502c.webp": {
+      "label": "Saatleri Ayarlama Enstitüsü",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/tutunamayanlar-f78d80be9e.webp": {
+      "label": "Tutunamayanlar",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/ask-i-memnu-6d707cc766.webp": {
+      "label": "Aşk-ı Memnu",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/benim-adim-kirmizi-e9035c01d8.webp": {
+      "label": "Benim Adım Kırmızı",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/masumiyet-muzesi-2748a3cd3a.webp": {
+      "label": "Masumiyet Müzesi",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/huzur-23cfe74119.webp": {
+      "label": "Huzur",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/yaban-c9be59de5b.webp": {
+      "label": "Yaban",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/kuyucakli-yusuf-1ef6dd1a5e.webp": {
+      "label": "Kuyucaklı Yusuf",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/sinekli-bakkal-a447c7014a.webp": {
+      "label": "Sinekli Bakkal",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/beyaz-kale-51777af4bc.webp": {
+      "label": "Beyaz Kale",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/dokuzuncu-hariciye-kogusu-3eb03c2806.webp": {
+      "label": "Dokuzuncu Hariciye Koğuşu",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/aylak-adam-4c62f6d2db.webp": {
+      "label": "Aylak Adam",
+      "origin": "generated"
+    },
+    "images/secimler/kitap/serenad-5e682cd782.webp": {
+      "label": "Serenad",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/yaris-536ab412d4.webp": {
+      "label": "Yarış",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/futbol-oyunu-af62b33e88.webp": {
+      "label": "Futbol oyunu",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/acik-dunya-2eb2a6c6c4.webp": {
+      "label": "Açık dünya",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/strateji-0d7483d8be.webp": {
+      "label": "Strateji",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/korku-54560a880e.webp": {
+      "label": "Korku",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/hayatta-kalma-e5a220299b.webp": {
+      "label": "Hayatta kalma",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/simulasyon-e8f014acd6.webp": {
+      "label": "Simülasyon",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/rol-yapma-9e9f25acaa.webp": {
+      "label": "Rol yapma",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/nisanci-6e16bb7058.webp": {
+      "label": "Nişancı",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/kart-oyunu-8a3a968549.webp": {
+      "label": "Kart oyunu",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/sehir-kurma-b7dec43d1b.webp": {
+      "label": "Şehir kurma",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/ritim-b94dfcdfcc.webp": {
+      "label": "Ritim",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/bulmaca-11f3e336fb.webp": {
+      "label": "Bulmaca",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/dovus-fe234bb8e4.webp": {
+      "label": "Dövüş",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/platform-1a0adc0f9d.webp": {
+      "label": "Platform",
+      "origin": "generated"
+    },
+    "images/secimler/qoyun/parti-oyunu-b674a48425.webp": {
+      "label": "Parti oyunu",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/komedi-a075abed94.webp": {
+      "label": "Komedi",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/korku-fb8f0dbc81.webp": {
+      "label": "Korku",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/bilim-kurgu-c56c62afc9.webp": {
+      "label": "Bilim kurgu",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/fantastik-b90508244e.webp": {
+      "label": "Fantastik",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/romantik-4059ec974f.webp": {
+      "label": "Romantik",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/polisiye-50c8969a36.webp": {
+      "label": "Polisiye",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/aksiyon-6cc8a38aaa.webp": {
+      "label": "Aksiyon",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/animasyon-4fd9e6e9b6.webp": {
+      "label": "Animasyon",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/belgesel-0225ffc712.webp": {
+      "label": "Belgesel",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/dram-ef49bb5315.webp": {
+      "label": "Dram",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/macera-4af5df6785.webp": {
+      "label": "Macera",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/muzikal-6b37c26767.webp": {
+      "label": "Müzikal",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/western-af6fa6b92a.webp": {
+      "label": "Western",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/gerilim-44bf42788e.webp": {
+      "label": "Gerilim",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/tarihi-f595564e53.webp": {
+      "label": "Tarihî",
+      "origin": "generated"
+    },
+    "images/secimler/qfilm/super-kahraman-5538ab352f.webp": {
+      "label": "Süper kahraman",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/kitap-okumak-8b8c01b566.webp": {
+      "label": "Kitap okumak",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/oyun-oynamak-6f8e4853c0.webp": {
+      "label": "Oyun oynamak",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/film-izlemek-f5ce014087.webp": {
+      "label": "Film izlemek",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/resim-yapmak-6c20770c8c.webp": {
+      "label": "Resim yapmak",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/yemek-yapmak-5bb09b2180.webp": {
+      "label": "Yemek yapmak",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/bahce-isleri-ed3ad1383e.webp": {
+      "label": "Bahçe işleri",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/fotograf-cekmek-4680502a50.webp": {
+      "label": "Fotoğraf çekmek",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/balik-tutmak-2a50c428d7.webp": {
+      "label": "Balık tutmak",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/orgu-ormek-e4e8c20516.webp": {
+      "label": "Örgü örmek",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/muzik-dinlemek-ce9ede8fcb.webp": {
+      "label": "Müzik dinlemek",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/enstruman-calmak-671e006ac4.webp": {
+      "label": "Enstrüman çalmak",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/yuruyus-8d3b730351.webp": {
+      "label": "Yürüyüş",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/kamp-33296016ae.webp": {
+      "label": "Kamp",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/bulmaca-cozmek-c081696d1e.webp": {
+      "label": "Bulmaca çözmek",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/dans-fdc44ff53b.webp": {
+      "label": "Dans",
+      "origin": "generated"
+    },
+    "images/secimler/qhobi/koleksiyon-yapmak-cf0c819f8e.webp": {
+      "label": "Koleksiyon yapmak",
+      "origin": "generated"
+    },
+    "images/secimler/creators/enes-batur-270d3d2a79.webp": {
+      "label": "Enes Batur",
+      "origin": "generated"
+    },
+    "images/secimler/creators/reynmen-c5bbe4bd87.webp": {
+      "label": "Reynmen",
+      "origin": "generated"
+    },
+    "images/secimler/creators/ruhi-cenet-d685f9552e.webp": {
+      "label": "Ruhi Çenet",
+      "origin": "generated"
+    },
+    "images/secimler/creators/baris-ozcan-364257afab.webp": {
+      "label": "Barış Özcan",
+      "origin": "generated"
+    },
+    "images/secimler/creators/orkun-isitmak-e2f81bffb8.webp": {
+      "label": "Orkun Işıtmak",
+      "origin": "generated"
+    },
+    "images/secimler/creators/danla-bilic-bac79613ec.webp": {
+      "label": "Danla Bilic",
+      "origin": "generated"
+    },
+    "images/secimler/creators/hayrettin-cb9b873d86.webp": {
+      "label": "Hayrettin",
+      "origin": "generated"
+    },
+    "images/secimler/creators/evrim-agaci-93769d8e47.webp": {
+      "label": "Evrim Ağacı",
+      "origin": "generated"
+    },
+    "images/secimler/creators/kafalar-fd44536d15.webp": {
+      "label": "Kafalar",
+      "origin": "generated"
+    },
+    "images/secimler/creators/testo-taylan-a774fa21b0.webp": {
+      "label": "Testo Taylan",
+      "origin": "generated"
+    },
+    "images/secimler/creators/berkcan-guven-9189c6dab9.webp": {
+      "label": "Berkcan Güven",
+      "origin": "generated"
+    },
+    "images/secimler/creators/ali-bicim-5ccbf0999d.webp": {
+      "label": "Ali Biçim",
+      "origin": "generated"
+    },
+    "images/secimler/creators/pintipanda-38419cf000.webp": {
+      "label": "Pintipanda",
+      "origin": "generated"
+    },
+    "images/secimler/creators/duygu-ozaslan-12840e04cd.webp": {
+      "label": "Duygu Özaslan",
+      "origin": "generated"
+    },
+    "images/secimler/creators/firat-sobutay-e2b3ce7139.webp": {
+      "label": "Fırat Sobutay",
+      "origin": "generated"
+    },
+    "images/secimler/creators/burak-oyunda-4ca74f3e30.webp": {
+      "label": "Burak Oyunda",
+      "origin": "generated"
+    },
+    "images/secimler/creators/jahrein-0570235d4d.webp": {
+      "label": "Jahrein",
+      "origin": "generated"
+    },
+    "images/secimler/creators/wtcn-139dbb7401.webp": {
+      "label": "wtcN",
+      "origin": "generated"
+    },
+    "images/secimler/creators/elraenn-7ce8c23c45.webp": {
+      "label": "Elraenn",
+      "origin": "generated"
+    },
+    "images/secimler/creators/pqueen-1c2d9aa1f5.webp": {
+      "label": "Pqueen",
+      "origin": "generated"
+    },
+    "images/secimler/creators/kendine-muzisyen-f26cc97975.webp": {
+      "label": "Kendine Müzisyen (Kemal Can Parlak)",
+      "origin": "generated"
+    },
+    "images/secimler/creators/mithrain-54936eb522.webp": {
+      "label": "Mithrain",
+      "origin": "generated"
+    },
+    "images/secimler/creators/unlost-30341a8718.webp": {
+      "label": "Unlost",
+      "origin": "generated"
+    },
+    "images/secimler/creators/hype-6813e7f4f0.webp": {
+      "label": "Hype",
+      "origin": "generated"
+    },
+    "images/secimler/creators/levo-31d6f505fe.webp": {
+      "label": "Levo",
+      "origin": "generated"
+    },
+    "images/secimler/creators/rraenee-a5b614de03.webp": {
+      "label": "Rraenee",
+      "origin": "generated"
+    },
+    "images/secimler/creators/purplebixi-527a9c2639.webp": {
+      "label": "Purplebixi",
+      "origin": "generated"
+    },
+    "images/secimler/creators/videoyun-bb6419b2ff.webp": {
+      "label": "Videoyun",
+      "origin": "generated"
+    },
+    "images/secimler/creators/holythoth-1cb37ee604.webp": {
+      "label": "Holythoth",
+      "origin": "generated"
+    },
+    "images/secimler/creators/ebonivon-a95280349f.webp": {
+      "label": "Ebonivon",
+      "origin": "generated"
+    },
+    "images/secimler/creators/kaanflix-2f8e043842.webp": {
+      "label": "Kaanflix",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/ormanda-kayip-f9811adfcc.webp": {
+      "label": "Ormanda Kayıp",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/issiz-ada-cb4aeba882.webp": {
+      "label": "Issız Ada",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/kaptanin-haritasi-a2413435bf.webp": {
+      "label": "Kaptanın Haritası",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/perili-kosk-5ebc5455cf.webp": {
+      "label": "Perili Köşk",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/sessiz-kasaba-230ef6c016.webp": {
+      "label": "Sessiz Kasaba",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/istasyonda-ariza-ef127bf160.webp": {
+      "label": "İstasyonda Arıza",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/zaman-makinesi-f7ba48a65a.webp": {
+      "label": "Zaman Makinesi",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/korsan-gemisi-9a559654a6.webp": {
+      "label": "Korsan Gemisi",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/col-kervani-5e7a09a524.webp": {
+      "label": "Çöl Kervanı",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/kutup-seferi-d4a12a17e1.webp": {
+      "label": "Kutup Seferi",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/buyu-okulunda-ilk-gun-4466168f23.webp": {
+      "label": "Büyü Okulunda İlk Gün",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/ejderha-dagi-0f1344aadb.webp": {
+      "label": "Ejderha Dağı",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/kayip-tablo-9d2ce6cb03.webp": {
+      "label": "Kayıp Tablo",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/kayip-kedi-adcc2d09d3.webp": {
+      "label": "Kayıp Kedi",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/kayip-sehir-c7c63e8a80.webp": {
+      "label": "Kayıp Şehir",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/robot-fabrikasi-a6851035e9.webp": {
+      "label": "Robot Fabrikası",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/derin-mavi-da157cb3c1.webp": {
+      "label": "Derin Mavi",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/yanardag-adasi-ec8ee90779.webp": {
+      "label": "Yanardağ Adası",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/son-dakika-61aacdd747.webp": {
+      "label": "Son Dakika",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/buyuk-final-93950fc260.webp": {
+      "label": "Büyük Final",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/ilk-temas-b01083ba89.webp": {
+      "label": "İlk Temas",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/saray-entrikasi-56c42bca26.webp": {
+      "label": "Saray Entrikası",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/koy-dugunu-71cb558203.webp": {
+      "label": "Köy Düğünü",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/muzede-gece-d9bb8f96fa.webp": {
+      "label": "Müzede Gece",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/karli-gecit-77fab15887.webp": {
+      "label": "Karlı Geçit",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/balonda-firtina-6264ce4978.webp": {
+      "label": "Balonda Fırtına",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/karanlik-gece-18bc8898fe.webp": {
+      "label": "Karanlık Gece",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/gece-treni-ef06f4e08f.webp": {
+      "label": "Gece Treni",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/yeni-okul-6523b7156c.webp": {
+      "label": "Yeni Okul",
+      "origin": "generated"
+    },
+    "images/secimler/story_intro/yayin-gecesi-b244f4d84f.webp": {
+      "label": "Yayın Gecesi",
+      "origin": "generated"
+    },
+    "images/secimler/geo_commons/bodrum-129b727dfc.webp": {
+      "file": "Sunset over Bodrum I.jpg",
+      "author": "The 3B's",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunset_over_Bodrum_I.jpg",
+      "label": "Bodrum"
+    },
+    "images/secimler/geo_commons/kas-b47b47ec22.webp": {
+      "file": "View Kas.jpg",
+      "author": "Luc Coekaerts",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:View_Kas.jpg",
+      "label": "Kaş"
+    },
+    "images/secimler/geo_commons/oludeniz-bc99b9b299.webp": {
+      "file": "Paragliding view oludeniz - panoramio (2).jpg",
+      "author": "Andrzej Szkopiński",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Paragliding_view_oludeniz_-_panoramio_(2).jpg",
+      "label": "Ölüdeniz"
+    },
+    "images/secimler/geo_commons/pamukkale-1e563dfb83.webp": {
+      "file": "Pamukkale 30.jpg",
+      "author": "Antoine Taveneaux",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Pamukkale_30.jpg",
+      "label": "Pamukkale"
+    },
+    "images/secimler/geo_commons/uzungol-f97ca6955c.webp": {
+      "file": "Uzungöl lake and town.jpg",
+      "author": "İhsan Deniz Kılıçoğlu",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Uzung%C3%B6l_lake_and_town.jpg",
+      "label": "Uzungöl"
+    },
+    "images/secimler/geo_commons/ayder-82c4dc5ce4.webp": {
+      "file": "Ayder Yaylasi @ Rize-Turkey.JPG",
+      "author": "Dr. Zeynel Cebeci",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Ayder_Yaylasi_@_Rize-Turkey.JPG",
+      "label": "Ayder"
+    },
+    "images/secimler/geo_commons/alacati-9d4e4cdceb.webp": {
+      "file": "Alacati Streets.jpg",
+      "author": "Write it Right UAE",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Alacati_Streets.jpg",
+      "label": "Alaçatı"
+    },
+    "images/secimler/geo_commons/bozcaada-2966e23526.webp": {
+      "file": "Bozcaada - ISS027.JPG",
+      "author": "NASA",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Bozcaada_-_ISS027.JPG",
+      "label": "Bozcaada"
+    },
+    "images/secimler/geo_commons/assos-b620ea5761.webp": {
+      "file": "Assos-Tempel.jpg",
+      "author": "Sonnyhill",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Assos-Tempel.jpg",
+      "label": "Assos"
+    },
+    "images/secimler/geo_commons/amasra-003596af05.webp": {
+      "file": "Amasra (9310207038).jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Amasra_(9310207038).jpg",
+      "label": "Amasra"
+    },
+    "images/secimler/geo_commons/safranbolu-ca5d484992.webp": {
+      "file": "Safranbolu traditional houses.jpg",
+      "author": "Uğur Başak",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Safranbolu_traditional_houses.jpg",
+      "label": "Safranbolu"
+    },
+    "images/secimler/geo_commons/datca-b413c340a5.webp": {
+      "file": "Old Datca - Eski Datça - panoramio.jpg",
+      "author": "Semih Ekinci",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Old_Datca_-_Eski_Dat%C3%A7a_-_panoramio.jpg",
+      "label": "Datça"
+    },
+    "images/secimler/geo_commons/abant-f918f64611.webp": {
+      "file": "Bolu Abant Tabiat Parkı Havadan Görünüm Sonbahar - Türkiye.jpg",
+      "author": "Eyeintheair",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Bolu_Abant_Tabiat_Park%C4%B1_Havadan_G%C3%B6r%C3%BCn%C3%BCm_Sonbahar_-_T%C3%BCrkiye.jpg",
+      "label": "Abant"
+    },
+    "images/secimler/geo_commons/ayasofya-86bc599ab7.webp": {
+      "file": "Hagia Sophia (228968325).jpeg",
+      "author": "Adli Wahid",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(228968325).jpeg",
+      "label": "Ayasofya"
+    },
+    "images/secimler/geo_commons/ani-harabeleri-3cf65b6cb7.webp": {
+      "file": "Ani Harabeleri 2.jpg",
+      "author": "Engin Tavlı",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Ani_Harabeleri_2.jpg",
+      "label": "Ani Harabeleri"
+    },
+    "images/secimler/geo_commons/topkapi-sarayi-cd92c3d0d8.webp": {
+      "file": "Topkapı - 01.jpg",
+      "author": "Carlos Delgado",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Topkap%C4%B1_-_01.jpg",
+      "label": "Topkapı Sarayı"
+    },
+    "images/secimler/geo_commons/suleymaniye-camii-a3c6293ba7.webp": {
+      "file": "SüleymaniyeMosqueIstanbul (cropped).jpg",
+      "author": "Hunanuk",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniyeMosqueIstanbul_(cropped).jpg",
+      "label": "Süleymaniye Camii"
+    },
+    "images/secimler/geo_commons/sultanahmet-camii-2e2a5e2484.webp": {
+      "file": "Istanbul (34223582516) (cropped).jpg",
+      "author": "Pedro Szekely from Los Angeles, USA",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_(34223582516)_(cropped).jpg",
+      "label": "Sultanahmet Camii"
+    },
+    "images/secimler/geo_commons/kiz-kulesi-4c6ed6f332.webp": {
+      "file": "Istanbul Kız Kulesi (54511155871) (cropped).jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_K%C4%B1z_Kulesi_(54511155871)_(cropped).jpg",
+      "label": "Kız Kulesi"
+    },
+    "images/secimler/geo_commons/efes-antik-kenti-a7b6ae89cd.webp": {
+      "file": "Ephesus Celsus Library Façade.jpg",
+      "author": "Benh LIEU SONG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Ephesus_Celsus_Library_Fa%C3%A7ade.jpg",
+      "label": "Efes Antik Kenti"
+    },
+    "images/secimler/geo_commons/gobeklitepe-fb6164a741.webp": {
+      "file": "Göbekli Tepe, Urfa.jpg",
+      "author": "Teomancimit",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.jpg",
+      "label": "Göbeklitepe"
+    },
+    "images/secimler/geo_commons/nemrut-dagi-760acbcc79.webp": {
+      "file": "Mount Nemrut - East Terrace (4961323529).jpg",
+      "author": "Klearchos Kapoutsis from Santorini, Greece",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Mount_Nemrut_-_East_Terrace_(4961323529).jpg",
+      "label": "Nemrut Dağı"
+    },
+    "images/secimler/geo_commons/sumela-manastiri-cee0c661fe.webp": {
+      "file": "Sumela Showing Location.JPG",
+      "author": "Bjørn Christian Tørrissen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sumela_Showing_Location.JPG",
+      "label": "Sümela Manastırı"
+    },
+    "images/secimler/geo_commons/divrigi-ulu-camii-3ba368c91a.webp": {
+      "file": "Divriği Ulu Cami ve Darüşşifası.jpg",
+      "author": "R.Tasci",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Divri%C4%9Fi_Ulu_Cami_ve_Dar%C3%BC%C5%9F%C5%9Fifas%C4%B1.jpg",
+      "label": "Divriği Ulu Camii"
+    },
+    "images/secimler/geo_commons/ishak-pasa-sarayi-7b5a436ee0.webp": {
+      "file": "ISHAKPASA SARAYI.jpg",
+      "author": "Omer404",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:ISHAKPASA_SARAYI.jpg",
+      "label": "İshak Paşa Sarayı"
+    },
+    "images/secimler/geo_commons/truva-ca4ab02c90.webp": {
+      "file": "Hadrianic Odeon in Troy IX (Ilion), Turkey.jpg",
+      "author": "Carole Raddato",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Hadrianic_Odeon_in_Troy_IX_(Ilion),_Turkey.jpg",
+      "label": "Truva"
+    },
+    "images/secimler/geo_commons/zeugma-ce96407441.webp": {
+      "file": "Zeugma dec 2008 7378.jpg",
+      "author": "Dosseman",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Zeugma_dec_2008_7378.jpg",
+      "label": "Zeugma"
+    },
+    "images/secimler/geo_commons/abant-golu-f918f64611.webp": {
+      "file": "Bolu Abant Tabiat Parkı Havadan Görünüm Sonbahar - Türkiye.jpg",
+      "author": "Eyeintheair",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Bolu_Abant_Tabiat_Park%C4%B1_Havadan_G%C3%B6r%C3%BCn%C3%BCm_Sonbahar_-_T%C3%BCrkiye.jpg",
+      "label": "Abant Gölü"
+    },
+    "images/secimler/geo_commons/salda-golu-abb79ed877.webp": {
+      "file": "Lake Salda in June 2020.jpg",
+      "author": "NASA Earth Observatory",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Salda_in_June_2020.jpg",
+      "label": "Salda Gölü"
+    },
+    "images/secimler/geo_commons/nemrut-krater-golu-4ba3899e62.webp": {
+      "file": "NemrutVolcano15.jpg",
+      "author": "EvgenyGenkin",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:NemrutVolcano15.jpg",
+      "label": "Nemrut Krater Gölü"
+    },
+    "images/secimler/geo_illustration/kapadokya-695a306375.webp": {
+      "label": "Kapadokya",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/kaz-daglari-de10c18882.webp": {
+      "label": "Kaz Dağları",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/cunda-67b04028c6.webp": {
+      "label": "Cunda",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/galata-kulesi-a63003fcf3.webp": {
+      "label": "Galata Kulesi",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/selimiye-camii-bd439ce4a8.webp": {
+      "label": "Selimiye Camii",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/agri-dagi-dceb6159a8.webp": {
+      "label": "Ağrı Dağı",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/saklikent-kanyonu-eed21fa49a.webp": {
+      "label": "Saklıkent Kanyonu",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/yedigoller-d666c6f60e.webp": {
+      "label": "Yedigöller",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/erciyes-8d084702d5.webp": {
+      "label": "Erciyes",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/van-golu-61516b6394.webp": {
+      "label": "Van Gölü",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/munzur-vadisi-87e5ed5693.webp": {
+      "label": "Munzur Vadisi",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/koprulu-kanyon-efb20cce1b.webp": {
+      "label": "Köprülü Kanyon",
+      "origin": "generated"
+    },
+    "images/secimler/geo_illustration/tortum-selalesi-38ef9b178a.webp": {
+      "label": "Tortum Şelalesi",
+      "origin": "generated"
+    },
+    "images/secimler/people_commons/ajda-pekkan-a084df1eba.webp": {
+      "file": "Ajda Pekkan 2013.jpg",
+      "author": "Firuza48",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Ajda_Pekkan_2013.jpg",
+      "label": "Ajda Pekkan"
+    },
+    "images/secimler/people_commons/edis-b56b7163e5.webp": {
+      "file": "Edis - 15. Radyo Boğaziçi Ödülleri (1) - cropped.jpg",
+      "author": "MHIRM",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Edis_-_15._Radyo_Bo%C4%9Fazi%C3%A7i_%C3%96d%C3%BClleri_(1)_-_cropped.jpg",
+      "label": "Edis"
+    },
+    "images/secimler/people_commons/aleyna-tilki-e2af3b44b8.webp": {
+      "file": "Aleyna Tilki.png",
+      "author": "DİMES",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Aleyna_Tilki.png",
+      "label": "Aleyna Tilki"
+    },
+    "images/secimler/people_commons/allame-04a38de7c7.webp": {
+      "file": "Allame.jpg",
+      "author": "Oltnilhn",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Allame.jpg",
+      "label": "Allame"
+    },
+    "images/secimler/people_commons/athena-2fbec5e517.webp": {
+      "file": "Athena2014.jpg",
+      "author": "Yilanci",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Athena2014.jpg",
+      "label": "Athena"
+    },
+    "images/secimler/people_commons/arda-turan-61d498a878.webp": {
+      "file": "Арда Туран (cropped).webp",
+      "author": "ФК \"Карпати\" Львів",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D0%B4%D0%B0_%D0%A2%D1%83%D1%80%D0%B0%D0%BD_(cropped).webp",
+      "label": "Arda Turan"
+    },
+    "images/secimler/people_commons/arda-guler-692e0393b3.webp": {
+      "file": "Arda Güler 2025 (cropped).jpg",
+      "author": "LawEnthusiast",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Arda_G%C3%BCler_2025_(cropped).jpg",
+      "label": "Arda Güler"
+    },
+    "images/secimler/people_commons/cedi-osman-388fd46cc7.webp": {
+      "file": "Cedi Osman 6 Türkiye 20250220 (4).jpg",
+      "author": "Zafer",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Cedi_Osman_6_T%C3%BCrkiye_20250220_(4).jpg",
+      "label": "Cedi Osman"
+    },
+    "images/secimler/people_commons/alperen-sengun-d40f3c044c.webp": {
+      "file": "Alperen Şengün 23 Türkiye 20250823 (2) (cropped).jpg",
+      "author": "Zafer",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Alperen_%C5%9Eeng%C3%BCn_23_T%C3%BCrkiye_20250823_(2)_(cropped).jpg",
+      "label": "Alperen Şengün"
+    },
+    "images/secimler/people_commons/burak-ozcivit-450e521ce5.webp": {
+      "file": "Burak Özçivit 2023.jpg",
+      "author": "Wikilife77",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Burak_%C3%96z%C3%A7ivit_2023.jpg",
+      "label": "Burak Özçivit"
+    },
+    "images/secimler/people_commons/beren-saat-b6c2cb1f1a.webp": {
+      "file": "Beren Saat 2024 02 (cropped).png",
+      "author": "Magazin Burada",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Beren_Saat_2024_02_(cropped).png",
+      "label": "Beren Saat"
+    },
+    "images/secimler/people_commons/demet-ozdemir-fef4cbcaa6.webp": {
+      "file": "Demet Özdemir on Tolgshow.jpg",
+      "author": "Tolga Çevik",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Demet_%C3%96zdemir_on_Tolgshow.jpg",
+      "label": "Demet Özdemir"
+    },
+    "images/secimler/people_commons/beyazit-ozturk-9c96a9be7c.webp": {
+      "file": "Beyazıt Öztürk 2020.jpg",
+      "author": "25 Film",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Beyaz%C4%B1t_%C3%96zt%C3%BCrk_2020.jpg",
+      "label": "Beyazıt Öztürk"
+    },
+    "images/secimler/people_commons/abdulmecid-213df429ad.webp": {
+      "file": "Sultan Abdülmecid'in şehzadelik zamanları.jpg",
+      "author": "Konstantin Cretius",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultan_Abd%C3%BClmecid%27in_%C5%9Fehzadelik_zamanlar%C4%B1.jpg",
+      "label": "Abdülmecid"
+    },
+    "images/secimler/people_commons/abdulaziz-4e605ed080.webp": {
+      "file": "Sultan Abdulaziz.jpg",
+      "author": "Abdullah frères",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultan_Abdulaziz.jpg",
+      "label": "Abdülaziz"
+    },
+    "images/secimler/people_commons/aziz-sancar-895122ef78.webp": {
+      "file": "Aziz Sancar 0060.jpg",
+      "author": "Holger Motzkau",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Aziz_Sancar_0060.jpg",
+      "label": "Aziz Sancar"
+    },
+    "images/secimler/people_flickr/riza-kayaalp-1158680492.webp": {
+      "author": "tmok_olimpiyat",
+      "source": "https://www.flickr.com/photos/194818947@N02/51828940242",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "file": "Rıza Kayaalp",
+      "label": "Rıza Kayaalp",
+      "license": "CC BY-SA 2.0",
+      "origin": "photo"
+    },
+    "images/secimler/people_flickr/busenaz-surmeneli-ed264e9dc3.webp": {
+      "author": "tmok_olimpiyat",
+      "source": "https://www.flickr.com/photos/194818947@N02/51828949512",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "file": "Busenaz Sürmeneli",
+      "label": "Busenaz Sürmeneli",
+      "license": "CC BY-SA 2.0",
+      "origin": "photo"
+    },
+    "images/secimler/people_flickr/mete-gazoz-86bb21ccf0.webp": {
+      "author": "tmok_olimpiyat",
+      "source": "https://www.flickr.com/photos/194818947@N02/51830013773",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "file": "Mete Gazoz",
+      "label": "Mete Gazoz",
+      "license": "CC BY-SA 2.0",
+      "origin": "photo"
+    },
+    "images/secimler/people_flickr/yasemin-adar-77a5d4ccaf.webp": {
+      "author": "tmok_olimpiyat",
+      "source": "https://www.flickr.com/photos/194818947@N02/51828966942",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "file": "Yasemin Adar",
+      "label": "Yasemin Adar",
+      "license": "CC BY-SA 2.0",
+      "origin": "photo"
+    },
+    "images/secimler/people_flickr/taha-akgul-0529608723.webp": {
+      "author": "tmok_olimpiyat",
+      "source": "https://www.flickr.com/photos/194818947@N02/51829904956",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "file": "Taha Akgül",
+      "label": "Taha Akgül",
+      "license": "CC BY-SA 2.0",
+      "origin": "photo"
+    },
+    "images/secimler/people_flickr/tarkan-62f24d180e.webp": {
+      "author": "Hakki Topcu",
+      "source": "https://www.flickr.com/photos/59740322@N08/5652869705",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "file": "Tarkan",
+      "label": "Tarkan",
+      "license": "CC BY 2.0",
+      "origin": "photo"
+    },
+    "images/secimler/people_flickr/sertab-erener-618b8afd9c.webp": {
+      "author": "illustir",
+      "source": "https://www.flickr.com/photos/12505664@N00/20280754",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "file": "Sertab Erener",
+      "label": "Sertab Erener",
+      "license": "CC BY 2.0",
+      "origin": "photo"
+    },
+    "images/secimler/people_flickr/hadise-579c000dae.webp": {
+      "author": "Daniel Kruczynski",
+      "source": "https://www.flickr.com/photos/29759986@N03/3829633939",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "file": "Hadise",
+      "label": "Hadise",
+      "license": "CC BY-SA 2.0",
+      "origin": "photo"
+    },
+    "images/secimler/people_flickr/mustafa-ceceli-77b7b7c69c.webp": {
+      "author": "Küçükçekmece",
+      "source": "https://www.flickr.com/photos/74075991@N07/7535394356",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "file": "mustafa ceceli",
+      "label": "Mustafa Ceceli",
+      "license": "CC BY-SA 2.0",
+      "origin": "photo"
+    },
+    "images/secimler/people_flickr/hande-yener-a5cb7325c5.webp": {
+      "author": "MHIRMsa",
+      "source": "https://www.flickr.com/photos/79591895@N07/15053851515",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "file": "Hande Yener Harbiye",
+      "label": "Hande Yener",
+      "license": "CC BY-SA 2.0",
+      "origin": "photo"
+    },
+    "images/secimler/people_flickr/murat-boz-414a348d07.webp": {
+      "author": "Hakki Topcu",
+      "source": "https://www.flickr.com/photos/59740322@N08/6268563571",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "file": "murat boz",
+      "label": "Murat Boz",
+      "license": "CC BY 2.0",
+      "origin": "photo"
+    },
+    "images/secimler/people_actor_flickr/cem-yilmaz-e715cceedc.webp": {
+      "label": "Cem Yılmaz",
+      "origin": "photo",
+      "source": "https://www.flickr.com/photos/201520846@N04/54087244375",
+      "author": "ibrahimarslan07",
+      "file": "Cem Yılmaz",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "images/secimler/people_actor_flickr/tarik-akan-1b72e2a930.webp": {
+      "label": "Tarık Akan",
+      "origin": "photo",
+      "source": "https://www.flickr.com/photos/60388612@N00/3061416471",
+      "author": "fikirbaz",
+      "file": "Tarık Akan - Deli Deli Olma",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "images/secimler/sultan_archive/osman-gazi-d31f038b57.webp": {
+      "label": "Osman Gazi",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Dynasty.jpg",
+      "author": "Bilinmeyen sanatçı (1909–1918 dönem baskısı)",
+      "file": "Sultans of the Ottoman Dynasty — Osman Gazi",
+      "license": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "images/secimler/sultan_archive/orhan-gazi-e75fe91d36.webp": {
+      "label": "Orhan Gazi",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Dynasty.jpg",
+      "author": "Bilinmeyen sanatçı (1909–1918 dönem baskısı)",
+      "file": "Sultans of the Ottoman Dynasty — Orhan Gazi",
+      "license": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "images/secimler/sultan_archive/i-murad-91a786fe4a.webp": {
+      "label": "I. Murad",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Dynasty.jpg",
+      "author": "Bilinmeyen sanatçı (1909–1918 dönem baskısı)",
+      "file": "Sultans of the Ottoman Dynasty — I. Murad",
+      "license": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "images/secimler/sultan_archive/yildirim-bayezid-0a96548b3e.webp": {
+      "label": "Yıldırım Bayezid",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Dynasty.jpg",
+      "author": "Bilinmeyen sanatçı (1909–1918 dönem baskısı)",
+      "file": "Sultans of the Ottoman Dynasty — Yıldırım Bayezid",
+      "license": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "images/secimler/sultan_archive/ii-murad-022cc66f02.webp": {
+      "label": "II. Murad",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Dynasty.jpg",
+      "author": "Bilinmeyen sanatçı (1909–1918 dönem baskısı)",
+      "file": "Sultans of the Ottoman Dynasty — II. Murad",
+      "license": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "images/secimler/sultan_archive/fatih-sultan-mehmet-68ac6bf6b0.webp": {
+      "label": "Fatih Sultan Mehmet",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Dynasty.jpg",
+      "author": "Bilinmeyen sanatçı (1909–1918 dönem baskısı)",
+      "file": "Sultans of the Ottoman Dynasty — Fatih Sultan Mehmet",
+      "license": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "images/secimler/sultan_archive/ii-bayezid-a04ff0e6d7.webp": {
+      "label": "II. Bayezid",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Dynasty.jpg",
+      "author": "Bilinmeyen sanatçı (1909–1918 dönem baskısı)",
+      "file": "Sultans of the Ottoman Dynasty — II. Bayezid",
+      "license": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "images/secimler/sultan_archive/yavuz-sultan-selim-27ba681f00.webp": {
+      "label": "Yavuz Sultan Selim",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Dynasty.jpg",
+      "author": "Bilinmeyen sanatçı (1909–1918 dönem baskısı)",
+      "file": "Sultans of the Ottoman Dynasty — Yavuz Sultan Selim",
+      "license": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "images/secimler/sultan_archive/iii-selim-386907ef88.webp": {
+      "label": "III. Selim",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Dynasty.jpg",
+      "author": "Bilinmeyen sanatçı (1909–1918 dönem baskısı)",
+      "file": "Sultans of the Ottoman Dynasty — III. Selim",
+      "license": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "images/secimler/sultan_archive/ii-mahmud-9fdcdc0001.webp": {
+      "label": "II. Mahmud",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Dynasty.jpg",
+      "author": "Bilinmeyen sanatçı (1909–1918 dönem baskısı)",
+      "file": "Sultans of the Ottoman Dynasty — II. Mahmud",
+      "license": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "images/secimler/sultan_archive/ii-abdulhamid-6a9188d328.webp": {
+      "label": "II. Abdülhamid",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultans_of_the_Ottoman_Dynasty.jpg",
+      "author": "Bilinmeyen sanatçı (1909–1918 dönem baskısı)",
+      "file": "Sultans of the Ottoman Dynasty — II. Abdülhamid",
+      "license": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "images/secimler/sultan_last/kanuni-sultan-suleyman-c045f4a0db.webp": {
+      "file": "EmperorSuleiman.jpg",
+      "author": "Circle of Titian",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:EmperorSuleiman.jpg",
+      "label": "Kanuni Sultan Süleyman"
+    },
+    "images/secimler/sultan_last/iv-murad-17e78f49d3.webp": {
+      "file": "IV Murat.jpg",
+      "author": "Ottoman miniature painting",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:IV_Murat.jpg",
+      "label": "IV. Murad"
+    },
+    "images/secimler/sultan_last/genc-osman-8186b67919.webp": {
+      "file": "Osman 2.jpg",
+      "author": "http://www.aysetulun.com/cc/1001873/uploads/Image/16.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "origin": "photo",
+      "source": "https://commons.wikimedia.org/wiki/File:Osman_2.jpg",
+      "label": "Genç Osman"
+    },
+    "images/secimler/bilgin_themes/mimar-sinan-be95cdab00.webp": {
+      "label": "Mimar Sinan",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/piri-reis-a7c0ca5f78.webp": {
+      "label": "Piri Reis",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/evliya-celebi-0c4f781d26.webp": {
+      "label": "Evliya Çelebi",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/cahit-arf-acea9bfeba.webp": {
+      "label": "Cahit Arf",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/gazi-yasargil-f0e737a5ea.webp": {
+      "label": "Gazi Yaşargil",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/ulug-bey-58eacffbad.webp": {
+      "label": "Uluğ Bey",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/ali-kuscu-222e6820bc.webp": {
+      "label": "Ali Kuşçu",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/hezarfen-ahmed-celebi-05d54050a5.webp": {
+      "label": "Hezarfen Ahmed Çelebi",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/yunus-emre-360d360c13.webp": {
+      "label": "Yunus Emre",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/mevlana-1859b409e3.webp": {
+      "label": "Mevlânâ",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/nasreddin-hoca-a8582b5279.webp": {
+      "label": "Nasreddin Hoca",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/nazim-hikmet-f444bb3d54.webp": {
+      "label": "Nâzım Hikmet",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/orhan-pamuk-5703082228.webp": {
+      "label": "Orhan Pamuk",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/yasar-kemal-928e42ec42.webp": {
+      "label": "Yaşar Kemal",
+      "origin": "generated"
+    },
+    "images/secimler/bilgin_themes/sabahattin-ali-0d5bc423e0.webp": {
+      "label": "Sabahattin Ali",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/muslum-gurses-21e7e0ebb0.webp": {
+      "label": "Müslüm Gürses",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/orhan-gencebay-7122a047da.webp": {
+      "label": "Orhan Gencebay",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/ferdi-tayfur-5d91f3bb9a.webp": {
+      "label": "Ferdi Tayfur",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/ibrahim-tatlises-7b6c4cee5c.webp": {
+      "label": "İbrahim Tatlıses",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/bergen-b5e8e2f9a3.webp": {
+      "label": "Bergen",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/zeki-muren-e0920e05c8.webp": {
+      "label": "Zeki Müren",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/neset-ertas-fda4f1a2bd.webp": {
+      "label": "Neşet Ertaş",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/asik-veysel-66f7264c5c.webp": {
+      "label": "Âşık Veysel",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/emel-sayin-bb30a0afa5.webp": {
+      "label": "Emel Sayın",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/selda-bagcan-34765b0309.webp": {
+      "label": "Selda Bağcan",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/muzeyyen-senar-843169ecb7.webp": {
+      "label": "Müzeyyen Senar",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/muazzez-ersoy-f28f00dc1e.webp": {
+      "label": "Muazzez Ersoy",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/hakan-altun-a53cd6481a.webp": {
+      "label": "Hakan Altun",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/azer-bulbul-495ea14bb2.webp": {
+      "label": "Azer Bülbül",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/kibariye-4666b9f3f6.webp": {
+      "label": "Kibariye",
+      "origin": "generated"
+    },
+    "images/secimler/efsane_themes/ebru-gundes-c3dd1b616b.webp": {
+      "label": "Ebru Gündeş",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/kemal-sunal-84c0a983f5.webp": {
+      "label": "Kemal Sunal",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/sener-sen-4a7a7f0096.webp": {
+      "label": "Şener Şen",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/ata-demirer-4dbfc5882b.webp": {
+      "label": "Ata Demirer",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/zeki-alasya-a0ca32bd95.webp": {
+      "label": "Zeki Alasya",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/metin-akpinar-2c5f31d3b0.webp": {
+      "label": "Metin Akpınar",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/munir-ozkul-eabbab91fc.webp": {
+      "label": "Münir Özkul",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/levent-kirca-a6719f3eab.webp": {
+      "label": "Levent Kırca",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/yilmaz-erdogan-2f0069e325.webp": {
+      "label": "Yılmaz Erdoğan",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/sahan-gokbakar-9a7f423fb5.webp": {
+      "label": "Şahan Gökbakar",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/tolga-cevik-897fa84bc5.webp": {
+      "label": "Tolga Çevik",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/gokhan-unver-a6ff2285c2.webp": {
+      "label": "Gökhan Ünver",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/hasan-can-kaya-b78dce5571.webp": {
+      "label": "Hasan Can Kaya",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/okan-bayulgen-bafb71cd2a.webp": {
+      "label": "Okan Bayülgen",
+      "origin": "generated"
+    },
+    "images/secimler/komedi_themes/cem-gelinoglu-9fcd00a893.webp": {
+      "label": "Cem Gelinoğlu",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/kivanc-tatlitug-2959672e63.webp": {
+      "label": "Kıvanç Tatlıtuğ",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/kenan-imirzalioglu-6d85434e32.webp": {
+      "label": "Kenan İmirzalıoğlu",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/haluk-bilginer-60994a7f59.webp": {
+      "label": "Haluk Bilginer",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/sener-sen-c5f6944d7d.webp": {
+      "label": "Şener Şen",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/kemal-sunal-aed53d8904.webp": {
+      "label": "Kemal Sunal",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/cuneyt-arkin-13c7f44641.webp": {
+      "label": "Cüneyt Arkın",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/engin-altan-duzyatan-5d6c38d0f1.webp": {
+      "label": "Engin Altan Düzyatan",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/cagatay-ulusoy-b0845d5cd8.webp": {
+      "label": "Çağatay Ulusoy",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/kerem-bursin-e34b7fd395.webp": {
+      "label": "Kerem Bürsin",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/ata-demirer-ff4a460d28.webp": {
+      "label": "Ata Demirer",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/ugur-yucel-e41b1b3c77.webp": {
+      "label": "Uğur Yücel",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/nejat-isler-aa8e30a7d4.webp": {
+      "label": "Nejat İşler",
+      "origin": "generated"
+    },
+    "images/secimler/aktor_themes/okan-yalabik-c1f2ed4c52.webp": {
+      "label": "Okan Yalabık",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/turkan-soray-75840143b9.webp": {
+      "label": "Türkan Şoray",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/hulya-kocyigit-ecf700c867.webp": {
+      "label": "Hülya Koçyiğit",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/fatma-girik-0b0e21b9fa.webp": {
+      "label": "Fatma Girik",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/filiz-akin-9576c50b67.webp": {
+      "label": "Filiz Akın",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/adile-nasit-c22092ad80.webp": {
+      "label": "Adile Naşit",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/meryem-uzerli-554736a1fe.webp": {
+      "label": "Meryem Uzerli",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/tuba-buyukustun-437c8a3794.webp": {
+      "label": "Tuba Büyüküstün",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/hande-ercel-a115d8c2bb.webp": {
+      "label": "Hande Erçel",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/serenay-sarikaya-b935bdbb5e.webp": {
+      "label": "Serenay Sarıkaya",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/berguzar-korel-cd75a7e841.webp": {
+      "label": "Bergüzar Korel",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/nurgul-yesilcay-99ec33770b.webp": {
+      "label": "Nurgül Yeşilçay",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/fahriye-evcen-af1a6669b2.webp": {
+      "label": "Fahriye Evcen",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/hazal-kaya-66f16f1f1d.webp": {
+      "label": "Hazal Kaya",
+      "origin": "generated"
+    },
+    "images/secimler/aktris_themes/gupse-ozay-69be0ccfa9.webp": {
+      "label": "Gupse Özay",
+      "origin": "generated"
+    },
+    "images/secimler/pop_themes/sezen-aksu-cc8f74a7c7.webp": {
+      "label": "Sezen Aksu",
+      "origin": "generated"
+    },
+    "images/secimler/pop_themes/kenan-dogulu-8d4cd81784.webp": {
+      "label": "Kenan Doğulu",
+      "origin": "generated"
+    },
+    "images/secimler/pop_themes/mustafa-sandal-69886af978.webp": {
+      "label": "Mustafa Sandal",
+      "origin": "generated"
+    },
+    "images/secimler/pop_themes/sila-845eb23588.webp": {
+      "label": "Sıla",
+      "origin": "generated"
+    },
+    "images/secimler/pop_themes/gulsen-16786542ae.webp": {
+      "label": "Gülşen",
+      "origin": "generated"
+    },
+    "images/secimler/pop_themes/mabel-matiz-68e5d28853.webp": {
+      "label": "Mabel Matiz",
+      "origin": "generated"
+    },
+    "images/secimler/pop_themes/zeynep-bastik-e686574fb4.webp": {
+      "label": "Zeynep Bastık",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/ceza-304ba1ac04.webp": {
+      "label": "Ceza",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/sagopa-kajmer-4474a3e974.webp": {
+      "label": "Sagopa Kajmer",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/ezhel-d6daefeeda.webp": {
+      "label": "Ezhel",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/ben-fero-9d755b90f1.webp": {
+      "label": "Ben Fero",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/saniser-36ef9e14f4.webp": {
+      "label": "Şanışer",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/norm-ender-77d0fe8fae.webp": {
+      "label": "Norm Ender",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/khontkar-8761e267c4.webp": {
+      "label": "Khontkar",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/gazapizm-4b2845342f.webp": {
+      "label": "Gazapizm",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/uzi-23ff80fff8.webp": {
+      "label": "Uzi",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/lvbel-c5-367038f520.webp": {
+      "label": "Lvbel C5",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/motive-8290b5fb11.webp": {
+      "label": "Motive",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/server-uraz-3492f91bd8.webp": {
+      "label": "Server Uraz",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/hayki-924a2a2cd2.webp": {
+      "label": "Hayki",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/contra-b9d55b1feb.webp": {
+      "label": "Contra",
+      "origin": "generated"
+    },
+    "images/secimler/rap_themes/murda-d6fc7c85ee.webp": {
+      "label": "Murda",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/duman-fe36806e10.webp": {
+      "label": "Duman",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/manga-86f90e6cb9.webp": {
+      "label": "maNga",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/teoman-27631d308d.webp": {
+      "label": "Teoman",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/sebnem-ferah-0328810860.webp": {
+      "label": "Şebnem Ferah",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/mfo-602857fcf2.webp": {
+      "label": "MFÖ",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/baris-manco-69465a453d.webp": {
+      "label": "Barış Manço",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/cem-karaca-aa5c6066de.webp": {
+      "label": "Cem Karaca",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/erkin-koray-c7cc38a825.webp": {
+      "label": "Erkin Koray",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/mor-ve-otesi-4141e0723f.webp": {
+      "label": "Mor ve Ötesi",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/pinhani-d0e6a5533c.webp": {
+      "label": "Pinhani",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/gripin-dabf49d0c7.webp": {
+      "label": "Gripin",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/model-990d598b47.webp": {
+      "label": "Model",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/yuksek-sadakat-de4a235092.webp": {
+      "label": "Yüksek Sadakat",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/hayko-cepkin-46f5fd5db0.webp": {
+      "label": "Hayko Cepkin",
+      "origin": "generated"
+    },
+    "images/secimler/rock_themes/kurban-bff51a0edb.webp": {
+      "label": "Kurban",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/hakan-sukur-58c3f6c6d3.webp": {
+      "label": "Hakan Şükür",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/rustu-recber-e2ccf6d37a.webp": {
+      "label": "Rüştü Reçber",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/tanju-colak-ebeed8c7ee.webp": {
+      "label": "Tanju Çolak",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/lefter-kucukandonyadis-3e557d079b.webp": {
+      "label": "Lefter Küçükandonyadis",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/metin-oktay-e123791b28.webp": {
+      "label": "Metin Oktay",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/hakan-calhanoglu-139a3f32ce.webp": {
+      "label": "Hakan Çalhanoğlu",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/kenan-yildiz-3ff4fddc30.webp": {
+      "label": "Kenan Yıldız",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/emre-belozoglu-ef07314973.webp": {
+      "label": "Emre Belözoğlu",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/nihat-kahveci-d181bd36a5.webp": {
+      "label": "Nihat Kahveci",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/tuncay-sanli-4b501dc37b.webp": {
+      "label": "Tuncay Şanlı",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/ridvan-dilmen-c8d3581320.webp": {
+      "label": "Rıdvan Dilmen",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/sergen-yalcin-f96b1648a6.webp": {
+      "label": "Sergen Yalçın",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/hami-mandirali-f9a614b127.webp": {
+      "label": "Hami Mandıralı",
+      "origin": "generated"
+    },
+    "images/secimler/futbol_themes/ferdi-kadioglu-8d41a1a15a.webp": {
+      "label": "Ferdi Kadıoğlu",
+      "origin": "generated"
+    },
+    "images/secimler/sporcu_themes/naim-suleymanoglu-7036761e2e.webp": {
+      "label": "Naim Süleymanoğlu",
+      "origin": "generated"
+    },
+    "images/secimler/sporcu_themes/hamza-yerlikaya-076244f08f.webp": {
+      "label": "Hamza Yerlikaya",
+      "origin": "generated"
+    },
+    "images/secimler/sporcu_themes/eda-erdem-b2ec98e1ea.webp": {
+      "label": "Eda Erdem",
+      "origin": "generated"
+    },
+    "images/secimler/sporcu_themes/zehra-gunes-98c1f87ac3.webp": {
+      "label": "Zehra Güneş",
+      "origin": "generated"
+    },
+    "images/secimler/sporcu_themes/hidayet-turkoglu-ea58116ce6.webp": {
+      "label": "Hidayet Türkoğlu",
+      "origin": "generated"
+    },
+    "images/secimler/sporcu_themes/mehmet-okur-645f2c04c3.webp": {
+      "label": "Mehmet Okur",
+      "origin": "generated"
+    },
+    "images/secimler/sporcu_themes/servet-tazegul-58b0cf58f8.webp": {
+      "label": "Servet Tazegül",
+      "origin": "generated"
+    },
+    "images/secimler/sporcu_themes/yusuf-dikec-925ff104ee.webp": {
+      "label": "Yusuf Dikeç",
+      "origin": "generated"
+    },
+    "images/secimler/sporcu_themes/melissa-vargas-de648b6926.webp": {
+      "label": "Melissa Vargas",
+      "origin": "generated"
     }
   },
   "choices": [
@@ -7175,6 +9344,3654 @@
         "Dağcılık"
       ],
       "path": "images/secimler/qspor/dagcilik-83c05f49e2.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sokak",
+        "Boyoz"
+      ],
+      "path": "images/secimler/sokak/boyoz-8a2ec933b7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sokak",
+        "Kumru"
+      ],
+      "path": "images/secimler/sokak/kumru-916256989e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yemek",
+        "Çiğ Köfte"
+      ],
+      "path": "images/secimler/classic_food/cig-kofte-72a7c190f2.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yemek",
+        "Etli Ekmek"
+      ],
+      "path": "images/secimler/classic_food/etli-ekmek-19ce4eb2f5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yemek",
+        "Testi Kebabı"
+      ],
+      "path": "images/secimler/classic_food/testi-kebabi-4aa924eabe.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yemek",
+        "Beyti"
+      ],
+      "path": "images/secimler/classic_food/beyti-86897ad486.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yemek",
+        "Menemen"
+      ],
+      "path": "images/secimler/classic_food/menemen-b767c81224.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yemek",
+        "Ali Nazik"
+      ],
+      "path": "images/secimler/classic_food/ali-nazik-96472890ec.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sokak",
+        "Döner Dürüm"
+      ],
+      "path": "images/secimler/classic_food/doner-durum-a4add2df69.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sokak",
+        "Çiğ Köfte Dürüm"
+      ],
+      "path": "images/secimler/classic_food/cig-kofte-durum-e205a879e2.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Telefon"
+      ],
+      "path": "images/secimler/qteknoloji/telefon-73ebddfa1a.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Bilgisayar"
+      ],
+      "path": "images/secimler/qteknoloji/bilgisayar-ebc680cfb6.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Tablet"
+      ],
+      "path": "images/secimler/qteknoloji/tablet-6a833309ea.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Televizyon"
+      ],
+      "path": "images/secimler/qteknoloji/televizyon-19fb2c3cf1.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Kulaklık"
+      ],
+      "path": "images/secimler/qteknoloji/kulaklik-e61a90febc.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Akıllı saat"
+      ],
+      "path": "images/secimler/qteknoloji/akilli-saat-fa933ffdf2.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Oyun konsolu"
+      ],
+      "path": "images/secimler/qteknoloji/oyun-konsolu-16267f1427.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Fotoğraf makinesi"
+      ],
+      "path": "images/secimler/qteknoloji/fotograf-makinesi-0ee5696294.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Hoparlör"
+      ],
+      "path": "images/secimler/qteknoloji/hoparlor-24c6de0c93.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "E-kitap okuyucu"
+      ],
+      "path": "images/secimler/qteknoloji/e-kitap-okuyucu-9f35095d01.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Drone"
+      ],
+      "path": "images/secimler/qteknoloji/drone-f7fb7b3a89.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Robot süpürge"
+      ],
+      "path": "images/secimler/qteknoloji/robot-supurge-ce99851b63.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Kahve makinesi"
+      ],
+      "path": "images/secimler/qteknoloji/kahve-makinesi-dffc62f169.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Bulaşık makinesi"
+      ],
+      "path": "images/secimler/qteknoloji/bulasik-makinesi-066c976017.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Klima"
+      ],
+      "path": "images/secimler/qteknoloji/klima-554c6661a7.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qteknoloji",
+        "Mikrodalga"
+      ],
+      "path": "images/secimler/qteknoloji/mikrodalga-8034e62b8d.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Çikolatalı"
+      ],
+      "path": "images/secimler/qdondurma/cikolatali-c2d2de09b6.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Vanilyalı"
+      ],
+      "path": "images/secimler/qdondurma/vanilyali-23313ee5ef.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Çilekli"
+      ],
+      "path": "images/secimler/qdondurma/cilekli-ce2083e3e2.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Limonlu"
+      ],
+      "path": "images/secimler/qdondurma/limonlu-5a3a735690.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Fıstıklı"
+      ],
+      "path": "images/secimler/qdondurma/fistikli-2a59ab7136.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Karamelli"
+      ],
+      "path": "images/secimler/qdondurma/karamelli-0119b7f3da.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Kavunlu"
+      ],
+      "path": "images/secimler/qdondurma/kavunlu-38ed7e2dc2.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Vişneli"
+      ],
+      "path": "images/secimler/qdondurma/visneli-a54fe71aaf.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Sade kaymaklı"
+      ],
+      "path": "images/secimler/qdondurma/sade-kaymakli-f96ccc28bc.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Kahveli"
+      ],
+      "path": "images/secimler/qdondurma/kahveli-112c794b05.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Muzlu"
+      ],
+      "path": "images/secimler/qdondurma/muzlu-3b277076c6.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Böğürtlenli"
+      ],
+      "path": "images/secimler/qdondurma/bogurtlenli-724f1bf431.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Damla sakızlı"
+      ],
+      "path": "images/secimler/qdondurma/damla-sakizli-afaf8787b8.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Fındıklı"
+      ],
+      "path": "images/secimler/qdondurma/findikli-e6cd0698a4.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Naneli"
+      ],
+      "path": "images/secimler/qdondurma/naneli-c31320b3ad.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qdondurma",
+        "Bisküvili"
+      ],
+      "path": "images/secimler/qdondurma/biskuvili-03b9354ff5.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Pop"
+      ],
+      "path": "images/secimler/qmuzik/pop-7dffbc2442.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Rock"
+      ],
+      "path": "images/secimler/qmuzik/rock-819b69fc5a.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Rap"
+      ],
+      "path": "images/secimler/qmuzik/rap-326bbc6168.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Türkü"
+      ],
+      "path": "images/secimler/qmuzik/turku-15f040b5b2.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Türk sanat müziği"
+      ],
+      "path": "images/secimler/qmuzik/turk-sanat-muzigi-fb21b9be59.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Arabesk"
+      ],
+      "path": "images/secimler/qmuzik/arabesk-aaf1b4e720.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Klasik müzik"
+      ],
+      "path": "images/secimler/qmuzik/klasik-muzik-6326086f9a.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Caz"
+      ],
+      "path": "images/secimler/qmuzik/caz-75fc6ab9ff.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Elektronik"
+      ],
+      "path": "images/secimler/qmuzik/elektronik-1bd19567cb.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Metal"
+      ],
+      "path": "images/secimler/qmuzik/metal-6e948a9aa4.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "R&B"
+      ],
+      "path": "images/secimler/qmuzik/r-b-e2115fa00a.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Blues"
+      ],
+      "path": "images/secimler/qmuzik/blues-6094b36702.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Reggae"
+      ],
+      "path": "images/secimler/qmuzik/reggae-39cc8f7e63.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Latin"
+      ],
+      "path": "images/secimler/qmuzik/latin-9a1defc92f.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "K-pop"
+      ],
+      "path": "images/secimler/qmuzik/k-pop-766f43b629.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmuzik",
+        "Film müzikleri"
+      ],
+      "path": "images/secimler/qmuzik/film-muzikleri-8e063f89ea.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Doktor"
+      ],
+      "path": "images/secimler/qmeslek/doktor-533a08759b.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Öğretmen"
+      ],
+      "path": "images/secimler/qmeslek/ogretmen-2e90c4c86c.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Pilot"
+      ],
+      "path": "images/secimler/qmeslek/pilot-dc85cc2fb3.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Mühendis"
+      ],
+      "path": "images/secimler/qmeslek/muhendis-d83e6a137c.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Avukat"
+      ],
+      "path": "images/secimler/qmeslek/avukat-fdee17c782.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Şef"
+      ],
+      "path": "images/secimler/qmeslek/sef-ae49ebccb6.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Mimar"
+      ],
+      "path": "images/secimler/qmeslek/mimar-647c458378.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Yazılımcı"
+      ],
+      "path": "images/secimler/qmeslek/yazilimci-a7c525b725.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Müzisyen"
+      ],
+      "path": "images/secimler/qmeslek/muzisyen-c50285418b.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Oyuncu"
+      ],
+      "path": "images/secimler/qmeslek/oyuncu-953d31c1bd.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Futbolcu"
+      ],
+      "path": "images/secimler/qmeslek/futbolcu-af5f442d61.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Astronot"
+      ],
+      "path": "images/secimler/qmeslek/astronot-d88c4af076.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Veteriner"
+      ],
+      "path": "images/secimler/qmeslek/veteriner-cd4854569f.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Gazeteci"
+      ],
+      "path": "images/secimler/qmeslek/gazeteci-457f069fb0.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Fotoğrafçı"
+      ],
+      "path": "images/secimler/qmeslek/fotografci-56ee830443.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qmeslek",
+        "Çiftçi"
+      ],
+      "path": "images/secimler/qmeslek/ciftci-3b909c513f.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Hababam Sınıfı"
+      ],
+      "path": "images/secimler/film/hababam-sinifi-b0572e07a8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Tosun Paşa"
+      ],
+      "path": "images/secimler/film/tosun-pasa-eff73854c0.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Selvi Boylum Al Yazmalım"
+      ],
+      "path": "images/secimler/film/selvi-boylum-al-yazmalim-6fa2c3ec09.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Kibar Feyzo"
+      ],
+      "path": "images/secimler/film/kibar-feyzo-c0fe9889fe.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Neşeli Günler"
+      ],
+      "path": "images/secimler/film/neseli-gunler-6b5b43e0d6.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Süt Kardeşler"
+      ],
+      "path": "images/secimler/film/sut-kardesler-d9c7f1ef85.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Eşkıya"
+      ],
+      "path": "images/secimler/film/eskiya-44e061c0e2.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Babam ve Oğlum"
+      ],
+      "path": "images/secimler/film/babam-ve-oglum-9ddd76dee1.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "G.O.R.A."
+      ],
+      "path": "images/secimler/film/g-o-r-a-1ad0323a2c.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Vizontele"
+      ],
+      "path": "images/secimler/film/vizontele-1c05f586d1.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Organize İşler"
+      ],
+      "path": "images/secimler/film/organize-isler-eac10f2bc4.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Yahşi Batı"
+      ],
+      "path": "images/secimler/film/yahsi-bati-2f2e0f5c92.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Ayla"
+      ],
+      "path": "images/secimler/film/ayla-9397ba8132.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Kış Uykusu"
+      ],
+      "path": "images/secimler/film/kis-uykusu-a7bb78c1f1.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Hokkabaz"
+      ],
+      "path": "images/secimler/film/hokkabaz-25d9a89fb3.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "film",
+        "Çiçek Abbas"
+      ],
+      "path": "images/secimler/film/cicek-abbas-46c49afe97.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Tavla"
+      ],
+      "path": "images/secimler/oyunlar/tavla-f9d99fb7cc.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Okey"
+      ],
+      "path": "images/secimler/oyunlar/okey-1db76b9ad4.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Pişti"
+      ],
+      "path": "images/secimler/oyunlar/pisti-79ea89a3b0.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "King"
+      ],
+      "path": "images/secimler/oyunlar/king-c298889025.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Batak"
+      ],
+      "path": "images/secimler/oyunlar/batak-aaf1f9ce92.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Mangala"
+      ],
+      "path": "images/secimler/oyunlar/mangala-e9f8742015.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Dokuz Taş"
+      ],
+      "path": "images/secimler/oyunlar/dokuz-tas-b5513bd58e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Saklambaç"
+      ],
+      "path": "images/secimler/oyunlar/saklambac-001c261c53.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Yakan Top"
+      ],
+      "path": "images/secimler/oyunlar/yakan-top-f2901a29e3.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Körebe"
+      ],
+      "path": "images/secimler/oyunlar/korebe-dcb2dc2dd7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "İstop"
+      ],
+      "path": "images/secimler/oyunlar/istop-6bf87074c1.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Seksek"
+      ],
+      "path": "images/secimler/oyunlar/seksek-aee7a35dd7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Birdirbir"
+      ],
+      "path": "images/secimler/oyunlar/birdirbir-5a9d41c058.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Mendil Kapmaca"
+      ],
+      "path": "images/secimler/oyunlar/mendil-kapmaca-518343ca90.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Uzun Eşek"
+      ],
+      "path": "images/secimler/oyunlar/uzun-esek-a6f47d2af4.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "oyunlar",
+        "Misket"
+      ],
+      "path": "images/secimler/oyunlar/misket-f6c9704e07.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Kürk Mantolu Madonna"
+      ],
+      "path": "images/secimler/kitap/kurk-mantolu-madonna-7aec643b80.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "İnce Memed"
+      ],
+      "path": "images/secimler/kitap/ince-memed-8990db4be8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Çalıkuşu"
+      ],
+      "path": "images/secimler/kitap/calikusu-ab094b8b22.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Saatleri Ayarlama Enstitüsü"
+      ],
+      "path": "images/secimler/kitap/saatleri-ayarlama-enstitusu-bb015c502c.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Tutunamayanlar"
+      ],
+      "path": "images/secimler/kitap/tutunamayanlar-f78d80be9e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Aşk-ı Memnu"
+      ],
+      "path": "images/secimler/kitap/ask-i-memnu-6d707cc766.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Benim Adım Kırmızı"
+      ],
+      "path": "images/secimler/kitap/benim-adim-kirmizi-e9035c01d8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Masumiyet Müzesi"
+      ],
+      "path": "images/secimler/kitap/masumiyet-muzesi-2748a3cd3a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Huzur"
+      ],
+      "path": "images/secimler/kitap/huzur-23cfe74119.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Yaban"
+      ],
+      "path": "images/secimler/kitap/yaban-c9be59de5b.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Kuyucaklı Yusuf"
+      ],
+      "path": "images/secimler/kitap/kuyucakli-yusuf-1ef6dd1a5e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Sinekli Bakkal"
+      ],
+      "path": "images/secimler/kitap/sinekli-bakkal-a447c7014a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Beyaz Kale"
+      ],
+      "path": "images/secimler/kitap/beyaz-kale-51777af4bc.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Dokuzuncu Hariciye Koğuşu"
+      ],
+      "path": "images/secimler/kitap/dokuzuncu-hariciye-kogusu-3eb03c2806.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Aylak Adam"
+      ],
+      "path": "images/secimler/kitap/aylak-adam-4c62f6d2db.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "kitap",
+        "Serenad"
+      ],
+      "path": "images/secimler/kitap/serenad-5e682cd782.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Yarış"
+      ],
+      "path": "images/secimler/qoyun/yaris-536ab412d4.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Futbol oyunu"
+      ],
+      "path": "images/secimler/qoyun/futbol-oyunu-af62b33e88.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Açık dünya"
+      ],
+      "path": "images/secimler/qoyun/acik-dunya-2eb2a6c6c4.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Strateji"
+      ],
+      "path": "images/secimler/qoyun/strateji-0d7483d8be.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Korku"
+      ],
+      "path": "images/secimler/qoyun/korku-54560a880e.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Hayatta kalma"
+      ],
+      "path": "images/secimler/qoyun/hayatta-kalma-e5a220299b.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Simülasyon"
+      ],
+      "path": "images/secimler/qoyun/simulasyon-e8f014acd6.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Rol yapma"
+      ],
+      "path": "images/secimler/qoyun/rol-yapma-9e9f25acaa.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Nişancı"
+      ],
+      "path": "images/secimler/qoyun/nisanci-6e16bb7058.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Kart oyunu"
+      ],
+      "path": "images/secimler/qoyun/kart-oyunu-8a3a968549.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Şehir kurma"
+      ],
+      "path": "images/secimler/qoyun/sehir-kurma-b7dec43d1b.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Ritim"
+      ],
+      "path": "images/secimler/qoyun/ritim-b94dfcdfcc.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Bulmaca"
+      ],
+      "path": "images/secimler/qoyun/bulmaca-11f3e336fb.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Dövüş"
+      ],
+      "path": "images/secimler/qoyun/dovus-fe234bb8e4.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Platform"
+      ],
+      "path": "images/secimler/qoyun/platform-1a0adc0f9d.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qoyun",
+        "Parti oyunu"
+      ],
+      "path": "images/secimler/qoyun/parti-oyunu-b674a48425.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Komedi"
+      ],
+      "path": "images/secimler/qfilm/komedi-a075abed94.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Korku"
+      ],
+      "path": "images/secimler/qfilm/korku-fb8f0dbc81.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Bilim kurgu"
+      ],
+      "path": "images/secimler/qfilm/bilim-kurgu-c56c62afc9.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Fantastik"
+      ],
+      "path": "images/secimler/qfilm/fantastik-b90508244e.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Romantik"
+      ],
+      "path": "images/secimler/qfilm/romantik-4059ec974f.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Polisiye"
+      ],
+      "path": "images/secimler/qfilm/polisiye-50c8969a36.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Aksiyon"
+      ],
+      "path": "images/secimler/qfilm/aksiyon-6cc8a38aaa.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Animasyon"
+      ],
+      "path": "images/secimler/qfilm/animasyon-4fd9e6e9b6.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Belgesel"
+      ],
+      "path": "images/secimler/qfilm/belgesel-0225ffc712.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Dram"
+      ],
+      "path": "images/secimler/qfilm/dram-ef49bb5315.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Macera"
+      ],
+      "path": "images/secimler/qfilm/macera-4af5df6785.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Müzikal"
+      ],
+      "path": "images/secimler/qfilm/muzikal-6b37c26767.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Western"
+      ],
+      "path": "images/secimler/qfilm/western-af6fa6b92a.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Gerilim"
+      ],
+      "path": "images/secimler/qfilm/gerilim-44bf42788e.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Tarihî"
+      ],
+      "path": "images/secimler/qfilm/tarihi-f595564e53.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qfilm",
+        "Süper kahraman"
+      ],
+      "path": "images/secimler/qfilm/super-kahraman-5538ab352f.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Kitap okumak"
+      ],
+      "path": "images/secimler/qhobi/kitap-okumak-8b8c01b566.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Oyun oynamak"
+      ],
+      "path": "images/secimler/qhobi/oyun-oynamak-6f8e4853c0.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Film izlemek"
+      ],
+      "path": "images/secimler/qhobi/film-izlemek-f5ce014087.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Resim yapmak"
+      ],
+      "path": "images/secimler/qhobi/resim-yapmak-6c20770c8c.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Yemek yapmak"
+      ],
+      "path": "images/secimler/qhobi/yemek-yapmak-5bb09b2180.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Bahçe işleri"
+      ],
+      "path": "images/secimler/qhobi/bahce-isleri-ed3ad1383e.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Fotoğraf çekmek"
+      ],
+      "path": "images/secimler/qhobi/fotograf-cekmek-4680502a50.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Balık tutmak"
+      ],
+      "path": "images/secimler/qhobi/balik-tutmak-2a50c428d7.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Örgü örmek"
+      ],
+      "path": "images/secimler/qhobi/orgu-ormek-e4e8c20516.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Müzik dinlemek"
+      ],
+      "path": "images/secimler/qhobi/muzik-dinlemek-ce9ede8fcb.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Enstrüman çalmak"
+      ],
+      "path": "images/secimler/qhobi/enstruman-calmak-671e006ac4.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Yürüyüş"
+      ],
+      "path": "images/secimler/qhobi/yuruyus-8d3b730351.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Kamp"
+      ],
+      "path": "images/secimler/qhobi/kamp-33296016ae.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Bulmaca çözmek"
+      ],
+      "path": "images/secimler/qhobi/bulmaca-cozmek-c081696d1e.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Dans"
+      ],
+      "path": "images/secimler/qhobi/dans-fdc44ff53b.webp"
+    },
+    {
+      "key": [
+        "quick",
+        "qhobi",
+        "Koleksiyon yapmak"
+      ],
+      "path": "images/secimler/qhobi/koleksiyon-yapmak-cf0c819f8e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Enes Batur"
+      ],
+      "path": "images/secimler/creators/enes-batur-270d3d2a79.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Reynmen"
+      ],
+      "path": "images/secimler/creators/reynmen-c5bbe4bd87.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Ruhi Çenet"
+      ],
+      "path": "images/secimler/creators/ruhi-cenet-d685f9552e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Barış Özcan"
+      ],
+      "path": "images/secimler/creators/baris-ozcan-364257afab.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Orkun Işıtmak"
+      ],
+      "path": "images/secimler/creators/orkun-isitmak-e2f81bffb8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Danla Bilic"
+      ],
+      "path": "images/secimler/creators/danla-bilic-bac79613ec.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Hayrettin"
+      ],
+      "path": "images/secimler/creators/hayrettin-cb9b873d86.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Evrim Ağacı"
+      ],
+      "path": "images/secimler/creators/evrim-agaci-93769d8e47.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Kafalar"
+      ],
+      "path": "images/secimler/creators/kafalar-fd44536d15.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Testo Taylan"
+      ],
+      "path": "images/secimler/creators/testo-taylan-a774fa21b0.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Berkcan Güven"
+      ],
+      "path": "images/secimler/creators/berkcan-guven-9189c6dab9.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Ali Biçim"
+      ],
+      "path": "images/secimler/creators/ali-bicim-5ccbf0999d.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Pintipanda"
+      ],
+      "path": "images/secimler/creators/pintipanda-38419cf000.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Duygu Özaslan"
+      ],
+      "path": "images/secimler/creators/duygu-ozaslan-12840e04cd.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Fırat Sobutay"
+      ],
+      "path": "images/secimler/creators/firat-sobutay-e2b3ce7139.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "youtuber",
+        "Burak Oyunda"
+      ],
+      "path": "images/secimler/creators/burak-oyunda-4ca74f3e30.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Jahrein"
+      ],
+      "path": "images/secimler/creators/jahrein-0570235d4d.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "wtcN"
+      ],
+      "path": "images/secimler/creators/wtcn-139dbb7401.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Elraenn"
+      ],
+      "path": "images/secimler/creators/elraenn-7ce8c23c45.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Pqueen"
+      ],
+      "path": "images/secimler/creators/pqueen-1c2d9aa1f5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Kendine Müzisyen"
+      ],
+      "path": "images/secimler/creators/kendine-muzisyen-f26cc97975.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Mithrain"
+      ],
+      "path": "images/secimler/creators/mithrain-54936eb522.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Unlost"
+      ],
+      "path": "images/secimler/creators/unlost-30341a8718.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Hype"
+      ],
+      "path": "images/secimler/creators/hype-6813e7f4f0.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Levo"
+      ],
+      "path": "images/secimler/creators/levo-31d6f505fe.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Rraenee"
+      ],
+      "path": "images/secimler/creators/rraenee-a5b614de03.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Purplebixi"
+      ],
+      "path": "images/secimler/creators/purplebixi-527a9c2639.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Videoyun"
+      ],
+      "path": "images/secimler/creators/videoyun-bb6419b2ff.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Holythoth"
+      ],
+      "path": "images/secimler/creators/holythoth-1cb37ee604.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Ebonivon"
+      ],
+      "path": "images/secimler/creators/ebonivon-a95280349f.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Kaanflix"
+      ],
+      "path": "images/secimler/creators/kaanflix-2f8e043842.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "yayinci",
+        "Kemal Can Parlak"
+      ],
+      "path": "images/secimler/creators/kendine-muzisyen-f26cc97975.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "orman",
+        "Ormanda Kayıp"
+      ],
+      "path": "images/secimler/story_intro/ormanda-kayip-f9811adfcc.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "ada",
+        "Issız Ada"
+      ],
+      "path": "images/secimler/story_intro/issiz-ada-cb4aeba882.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "hazine",
+        "Kaptanın Haritası"
+      ],
+      "path": "images/secimler/story_intro/kaptanin-haritasi-a2413435bf.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "kosk",
+        "Perili Köşk"
+      ],
+      "path": "images/secimler/story_intro/perili-kosk-5ebc5455cf.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "kasaba",
+        "Sessiz Kasaba"
+      ],
+      "path": "images/secimler/story_intro/sessiz-kasaba-230ef6c016.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "uzay",
+        "İstasyonda Arıza"
+      ],
+      "path": "images/secimler/story_intro/istasyonda-ariza-ef127bf160.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "zaman",
+        "Zaman Makinesi"
+      ],
+      "path": "images/secimler/story_intro/zaman-makinesi-f7ba48a65a.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "korsan",
+        "Korsan Gemisi"
+      ],
+      "path": "images/secimler/story_intro/korsan-gemisi-9a559654a6.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "col",
+        "Çöl Kervanı"
+      ],
+      "path": "images/secimler/story_intro/col-kervani-5e7a09a524.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "kutup",
+        "Kutup Seferi"
+      ],
+      "path": "images/secimler/story_intro/kutup-seferi-d4a12a17e1.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "buyu",
+        "Büyü Okulunda İlk Gün"
+      ],
+      "path": "images/secimler/story_intro/buyu-okulunda-ilk-gun-4466168f23.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "ejderha",
+        "Ejderha Dağı"
+      ],
+      "path": "images/secimler/story_intro/ejderha-dagi-0f1344aadb.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "dedektif",
+        "Kayıp Tablo"
+      ],
+      "path": "images/secimler/story_intro/kayip-tablo-9d2ce6cb03.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "kedi",
+        "Kayıp Kedi"
+      ],
+      "path": "images/secimler/story_intro/kayip-kedi-adcc2d09d3.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "kazi",
+        "Kayıp Şehir"
+      ],
+      "path": "images/secimler/story_intro/kayip-sehir-c7c63e8a80.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "robot",
+        "Robot Fabrikası"
+      ],
+      "path": "images/secimler/story_intro/robot-fabrikasi-a6851035e9.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "denizalti",
+        "Derin Mavi"
+      ],
+      "path": "images/secimler/story_intro/derin-mavi-da157cb3c1.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "yanardag",
+        "Yanardağ Adası"
+      ],
+      "path": "images/secimler/story_intro/yanardag-adasi-ec8ee90779.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "final",
+        "Son Dakika"
+      ],
+      "path": "images/secimler/story_intro/son-dakika-61aacdd747.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "yarisma",
+        "Büyük Final"
+      ],
+      "path": "images/secimler/story_intro/buyuk-final-93950fc260.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "uzayli",
+        "İlk Temas"
+      ],
+      "path": "images/secimler/story_intro/ilk-temas-b01083ba89.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "saray",
+        "Saray Entrikası"
+      ],
+      "path": "images/secimler/story_intro/saray-entrikasi-56c42bca26.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "dugun",
+        "Köy Düğünü"
+      ],
+      "path": "images/secimler/story_intro/koy-dugunu-71cb558203.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "muze",
+        "Müzede Gece"
+      ],
+      "path": "images/secimler/story_intro/muzede-gece-d9bb8f96fa.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "kar",
+        "Karlı Geçit"
+      ],
+      "path": "images/secimler/story_intro/karli-gecit-77fab15887.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "balon",
+        "Balonda Fırtına"
+      ],
+      "path": "images/secimler/story_intro/balonda-firtina-6264ce4978.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "kesinti",
+        "Karanlık Gece"
+      ],
+      "path": "images/secimler/story_intro/karanlik-gece-18bc8898fe.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "tren",
+        "Gece Treni"
+      ],
+      "path": "images/secimler/story_intro/gece-treni-ef06f4e08f.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "okul",
+        "Yeni Okul"
+      ],
+      "path": "images/secimler/story_intro/yeni-okul-6523b7156c.webp"
+    },
+    {
+      "key": [
+        "story-opening",
+        "yayin",
+        "Yayın Gecesi"
+      ],
+      "path": "images/secimler/story_intro/yayin-gecesi-b244f4d84f.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Bodrum"
+      ],
+      "path": "images/secimler/geo_commons/bodrum-129b727dfc.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Kaş"
+      ],
+      "path": "images/secimler/geo_commons/kas-b47b47ec22.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Ölüdeniz"
+      ],
+      "path": "images/secimler/geo_commons/oludeniz-bc99b9b299.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Pamukkale"
+      ],
+      "path": "images/secimler/geo_commons/pamukkale-1e563dfb83.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Uzungöl"
+      ],
+      "path": "images/secimler/geo_commons/uzungol-f97ca6955c.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Ayder"
+      ],
+      "path": "images/secimler/geo_commons/ayder-82c4dc5ce4.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Alaçatı"
+      ],
+      "path": "images/secimler/geo_commons/alacati-9d4e4cdceb.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Bozcaada"
+      ],
+      "path": "images/secimler/geo_commons/bozcaada-2966e23526.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Assos"
+      ],
+      "path": "images/secimler/geo_commons/assos-b620ea5761.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Amasra"
+      ],
+      "path": "images/secimler/geo_commons/amasra-003596af05.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Safranbolu"
+      ],
+      "path": "images/secimler/geo_commons/safranbolu-ca5d484992.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Datça"
+      ],
+      "path": "images/secimler/geo_commons/datca-b413c340a5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Abant"
+      ],
+      "path": "images/secimler/geo_commons/abant-f918f64611.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Ayasofya"
+      ],
+      "path": "images/secimler/geo_commons/ayasofya-86bc599ab7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Ani Harabeleri"
+      ],
+      "path": "images/secimler/geo_commons/ani-harabeleri-3cf65b6cb7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Topkapı Sarayı"
+      ],
+      "path": "images/secimler/geo_commons/topkapi-sarayi-cd92c3d0d8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Süleymaniye Camii"
+      ],
+      "path": "images/secimler/geo_commons/suleymaniye-camii-a3c6293ba7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Sultanahmet Camii"
+      ],
+      "path": "images/secimler/geo_commons/sultanahmet-camii-2e2a5e2484.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Kız Kulesi"
+      ],
+      "path": "images/secimler/geo_commons/kiz-kulesi-4c6ed6f332.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Efes Antik Kenti"
+      ],
+      "path": "images/secimler/geo_commons/efes-antik-kenti-a7b6ae89cd.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Göbeklitepe"
+      ],
+      "path": "images/secimler/geo_commons/gobeklitepe-fb6164a741.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Nemrut Dağı"
+      ],
+      "path": "images/secimler/geo_commons/nemrut-dagi-760acbcc79.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Sümela Manastırı"
+      ],
+      "path": "images/secimler/geo_commons/sumela-manastiri-cee0c661fe.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Divriği Ulu Camii"
+      ],
+      "path": "images/secimler/geo_commons/divrigi-ulu-camii-3ba368c91a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "İshak Paşa Sarayı"
+      ],
+      "path": "images/secimler/geo_commons/ishak-pasa-sarayi-7b5a436ee0.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Truva"
+      ],
+      "path": "images/secimler/geo_commons/truva-ca4ab02c90.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Zeugma"
+      ],
+      "path": "images/secimler/geo_commons/zeugma-ce96407441.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Pamukkale"
+      ],
+      "path": "images/secimler/geo_commons/pamukkale-1e563dfb83.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Ölüdeniz"
+      ],
+      "path": "images/secimler/geo_commons/oludeniz-bc99b9b299.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Uzungöl"
+      ],
+      "path": "images/secimler/geo_commons/uzungol-f97ca6955c.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Abant Gölü"
+      ],
+      "path": "images/secimler/geo_commons/abant-golu-f918f64611.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Salda Gölü"
+      ],
+      "path": "images/secimler/geo_commons/salda-golu-abb79ed877.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Nemrut Krater Gölü"
+      ],
+      "path": "images/secimler/geo_commons/nemrut-krater-golu-4ba3899e62.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Kapadokya"
+      ],
+      "path": "images/secimler/geo_illustration/kapadokya-695a306375.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Kapadokya"
+      ],
+      "path": "images/secimler/geo_illustration/kapadokya-695a306375.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Kaz Dağları"
+      ],
+      "path": "images/secimler/geo_illustration/kaz-daglari-de10c18882.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Kaz Dağları"
+      ],
+      "path": "images/secimler/geo_illustration/kaz-daglari-de10c18882.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tatilyeri",
+        "Cunda"
+      ],
+      "path": "images/secimler/geo_illustration/cunda-67b04028c6.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Galata Kulesi"
+      ],
+      "path": "images/secimler/geo_illustration/galata-kulesi-a63003fcf3.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "tarihi",
+        "Selimiye Camii"
+      ],
+      "path": "images/secimler/geo_illustration/selimiye-camii-bd439ce4a8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Ağrı Dağı"
+      ],
+      "path": "images/secimler/geo_illustration/agri-dagi-dceb6159a8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Saklıkent Kanyonu"
+      ],
+      "path": "images/secimler/geo_illustration/saklikent-kanyonu-eed21fa49a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Yedigöller"
+      ],
+      "path": "images/secimler/geo_illustration/yedigoller-d666c6f60e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Erciyes"
+      ],
+      "path": "images/secimler/geo_illustration/erciyes-8d084702d5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Van Gölü"
+      ],
+      "path": "images/secimler/geo_illustration/van-golu-61516b6394.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Munzur Vadisi"
+      ],
+      "path": "images/secimler/geo_illustration/munzur-vadisi-87e5ed5693.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Köprülü Kanyon"
+      ],
+      "path": "images/secimler/geo_illustration/koprulu-kanyon-efb20cce1b.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "doga",
+        "Tortum Şelalesi"
+      ],
+      "path": "images/secimler/geo_illustration/tortum-selalesi-38ef9b178a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Ajda Pekkan"
+      ],
+      "path": "images/secimler/people_commons/ajda-pekkan-a084df1eba.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Edis"
+      ],
+      "path": "images/secimler/people_commons/edis-b56b7163e5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Aleyna Tilki"
+      ],
+      "path": "images/secimler/people_commons/aleyna-tilki-e2af3b44b8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Allame"
+      ],
+      "path": "images/secimler/people_commons/allame-04a38de7c7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Athena"
+      ],
+      "path": "images/secimler/people_commons/athena-2fbec5e517.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Arda Turan"
+      ],
+      "path": "images/secimler/people_commons/arda-turan-61d498a878.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Arda Güler"
+      ],
+      "path": "images/secimler/people_commons/arda-guler-692e0393b3.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Cedi Osman"
+      ],
+      "path": "images/secimler/people_commons/cedi-osman-388fd46cc7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Alperen Şengün"
+      ],
+      "path": "images/secimler/people_commons/alperen-sengun-d40f3c044c.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Burak Özçivit"
+      ],
+      "path": "images/secimler/people_commons/burak-ozcivit-450e521ce5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Beren Saat"
+      ],
+      "path": "images/secimler/people_commons/beren-saat-b6c2cb1f1a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Demet Özdemir"
+      ],
+      "path": "images/secimler/people_commons/demet-ozdemir-fef4cbcaa6.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Beyazıt Öztürk"
+      ],
+      "path": "images/secimler/people_commons/beyazit-ozturk-9c96a9be7c.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "Abdülmecid"
+      ],
+      "path": "images/secimler/people_commons/abdulmecid-213df429ad.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "Abdülaziz"
+      ],
+      "path": "images/secimler/people_commons/abdulaziz-4e605ed080.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Aziz Sancar"
+      ],
+      "path": "images/secimler/people_commons/aziz-sancar-895122ef78.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Rıza Kayaalp"
+      ],
+      "path": "images/secimler/people_flickr/riza-kayaalp-1158680492.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Busenaz Sürmeneli"
+      ],
+      "path": "images/secimler/people_flickr/busenaz-surmeneli-ed264e9dc3.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Mete Gazoz"
+      ],
+      "path": "images/secimler/people_flickr/mete-gazoz-86bb21ccf0.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Yasemin Adar"
+      ],
+      "path": "images/secimler/people_flickr/yasemin-adar-77a5d4ccaf.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Taha Akgül"
+      ],
+      "path": "images/secimler/people_flickr/taha-akgul-0529608723.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Tarkan"
+      ],
+      "path": "images/secimler/people_flickr/tarkan-62f24d180e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Sertab Erener"
+      ],
+      "path": "images/secimler/people_flickr/sertab-erener-618b8afd9c.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Hadise"
+      ],
+      "path": "images/secimler/people_flickr/hadise-579c000dae.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Mustafa Ceceli"
+      ],
+      "path": "images/secimler/people_flickr/mustafa-ceceli-77b7b7c69c.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Hande Yener"
+      ],
+      "path": "images/secimler/people_flickr/hande-yener-a5cb7325c5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Murat Boz"
+      ],
+      "path": "images/secimler/people_flickr/murat-boz-414a348d07.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Cem Yılmaz"
+      ],
+      "path": "images/secimler/people_actor_flickr/cem-yilmaz-e715cceedc.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Cem Yılmaz"
+      ],
+      "path": "images/secimler/people_actor_flickr/cem-yilmaz-e715cceedc.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Tarık Akan"
+      ],
+      "path": "images/secimler/people_actor_flickr/tarik-akan-1b72e2a930.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "Osman Gazi"
+      ],
+      "path": "images/secimler/sultan_archive/osman-gazi-d31f038b57.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "Orhan Gazi"
+      ],
+      "path": "images/secimler/sultan_archive/orhan-gazi-e75fe91d36.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "I. Murad"
+      ],
+      "path": "images/secimler/sultan_archive/i-murad-91a786fe4a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "Yıldırım Bayezid"
+      ],
+      "path": "images/secimler/sultan_archive/yildirim-bayezid-0a96548b3e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "II. Murad"
+      ],
+      "path": "images/secimler/sultan_archive/ii-murad-022cc66f02.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "Fatih Sultan Mehmet"
+      ],
+      "path": "images/secimler/sultan_archive/fatih-sultan-mehmet-68ac6bf6b0.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "II. Bayezid"
+      ],
+      "path": "images/secimler/sultan_archive/ii-bayezid-a04ff0e6d7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "Yavuz Sultan Selim"
+      ],
+      "path": "images/secimler/sultan_archive/yavuz-sultan-selim-27ba681f00.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "III. Selim"
+      ],
+      "path": "images/secimler/sultan_archive/iii-selim-386907ef88.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "II. Mahmud"
+      ],
+      "path": "images/secimler/sultan_archive/ii-mahmud-9fdcdc0001.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "II. Abdülhamid"
+      ],
+      "path": "images/secimler/sultan_archive/ii-abdulhamid-6a9188d328.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "Kanuni Sultan Süleyman"
+      ],
+      "path": "images/secimler/sultan_last/kanuni-sultan-suleyman-c045f4a0db.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "IV. Murad"
+      ],
+      "path": "images/secimler/sultan_last/iv-murad-17e78f49d3.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "padisah",
+        "Genç Osman"
+      ],
+      "path": "images/secimler/sultan_last/genc-osman-8186b67919.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Mimar Sinan"
+      ],
+      "path": "images/secimler/bilgin_themes/mimar-sinan-be95cdab00.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Piri Reis"
+      ],
+      "path": "images/secimler/bilgin_themes/piri-reis-a7c0ca5f78.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Evliya Çelebi"
+      ],
+      "path": "images/secimler/bilgin_themes/evliya-celebi-0c4f781d26.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Cahit Arf"
+      ],
+      "path": "images/secimler/bilgin_themes/cahit-arf-acea9bfeba.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Gazi Yaşargil"
+      ],
+      "path": "images/secimler/bilgin_themes/gazi-yasargil-f0e737a5ea.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Uluğ Bey"
+      ],
+      "path": "images/secimler/bilgin_themes/ulug-bey-58eacffbad.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Ali Kuşçu"
+      ],
+      "path": "images/secimler/bilgin_themes/ali-kuscu-222e6820bc.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Hezarfen Ahmed Çelebi"
+      ],
+      "path": "images/secimler/bilgin_themes/hezarfen-ahmed-celebi-05d54050a5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Yunus Emre"
+      ],
+      "path": "images/secimler/bilgin_themes/yunus-emre-360d360c13.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Mevlânâ"
+      ],
+      "path": "images/secimler/bilgin_themes/mevlana-1859b409e3.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Nasreddin Hoca"
+      ],
+      "path": "images/secimler/bilgin_themes/nasreddin-hoca-a8582b5279.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Nâzım Hikmet"
+      ],
+      "path": "images/secimler/bilgin_themes/nazim-hikmet-f444bb3d54.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Orhan Pamuk"
+      ],
+      "path": "images/secimler/bilgin_themes/orhan-pamuk-5703082228.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Yaşar Kemal"
+      ],
+      "path": "images/secimler/bilgin_themes/yasar-kemal-928e42ec42.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "bilgin",
+        "Sabahattin Ali"
+      ],
+      "path": "images/secimler/bilgin_themes/sabahattin-ali-0d5bc423e0.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Müslüm Gürses"
+      ],
+      "path": "images/secimler/efsane_themes/muslum-gurses-21e7e0ebb0.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Orhan Gencebay"
+      ],
+      "path": "images/secimler/efsane_themes/orhan-gencebay-7122a047da.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Ferdi Tayfur"
+      ],
+      "path": "images/secimler/efsane_themes/ferdi-tayfur-5d91f3bb9a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "İbrahim Tatlıses"
+      ],
+      "path": "images/secimler/efsane_themes/ibrahim-tatlises-7b6c4cee5c.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Bergen"
+      ],
+      "path": "images/secimler/efsane_themes/bergen-b5e8e2f9a3.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Zeki Müren"
+      ],
+      "path": "images/secimler/efsane_themes/zeki-muren-e0920e05c8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Neşet Ertaş"
+      ],
+      "path": "images/secimler/efsane_themes/neset-ertas-fda4f1a2bd.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Âşık Veysel"
+      ],
+      "path": "images/secimler/efsane_themes/asik-veysel-66f7264c5c.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Emel Sayın"
+      ],
+      "path": "images/secimler/efsane_themes/emel-sayin-bb30a0afa5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Selda Bağcan"
+      ],
+      "path": "images/secimler/efsane_themes/selda-bagcan-34765b0309.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Müzeyyen Senar"
+      ],
+      "path": "images/secimler/efsane_themes/muzeyyen-senar-843169ecb7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Muazzez Ersoy"
+      ],
+      "path": "images/secimler/efsane_themes/muazzez-ersoy-f28f00dc1e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Hakan Altun"
+      ],
+      "path": "images/secimler/efsane_themes/hakan-altun-a53cd6481a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Azer Bülbül"
+      ],
+      "path": "images/secimler/efsane_themes/azer-bulbul-495ea14bb2.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Kibariye"
+      ],
+      "path": "images/secimler/efsane_themes/kibariye-4666b9f3f6.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "efsane",
+        "Ebru Gündeş"
+      ],
+      "path": "images/secimler/efsane_themes/ebru-gundes-c3dd1b616b.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Kemal Sunal"
+      ],
+      "path": "images/secimler/komedi_themes/kemal-sunal-84c0a983f5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Şener Şen"
+      ],
+      "path": "images/secimler/komedi_themes/sener-sen-4a7a7f0096.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Ata Demirer"
+      ],
+      "path": "images/secimler/komedi_themes/ata-demirer-4dbfc5882b.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Zeki Alasya"
+      ],
+      "path": "images/secimler/komedi_themes/zeki-alasya-a0ca32bd95.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Metin Akpınar"
+      ],
+      "path": "images/secimler/komedi_themes/metin-akpinar-2c5f31d3b0.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Münir Özkul"
+      ],
+      "path": "images/secimler/komedi_themes/munir-ozkul-eabbab91fc.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Levent Kırca"
+      ],
+      "path": "images/secimler/komedi_themes/levent-kirca-a6719f3eab.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Yılmaz Erdoğan"
+      ],
+      "path": "images/secimler/komedi_themes/yilmaz-erdogan-2f0069e325.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Şahan Gökbakar"
+      ],
+      "path": "images/secimler/komedi_themes/sahan-gokbakar-9a7f423fb5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Tolga Çevik"
+      ],
+      "path": "images/secimler/komedi_themes/tolga-cevik-897fa84bc5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Gökhan Ünver"
+      ],
+      "path": "images/secimler/komedi_themes/gokhan-unver-a6ff2285c2.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Hasan Can Kaya"
+      ],
+      "path": "images/secimler/komedi_themes/hasan-can-kaya-b78dce5571.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Okan Bayülgen"
+      ],
+      "path": "images/secimler/komedi_themes/okan-bayulgen-bafb71cd2a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "komedi",
+        "Cem Gelinoğlu"
+      ],
+      "path": "images/secimler/komedi_themes/cem-gelinoglu-9fcd00a893.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Kıvanç Tatlıtuğ"
+      ],
+      "path": "images/secimler/aktor_themes/kivanc-tatlitug-2959672e63.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Kenan İmirzalıoğlu"
+      ],
+      "path": "images/secimler/aktor_themes/kenan-imirzalioglu-6d85434e32.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Haluk Bilginer"
+      ],
+      "path": "images/secimler/aktor_themes/haluk-bilginer-60994a7f59.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Şener Şen"
+      ],
+      "path": "images/secimler/aktor_themes/sener-sen-c5f6944d7d.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Kemal Sunal"
+      ],
+      "path": "images/secimler/aktor_themes/kemal-sunal-aed53d8904.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Cüneyt Arkın"
+      ],
+      "path": "images/secimler/aktor_themes/cuneyt-arkin-13c7f44641.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Engin Altan Düzyatan"
+      ],
+      "path": "images/secimler/aktor_themes/engin-altan-duzyatan-5d6c38d0f1.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Çağatay Ulusoy"
+      ],
+      "path": "images/secimler/aktor_themes/cagatay-ulusoy-b0845d5cd8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Kerem Bürsin"
+      ],
+      "path": "images/secimler/aktor_themes/kerem-bursin-e34b7fd395.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Ata Demirer"
+      ],
+      "path": "images/secimler/aktor_themes/ata-demirer-ff4a460d28.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Uğur Yücel"
+      ],
+      "path": "images/secimler/aktor_themes/ugur-yucel-e41b1b3c77.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Nejat İşler"
+      ],
+      "path": "images/secimler/aktor_themes/nejat-isler-aa8e30a7d4.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktor",
+        "Okan Yalabık"
+      ],
+      "path": "images/secimler/aktor_themes/okan-yalabik-c1f2ed4c52.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Türkan Şoray"
+      ],
+      "path": "images/secimler/aktris_themes/turkan-soray-75840143b9.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Hülya Koçyiğit"
+      ],
+      "path": "images/secimler/aktris_themes/hulya-kocyigit-ecf700c867.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Fatma Girik"
+      ],
+      "path": "images/secimler/aktris_themes/fatma-girik-0b0e21b9fa.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Filiz Akın"
+      ],
+      "path": "images/secimler/aktris_themes/filiz-akin-9576c50b67.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Adile Naşit"
+      ],
+      "path": "images/secimler/aktris_themes/adile-nasit-c22092ad80.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Meryem Uzerli"
+      ],
+      "path": "images/secimler/aktris_themes/meryem-uzerli-554736a1fe.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Tuba Büyüküstün"
+      ],
+      "path": "images/secimler/aktris_themes/tuba-buyukustun-437c8a3794.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Hande Erçel"
+      ],
+      "path": "images/secimler/aktris_themes/hande-ercel-a115d8c2bb.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Serenay Sarıkaya"
+      ],
+      "path": "images/secimler/aktris_themes/serenay-sarikaya-b935bdbb5e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Bergüzar Korel"
+      ],
+      "path": "images/secimler/aktris_themes/berguzar-korel-cd75a7e841.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Nurgül Yeşilçay"
+      ],
+      "path": "images/secimler/aktris_themes/nurgul-yesilcay-99ec33770b.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Fahriye Evcen"
+      ],
+      "path": "images/secimler/aktris_themes/fahriye-evcen-af1a6669b2.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Hazal Kaya"
+      ],
+      "path": "images/secimler/aktris_themes/hazal-kaya-66f16f1f1d.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "aktris",
+        "Gupse Özay"
+      ],
+      "path": "images/secimler/aktris_themes/gupse-ozay-69be0ccfa9.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Sezen Aksu"
+      ],
+      "path": "images/secimler/pop_themes/sezen-aksu-cc8f74a7c7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Kenan Doğulu"
+      ],
+      "path": "images/secimler/pop_themes/kenan-dogulu-8d4cd81784.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Mustafa Sandal"
+      ],
+      "path": "images/secimler/pop_themes/mustafa-sandal-69886af978.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Sıla"
+      ],
+      "path": "images/secimler/pop_themes/sila-845eb23588.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Gülşen"
+      ],
+      "path": "images/secimler/pop_themes/gulsen-16786542ae.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Mabel Matiz"
+      ],
+      "path": "images/secimler/pop_themes/mabel-matiz-68e5d28853.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "pop",
+        "Zeynep Bastık"
+      ],
+      "path": "images/secimler/pop_themes/zeynep-bastik-e686574fb4.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Ceza"
+      ],
+      "path": "images/secimler/rap_themes/ceza-304ba1ac04.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Sagopa Kajmer"
+      ],
+      "path": "images/secimler/rap_themes/sagopa-kajmer-4474a3e974.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Ezhel"
+      ],
+      "path": "images/secimler/rap_themes/ezhel-d6daefeeda.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Ben Fero"
+      ],
+      "path": "images/secimler/rap_themes/ben-fero-9d755b90f1.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Şanışer"
+      ],
+      "path": "images/secimler/rap_themes/saniser-36ef9e14f4.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Norm Ender"
+      ],
+      "path": "images/secimler/rap_themes/norm-ender-77d0fe8fae.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Khontkar"
+      ],
+      "path": "images/secimler/rap_themes/khontkar-8761e267c4.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Gazapizm"
+      ],
+      "path": "images/secimler/rap_themes/gazapizm-4b2845342f.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Uzi"
+      ],
+      "path": "images/secimler/rap_themes/uzi-23ff80fff8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Lvbel C5"
+      ],
+      "path": "images/secimler/rap_themes/lvbel-c5-367038f520.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Motive"
+      ],
+      "path": "images/secimler/rap_themes/motive-8290b5fb11.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Server Uraz"
+      ],
+      "path": "images/secimler/rap_themes/server-uraz-3492f91bd8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Hayki"
+      ],
+      "path": "images/secimler/rap_themes/hayki-924a2a2cd2.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Contra"
+      ],
+      "path": "images/secimler/rap_themes/contra-b9d55b1feb.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rap",
+        "Murda"
+      ],
+      "path": "images/secimler/rap_themes/murda-d6fc7c85ee.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Duman"
+      ],
+      "path": "images/secimler/rock_themes/duman-fe36806e10.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "maNga"
+      ],
+      "path": "images/secimler/rock_themes/manga-86f90e6cb9.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Teoman"
+      ],
+      "path": "images/secimler/rock_themes/teoman-27631d308d.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Şebnem Ferah"
+      ],
+      "path": "images/secimler/rock_themes/sebnem-ferah-0328810860.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "MFÖ"
+      ],
+      "path": "images/secimler/rock_themes/mfo-602857fcf2.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Barış Manço"
+      ],
+      "path": "images/secimler/rock_themes/baris-manco-69465a453d.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Cem Karaca"
+      ],
+      "path": "images/secimler/rock_themes/cem-karaca-aa5c6066de.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Erkin Koray"
+      ],
+      "path": "images/secimler/rock_themes/erkin-koray-c7cc38a825.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Mor ve Ötesi"
+      ],
+      "path": "images/secimler/rock_themes/mor-ve-otesi-4141e0723f.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Pinhani"
+      ],
+      "path": "images/secimler/rock_themes/pinhani-d0e6a5533c.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Gripin"
+      ],
+      "path": "images/secimler/rock_themes/gripin-dabf49d0c7.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Model"
+      ],
+      "path": "images/secimler/rock_themes/model-990d598b47.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Yüksek Sadakat"
+      ],
+      "path": "images/secimler/rock_themes/yuksek-sadakat-de4a235092.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Hayko Cepkin"
+      ],
+      "path": "images/secimler/rock_themes/hayko-cepkin-46f5fd5db0.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "rock",
+        "Kurban"
+      ],
+      "path": "images/secimler/rock_themes/kurban-bff51a0edb.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Hakan Şükür"
+      ],
+      "path": "images/secimler/futbol_themes/hakan-sukur-58c3f6c6d3.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Rüştü Reçber"
+      ],
+      "path": "images/secimler/futbol_themes/rustu-recber-e2ccf6d37a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Tanju Çolak"
+      ],
+      "path": "images/secimler/futbol_themes/tanju-colak-ebeed8c7ee.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Lefter Küçükandonyadis"
+      ],
+      "path": "images/secimler/futbol_themes/lefter-kucukandonyadis-3e557d079b.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Metin Oktay"
+      ],
+      "path": "images/secimler/futbol_themes/metin-oktay-e123791b28.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Hakan Çalhanoğlu"
+      ],
+      "path": "images/secimler/futbol_themes/hakan-calhanoglu-139a3f32ce.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Kenan Yıldız"
+      ],
+      "path": "images/secimler/futbol_themes/kenan-yildiz-3ff4fddc30.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Emre Belözoğlu"
+      ],
+      "path": "images/secimler/futbol_themes/emre-belozoglu-ef07314973.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Nihat Kahveci"
+      ],
+      "path": "images/secimler/futbol_themes/nihat-kahveci-d181bd36a5.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Tuncay Şanlı"
+      ],
+      "path": "images/secimler/futbol_themes/tuncay-sanli-4b501dc37b.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Rıdvan Dilmen"
+      ],
+      "path": "images/secimler/futbol_themes/ridvan-dilmen-c8d3581320.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Sergen Yalçın"
+      ],
+      "path": "images/secimler/futbol_themes/sergen-yalcin-f96b1648a6.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Hami Mandıralı"
+      ],
+      "path": "images/secimler/futbol_themes/hami-mandirali-f9a614b127.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "futbol",
+        "Ferdi Kadıoğlu"
+      ],
+      "path": "images/secimler/futbol_themes/ferdi-kadioglu-8d41a1a15a.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Naim Süleymanoğlu"
+      ],
+      "path": "images/secimler/sporcu_themes/naim-suleymanoglu-7036761e2e.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Hamza Yerlikaya"
+      ],
+      "path": "images/secimler/sporcu_themes/hamza-yerlikaya-076244f08f.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Eda Erdem"
+      ],
+      "path": "images/secimler/sporcu_themes/eda-erdem-b2ec98e1ea.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Zehra Güneş"
+      ],
+      "path": "images/secimler/sporcu_themes/zehra-gunes-98c1f87ac3.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Hidayet Türkoğlu"
+      ],
+      "path": "images/secimler/sporcu_themes/hidayet-turkoglu-ea58116ce6.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Mehmet Okur"
+      ],
+      "path": "images/secimler/sporcu_themes/mehmet-okur-645f2c04c3.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Servet Tazegül"
+      ],
+      "path": "images/secimler/sporcu_themes/servet-tazegul-58b0cf58f8.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Yusuf Dikeç"
+      ],
+      "path": "images/secimler/sporcu_themes/yusuf-dikec-925ff104ee.webp"
+    },
+    {
+      "key": [
+        "bracket",
+        "sporcu",
+        "Melissa Vargas"
+      ],
+      "path": "images/secimler/sporcu_themes/melissa-vargas-de648b6926.webp"
     }
   ]
 }

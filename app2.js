@@ -63,10 +63,18 @@ const QCATS = QUICK.map(c => {
 const QALL = QCATS.flatMap(c => c.qs);
 
 /* ---------- Paketler ve kodlar ---------- */
+// Soru + şık metni eskirse görsel de kullanımdan çıkar; sıra ve davet kodları değişmez.
+function presetArtKey(line, sharedOptions) {
+  const input = line + "\u0000" + (line.includes("|") ? "" : sharedOptions);
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < input.length; i++) hash = Math.imul(hash ^ input.charCodeAt(i), 0x01000193);
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
 PACKS.forEach(p => {
   p.qs = p.raw.trim().split("\n").map(l => {
     const a = l.split("|");
-    return { s: a[0], g: a.length === 3 ? a[1] : null, o: splitOpts(a.length === 1 ? p.opts : a[a.length - 1]) };
+    return { s: a[0], g: a.length === 3 ? a[1] : null,
+      o: splitOpts(a.length === 1 ? p.opts : a[a.length - 1]), artKey: presetArtKey(l, p.opts) };
   });
 });
 const PAIR_N = 12, B36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -144,6 +152,7 @@ function startPair(kind, pack) {
   showOnly("quiz"); renderPairQ();
 }
 function quizPlain() {
+  $("qPackArt")?.remove();
   const q = $("quiz"); q.classList.remove("storymode", "story-final-mode"); q.style.removeProperty("--sticker");
   $("qStory").hidden = true; $("qNext").hidden = true; $("qText").hidden = false; $("qOpts").hidden = false;
 }
@@ -155,6 +164,20 @@ function pairAdvance() {
   if (mine[P.pos] == null) return;
   if (++P.pos < PAIR_N) return renderPairQ();
   P.kind === "F" ? groupDone() : P.role === "A" ? pairShare() : pairResult();
+}
+function renderPackQuestionArt(q, pack, optionsIllustrated, box) {
+  if (optionsIllustrated || typeof PACK_QUESTION_ART === "undefined") return;
+  const src = PACK_QUESTION_ART[pack.id]?.[q.artKey];
+  if (!src || !/^[a-z]+-[a-f0-9]{8}$/.test(src)) return;
+  const img = el("img", "pack-question-art");
+  img.id = "qPackArt";
+  img.width = 900;
+  img.height = 280;
+  img.alt = "";  // Soru ve tüm şıklar metin olarak mevcut; sahne yardımcı bir tasvir.
+  img.decoding = "async";
+  img.addEventListener("error", () => img.remove(), { once: true });
+  img.src = "images/paketler/" + src + ".svg";
+  box.before(img);
 }
 function renderPairQ() {
   clearTimeout(pairTimer);
@@ -172,6 +195,7 @@ function renderPairQ() {
   const box = $("qOpts"); box.innerHTML = "";
   const photos = q.o.map(o => questionPhoto("pack", P.pack.id, q.s, o.x));
   const illustrated = photos.every(Boolean);
+  renderPackQuestionArt(q, P.pack, illustrated, box);
   q.o.forEach((o, i) => {
     const b = el("button", "opt" + (mine[P.pos] === i ? " on" : "")); b.type = "button";
     appendQuestionChoice(b, o, illustrated ? photos[i] : null);
@@ -532,6 +556,10 @@ function playStory(s) {
 }
 function storyArt(key) {
   if (typeof key !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(key) || typeof STORY_ART === "undefined" || !STORY_ART.has(key)) return null;
+  return storyFrame(`images/hikaye/${key}.webp`);
+}
+function storyFrame(src) {
+  if (!src) return null;
   const frame = el("div", "story-art"), img = el("img");
   frame.hidden = true;
   img.width = 960; img.height = 600;
@@ -539,7 +567,7 @@ function storyArt(key) {
   img.decoding = "async";
   img.addEventListener("load", () => { if (img.naturalWidth) frame.hidden = false; }, { once: true });
   img.addEventListener("error", () => { frame.remove(); }, { once: true });
-  img.src = `images/hikaye/${key}.webp`;
+  img.src = src;
   frame.append(img);
   return frame;
 }
@@ -561,7 +589,7 @@ function renderScene() {
   const st = $("qStory");
   st.hidden = false; st.dataset.route = tree ? incoming?.path || "" : incoming?.key || ""; st.dataset.outcome = ""; delete st.dataset.ending; st.replaceChildren();
   const bridge = incoming?.next ? el("p", "story-bridge", incoming.next) : null;
-  const cover = incoming ? storyArt(tree ? incoming.art : incoming.key) : null;
+  const cover = incoming ? storyArt(tree ? incoming.art : incoming.key) : storyFrame(questionPhoto("story-opening", s.id, s.title));
   if (cover) st.append(cover);
   if (bridge) st.append(bridge);
   st.append(el("p", "story-decision", sc.text));

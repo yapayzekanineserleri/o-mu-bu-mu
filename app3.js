@@ -280,6 +280,31 @@ function bracketResult() {
 }
 
 /* ---------- Sonuç testi ---------- */
+// Visuals annotate the existing question; they never change answer order or scores.
+function resetTestQuestionArt() {
+  const old = $("testQuestionArt");
+  if (old) old.remove();
+  $("quiz").classList.remove("test-visual-mode");
+}
+function showTestQuestionArt(photo) {
+  if (!photo) return;
+  const art = el("div", "test-question-art");
+  art.id = "testQuestionArt";
+  art.setAttribute("aria-hidden", "true");
+  const img = el("img");
+  img.alt = "";
+  img.width = 640;
+  img.height = 350;
+  img.decoding = "async";
+  img.setAttribute("fetchpriority", "high");
+  img.addEventListener("error", () => {
+    if (art.isConnected) resetTestQuestionArt();
+  }, {once:true});
+  img.src = photo;
+  art.append(img);
+  $("qText").after(art);
+  $("quiz").classList.add("test-visual-mode");
+}
 let TS = null, tsTimer = null;
 function playTest(t) {
   clearTimeout(tsTimer);
@@ -298,9 +323,11 @@ function renderTestQ() {
   $("qTrack").style.width = (TS.pos / n * 100) + "%";
   $("qWho").textContent = TS.ans[TS.pos] != null ? "Bu soruyu cevapladın. Değiştirmek için başka bir şıkka dokun." : "Sana en yakın olanı seç.";
   $("qText").textContent = item.q;
+  const testArt = typeof testQuestionVisual === "function" ? testQuestionVisual(t.id, item) : undefined;
+  showTestQuestionArt(testArt?.scene);
   const box = $("qOpts"); box.innerHTML = "";
   const choices = item.o.map(o => splitOpts(o[0])[0] || { e: "🔹", x: o[0] });
-  const photos = choices.map(op => questionPhoto("test", t.id, item.q, op.x));
+  const photos = choices.map((op, i) => questionPhoto("test", t.id, item.q, op.x) || testArt?.options?.[i]);
   const illustrated = photos.every(Boolean);
   choices.forEach((op, i) => {
     const b = el("button", "opt" + (TS.ans[TS.pos] === i ? " on" : "")); b.type = "button";
@@ -363,6 +390,7 @@ $("qBack").addEventListener("click", () => {
 const _quizPlain = quizPlain;
 quizPlain = function () {
   _quizPlain();
+  resetTestQuestionArt();
   $("quiz").classList.remove("vsmode"); $("qOpts").classList.remove("vs");
   $("qExit").textContent = "‹ Çık";
   const rail = $("brStage"), restart = $("brRestart");

@@ -1,0 +1,44 @@
+/* Scene panels are editorial context, not selectable or scored. */
+#quiz.test-visual-mode .qbody {
+  width: min(100%, 46rem);
+  margin: clamp(10px, 3vh, 32px) auto auto;
+  gap: 11px;
+}
+#quiz.test-visual-mode .qbody h2 {
+  font-size: clamp(28px, 5.7vw, 47px);
+  line-height: 1.02;
+  letter-spacing: -.027em;
+  text-transform: none;
+}
+.test-question-art {
+  line-height: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  height: clamp(133px, 28dvh, 278px);
+}
+.test-question-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+#quiz.test-visual-mode .opt {
+  padding: 10px 11px;
+  min-width: 0;
+  font-size: clamp(13px, 3.5vw, 16px);
+}
+#quiz.test-visual-mode .opt.with-choice-photo {
+  gap: 8px;
+}
+#quiz.test-visual-mode .opt.with-choice-photo .choice-thumb {
+  flex-basis: clamp(52px, 15vw, 76px);
+}
+@media (max-height: 670px) {
+  #quiz.test-visual-mode .qbody { gap: 7px; }
+  .test-question-art { height: clamp(97px, 24dvh, 170px); }
+}
+@media (min-width: 800px) and (min-height: 730px) {
+  .test-question-art { height: min(38dvh, 328px); }
+}

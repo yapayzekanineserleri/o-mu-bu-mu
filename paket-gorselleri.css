@@ -1,0 +1,21 @@
+/* Sabit sohbet paketi tasvirleri. Şıkların metni ve dokunma alanları değişmez. */
+.pack-question-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 45 / 14;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  object-fit: contain;
+}
+#quiz:has(.pack-question-art) .qbody h2 {
+  font-size: clamp(30px, 7.6vw, 48px);
+  line-height: 1.02;
+}
+@media (max-width: 450px) {
+  #quiz:has(.pack-question-art) .qbody { gap: 10px; }
+}
+@media (max-width: 450px) {
+  #quiz:has(.pack-question-art) .qbody { margin: clamp(18px, 5vh, 42px) auto auto; }
+  #quiz:has(.pack-question-art) .ptitle { font-size: clamp(15px, 4.5vw, 21px); white-space: normal; line-height: 1.1; }
+}
