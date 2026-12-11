@@ -123,7 +123,9 @@ const RANKS=[
  {id:'mudur',ad:'Emniyet Müdürü',rozet:'rozet_05_emniyet_muduru',xp:10000,olay:true,sorgu:true,maxq:5,ipucu:0,ozet:'5 soru, 30 dakika sınırı'}];
 const SITE=1;
 let RID=(()=>{try{return SITE?((JSON.parse(localStorage.getItem('dosya-acik-user')||'null')||{}).rutbe||'caylak'):(localStorage.getItem('dosya-acik-test-rutbe')||'komiser')}catch(e){return 'komiser'}})();
-const R=RANKS.find(r=>r.id===RID)||RANKS[0];
+// PİLOT: ilk vakada olay yeri ve sorgu her rütbeye açık. Kapatmak için PILOT=0 yap.
+const PILOT=1;
+const R=(r=>PILOT?{...r,olay:true,sorgu:true,maxq:r.xp<3000?10:r.maxq}:r)(RANKS.find(r=>r.id===RID)||RANKS[0]);
 const HINTS=['Saatin ne zaman kaybolduğunu daralt: bekçinin ifadesini ve kamera dökümünü yan yana koy. Kapı kaçta kilitlendi, yastığı kim, kaçta boş gördü?','Vitrinin içini biri silmiş. Kokuyu takip et: dükkânda o kokuda tek bir ürün var ve üstünde bir isim kısaltması yazıyor.'];
 // ===================== VAKA VERİSİ =====================
 const KEY='dosya-acik-001-v1';if(/[?&]yeni=1/.test(location.search)){try{localStorage.removeItem(KEY)}catch(e){}history.replaceState(null,'',location.pathname)}let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
