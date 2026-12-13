@@ -39,3 +39,7 @@
   line-height: 1.2;
   color: var(--ink);
 }
+
+/* Uzun sahnelerde, önce sonuç sonra yeni karar: ikisini aynı paragrafta sıkıştırma. */
+.storymode .story-decision { white-space: pre-line; line-height: 1.6; }
+.storymode .story-art img { background: var(--card, #1b1d22); }

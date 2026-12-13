@@ -421,7 +421,7 @@ function getStoryEnding(story, picks) {
 }
 const storyPaths = depth => depth === 0 ? [""] : storyPaths(depth - 1).flatMap(path => [path + "a", path + "b"]);
 const STORY_DEFAULT_DEPTH = 4;
-const STORY_MAX_DEPTH = 6;
+const STORY_MAX_DEPTH = 8;
 const STORY_END_PATHS = storyPaths(STORY_DEFAULT_DEPTH);
 const storyText = value => typeof value === "string" && value.trim().length > 0;
 const storyOwn = (obj, key) => !!obj && Object.prototype.hasOwnProperty.call(obj, key);
@@ -440,6 +440,7 @@ function validateStoryTree(tree) {
   if (!Number.isInteger(max) || max < (extended ? STORY_DEFAULT_DEPTH + 1 : STORY_DEFAULT_DEPTH) || max > STORY_MAX_DEPTH) return false;
   if (extended && (!Number.isSafeInteger(tree.version) || tree.version < 2)) return false;
   if (storyOwn(tree, "previousVersion") && (!extended || !Number.isSafeInteger(tree.previousVersion) || tree.previousVersion < 1 || tree.previousVersion >= tree.version)) return false;
+  if (storyOwn(tree, "previousEndingCount") && (!storyOwn(tree, "previousVersion") || !Number.isSafeInteger(tree.previousEndingCount) || tree.previousEndingCount < 1 || tree.previousEndingCount > 2 ** STORY_MAX_DEPTH)) return false;
   let visitedNodes = 0, visitedEnds = 0, deepest = 0;
   const endScenes = new Set();
   function visit(path) {
@@ -497,9 +498,28 @@ function storyEntry(storageKey, id) {
 const storySavedPaths = (paths, valid) => Array.isArray(paths) ? [...new Set(paths.filter(valid))] : [];
 function storyArchivedSeen(story, tree) {
   if (!storyOwn(tree, "previousVersion")) return [];
+  const archived = new Map();
+  const before = storyTreeVersion(tree);
   const entry = storyEntry(TREE_STORY_SEEN, story.id);
-  return entry?.version === tree.previousVersion ? storySavedPaths(entry.paths, path => STORY_END_PATHS.includes(path)) : [];
+  if (Number.isSafeInteger(entry?.version) && entry.version >= 1 && entry.version < before) {
+    const paths = storySavedPaths(entry.paths, path => STORY_END_PATHS.includes(path));
+    if (paths.length) archived.set(entry.version, { version: entry.version, paths, total: STORY_END_PATHS.length });
+  }
+  const revisions = storyEntry(REVISED_TREE_STORY_SEEN, story.id);
+  if (storyObject(revisions)) {
+    Object.entries(revisions).forEach(([key, seen]) => {
+      const version = Number(key);
+      if (!Number.isSafeInteger(version) || version < 1 || version >= before || String(version) !== key) return;
+      const paths = storySavedPaths(seen, path => typeof path === "string" && /^[ab]+$/.test(path) &&
+        path.length >= STORY_DEFAULT_DEPTH && path.length <= STORY_MAX_DEPTH);
+      if (paths.length) archived.set(version, {
+        version, paths, total: version === tree.previousVersion && tree.previousEndingCount >= paths.length ? tree.previousEndingCount : null
+      });
+    });
+  }
+  return [...archived.values()].sort((a, b) => b.version - a.version);
 }
+const storyArchivedLabel = entry => entry.total ? `${entry.paths.length} / ${entry.total} son` : `${entry.paths.length} son`;
 function storySeen(story, tree) {
   if (!tree) return storySavedPaths(storyEntry(LEGACY_STORY_SEEN, story.id), i => Number.isInteger(i) && i >= 0 && i < story.ends.length);
   const revised = storyOwn(tree, "maxDecisions"), version = storyTreeVersion(tree);
@@ -554,9 +574,40 @@ function playStory(s) {
   quizPlain();
   showOnly("quiz"); renderScene();
 }
-function storyArt(key) {
+function storyArtSrc(key) {
   if (typeof key !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(key) || typeof STORY_ART === "undefined" || !STORY_ART.has(key)) return null;
-  return storyFrame(`images/hikaye/${key}.webp`);
+  const extension = typeof STORY_ART_WRAPPED !== "undefined" && STORY_ART_WRAPPED.has(key) ? "svg" : "webp";
+  return `images/hikaye/${key}.${extension}`;
+}
+function storyDecisionSrc(story, tree, path, incomingArt) {
+  return storyArtSrc(tree.nodes[path]?.art) || storyArtSrc(incomingArt)
+    || (path === "" ? questionPhoto("story-opening", story.id, story.title) : null);
+}
+function storyOutcomeSrc(tree, path, art) {
+  return storyArtSrc(art) || storyArtSrc(tree.nodes[path]?.art);
+}
+function storyFinalSrc(end, art) {
+  return storyArtSrc(end.art) || storyArtSrc(art);
+}
+// İçerik kontrolü: eksik görsel, oynanabilir ağacı eski hikâyeye düşürmez.
+function storyArtGaps(story, tree) {
+  const gaps = [];
+  const add = (stage, path, src) => { if (!src) gaps.push({ stage, path }); };
+  const walk = (path, incomingArt) => {
+    const node = tree.nodes[path];
+    add("decision", path, storyDecisionSrc(story, tree, path, incomingArt));
+    node.opts.forEach((option, i) => {
+      const next = path + "ab"[i];
+      if (storyOwn(tree.endings, next)) {
+        add("ending", next, storyFinalSrc(tree.endings[next], option.art));
+      } else {
+        add("outcome", next, storyOutcomeSrc(tree, next, option.art));
+        walk(next, option.art);
+      }
+    });
+  };
+  walk("", null);
+  return gaps;
 }
 function storyFrame(src) {
   if (!src) return null;
@@ -589,7 +640,9 @@ function renderScene() {
   const st = $("qStory");
   st.hidden = false; st.dataset.route = tree ? incoming?.path || "" : incoming?.key || ""; st.dataset.outcome = ""; delete st.dataset.ending; st.replaceChildren();
   const bridge = incoming?.next ? el("p", "story-bridge", incoming.next) : null;
-  const cover = incoming ? storyArt(tree ? incoming.art : incoming.key) : storyFrame(questionPhoto("story-opening", s.id, s.title));
+  const cover = storyFrame(tree
+    ? storyDecisionSrc(s, tree, incoming?.path || "", incoming?.art)
+    : incoming ? storyArtSrc(incoming.key) : questionPhoto("story-opening", s.id, s.title));
   if (cover) st.append(cover);
   if (bridge) st.append(bridge);
   st.append(el("p", "story-decision", sc.text));
@@ -605,7 +658,7 @@ function renderScene() {
       box.hidden = true;
       if (cover) cover.remove();
       const outcome = el("div", "story-outcome");
-      const photo = storyArt(tree ? o.art : o.key);
+      const photo = storyFrame(tree ? storyOutcomeSrc(tree, o.path, o.art) : storyArtSrc(o.key));
       if (photo) outcome.append(photo);
       outcome.append(el("p", "story-picked", o.label), el("p", "out", o.out));
       st.append(outcome);
@@ -639,9 +692,10 @@ function renderStoryClosing(run) {
   title.id = "storyClosingTitle";
   title.tabIndex = -1;
   moment.append(title);
-  const actionArt = tree ? last.art : last.key;
-  const actionPhoto = end.art && end.art === actionArt ? null : storyArt(actionArt);
-  const closingPhoto = storyArt(end.art);
+  const actionSrc = storyArtSrc(tree ? last.art : last.key);
+  const closingSrc = storyArtSrc(end.art);
+  const actionPhoto = actionSrc === closingSrc ? null : storyFrame(actionSrc);
+  const closingPhoto = storyFrame(closingSrc);
   if (actionPhoto || last.out !== end.scene) {
     const action = el("div", "story-closing-action");
     if (actionPhoto) action.append(actionPhoto);
@@ -678,6 +732,7 @@ function storyEnd(run) {
   $("rEyebrow").textContent = `${s.title} · Hikâyenin sonu`;
   $("rTitle").textContent = end.title;
   $("rDesc").textContent = end.scene;
+  showQuestionResultPhoto(storyFinalSrc(end, tree ? last.art : last.key));
   const verdict = tree ? storyVerdictLabel(end) : null;
   if (verdict) {
     const assessment = fact("Bilanço", verdict);
@@ -687,7 +742,10 @@ function storyEnd(run) {
   if (storyText(end.place)) facts.append(fact("Bitiş yeri", end.place));
   facts.append(fact("Son kararın", last.label, last.out), fact("Gördüğün sonlar", `${seen.length} / ${count}`, seen.length < count ? "Farklı seçimlerle diğer sonları keşfet" : "Bu hikâyenin bütün sonlarını gördün"));
   const archived = storyArchivedSeen(s, tree);
-  if (archived.length) facts.append(fact("Önceki sürüm", `${archived.length} / ${STORY_END_PATHS.length} son`, "Önceki keşiflerin ayrı kayıtta korunuyor."));
+  if (archived.length) {
+    const label = archived.length === 1 ? storyArchivedLabel(archived[0]) : `${archived.reduce((n, entry) => n + entry.paths.length, 0)} son`;
+    facts.append(fact(archived.length === 1 ? "Önceki sürüm" : "Önceki sürümler", label, "Önceki keşiflerin ayrı kayıtlarda korunuyor."));
+  }
   picks.forEach((o, i) => {
     const li = el("li"), t = el("span");
     t.append(el("span", "q", `Bölüm ${i + 1}`), o.label, el("span", "q", o.out));
@@ -824,7 +882,7 @@ function renderHomeExtra() {
     const count = tree ? storyTerminalPaths(tree).length : s.ends.length;
     const archived = storyArchivedSeen(s, tree);
     const sub = storyOwn(tree, "maxDecisions")
-      ? `${storyRangeLabel(storyChapterRange(tree))} bölüm${archived.length ? ` · Önceki sürüm: ${archived.length}/${STORY_END_PATHS.length} son` : ""}` : "";
+      ? `${storyRangeLabel(storyChapterRange(tree))} bölüm${archived.length ? ` · Önceki keşif: ${archived.reduce((n, entry) => n + entry.paths.length, 0)} son` : ""}` : "";
     st.append(tile({ cls: "tale", h: s.h, em: s.em, name: s.title, sub, badge: `${storySeen(s, tree).length} / ${count} son`, go: () => playStory(s) }));
   });
   const total = ALL.length + QALL.length, done = ALL.filter(q => store.ans[q.id]).length + QALL.filter(q => store.ans[q.id]).length;
