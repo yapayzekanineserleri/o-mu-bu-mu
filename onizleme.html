@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' https://accounts.google.com https://cloudflareinsights.com https://*.goatcounter.com https://fonts.googleapis.com https://fonts.gstatic.com https://dosya-acik-api.yapayzekanineserleri.workers.dev; manifest-src 'self'; frame-src https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>O mu Bu mu Anketleri · Yeni giriş önizlemesi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="O mu, bu mu? Görselli anketler, Türk dizileri turnuvası, arkadaşlarınla oynayabileceğin oyunlar ve Dosya Açık dedektiflik vitrini.">
+<meta name="theme-color" content="#f7f6f0">
+<link rel="manifest" href="manifest.webmanifest?v=20261210b">
+<link rel="icon" type="image/png" href="images/logo/favicon.png">
+<link rel="apple-touch-icon" href="images/logo/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="O mu bu mu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a poster-like home (huge condensed title, topic tiles in their own colours)
+   and a full-screen play view built around one story card split into two worlds,
+   with the poll sticker on the seam, as in the Instagram highlights. */
+:root {
+  color-scheme: light;
+  --night: #f7f6f0;      /* page background */
+  --panel: #fffefa;      /* raised surfaces */
+  --ink: #1b2a24;        /* main text */
+  --muted: #505e54;      /* secondary text */
+  --line: #d9ddd3;       /* hairlines */
+  --accent: #265b46;
+  --on-accent: #ffffff;
+  --sticker: #7c4dff;    /* poll sticker colour, set per topic */
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--night); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+button { font-family: inherit; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ---------- Home ---------- */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 56px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.bar b { color: var(--ink); font-weight: 700; }
+.bar .total { font-variant-numeric: tabular-nums; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 40px; align-items: center; padding: 28px 0 40px; }
+.hero h1 {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(72px, 13vw, 168px); line-height: .82; letter-spacing: -.005em; margin: 0 0 20px;
+}
+.hero h1 span { display: block; }
+.hero h1 .bu { color: var(--night); background: var(--accent); width: fit-content; padding: 0 .12em .04em; transform: rotate(-2.5deg); margin-top: .06em; }
+.notice { margin: 0 0 18px; padding: 10px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--accent); font-size: 15px; max-width: 46ch; }
+.hero p.lead { margin: 0 0 22px; max-width: 46ch; font-size: 18px; color: var(--ink); }
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.mode { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; color: var(--muted); cursor: pointer; font-size: 13px; line-height: 1.3; }
+.mode b { display: block; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 2px; }
+.mode[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.mode[aria-pressed="true"] b { color: var(--accent); }
+.cta { border: 0; border-radius: 14px; padding: 15px 22px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 17px; cursor: pointer; }
+.cta:hover { filter: brightness(1.07); }
+
+.teaser { justify-self: center; width: min(100%, 300px); aspect-ratio: 9 / 15; border: 0; padding: 0; border-radius: 18px; overflow: hidden; cursor: pointer; position: relative; display: flex; flex-direction: column; transform: rotate(3deg); box-shadow: 0 30px 70px rgba(0,0,0,.55); color: #fff; }
+.teaser:hover { transform: rotate(1deg) scale(1.02); }
+.teaser { transition: transform .3s; }
+.teaser .th { flex: 1; display: grid; place-items: center; font-size: 76px; }
+.teaser .ts { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-2deg); width: 82%; background: #fff; color: #15171c; border-radius: 14px; overflow: hidden; text-align: left; box-shadow: 0 12px 28px rgba(0,0,0,.4); }
+.teaser .ts h3 { margin: 0; padding: 9px 10px; background: var(--sticker); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 19px; line-height: 1.02; text-transform: uppercase; text-align: center; }
+.teaser .ts div { margin: 7px; padding: 8px 10px; background: #eceef2; border-radius: 8px; font-size: 13px; font-weight: 500; line-height: 1.25; }
+.teaser .go { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 14px; border-top: 1px solid var(--line); padding-top: 18px; }
+.section-head h2 { font-family: var(--font-display); font-weight: 800; font-size: 34px; text-transform: uppercase; margin: 0; letter-spacing: .01em; }
+.section-head span { color: var(--muted); font-size: 14px; }
+.cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.cat { position: relative; text-align: left; border: 0; border-radius: 16px; padding: 14px 14px 12px; min-height: 148px; color: #fff; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; transition: transform .2s; }
+.cat:hover { transform: translateY(-3px); }
+.cat .em { font-size: 40px; line-height: 1; }
+.cat b { font-family: var(--font-display); font-weight: 800; font-size: 27px; line-height: .98; text-transform: uppercase; margin-top: auto; padding-top: 14px; text-wrap: balance; }
+.cat small { font-size: 12px; opacity: .85; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.cat .prog { height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); margin-top: 8px; overflow: hidden; }
+.cat .prog i { display: block; height: 100%; background: #fff; }
+.foot { margin-top: 28px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+.link { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 13px; padding: 0; }
+
+/* ---------- Play ---------- */
+.play { position: fixed; inset: 0; z-index: 10; background: var(--night); display: flex; flex-direction: column; gap: 10px; padding: 10px 12px 12px; }
+.ptop { display: flex; align-items: center; gap: 12px; }
+.pill { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.pill:hover { border-color: var(--muted); }
+.pill.solid { background: var(--sticker); border-color: transparent; color: #fff; font-weight: 700; }
+.ptitle { font-family: var(--font-display); font-weight: 800; font-size: 24px; text-transform: uppercase; line-height: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptitle small { font-family: var(--font-body); font-weight: 500; font-size: 13px; text-transform: none; color: var(--muted); margin-left: 8px; }
+.pcount { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.pcount.hot { color: var(--accent); font-weight: 700; font-size: 20px; }
+.track { height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--sticker); transition: width .3s; }
+.cardwrap { flex: 1; min-height: 0; display: grid; place-items: center; }
+
+.story { position: relative; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; border-radius: 18px; overflow: hidden; background: #000; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+.story.wide { aspect-ratio: 16 / 9; flex-direction: row; height: auto; max-height: 100%; width: min(100%, calc((100vh - 150px) * 16 / 9)); }
+.half { position: relative; flex: 1; min-width: 0; min-height: 0; border: 0; padding: 0; cursor: pointer; color: #fff; display: grid; place-items: center; overflow: hidden; transition: filter .3s, flex .3s; }
+.half::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.42)); pointer-events: none; }
+.half .glyph { position: relative; z-index: 1; font-size: clamp(64px, 16vh, 150px); line-height: 1; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); transition: transform .3s; }
+.story:not(.wide) .half.a .glyph { transform: translateY(-22%); }
+.story:not(.wide) .half.b .glyph { transform: translateY(22%); }
+.story.wide .half.a .glyph { transform: translate(-30%, -30%); }
+.story.wide .half.b .glyph { transform: translate(30%, -30%); }
+.half.photo-ready { background-size: cover !important; background-position: center !important; }
+.half.photo-ready .glyph { visibility: hidden; }
+.story.photo-wait .half, .story.photo-wait .choice { cursor: progress; }
+.half:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.tick { position: absolute; z-index: 2; right: 12px; display: none; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #fff; color: #111; padding: 5px 10px; border-radius: 999px; }
+.half.a .tick { top: 12px; } .half.b .tick { bottom: 12px; }
+.half.picked .tick { display: block; }
+.story.voted .half:not(.picked) { filter: grayscale(.9) brightness(.42); }
+.story.voted .half.picked { flex: 1.22; }
+.votes { position: absolute; z-index: 2; left: 0; right: 0; text-align: center; display: none; font-variant-numeric: tabular-nums; }
+.story.crowd .votes { display: block; }
+.votes b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 9vh, 96px); line-height: 1; text-shadow: 0 4px 18px rgba(0,0,0,.5); }
+.votes small { font-size: 14px; font-weight: 700; opacity: .9; }
+.story:not(.wide) .half.a .votes { top: 14px; } .story:not(.wide) .half.b .votes { bottom: 14px; }
+.story.wide .votes { bottom: 18px; }
+.story.crowd .half.lead .votes b { color: var(--accent); }
+
+.sticker { position: absolute; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 80%; max-width: 460px; background: #fff; color: #15171c; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+.story.wide .sticker { width: 40%; }
+.sticker h2 { margin: 0; padding: 11px 12px 10px; background: var(--sticker); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: clamp(21px, 2.6vh, 28px); line-height: 1.02; letter-spacing: .03em; text-transform: uppercase; text-align: center; text-wrap: balance; }
+.sticker ol { list-style: none; margin: 0; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
+.sticker li { display: block; }
+.sticker .choice { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; background: #eceef2; color: #15171c; border: 2px solid transparent; border-radius: 10px; padding: 12px 12px; min-height: 48px; font: 500 clamp(15px, 2vh, 17px)/1.25 var(--font-body); cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .1s; touch-action: manipulation; }
+.sticker .choice:hover { border-color: var(--sticker); }
+.sticker .choice:active { transform: scale(.98); }
+.sticker .choice:focus-visible { outline: 3px solid var(--sticker); outline-offset: 2px; }
+.sticker .choice .check { margin-left: auto; font-weight: 800; opacity: 0; }
+.sticker li .arrow { font-size: 12px; font-weight: 700; color: var(--sticker); flex: none; }
+.sticker li.picked .choice { background: var(--sticker); color: #fff; }
+.sticker li.picked .choice .check { opacity: 1; }
+.sticker li.picked .arrow { color: #fff; }
+.half { touch-action: manipulation; }
+.story .sticker ol { padding: 10px; gap: 8px; }
+
+.handoff { position: absolute; inset: 0; z-index: 8; background: linear-gradient(160deg, #221a3a, #0d0f14 65%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
+.handoff h3 { font-family: var(--font-display); font-weight: 800; font-size: 46px; line-height: .95; text-transform: uppercase; margin: 0; }
+.handoff p { margin: 0; color: var(--muted); max-width: 30ch; }
+
+.pbot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 40px; }
+.hint { color: var(--muted); font-size: 14px; flex: 1; min-width: 200px; }
+.hint b { color: var(--ink); }
+
+/* ---------- Result ---------- */
+.result { position: fixed; inset: 0; z-index: 11; background: var(--night); overflow-y: auto; }
+.result .inner { max-width: 640px; margin: 0 auto; padding: 28px 20px 40px; display: flex; flex-direction: column; gap: 16px; }
+.result .eyebrow { margin: 0; color: var(--muted); font-size: 14px; }
+.result h2 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(54px, 12vw, 92px); line-height: .88; margin: 0; color: var(--sticker); text-wrap: balance; }
+.result .desc { margin: 0; font-size: 17px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.fact { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.fact small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.fact b { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+.fact span { display: block; font-size: 13px; margin-top: 4px; }
+.rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.rows li { background: var(--panel); border-radius: 10px; padding: 9px 11px; display: flex; gap: 10px; align-items: flex-start; }
+.rows li .m { flex: none; width: 22px; text-align: center; }
+.rows li .who { color: var(--muted); font-size: 12px; display: block; }
+.ractions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ractions .pill { padding: 12px 18px; font-size: 15px; }
+
+/* ---------- Couple game ---------- */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.ptile { text-align: left; border: 0; border-radius: 16px; padding: 16px; color: #fff; display: flex; flex-direction: column; gap: 6px; min-height: 168px; font-family: inherit; }
+button.ptile { cursor: pointer; transition: transform .2s; }
+button.ptile:hover { transform: translateY(-3px); }
+.ptile .em { font-size: 40px; line-height: 1; }
+.ptile b { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: .98; text-transform: uppercase; margin-top: auto; text-wrap: balance; }
+.ptile small { font-size: 13px; line-height: 1.35; opacity: .92; }
+.ptile.know { background: linear-gradient(155deg, #d6336c, #5c1235); }
+.ptile.match { background: linear-gradient(155deg, #6741d9, #261259); }
+.ptile.join { background: var(--panel); border: 1px dashed var(--muted); color: var(--ink); }
+.ptile.join b { margin-top: 0; }
+.ptile.join small { color: var(--muted); opacity: 1; }
+.ptile.join .err { color: #ff8787; }
+.joinrow { display: flex; gap: 8px; margin-top: auto; }
+.joinrow input { flex: 1; min-width: 0; background: var(--night); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--ink); font: 700 15px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; }
+.joinrow input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.joinrow .pill { --sticker: #6741d9; }
+
+.quiz { position: fixed; inset: 0; z-index: 10; background: var(--night); display: flex; flex-direction: column; gap: 10px; padding: 10px 12px 16px; --sticker: #d6336c; overflow-y: auto; }
+.quiz.u { --sticker: #7950f2; }
+.qbody { width: min(100%, 620px); margin: auto; display: flex; flex-direction: column; gap: 14px; padding: 8px 4px; }
+.qwho { margin: 0; color: var(--sticker); font-weight: 700; font-size: 14px; filter: brightness(1.35); }
+.qbody h2 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(40px, 9vw, 64px); line-height: .94; margin: 0; text-wrap: balance; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.opt { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; color: var(--ink); font-size: 16px; font-weight: 500; line-height: 1.2; cursor: pointer; min-height: 64px; }
+.opt span { font-size: 28px; line-height: 1; flex: none; }
+.opt:hover { border-color: var(--muted); }
+.opt.on { background: var(--sticker); border-color: transparent; color: #fff; }
+#qBack { align-self: flex-start; }
+.codebox { font: 700 clamp(20px, 5.4vw, 30px) ui-monospace, Menlo, Consolas, monospace; letter-spacing: .05em; background: var(--panel); border: 1px dashed var(--muted); border-radius: 14px; padding: 16px; text-align: center; user-select: all; overflow-wrap: anywhere; }
+#rExtra { display: flex; flex-direction: column; gap: 8px; }
+.rows li .q { display: block; color: var(--muted); font-size: 12px; }
+
+.ptile.fam { background: linear-gradient(155deg, #e8590c, #5a1f05); }
+.ptile.live { grid-column: 1 / -1; background: linear-gradient(155deg, #265b46, #0f2a20); text-decoration: none; position: relative; }
+.joinrow textarea { flex: 1; min-width: 0; resize: vertical; background: var(--night); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--ink); font: 700 14px ui-monospace, Menlo, Consolas, monospace; }
+.joinrow textarea:focus-visible, .field:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.joinrow { align-items: flex-end; }
+.cats.small { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.cats.small .cat { min-height: 104px; padding: 12px; }
+.cats.small .cat .em { font-size: 28px; }
+.cats.small .cat b { font-size: 21px; padding-top: 8px; }
+.cat.tale b { font-size: 24px; }
+.cat .ends { position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 700; background: rgba(0,0,0,.35); padding: 3px 8px; border-radius: 999px; }
+.stext { margin: 0; font-size: clamp(18px, 2.6vw, 22px); line-height: 1.5; max-width: 60ch; }
+.stext .out { display: block; margin-top: 12px; padding-left: 12px; border-left: 3px solid var(--sticker); color: var(--ink); }
+.quiz.storymode h2 { font-size: clamp(30px, 6vw, 44px); color: var(--sticker); filter: brightness(1.3); }
+.quiz.storymode .opts { grid-template-columns: 1fr; }
+.field { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; color: var(--ink); font: 500 17px var(--font-body); }
+.packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.packs .cat { min-height: 120px; }
+.packs .cat b { font-size: 23px; }
+.sendback { margin: 0; font-weight: 700; font-size: 16px; color: var(--ink); }
+.card-out { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+.card-out img { width: 170px; border-radius: 12px; border: 1px solid var(--line); }
+.card-out small { color: var(--muted); font-size: 13px; max-width: 30ch; display: block; margin-bottom: 8px; }
+.copyline { background: var(--panel); border: 1px dashed var(--muted); border-radius: 14px; padding: 14px; font: 700 16px ui-monospace, Menlo, Consolas, monospace; user-select: all; overflow-wrap: anywhere; }
+
+.cat b { overflow-wrap: anywhere; hyphens: auto; }
+.light .qwho, .light .quiz.storymode h2, .light .stext .out { filter: brightness(.62) saturate(1.2); }
+.light .result h2 { filter: brightness(.68) saturate(1.2); }
+.light .story, .light .teaser { box-shadow: 0 24px 50px rgba(0,0,0,.18); }
+.secnote { margin: -6px 0 14px; color: var(--muted); font-size: 15px; max-width: 70ch; }
+.opts.vs { grid-template-columns: 1fr 1fr; gap: 14px; position: relative; }
+.opts.vs::after { content: "VS"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--night); border: 2px solid var(--sticker); color: var(--ink); font: 800 18px var(--font-display); pointer-events: none; }
+.opt.big { flex-direction: column; justify-content: center; text-align: center; gap: 10px; min-height: 200px; padding: 18px 12px; font-size: 19px; }
+.opt.big span { font-size: 58px; }
+.opt.big b { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; }
+.rows .pbar { display: block; height: 6px; border-radius: 3px; background: var(--line); margin-top: 6px; overflow: hidden; }
+.rows .pbar i { display: block; height: 100%; background: var(--sticker); border-radius: 3px; }
+.baracts { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500; cursor: pointer; }
+.chip:hover { border-color: var(--muted); }
+.lookwrap { position: relative; }
+.lookmenu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 6px; min-width: 210px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+.lookmenu button { display: flex; align-items: center; gap: 10px; background: none; border: 0; color: var(--ink); text-align: left; padding: 8px 10px; border-radius: 9px; cursor: pointer; font-size: 14px; }
+.lookmenu button:hover, .lookmenu button[aria-checked="true"] { background: var(--line); }
+.lookmenu .sw { width: 22px; height: 22px; border-radius: 50%; flex: none; border: 2px solid rgba(128,128,128,.4); }
+.iosnote { margin-top: 10px; background: var(--panel); border: 1px solid var(--accent); border-radius: 12px; padding: 10px 14px; font-size: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.sitefoot { margin-top: 48px; padding-top: 26px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.sitefoot #fTitle { font-family: var(--font-display); font-weight: 800; font-size: 34px; text-transform: uppercase; line-height: 1; }
+.sitefoot p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.sitefoot a { color: var(--ink); }
+.sitefoot h3 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 800; font-size: 20px; text-transform: uppercase; color: var(--muted); letter-spacing: .03em; }
+.social { display: flex; flex-direction: column; gap: 8px; }
+.social a, .sitefoot a.mail { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 15px; width: fit-content; max-width: 100%; }
+.social a:hover, .sitefoot a.mail:hover { color: var(--accent); }
+.sitefoot svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sitefoot a.mail span { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .sitefoot { grid-template-columns: 1fr; gap: 20px; }
+
+  .section-head { flex-wrap: wrap; }
+  .section-head h2 { font-size: 30px; }
+  .cats, .cats.small, .packs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cat { min-height: 118px; padding: 12px; }
+  .cat .em { font-size: 30px; }
+  .cat b, .cat.tale b { font-size: 20px; padding-top: 8px; }
+  .cats.small .cat b { font-size: 17px; }
+  .cat .ends { top: 8px; right: 8px; font-size: 10px; }
+  .opts { grid-template-columns: 1fr; }
+  .opts.vs { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt.big { min-height: 160px; padding: 14px 8px; }
+  .opt.big span { font-size: 46px; }
+  .opt.big b { font-size: 19px; }
+  .opt { min-height: 54px; padding: 11px 14px; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 18px; }
+  .modes { grid-template-columns: 1fr; }
+  .teaser { transform: rotate(2deg); }
+  .ptitle small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<link rel="stylesheet" href="anasayfa.css?v=20261210b">
+<link rel="stylesheet" href="yze-edisyon.css?v=20261210c">
+<link rel="stylesheet" href="test-gorselleri.css?v=1">
+<link rel="stylesheet" href="yze-sade.css?v=20261210c">
+<link rel="stylesheet" href="secim-gorselleri.css?v=1">
+<link rel="stylesheet" href="paket-gorselleri.css?v=1">
+<script src="data-tema.js?v=20261118a"></script>
+<script>
+/* Gündüz, varsayılan görünümdür. Gece paleti yönetim panelindeki TEMA'dan gelir. */
+var LOOK_PREF = "omubumu-tema-tercihi";
+var LOOKS = {
+  lacivert: { ad: "Lacivert (varsayılan)", night: "#152131", panel: "#1c2a3d", ink: "#edf2fa", muted: "#b2bdcf", line: "#34465c", accent: "#bfd3f4", onAccent: "#17263a" },
+  gunduz:   { ad: "Gündüz", light: true, night: "#f7f6f0", panel: "#fffefa", ink: "#1b2a24", muted: "#505e54", line: "#d9ddd3", accent: "#265b46", onAccent: "#ffffff" },
+  gece:     { ad: "Gece" },
+  gul:      { ad: "Gül",      night: "#1a0f16", panel: "#2a1824", ink: "#fff1f6", muted: "#c9a3b5", line: "#45293a", accent: "#ff6fa8", onAccent: "#1a0f16" },
+  okyanus:  { ad: "Okyanus",  night: "#06141c", panel: "#0e2430", ink: "#e8f7ff", muted: "#8fb3c4", line: "#1d3a48", accent: "#3fd0e0", onAccent: "#06141c" },
+  orman:    { ad: "Orman",    night: "#0c140e", panel: "#16241a", ink: "#eef6ea", muted: "#9db59f", line: "#26392a", accent: "#9be15d", onAccent: "#0c140e" },
+  kontrast: { ad: "Yüksek kontrast", night: "#000000", panel: "#111111", ink: "#ffffff", muted: "#d6d6d6", line: "#6a6a6a", accent: "#ffe600", onAccent: "#000000" }
+};
+function applyLook(name, remember) {
+  name = Object.prototype.hasOwnProperty.call(LOOKS, name) ? name : "lacivert";
+  var T = typeof TEMA === "object" ? TEMA : {}, L = LOOKS[name], r = document.documentElement.style;
+  var v = name === "gece" ? { night: T.renkArka || "#0d0f14", panel: T.renkPanel || "#171a22", ink: T.renkYazi || "#f4f1ea", muted: T.renkSoluk || "#9aa0ad", line: T.renkCizgi || "#2a2f3b", accent: T.renkVurgu || "#ffd23f", onAccent: "#15130a" } : L;
+  var map = { night: "--night", panel: "--panel", ink: "--ink", muted: "--muted", line: "--line", accent: "--accent", onAccent: "--on-accent" };
+  for (var k in map) r.setProperty(map[k], v[k]);
+  r.colorScheme = L.light ? "light" : "dark";
+  document.documentElement.dataset.look = name;
+  document.documentElement.classList.toggle("light", !!L.light);
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", v.night);
+  if (remember !== false) {
+    try { localStorage.setItem(LOOK_PREF, name); } catch (e) {}
+  }
+  window.CURRENT_LOOK = name;
+}
+(function () {
+  var T = typeof TEMA === "object" ? TEMA : {}, r = document.documentElement.style;
+  var fonts = [T.fontBaslik, T.fontMetin].filter(function (f) { return f && f !== "Barlow Condensed" && f !== "Onest"; });
+  if (fonts.length) {
+    var l = document.createElement("link"); l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?" + fonts.map(function (f) { return "family=" + encodeURIComponent(f) + ":wght@400;500;700;800"; }).join("&") + "&display=swap";
+    document.head.appendChild(l);
+  }
+  if (T.fontBaslik) r.setProperty("--font-display", '"' + T.fontBaslik + '", "Arial Narrow", Impact, sans-serif');
+  if (T.fontMetin) r.setProperty("--font-body", '"' + T.fontMetin + '", system-ui, -apple-system, "Segoe UI", sans-serif');
+  var saved = "lacivert";
+  try {
+    var explicit = localStorage.getItem(LOOK_PREF);
+    var legacy = localStorage.getItem("omubumu-gorunum");
+    /* Eski sürüm "gece"yi kendisi yazdığı için bu değer bir kullanıcı tercihi sayılmaz. */
+    saved = explicit || (legacy && legacy !== "gece" ? legacy : "lacivert");
+  } catch (e) {}
+  applyLook(saved, false);
+})();
+</script>
+<link rel="stylesheet" href="hikaye.css?v=20261213hikaye3">
+<style>
+/* YZEAnket keşif rafı. Ana katalog ve oyunların durumunu değiştirmez. */
+#home.refinery .edition-header { min-height:67px; }
+#home.refinery .discover { padding:clamp(33px,5.4vw,78px) 0 0; }
+#home.refinery .discover-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:clamp(18px,3vw,37px); }
+#home.refinery .discover-head h1 {
+  margin:0; color:var(--ink); font:700 clamp(49px,7.45vw,108px)/.98 var(--font-body); letter-spacing:-.082em;
+}
+#home.refinery .discover-head p { margin:12px 0 0; color:var(--muted); font-size:clamp(14px,1.38vw,18px); line-height:1.55; max-width:54ch; }
+#home.refinery .discover-arrows { display:flex; gap:8px; padding-bottom:1px; flex-shrink:0; }
+#home.refinery .discover-arrows button {
+  display:grid; place-items:center; width:45px;height:45px; padding:0; border-radius:50%; border:1px solid var(--edition-rule);
+  background:transparent; color:var(--ink); font-size:20px; line-height:1; cursor:pointer;
+}
+#home.refinery .discover-arrows button:hover:not(:disabled) { background:var(--edition-paper); border-color:var(--muted); }
+#home.refinery .discover-arrows button:disabled { opacity:.36; cursor:default; }
+#home.refinery .discover-rail {
+  display:grid; grid-auto-flow:column; grid-auto-columns:clamp(245px,29.7%,352px); gap:clamp(12px,1.7vw,22px);
+  margin:0; padding:6px 5px 10px; list-style:none; overflow-x:auto; overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory; scroll-padding-inline:5px; scrollbar-width:thin;
+  scrollbar-color:var(--edition-rule) transparent;
+}
+#home.refinery .discover-rail > li { min-width:0; scroll-snap-align:start; }
+#home.refinery .discover-card {
+  position:relative; isolation:isolate; display:flex; flex-direction:column; min-height:100%; color:var(--ink);
+  background:var(--edition-paper); border:1px solid var(--edition-rule); border-radius:14px; overflow:hidden; text-decoration:none;
+}
+#home.refinery .discover-card:hover { border-color:var(--muted); }
+#home.refinery .discover-card:focus-visible { outline-offset:2px; }
+#home.refinery .discover-image { position:relative; display:flex; aspect-ratio:1.68; overflow:hidden; background:#29415a; }
+#home.refinery .discover-image img { min-width:0; display:block; width:100%; height:100%; object-fit:cover; }
+#home.refinery .discover-anket .discover-image img { width:50%; }
+#home.refinery .discover-anket .discover-image img+img { border-left:2px solid #dae5eb; object-position:62% 57%; }
+#home.refinery .discover-hikaye img { object-position:62% 52%; }
+#home.refinery .discover-dosya img { object-position:58% 55%; }
+#home.refinery .discover-birlikte .discover-image { background:radial-gradient(ellipse at 40% 5%,#566d8c,#1b3046 85%); }
+#home.refinery .discover-tokens { position:absolute; inset:0; display:grid; place-items:center; isolation:isolate; }
+#home.refinery .discover-tokens::before { content:""; position:absolute; width:66%; height:190%; border:1px solid #c8daff43; border-radius:50%; transform:rotate(-43deg); box-shadow:0 0 0 13px #bad2ee13,0 0 0 26px #bad2ee12; }
+#home.refinery .discover-tokens i { position:absolute; display:grid; place-items:center; width:31%;height:68%; border-radius:12px;
+  border:1px solid #ffffff75; box-shadow:0 15px 19px #13213972; font:700 clamp(30px,4.4vw,63px)/1 var(--font-body); }
+#home.refinery .discover-tokens i:first-child { left:25%; background:#eadcb5; color:#213247; transform:rotate(-15deg); }
+#home.refinery .discover-tokens i:last-child { right:25%; background:#314e6b; color:#edf4ff; transform:translateY(-5%) rotate(14deg); }
+#home.refinery .discover-test .discover-image { background:radial-gradient(ellipse at 72% 18%,#8c6a63,#3b3048 87%); }
+#home.refinery .discover-test-art { position:absolute; inset:0; display:flex; align-items:center;justify-content:center; gap:8%; transform:rotate(-10deg); }
+#home.refinery .discover-test-art i { width:16%;height:40%; border-radius:50% 50% 47% 52%; border:1px solid #f6e6d9a4; background:#e5b3a9;box-shadow:0 0 0 11px #bd9aaa26; }
+#home.refinery .discover-test-art i:nth-child(2) { transform:translateY(-13%);background:#f0e2c9; }
+#home.refinery .discover-test-art i:nth-child(3) { transform:translateY(-24%);background:#bbacd6; }
+#home.refinery .discover-card-copy { display:grid; gap:4px; padding:14px 41px 16px 15px; }
+#home.refinery .discover-card-copy strong { display:block; font-size:clamp(17px,1.7vw,23px); line-height:1.22; letter-spacing:-.038em; }
+#home.refinery .discover-card-copy > span { color:var(--muted); font-size:13px; line-height:1.45; }
+#home.refinery .discover-go { position:absolute; right:15px; bottom:18px; color:var(--accent); font-size:20px; }
+#home.refinery .discover-foot { display:flex; align-items:center; gap:12px; justify-content:end; padding:8px 6px 0; color:var(--muted); font-size:12px; }
+#home.refinery .discover-meter { width:83px;height:2px; background:var(--edition-rule); position:relative; display:inline-block; overflow:hidden; }
+#home.refinery .discover-meter i { position:absolute; width:34%;height:100%; background:var(--accent); left:0; }
+html #home.refinery .discover-existing { margin-top:clamp(30px,5vw,68px); padding-top:clamp(25px,3.8vw,50px); border-top:1px solid var(--edition-rule); scroll-margin-top:12px; }
+#home.refinery #home-title { color:var(--ink); font:700 clamp(34px,4vw,59px)/1.07 var(--font-body); margin:0;letter-spacing:-.068em; }
+#home.refinery #home-title .bu { display:inline; margin:0; padding:0; background:none; color:inherit; white-space:nowrap; }
+@media(max-width:640px) {
+  #home.refinery .edition-header { min-height:56px; }
+  #home.refinery .discover { padding-top:34px; }
+  #home.refinery .discover-head { display:block; margin-bottom:18px; }
+  #home.refinery .discover-head h1 { font-size:clamp(43px,12.4vw,68px); }
+  #home.refinery .discover-head p { margin-top:9px; max-width:35ch; }
+  #home.refinery .discover-arrows { display:none; }
+  #home.refinery .discover-rail { grid-auto-columns:76%; gap:12px; }
+  #home.refinery .discover-card-copy { padding-top:13px; padding-bottom:14px; }
+  #home.refinery .discover-tokens i { font-size:43px; }
+}
+
+/* --- Giriş: tıklanan ana kartlar (önizleme) --- */
+#home.refinery .brand-robot{width:42px;height:42px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px #ffffff22,0 6px 18px #0007;animation:robotIn .9s cubic-bezier(.2,1.4,.4,1) both}
+#home.refinery .home-signature{display:flex;align-items:center;gap:11px}
+@keyframes robotIn{from{opacity:0;transform:scale(.4) rotate(-25deg)}to{opacity:1;transform:none}}
+.launch{padding:clamp(26px,4.4vw,64px) 0 0}
+.launch-head{display:flex;align-items:center;gap:clamp(14px,2vw,26px);margin-bottom:clamp(20px,3vw,38px)}
+.launch-head img{width:clamp(64px,8vw,104px);height:clamp(64px,8vw,104px);border-radius:24px;object-fit:cover;box-shadow:0 18px 40px #0009,0 0 0 1px #ffffff1f;animation:robotIn 1s .05s cubic-bezier(.2,1.4,.4,1) both}
+.launch-head h1{margin:0;color:var(--ink);font:700 clamp(40px,6.6vw,96px)/.98 var(--font-body);letter-spacing:-.075em;overflow:hidden}
+.launch-head h1 span{display:inline-block;animation:wordUp .8s cubic-bezier(.2,.9,.25,1) both}
+.launch-head h1 span:nth-child(2){animation-delay:.08s}.launch-head h1 span:nth-child(3){animation-delay:.16s}
+.launch-head p{margin:10px 0 0;color:var(--muted);font-size:clamp(14px,1.35vw,18px);animation:fadeUp .7s .3s both}
+@keyframes wordUp{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.launch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,214px);gap:clamp(10px,1.4vw,18px);margin:0;padding:0;list-style:none;perspective:1200px}
+.launch-grid>li{min-width:0;animation:tileIn .75s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(.25s + var(--i)*.07s)}
+@keyframes tileIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+.t-feature{grid-column:span 2;grid-row:span 2}.t-wide{grid-column:span 2}
+.tile{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:clamp(14px,1.6vw,22px);border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;background:#1b2a3b;border:1px solid #ffffff1a;box-shadow:0 10px 30px #0006;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .45s,border-color .3s;will-change:transform;-webkit-tap-highlight-color:transparent}
+.tile .bg{position:absolute;inset:0;z-index:-2;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.tile .bg img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .bg.split{display:flex}.tile .bg.split img{width:50%}.tile .bg.split img+img{border-left:2px solid #dae5eb}
+.tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0000 30%,#05101bcc 78%,#05101bf2)}
+.tile:before{content:"";position:absolute;inset:-40% -60%;z-index:1;background:linear-gradient(115deg,#0000 42%,#ffffff2e 50%,#0000 58%);transform:translateX(-60%);transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tile:hover,.tile:focus-visible{transform:translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 24px 50px #000a;border-color:#ffffff40}
+.tile:hover .bg,.tile:focus-visible .bg{transform:scale(1.07)}
+.tile:hover:before,.tile:focus-visible:before{transform:translateX(60%)}
+.tile:active{transform:scale(.97);transition-duration:.12s}
+.tile .tag{align-self:flex-start;margin-bottom:auto;padding:5px 10px;border-radius:20px;font:700 11px/1 var(--font-body);letter-spacing:.06em;background:#ffffff1f;backdrop-filter:blur(6px);border:1px solid #ffffff2e}
+.tile .tag.new{background:#e9b65c;color:#1d1408;border-color:#ffe0a3;box-shadow:0 0 0 0 #e9b65c88;animation:pulse 2.2s 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #e9b65c88}70%{box-shadow:0 0 0 12px #e9b65c00}100%{box-shadow:0 0 0 0 #e9b65c00}}
+.tile strong{display:block;font:700 clamp(19px,1.9vw,27px)/1.1 var(--font-body);letter-spacing:-.04em;text-shadow:0 2px 12px #0009}
+.t-feature .tile strong{font-size:clamp(30px,3.6vw,52px)}
+.tile small{display:block;margin-top:4px;color:#d6e2ea;font-size:clamp(12px,1vw,14px);line-height:1.4;max-width:42ch}
+.tile .go{position:absolute;right:clamp(14px,1.6vw,22px);bottom:clamp(14px,1.6vw,22px);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;border:1px solid #ffffff38;transition:transform .45s cubic-bezier(.2,1.4,.4,1),background .3s}
+.tile:hover .go{transform:translateX(3px) rotate(-45deg);background:#ffffff3a}
+.tile .copy{position:relative;padding-right:46px}
+.t-feature .cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 18px;border-radius:30px;background:#f2c46d;color:#1d1408;font:700 15px/1 var(--font-body);box-shadow:0 8px 24px #f2c46d55;transition:transform .3s}
+.t-feature .tile:hover .cta{transform:translateY(-2px)}
+.tile .ripple{position:absolute;border-radius:50%;background:#ffffff55;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none;z-index:2}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.tile .art{position:absolute;inset:0;z-index:-2}
+.launch-zoom{position:fixed;z-index:9999;border-radius:18px;overflow:hidden;pointer-events:none;background:#0b1622;box-shadow:0 30px 80px #000c;transition:all .5s cubic-bezier(.65,0,.2,1)}
+.launch-zoom img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.65,0,.2,1)}
+.launch-zoom.full{border-radius:0}
+.launch-zoom.out{opacity:0;transition:opacity .35s}
+.launch-note{display:flex;justify-content:center;margin-top:clamp(18px,2.6vw,30px);color:var(--muted);font-size:13px;animation:fadeUp .7s 1s both}
+.launch-note a{color:var(--muted);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.launch-note a:hover{color:var(--ink)}
+.flash-target{animation:flashT 1.2s ease}
+@keyframes flashT{0%{box-shadow:0 0 0 0 #f2c46d00}25%{box-shadow:0 0 0 4px #f2c46d77;border-radius:12px}100%{box-shadow:0 0 0 0 #f2c46d00}}
+@media(max-width:900px){.launch-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(140px,38vw,190px)}.t-feature{grid-column:span 2;grid-row:span 2}.t-wide{grid-column:span 2}}
+@media(max-width:640px){.launch-head img{border-radius:18px}.tile{border-radius:15px}.tile .go{display:none}.tile .copy{padding-right:0}}
+@media (prefers-reduced-motion:reduce){.launch *,.launch-zoom,#home.refinery .brand-robot{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap edition refinery" id="home">
+  <a class="home-skip" href="#home-content">İçeriğe geç</a>
+  <header class="edition-header">
+    <a class="home-signature" href="#home" aria-label="YZEAnket ana sayfası">
+      <img class="brand-robot" src="images/logo/robot-256.webp" alt="" width="42" height="42">
+      <span class="edition-identity"><b>YZEAnket</b></span>
+    </a>
+  </header>
+
+  <main id="home-content" tabindex="-1">
+    <section class="launch" aria-labelledby="launch-title">
+      <div class="launch-head">
+        <img src="images/logo/robot-256.webp" alt="" width="104" height="104">
+        <div>
+          <h1 id="launch-title"><span>O</span> <span>mu,</span> <span>bu mu?</span></h1>
+          <p>Bir oyun seç, tıkla, başla.</p>
+        </div>
+      </div>
+      <ul class="launch-grid" role="list">
+        <li class="t-feature" style="--i:0"><a class="tile" href="son-sefer/" data-zoom>
+          <span class="bg"><img src="images/anasayfa/son-sefer.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></span>
+          <span class="tag new">YENİ · 3B DEDEKTİF</span>
+          <span class="copy"><strong>Son Sefer</strong><small>Gece yarısı, son vapur kalkmadan iskelede kaybolan 27 numaralı çantanın sahibini bul. Yürü, incele, kimlik sor.</small><span class="cta">Vakayı aç →</span></span>
+        </a></li>
+        <li class="t-wide" style="--i:1"><a class="tile" href="dosya-acik/" data-zoom>
+          <span class="bg"><img src="images/anasayfa/dosya-acik-vitrin.webp" alt="" width="1200" height="675" decoding="async"></span>
+          <span class="tag">DEDEKTİF · DOSYA 01</span>
+          <span class="copy"><strong>Dosya Açık</strong><small>Delilleri incele, şüphelileri sorgula.</small></span><span class="go" aria-hidden="true">→</span>
+        </a></li>
+        <li style="--i:2"><a class="tile" href="#anket-oyna" data-zoom>
+          <span class="bg split"><img src="images/secimler/qtatil/deniz-tatili.webp" alt="" width="480" height="270" decoding="async"><img src="images/secimler/qtatil/kayak-tatili.webp" alt="" width="480" height="270" decoding="async"></span>
+          <span class="copy"><strong>Anketler</strong><small>İki seçenek, tek karar.</small></span><span class="go" aria-hidden="true">→</span>
+        </a></li>
+        <li style="--i:3"><a class="tile discover-birlikte" href="#birlikte" data-zoom>
+          <span class="art discover-image" aria-hidden="true" style="position:absolute;inset:0;aspect-ratio:auto"><span class="discover-tokens"><i>A</i><i>B</i></span></span>
+          <span class="copy"><strong>Birlikte oyna</strong><small>Aynı sorular, farklı telefonlar.</small></span><span class="go" aria-hidden="true">→</span>
+        </a></li>
+        <li class="t-wide" style="--i:4"><a class="tile" href="#diger-oyunlar" data-zoom>
+          <span class="bg"><img src="images/hikaye/orman-kapak.webp" alt="" width="480" height="270" decoding="async" style="object-position:62% 52%"></span>
+          <span class="copy"><strong>Hikâyeni seç</strong><small>Seçimlerin hikâyeyi değiştirir.</small></span><span class="go" aria-hidden="true">→</span>
+        </a></li>
+        <li style="--i:5"><a class="tile" href="#turnuvalar" data-zoom>
+          <span class="bg"><img src="images/anasayfa/diziler.webp" alt="" width="480" height="270" decoding="async"></span>
+          <span class="copy"><strong>Turnuvalar</strong><small>Şampiyonunu seç.</small></span><span class="go" aria-hidden="true">→</span>
+        </a></li>
+        <li style="--i:6"><a class="tile discover-test" href="#sonuc-testleri" data-zoom>
+          <span class="art discover-image" aria-hidden="true" style="position:absolute;inset:0;aspect-ratio:auto"><span class="discover-test-art"><i></i><i></i><i></i></span></span>
+          <span class="copy"><strong>Sonuç testleri</strong><small>Seçimlerin nereye çıkıyor?</small></span><span class="go" aria-hidden="true">→</span>
+        </a></li>
+      </ul>
+      <p class="launch-note"><a href="#anket-oyna" data-zoom-skip>Tüm anketlere göz at <span aria-hidden="true">↓</span></a></p>
+    </section>
+
+    <div class="edition-lead discover-existing" id="anket-oyna">
+      <section class="edition-intro" aria-labelledby="home-title">
+        <p class="home-kicker edition-label">Anketler ve oyunlar</p>
+        <h2 id="home-title"><span id="brandT1">O mu,</span> <span class="bu" id="brandT2">bu mu?</span></h2>
+        <p class="edition-intro-deck">İki seçenek.<br> Karar senin.</p>
+        <p class="notice" id="notice" hidden></p>
+        <div class="edition-start">
+          <button class="cta ed-button" type="button" id="mix">Karışık başla</button>
+          <a class="ed-together-link" id="togetherEntry" href="#birlikte">Birlikte oyna <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="modes" id="modes" role="group" aria-label="Anket oyun biçimi">
+          <button class="mode" type="button" data-mode="solo" title="Kendi hızında, tek kişilik tur"><b>Tek kişi</b></button>
+          <button class="mode" type="button" data-mode="duel" title="İkiniz de aynı soruları yanıtlayın"><b>Düello</b></button>
+        </div>
+        <p class="edition-index-note" id="leadCount"></p>
+      </section>
+
+      <figure class="edition-spot edition-random" id="rastgele">
+        <figcaption class="ed-caption"><span>Öne çıkan ikilem</span><span aria-hidden="true">A / B</span></figcaption>
+        <button class="teaser ed-poll" type="button" id="teaser" aria-label="Rastgele anketle başla">
+          <span class="ed-art-row" aria-hidden="true"><span class="th" id="tA"></span><span class="th" id="tB"></span></span>
+          <span class="ed-poll-content"><span id="tT"></span>
+            <span class="ed-poll-options"><span><i aria-hidden="true">A</i><span id="tTa"></span></span><span><i aria-hidden="true">B</i><span id="tTb"></span></span></span>
+          </span>
+          <span class="ed-poll-go"><span>Bu soruyla başla</span><span aria-hidden="true">→</span></span>
+        </button>
+      </figure>
+    </div>
+
+    <section class="home-section ed-together" id="birlikte" tabindex="-1" aria-labelledby="birlikte-baslik">
+      <div class="section-head ed-section-head"><div><h2 id="birlikte-baslik">Birlikte oyna</h2></div><span>Farklı telefonlardan, aynı oyunda.</span></div>
+      <div class="pair">
+        <a class="ptile live" href="canli/" id="liveEntry"><b>Canlı oda</b><small>Bir bağlantı paylaşın, aynı soruları eşzamanlı cevaplayın.</small></a>
+        <button class="ptile know" type="button" id="pairT"><b>Beni ne kadar tanıyor?</b><small>12 soruyu cevapla, arkadaşın seçimlerini tahmin etsin.</small></button>
+        <button class="ptile match" type="button" id="pairU"><b>Uyum testi</b><small>İkiniz de cevaplayın, kaç seçiminiz aynı görün.</small></button>
+        <button class="ptile fam" type="button" id="grpNew"><b>Aile ve grup anketi</b><small>Davet koduyla cevapları toplayın, ortak kararınızı görün.</small></button>
+        <details class="ptile join join-fold">
+          <summary>Oyun kodum var</summary>
+          <form id="joinForm">
+            <div class="joinrow"><textarea id="joinCode" rows="2" autocomplete="off" spellcheck="false" placeholder="Oyun kodunu yapıştır" aria-label="Oyun kodu"></textarea><button class="pill solid" type="submit">Aç</button></div>
+            <small class="err" id="joinErr" hidden></small>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <div class="case-section">
+      <section class="case-feature" id="dosya-acik" aria-labelledby="case-title">
+        <a class="case-feature-media" href="dosya-acik/" tabindex="-1" aria-hidden="true"><img width="1200" height="675" src="images/anasayfa/dosya-acik-vitrin.webp" alt="" fetchpriority="high"></a>
+        <div class="case-feature-copy">
+          <span class="case-label">Dedektiflik oyunu <span aria-hidden="true">·</span> Dosya 01</span>
+          <h2 id="case-title">Dosya Açık</h2>
+          <p class="case-lead">Moda Antika’da kilitli vitrinden bir altın saat kayboldu. Delilleri incele, şüphelileri sorgula.</p>
+          <div class="case-feature-actions">
+            <a class="case-play" href="dosya-acik/">Dosyayı aç <span aria-hidden="true">→</span></a>
+            <details class="case-fold" id="case-ranks">
+              <summary>Sıralama</summary>
+              <div class="case-fold-body" id="dosya-acik-bilgi">
+                <strong id="case-lb-top">Sıralama yükleniyor…</strong>
+                <p id="case-lb-list"></p>
+              </div>
+            </details>
+            <details class="case-fold" id="case-account">
+              <summary>Hesap</summary>
+              <div class="case-hesap case-fold-body" id="case-hesap"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="home-section ed-topics" id="konular" aria-labelledby="konular-baslik">
+      <div class="section-head ed-section-head"><div><h2 id="konular-baslik">Anketler</h2></div><span>Bir konu seç, turu başlat.</span></div>
+      <div class="cats home-topics" id="cats"></div>
+    </section>
+
+    <section class="home-section ed-stories" id="diger-oyunlar" aria-labelledby="hikaye-baslik">
+      <div class="section-head ed-section-head"><div><h2 id="hikaye-baslik">Hikâyeni seç</h2></div><span id="storyCount"></span></div>
+      <div class="ed-story-feature" id="editionStories" hidden></div>
+      <details class="ed-directory-details">
+        <summary>Tüm hikâyeler <span aria-hidden="true"></span></summary>
+        <div class="cats ed-directory" id="stories"></div>
+      </details>
+    </section>
+
+    <section class="home-section ed-tournaments" id="turnuvalar" aria-labelledby="turnuva-baslik">
+      <div class="section-head ed-section-head"><div><h2 id="turnuva-baslik">Turnuvalar</h2></div><span id="brCount"></span></div>
+      <p class="secnote">Her eşleşmede birini seç. Sonunda senin şampiyonun belli olsun.</p>
+      <div class="cats home-brackets" id="brackets"></div>
+    </section>
+
+    <div class="ed-shelves">
+      <section class="home-section ed-quick" id="hizli-secim" aria-labelledby="hizli-baslik">
+        <div class="section-head ed-section-head"><div><h2 id="hizli-baslik">Hızlı seçim</h2></div><span id="quickCount"></span></div>
+        <div class="cats small ed-directory" id="quick"></div>
+      <p class="photo-credits"><a href="gorsel-kaynaklari.html">Görsel kaynakları ve lisanslar</a></p>
+      </section>
+      <section class="home-section ed-tests" id="sonuc-testleri" aria-labelledby="testler-baslik">
+        <div class="section-head ed-section-head"><div><h2 id="testler-baslik">Sonuç testleri</h2></div><span id="tsCount"></span></div>
+        <div class="cats ed-directory" id="tests"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="sitefoot">
+    <div class="fbrand">
+      <b id="fTitle">O mu, bu mu?</b>
+      <p>Bu siteyi <a id="fHandle" href="https://instagram.com/yapayzekanineserleri" rel="noopener" target="_blank">@yapayzekanineserleri</a> hazırladı.</p>
+    </div>
+    <div class="fcol">
+      <h3>Takip et</h3>
+      <div class="social">
+        <a id="fIg" href="https://instagram.com/yapayzekanineserleri" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.6"/><path d="M8 6l1.5-2.5h5L16 6"/></svg>Instagram</a>
+        <a id="fYt" href="https://www.youtube.com/@yapayzekanineserlerii" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>YouTube</a>
+        <a id="fTt" href="https://www.tiktok.com/@yapayzekanineserlerii" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>TikTok</a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h3>Bize ulaş</h3>
+      <a class="mail" id="fMail" href="mailto:yapayzekanineserleri@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg><span id="fMailText">yapayzekanineserleri@gmail.com</span></a>
+    </div>
+    <div class="fcol site-prefs">
+      <h3>Tercihler</h3>
+      <span class="lookwrap">
+        <button class="chip home-look" type="button" id="lookBtn" aria-haspopup="true" aria-expanded="false">Görünüm</button>
+        <span class="lookmenu" id="lookMenu" role="menu" hidden></span>
+      </span>
+      <button class="chip" type="button" id="installBtn" hidden>Uygulamayı yükle</button>
+    </div>
+  </footer>
+  <div class="iosnote" id="iosNote" hidden>
+    <span>Safari’de <b>Paylaş</b> düğmesine dokun, ardından <b>Ana Ekrana Ekle</b>’yi seç.</span>
+    <button class="link" type="button" id="iosClose">Kapat</button>
+  </div>
+  <div class="foot">
+    <span class="total" id="total"></span>
+    <span>Anket cevapların yalnızca bu tarayıcıda saklanır.</span>
+    <button class="link" type="button" id="reset">İlerlemeyi sıfırla</button>
+  </div>
+
+</div>
+
+<section class="play" id="play" hidden>
+  <div class="ptop">
+    <button class="pill" type="button" id="exit">‹ Konular</button>
+    <div class="ptitle" id="ptitle"></div>
+    <div class="pcount" id="pcount"></div>
+  </div>
+  <div class="track"><i id="trackFill"></i></div>
+  <div class="cardwrap">
+    <div class="story" id="story">
+      <button class="half a" id="halfA" type="button" tabindex="-1"><span class="glyph" id="glyphA"></span><span class="tick">Seçildi</span><span class="votes"><b id="pctA"></b><small id="cntA"></small></span></button>
+      <button class="half b" id="halfB" type="button" tabindex="-1"><span class="glyph" id="glyphB"></span><span class="tick">Seçildi</span><span class="votes"><b id="pctB"></b><small id="cntB"></small></span></button>
+      <div class="sticker">
+        <h2 id="qTitle"></h2>
+        <ol>
+          <li id="liA"><button class="choice" type="button" id="choiceA"><span class="arrow" id="arA">▲</span><span id="textA"></span><span class="check" aria-hidden="true">✓</span></button></li>
+          <li id="liB"><button class="choice" type="button" id="choiceB"><span class="arrow" id="arB">▼</span><span id="textB"></span><span class="check" aria-hidden="true">✓</span></button></li>
+        </ol>
+      </div>
+      <div class="handoff" id="handoff" hidden>
+        <h3>Sıra 2. oyuncuda</h3>
+        <p>1. oyuncu ekrana bakmasın. Aynı 10 soru geliyor.</p>
+        <button class="pill solid" type="button" id="handoffGo">Hazırım</button>
+      </div>
+    </div>
+  </div>
+  <div class="pbot">
+    <div class="hint" id="hint"></div>
+    <button class="pill" type="button" id="timerBtn" hidden>15 sn sayaç</button>
+    <button class="pill" type="button" id="clearBtn" hidden>Oyları sıfırla</button>
+    <button class="pill" type="button" id="fsBtn" hidden>Tam ekran</button>
+    <button class="pill" type="button" id="prevBtn" hidden>‹ Önceki soru</button>
+    <button class="pill solid" type="button" id="nextBtn" hidden>Sonraki soru ›</button>
+  </div>
+</section>
+
+<section class="quiz" id="quiz" hidden>
+  <div class="ptop">
+    <button class="pill" type="button" id="qExit">‹ Çık</button>
+    <div class="ptitle" id="qMode"></div>
+    <div class="pcount" id="qCount"></div>
+  </div>
+  <div class="track"><i id="qTrack"></i></div>
+  <div class="qbody">
+    <p class="qwho" id="qWho"></p>
+    <h2 id="qText"></h2>
+    <div class="stext" id="qStory" aria-live="polite" hidden></div>
+    <div class="opts" id="qOpts"></div>
+    <button class="pill" type="button" id="qBack">‹ Önceki soru</button>
+    <button class="pill solid" type="button" id="qNext" hidden>Devam et ›</button>
+  </div>
+</section>
+
+<section class="result" id="share" hidden>
+  <div class="inner" id="panel"></div>
+</section>
+
+<section class="result" id="result" hidden>
+  <div class="inner">
+    <p class="eyebrow" id="rEyebrow"></p>
+    <h2 id="rTitle"></h2>
+    <p class="desc" id="rDesc"></p>
+    <div class="facts" id="rFacts"></div>
+    <div id="rExtra" hidden>
+      <p class="sendback">Bu sonuç kodunu ona geri gönder. Yapıştırınca o da aynı sonucu görür.</p>
+      <div class="codebox" id="rCode"></div>
+    </div>
+    <div id="rImg"></div>
+    <ul class="rows" id="rRows"></ul>
+    <div class="ractions">
+      <button class="pill solid" type="button" id="again"></button>
+      <button class="pill" type="button" id="copy">Sonucu kopyala</button>
+      <button class="pill" type="button" id="toHome">Konulara dön</button>
+    </div>
+  </div>
+</section>
+
+<script src="data-anket.js?v=20261210b"></script>
+<script src="data-hizli.js?v=20261118a"></script>
+<script src="data-pair0.js?v=20261118a"></script>
+<script src="data-paketler.js?v=20261211p"></script>
+<script src="data-hikaye.js?v=20261210b"></script>
+<script src="data-hikaye-agac.js?v=20261213hikaye3"></script>
+<script src="hikaye-gorseller.js?v=20261213hikaye3"></script>
+<script>
+const STORY_PHOTOS = new Map(Object.entries({
+  "🌧️ Hep yağmurlu bir şehirde yaşamak / 🏜️ Hep güneşli bir çöl kasabasında yaşamak": [
+    "images/story-pilot/01-a.webp",
+    "images/story-pilot/01-b.webp"
+  ],
+  "🛻 Seyyar arabada efsane bir lezzet / 🥂 Lüks restoranda tadı ortalama bir yemek": [
+    "images/story-pilot/02-a.webp",
+    "images/story-pilot/02-b.webp"
+  ],
+  "🌅 Her gün 05.00'te kalkıp çok verimli olmak / 🌃 Öğlen kalkıp gece yarısından sonra yaşamak": [
+    "images/story-pilot/03-a.webp",
+    "images/story-pilot/03-b.webp"
+  ],
+  "🐶 Köpek sahibi olup her sabah 6'da yürüyüş / 🐱 Kedi sahibi olup her gece 3'te koşturma": [
+    "images/story-pilot/04-a.webp",
+    "images/story-pilot/04-b.webp"
+  ],
+  "📖 Yanmadan önce İskenderiye Kütüphanesi'ni gezmek / 🗿 Piramitlerin yapılışını izlemek": [
+    "images/story-pilot/05-a.webp",
+    "images/story-pilot/05-b.webp"
+  ],
+  "🌌 Kuzey ışıklarını izlemek / 🏜️ Çölde yıldızların altında uyumak": [
+    "images/story-pilot/06-a.webp",
+    "images/story-pilot/06-b.webp"
+  ],
+  "🧸 En sevdiğin oyuncağı geri bulmak / 📷 Hiç görmediğin çocukluk fotoğraflarını bulmak": [
+    "images/story-pilot/07-a.webp",
+    "images/story-pilot/07-b.webp"
+  ],
+  "🥅 Penaltıda kaleci sen, atan dünyanın en iyisi / ⚽ Penaltıyı sen atıyorsun, kalede dünyanın en iyisi": [
+    "images/story-pilot/08-a.webp",
+    "images/story-pilot/08-b.webp"
+  ],
+  "🕌 1453'te İstanbul'un fethini izlemek / 🌕 1969'da Ay'a inişi izlemek": [
+    "images/story-pilot/09-a.webp",
+    "images/story-pilot/09-b.webp"
+  ],
+  "👨‍🍳 Hiç yemek yapmamak, ama bulaşık hep sende / 🧽 Her gün yemek yapmak, ama bulaşık yok": [
+    "images/story-pilot/10-a.webp",
+    "images/story-pilot/10-b.webp"
+  ],
+  "🛏️ Çok rahat yatak ama kötü yastık / 🪨 Sert yatak ama mükemmel yastık": [
+    "images/story-pilot/11-a.webp",
+    "images/story-pilot/11-b.webp"
+  ],
+  "🧸 Çocukluğunun oyununu yenilenmiş hâliyle oynamak / ✨ Hiç duyulmamış yepyeni bir oyun": [
+    "images/story-pilot/12-a.webp",
+    "images/story-pilot/12-b.webp"
+  ],
+  "📚 Önce kitabını okumak / 🍿 Önce filmini izlemek": [
+    "images/story-pilot/13-a.webp",
+    "images/story-pilot/13-b.webp"
+  ],
+  "🎤 Sevdiğin sanatçıyla sahnede bir şarkı söylemek / 🎧 Onunla stüdyoda bir şarkı kaydetmek": [
+    "images/story-pilot/14-a.webp",
+    "images/story-pilot/14-b.webp"
+  ],
+  "🏟️ Final maçını statta izleyip golü kaçırmak / 📺 Evde izleyip her anı görmek": [
+    "images/story-pilot/15-a.webp",
+    "images/story-pilot/15-b.webp"
+  ],
+  "✈️ 12 saatlik uçuşta orta koltuk / 🚌 24 saatlik otobüs yolculuğunda cam kenarı": [
+    "images/story-pilot/16-a.webp",
+    "images/story-pilot/16-b.webp"
+  ],
+  "🌋 Yanardağın kraterine bakmak / 🧊 Buzulların üzerinde yürümek": [
+    "images/story-pilot/17-a.webp",
+    "images/story-pilot/17-b.webp"
+  ],
+  "🛍️ Kapalıçarşı'da pazarlık etmek / 🏬 Alışveriş merkezinde etiket fiyatı": [
+    "images/story-pilot/18-a.webp",
+    "images/story-pilot/18-b.webp"
+  ],
+  "🧜 Deniz altı krallığında yaşamak / ☁️ Bulutların üstündeki şehirde yaşamak": [
+    "images/story-pilot/19-a.webp",
+    "images/story-pilot/19-b.webp"
+  ],
+  "🦅 Bir günlüğüne kartal olmak / 🐬 Bir günlüğüne yunus olmak": [
+    "images/story-pilot/20-a.webp",
+    "images/story-pilot/20-b.webp"
+  ],
+  "🏕️ Bir ay dağlarda çadırda / 🏨 Bir hafta beş yıldızlı otelde": [
+    "images/story-seri/seyahat0-a-251f79b286.webp",
+    "images/story-seri/seyahat0-b-db554d09d4.webp"
+  ],
+  "🗼 Kalabalık bir dünya şehrinde bir ay / 🏝️ Issız bir adada bir ay": [
+    "images/story-seri/seyahat1-a-1ab3083e5f.webp",
+    "images/story-seri/seyahat1-b-ef2e9335eb.webp"
+  ],
+  "🚐 Karavanla Türkiye turu / 🚢 Gemiyle dünya turu": [
+    "images/story-seri/seyahat2-a-b8d8565238.webp",
+    "images/story-seri/seyahat2-b-4ade638ccc.webp"
+  ],
+  "🚀 Uzaya turist olarak gitmek / 🤿 Okyanusun en derin noktasına inmek": [
+    "images/story-seri/seyahat5-a-85ff3e4ca9.webp",
+    "images/story-seri/seyahat5-b-2c17dfec66.webp"
+  ],
+  "🦁 Afrika'da safari / 🐧 Antarktika'da penguenler": [
+    "images/story-seri/seyahat10-a-4ee9f10968.webp",
+    "images/story-seri/seyahat10-b-904d5b0a30.webp"
+  ],
+  "🏝️ Maldivler'de bir hafta / 🏯 Japonya'da bir hafta": [
+    "images/story-seri/seyahat16-a-be3a0eed7d.webp",
+    "images/story-seri/seyahat16-b-1bbc9d515c.webp"
+  ],
+  "🚂 Trenle Avrupa turu / 🛣️ Arabayla Anadolu turu": [
+    "images/story-seri/seyahat18-a-89b5409091.webp",
+    "images/story-seri/seyahat18-b-71ef3e222f.webp"
+  ],
+  "🎈 Kapadokya'da balona binmek / 🏊 Ege'de koy koy yüzmek": [
+    "images/story-seri/seyahat21-a-dde23fd568.webp",
+    "images/story-seri/seyahat21-b-c8e3d08613.webp"
+  ],
+  "🏰 Bir şatoda tek başına bir gece / 🌳 Ormanda bir ağaç evde tek başına bir gece": [
+    "images/story-seri/seyahat23-a-7ebbeea2cd.webp",
+    "images/story-seri/seyahat23-b-830b6102a7.webp"
+  ],
+  "🦕 Dinozorları canlı görmek / 🛸 3000 yılını görmek": [
+    "images/story-seri/zaman2-a-d1f2bbd2c5.webp",
+    "images/story-seri/zaman2-b-ca89fb4c28.webp"
+  ],
+  "🏰 Osmanlı sarayında bir gün geçirmek / 🏛️ Antik Roma senatosunda bir gün geçirmek": [
+    "images/story-seri/zaman15-a-bc20b9328d.webp",
+    "images/story-seri/zaman15-b-e793fa5819.webp"
+  ],
+  "🎻 1800'lerde bir baloda dans etmek / 🕺 1970'lerde bir diskoda dans etmek": [
+    "images/story-seri/zaman22-a-7d2872c6fe.webp",
+    "images/story-seri/zaman22-b-3077ddda09.webp"
+  ],
+  "🍜 Gittiğin her yerde sadece yerel yemek / 🍔 Her yerde hep bildiğin yemek": [
+    "images/story-seri/seyahat11-a-df94555cc3.webp",
+    "images/story-seri/seyahat11-b-dc63cb5c5e.webp"
+  ],
+  "⛺ Dağ başında yıldızlar ama tuvalet yok / 🏨 Şehir otelinde konfor ama manzara yok": [
+    "images/story-seri/seyahat15-a-fbd3e907ef.webp",
+    "images/story-seri/seyahat15-b-75af51ec89.webp"
+  ],
+  "💎 Lüks ama sadece bir hafta / 🎒 Ucuz ama tam üç ay": [
+    "images/story-seri/seyahat17-a-002f294cdd.webp",
+    "images/story-seri/seyahat17-b-934c6144f8.webp"
+  ],
+  "🧳 Tek başına gezmek / 👨‍👩‍👧 Kalabalık bir grupla gezmek": [
+    "images/story-seri/seyahat3-a-2cbcf6a157.webp",
+    "images/story-seri/seyahat3-b-e0d181d515.webp"
+  ],
+  "📸 Her anı fotoğraflamak / 👀 Hiç fotoğraf çekmeden yaşamak": [
+    "images/story-seri/seyahat4-a-eb03dd1706.webp",
+    "images/story-seri/seyahat4-b-862c19a63b.webp"
+  ],
+  "🗺️ Haritasız ve plansız gezmek / 🧭 Her adımı rehberle gezmek": [
+    "images/story-seri/seyahat9-a-91c76c5185.webp",
+    "images/story-seri/seyahat9-b-4863781e79.webp"
+  ],
+  "🏙️ Şehrin tam ortasında küçük bir daire / 🏡 Şehirden 2 saat uzakta bahçeli bir ev": [
+    "images/story-seri/yasam0-a-451a8a7122.webp",
+    "images/story-seri/yasam0-b-b2e05a4a06.webp"
+  ],
+  "📵 Bir yıl telefonsuz yaşamak / 🍭 Bir yıl şekersiz yaşamak": [
+    "images/story-seri/yasam1-a-69caeaab78.webp",
+    "images/story-seri/yasam1-b-73376668c1.webp"
+  ],
+  "📝 Her şeyi listeyle planlayarak yaşamak / 🌊 Her şeyi akışına bırakmak": [
+    "images/story-seri/yasam10-a-39e5ed1589.webp",
+    "images/story-seri/yasam10-b-6189207b88.webp"
+  ],
+  "🧹 Her gün 10 dakika temizlik / 🧼 Haftada bir gün baştan sona temizlik": [
+    "images/story-seri/yasam11-a-483fb4e34c.webp",
+    "images/story-seri/yasam11-b-cb53e19fad.webp"
+  ],
+  "🌍 Her 2 yılda bir başka ülkede yaşamak / 🏡 Ömür boyu aynı evde yaşamak": [
+    "images/story-seri/yasam12-a-2fc7bc5bb5.webp",
+    "images/story-seri/yasam12-b-5674f5b9a6.webp"
+  ],
+  "👨‍👩‍👧‍👦 Kalabalık bir ailenin içinde yaşamak / 🧍 Tamamen tek başına yaşamak": [
+    "images/story-seri/yasam13-a-bc84f8389a.webp",
+    "images/story-seri/yasam13-b-d1e5f2dfd6.webp"
+  ],
+  "☀️ Sonsuza kadar yaz / ❄️ Sonsuza kadar kış": [
+    "images/story-seri/yasam15-a-3712932964.webp",
+    "images/story-seri/yasam15-b-211210ec01.webp"
+  ],
+  "🛋️ Hafta sonu evden hiç çıkmamak / 🚗 Hafta sonu evde hiç durmamak": [
+    "images/story-seri/yasam16-a-f0c9ea1fda.webp",
+    "images/story-seri/yasam16-b-abedb7ff39.webp"
+  ],
+  "🌲 Ormanın içinde internetsiz bir kulübe / 🏢 Gökdelenin en üst katında küçük bir stüdyo": [
+    "images/story-seri/yasam18-a-384bbef21b.webp",
+    "images/story-seri/yasam18-b-9d0aa846e6.webp"
+  ],
+  "🔧 Her şeyi kendin yapmak: yemek, tamir, temizlik / 💳 Her iş için birine para vermek": [
+    "images/story-seri/yasam19-a-1568dffe03.webp",
+    "images/story-seri/yasam19-b-861f697f2d.webp"
+  ],
+  "🏖️ Tatilde hiç iş mesajı açmamak, dönüşte yığınla iş / 💻 Tatilde her gün 30 dakika çalışıp rahat dönmek": [
+    "images/story-seri/yasam21-a-0c925a0e75.webp",
+    "images/story-seri/yasam21-b-d8198a4bc1.webp"
+  ],
+  "🧳 Az eşyayla sade yaşamak / 🗃️ Her anıyı saklayıp biriktirmek": [
+    "images/story-seri/yasam3-a-4eba447559.webp",
+    "images/story-seri/yasam3-b-6e2531a4b8.webp"
+  ],
+  "👕 Her gün aynı kıyafeti giymek / 👗 Bir kıyafeti sadece bir kez giyebilmek": [
+    "images/story-seri/yasam4-a-87604d4849.webp",
+    "images/story-seri/yasam4-b-ac92b5dfb8.webp"
+  ],
+  "🏠 Küçük ev, harika komşular / 🏰 Büyük ev, çekilmez komşular": [
+    "images/story-seri/yasam8-a-e37206e547.webp",
+    "images/story-seri/yasam8-b-e090f50d56.webp"
+  ],
+  "🍫 Ömür boyu tatlı yememek / 🧂 Ömür boyu tuzlu atıştırmalık yememek": [
+    "images/story-seri/yemek0-a-8090098483.webp",
+    "images/story-seri/yemek0-b-9c1d51f6dd.webp"
+  ],
+  "🍽️ Ömür boyu tek bir yemek yemek / 🎲 Her öğün ne çıkacağını bilmemek": [
+    "images/story-seri/yemek1-a-2a6c49dd76.webp",
+    "images/story-seri/yemek1-b-9da44301e9.webp"
+  ],
+  "👵 Anneannenin bütün tariflerini kusursuz yapabilmek / 👨‍🍳 Dünyanın en iyi restoranında şef olmak": [
+    "images/story-seri/yemek10-a-2fee2b42b4.webp",
+    "images/story-seri/yemek10-b-7c7210f6ff.webp"
+  ],
+  "🥗 Ömür boyu sağlıklı ama sıradan yemekler / 🍟 Ömür boyu lezzetli ama zararlı yemekler": [
+    "images/story-seri/yemek13-a-ba0b4d08c7.webp",
+    "images/story-seri/yemek13-b-26070b452f.webp"
+  ],
+  "🧅 Menemen soğanlı / 🍅 Menemen soğansız": [
+    "images/story-seri/yemek17-a-671fc5124d.webp",
+    "images/story-seri/yemek17-b-b49a7c5b5d.webp"
+  ],
+  "🥘 Her gün anne yemeği / 🍾 Ayda bir dünyanın en iyi restoranı": [
+    "images/story-seri/yemek19-a-b0ab403f3a.webp",
+    "images/story-seri/yemek19-b-b92467ecf8.webp"
+  ],
+  "🌶️ Acı biber yeme yarışmasına katılmak / 🍋 Limon ısırma yarışmasına katılmak": [
+    "images/story-seri/yemek21-a-434903cb8e.webp",
+    "images/story-seri/yemek21-b-16412f5f93.webp"
+  ],
+  "🌶️ Her yemeğin çok acı olması / 🍬 Her yemeğin hafif tatlı olması": [
+    "images/story-seri/yemek3-a-c9ded139b8.webp",
+    "images/story-seri/yemek3-b-79787fbaef.webp"
+  ],
+  "🧄 Bir ay her gün çiğ sarımsak / 🧅 Bir ay her gün çiğ soğan": [
+    "images/story-seri/yemek4-a-da0d22992d.webp",
+    "images/story-seri/yemek4-b-188c8ec8d5.webp"
+  ],
+  "🍵 Ömür boyu çaysız yaşamak / ☕ Ömür boyu kahvesiz yaşamak": [
+    "images/story-seri/yemek5-a-a3ed83ef15.webp",
+    "images/story-seri/yemek5-b-84b764a288.webp"
+  ],
+  "🥙 Bir yıl her gün döner / 🍕 Bir yıl her gün pizza": [
+    "images/story-seri/yemek6-a-be3016ef37.webp",
+    "images/story-seri/yemek6-b-838b8c2ac9.webp"
+  ],
+  "🌍 Ömür boyu sadece Türk mutfağı / 🌐 Ömür boyu Türk mutfağı hariç her şey": [
+    "images/story-seri/yemek7-a-277f83b457.webp",
+    "images/story-seri/yemek7-b-21ca2abaca.webp"
+  ],
+  "🍞 Bir yıl ekmeksiz / 🍝 Bir yıl pilavsız ve makarnasız": [
+    "images/story-seri/yemek9-a-a2ba2cb631.webp",
+    "images/story-seri/yemek9-b-6fc4beefc9.webp"
+  ],
+  "🏺 Göbeklitepe'yi yapanlarla tanışmak / 🐎 Truva atının şehre alındığı günü görmek": [
+    "images/story-seri/zaman11-a-4646d4af0f.webp",
+    "images/story-seri/zaman11-b-75e7de1e3d.webp"
+  ],
+  "🤠 Vahşi Batı'da şerif olmak / 🏴‍☠️ Karayipler'de korsan olmak": [
+    "images/story-seri/zaman14-a-daff095b85.webp",
+    "images/story-seri/zaman14-b-80cc54e7e9.webp"
+  ],
+  "📻 Televizyonun olmadığı yıllarda yaşamak / 🤖 Robotların her işi yaptığı yıllarda yaşamak": [
+    "images/story-seri/zaman19-a-f73091ab3a.webp",
+    "images/story-seri/zaman19-b-a5b2cc7d44.webp"
+  ],
+  "🎼 Mozart'ı canlı dinlemek / 🎨 Leonardo da Vinci'yi çalışırken izlemek": [
+    "images/story-seri/zaman21-a-a2d2411160.webp",
+    "images/story-seri/zaman21-b-742dfc6e7e.webp"
+  ],
+  "🗓️ 100 yıl öncesinde bir hafta yaşamak / 🛰️ 100 yıl sonrasında bir hafta yaşamak": [
+    "images/story-seri/zaman9-a-ca63ae7db6.webp",
+    "images/story-seri/zaman9-b-1e048793e6.webp"
+  ],
+  "🦁 Aslan kadar cesur olmak / 🦉 Baykuş kadar bilge olmak": [
+    "images/story-seri/hayvan1-a-854132956b.webp",
+    "images/story-seri/hayvan1-b-2c6e1af514.webp"
+  ],
+  "🐾 Barınaktan yaşlı bir köpek sahiplenmek / 🐱 Sokaktan yavru bir kedi sahiplenmek": [
+    "images/story-seri/hayvan11-a-039bb3e514.webp",
+    "images/story-seri/hayvan11-b-c22358193d.webp"
+  ],
+  "🦊 Tilki kadar kurnaz olmak / 🦦 Su samuru kadar oyuncu olmak": [
+    "images/story-seri/hayvan12-a-387159ba7a.webp",
+    "images/story-seri/hayvan12-b-c08bf1d2b9.webp"
+  ],
+  "🐘 Fil kadar güçlü olmak / 🐆 Çita kadar hızlı olmak": [
+    "images/story-seri/hayvan2-a-a068b4106f.webp",
+    "images/story-seri/hayvan2-b-0c1910a54b.webp"
+  ],
+  "🐻‍❄️ Kutup ayısını doğada görmek / 🐅 Kaplanı doğada görmek": [
+    "images/story-seri/hayvan23-a-e13f41600e.webp",
+    "images/story-seri/hayvan23-b-472f761061.webp"
+  ],
+  "🦋 Kelebek gibi baştan dönüşmek / 🐢 Kaplumbağa gibi 150 yıl yaşamak": [
+    "images/story-seri/hayvan3-a-e52b5fec4f.webp",
+    "images/story-seri/hayvan3-b-bc646ac4aa.webp"
+  ],
+  "🐺 Kurt sürüsünün lideri olmak / 🦅 Tek başına süzülen bir şahin olmak": [
+    "images/story-seri/hayvan6-a-5776949e7a.webp",
+    "images/story-seri/hayvan6-b-572a73d3a0.webp"
+  ],
+  "🐳 Balinaların şarkısını anlamak / 🐦 Kuşların ötüşünü anlamak": [
+    "images/story-seri/hayvan8-a-2d6d1a8ab9.webp",
+    "images/story-seri/hayvan8-b-6c0794eb7d.webp"
+  ],
+  "🎯 Son dakikada golü atmak / 🧤 Son dakikada penaltıyı kurtarmak": [
+    "images/story-seri/spor1-a-7e435bc62a.webp",
+    "images/story-seri/spor1-b-da5f8fe8e8.webp"
+  ],
+  "🏅 Olimpiyatlarda dördüncü olmak / 🥇 Bölge şampiyonasında birinci olmak": [
+    "images/story-seri/spor13-a-a3e2544c0f.webp",
+    "images/story-seri/spor13-b-a2c7f12ecc.webp"
+  ],
+  "🧠 Satranç dünya şampiyonunu bir kez yenmek / 🏃 100 metrede bir kez dünya rekoru kırmak": [
+    "images/story-seri/spor16-a-06787923f2.webp",
+    "images/story-seri/spor16-b-8f21865066.webp"
+  ],
+  "🧗 Everest'in zirvesine çıkmak / 🏊 Boğaz'ı yüzerek geçmek": [
+    "images/story-seri/spor18-a-c14b728116.webp",
+    "images/story-seri/spor18-b-816e1b7b1b.webp"
+  ],
+  "🎙️ Maç spikeri olmak / 🟨 Hakem olmak": [
+    "images/story-seri/spor19-a-d586531d3e.webp",
+    "images/story-seri/spor19-b-3c395d166f.webp"
+  ],
+  "🏆 Dünya Kupası kazanmak / 🥇 Olimpiyat altını kazanmak": [
+    "images/story-seri/spor2-a-332f8b5313.webp",
+    "images/story-seri/spor2-b-9a8cd44fca.webp"
+  ],
+  "🧤 Halı sahada kaleci olmak / 🎯 Halı sahada forvet olmak": [
+    "images/story-seri/spor21-a-db36c317ec.webp",
+    "images/story-seri/spor21-b-1901577363.webp"
+  ],
+  "👟 Her gün 10 bin adım / 🏋️ Haftada üç gün yoğun antrenman": [
+    "images/story-seri/spor23-a-c659293cae.webp",
+    "images/story-seri/spor23-b-7fb461128b.webp"
+  ],
+  "🪑 Sevdiğin takımda yedek kalmak / ⭐ Küçük bir takımda yıldız olmak": [
+    "images/story-seri/spor4-a-000d400c65.webp",
+    "images/story-seri/spor4-b-317cc01943.webp"
+  ],
+  "🧢 Efsane bir teknik direktör olmak / 👟 Efsane bir oyuncu olmak": [
+    "images/story-seri/spor8-a-c7b2a49e10.webp",
+    "images/story-seri/spor8-b-aa0f07f679.webp"
+  ],
+  "🙈 Saklambaç / 🏃 Yakalamaca": [
+    "images/story-seri/nostalji1-a-1c253699e9.webp",
+    "images/story-seri/nostalji1-b-8b6c70df98.webp"
+  ],
+  "🧃 Beslenme çantası / 🥪 Kantin sırası": [
+    "images/story-seri/nostalji10-a-75ac302bc8.webp",
+    "images/story-seri/nostalji10-b-a57358073e.webp"
+  ],
+  "✏️ Kokulu silgi koleksiyonu / 🔮 Misket koleksiyonu": [
+    "images/story-seri/nostalji11-a-7814b90615.webp",
+    "images/story-seri/nostalji11-b-a9bf17a992.webp"
+  ],
+  "🌧️ Yağmurda su birikintilerine basmak / ❄️ Kar tatili haberini almak": [
+    "images/story-seri/nostalji12-a-8a49fe4db6.webp",
+    "images/story-seri/nostalji12-b-98f924e1ff.webp"
+  ],
+  "📞 Ev telefonuyla arkadaşını aramak / 🚪 Kapısını çalıp oyuna çağırmak": [
+    "images/story-seri/nostalji13-a-de9a28d61a.webp",
+    "images/story-seri/nostalji13-b-d37f8e06a4.webp"
+  ],
+  "🍪 Annenin kurabiyesi / 🥞 Büyükannenin gözlemesi": [
+    "images/story-seri/nostalji15-a-65b040c14f.webp",
+    "images/story-seri/nostalji15-b-6e9d9e9675.webp"
+  ],
+  "🕯️ Elektrikler kesilince mum ışığında oturmak / 🔦 Yorgan altında fenerle kitap okumak": [
+    "images/story-seri/nostalji17-a-118de0115e.webp",
+    "images/story-seri/nostalji17-b-d0828b508d.webp"
+  ],
+  "💌 Arkadaşına mektup yazmak / 📒 Hatıra defteri doldurmak": [
+    "images/story-seri/nostalji18-a-ec9227c78a.webp",
+    "images/story-seri/nostalji18-b-1ea5ca03c4.webp"
+  ],
+  "📺 Sabah çizgi filmleri / 🌙 Akşam masalları": [
+    "images/story-seri/nostalji2-a-4ca3eb9fda.webp",
+    "images/story-seri/nostalji2-b-c33fafca74.webp"
+  ],
+  "📟 Yılan oyunlu eski tuşlu telefon / 💿 Bilgisayardaki ilk oyun CD'n": [
+    "images/story-seri/nostalji22-a-e0c573a8a1.webp",
+    "images/story-seri/nostalji22-b-be7ba8a24a.webp"
+  ],
+  "🍭 Bakkaldan şeker almak / 🍦 Dondurmacının sesini duymak": [
+    "images/story-seri/nostalji3-a-2420704938.webp",
+    "images/story-seri/nostalji3-b-3bf6cf18c6.webp"
+  ],
+  "⚽ Sokakta top oynamak / 🪢 İp atlamak": [
+    "images/story-seri/nostalji4-a-bb4c77fe89.webp",
+    "images/story-seri/nostalji4-b-042e192067.webp"
+  ],
+  "🎒 Okulun ilk günü / 📜 Karne günü": [
+    "images/story-seri/nostalji5-a-6deaf1cef8.webp",
+    "images/story-seri/nostalji5-b-4a1bc1b291.webp"
+  ],
+  "🕹️ Atari salonu / 💿 İnternet kafe": [
+    "images/story-seri/nostalji7-a-e8b7f9178d.webp",
+    "images/story-seri/nostalji7-b-e39aea4f62.webp"
+  ],
+  "📼 Kasetten müzik dinlemek / 📻 Radyodan şarkı kaydetmek": [
+    "images/story-seri/nostalji8-a-11e1eb29ea.webp",
+    "images/story-seri/nostalji8-b-3a24fbe96a.webp"
+  ],
+  "🏡 Yaz tatilini anneannende geçirmek / ⛺ Yaz kampına gitmek": [
+    "images/story-seri/nostalji9-a-b67c9ec47a.webp",
+    "images/story-seri/nostalji9-b-f82dcfa59f.webp"
+  ],
+  "🕊️ Uçabilmek, ama sadece yürüme hızında / 🫥 Görünmez olabilmek, ama sadece nefesini tuttuğun sürece": [
+    "images/story-seri/guc0-a-a1bfd1c345.webp",
+    "images/story-seri/guc0-b-88a81d1417.webp"
+  ],
+  "🎨 Çizdiğin her şey gerçek olur, ama çizim yeteneğin aynı kalır / 📖 Yazdığın her şey gerçek olur, ama günde sadece 10 kelime": [
+    "images/story-seri/guc12-a-c2a382c239.webp",
+    "images/story-seri/guc12-b-08111b5a76.webp"
+  ],
+  "🦸 Herkesin tanıdığı bir kahraman olmak / 🦹 Kimsenin bilmediği gizli bir kahraman olmak": [
+    "images/story-seri/guc13-a-8259f12d05.webp",
+    "images/story-seri/guc13-b-b54bd020d5.webp"
+  ],
+  "📚 Okuduğun her şeyi ezberlemek / 🎹 Gördüğün her beceriyi anında öğrenmek": [
+    "images/story-seri/guc14-a-4322f74401.webp",
+    "images/story-seri/guc14-b-80e0b21c12.webp"
+  ],
+  "🐾 Hayvanlarla konuşabilmek / 👶 Bebeklerin ne istediğini anında anlayabilmek": [
+    "images/story-seri/guc15-a-fe71970e5e.webp",
+    "images/story-seri/guc15-b-1dc0a92a86.webp"
+  ],
+  "🌦️ Havayı kontrol etmek, ama sadece bulunduğun sokakta / 🌱 Dokunduğun bitkiyi saniyede büyütmek": [
+    "images/story-seri/guc17-a-dcb041e584.webp",
+    "images/story-seri/guc17-b-2c4eddb9fb.webp"
+  ],
+  "🔋 Dokunduğun her cihazı şarj etmek / 📶 Gittiğin her yerde bedava ve hızlı internet": [
+    "images/story-seri/guc20-a-63e920afe1.webp",
+    "images/story-seri/guc20-b-d7b53bd498.webp"
+  ],
+  "✨ Dokunduğun taşı altına çevirmek / 🤲 Dokunduğun hastayı iyileştirmek": [
+    "images/story-seri/guc3-a-aeee5cec23.webp",
+    "images/story-seri/guc3-b-984612e226.webp"
+  ],
+  "💪 Sınırsız güç / 🧠 Sınırsız zekâ": [
+    "images/story-seri/guc5-a-b9ba29edbe.webp",
+    "images/story-seri/guc5-b-bb5a8072fb.webp"
+  ],
+  "🪞 Kendini kopyalayabilmek, ama kopyanın yaptığı her şeyden sen sorumlusun / 🐜 İstediğin boyuta küçülüp büyüyebilmek": [
+    "images/story-seri/guc9-a-d6110bb79a.webp",
+    "images/story-seri/guc9-b-16509ad4f0.webp"
+  ],
+  "👴 Gelecekteki hâlinle 1 saat konuşmak / 💵 Hemen şimdi 1 milyon lira": [
+    "images/story-seri/para1-a-6fa2a66760.webp",
+    "images/story-seri/para1-b-d880e86edb.webp"
+  ],
+  "🌍 Bir yıl dünyayı gezmek / 🏡 O parayla ev peşinatı yatırmak": [
+    "images/story-seri/para11-a-3d49b7a861.webp",
+    "images/story-seri/para11-b-c5d8015cbc.webp"
+  ],
+  "💼 Miras kalan aile şirketini yönetmek / 🧭 Satıp kendi yolunu çizmek": [
+    "images/story-seri/para13-a-e672128da4.webp",
+    "images/story-seri/para13-b-4f416c0199.webp"
+  ],
+  "🏠 Hayalindeki ev, ama hiç taşınamazsın / ✈️ Evin yok, ama ömür boyu bedava seyahat": [
+    "images/story-seri/para2-a-edf609cde7.webp",
+    "images/story-seri/para2-b-343e4772a3.webp"
+  ],
+  "🎁 Mirasla gelen büyük bir servet / 🧗 Sıfırdan, kendi emeğinle kazanılmış orta hâlli bir hayat": [
+    "images/story-seri/para23-a-801c1d4e5c.webp",
+    "images/story-seri/para23-b-aefb9bf3a1.webp"
+  ],
+  "👔 Çok sevdiğin işte az maaş / 💸 Hiç sevmediğin işte çok maaş": [
+    "images/story-seri/para5-a-36efc6c874.webp",
+    "images/story-seri/para5-b-dee1a35e69.webp"
+  ],
+  "🎁 Büyük ikramiyeyi ailenle paylaşmak / 🤫 Kimseye söylemeden saklamak": [
+    "images/story-seri/para7-a-ee3c0feadb.webp",
+    "images/story-seri/para7-b-d11bfe57f8.webp"
+  ],
+  "🎓 Bedavaya dünyanın en iyi üniversitesi / 🧳 Okumadan, hemen 2 milyon lira": [
+    "images/story-seri/para9-a-b11e28d583.webp",
+    "images/story-seri/para9-b-8b4148472a.webp"
+  ],
+  "🎧 Bir yıl müziksiz / 🎞️ Bir yıl film ve dizisiz": [
+    "images/story-seri/eglence0-a-83a7a50468.webp",
+    "images/story-seri/eglence0-b-5f35d4d666.webp"
+  ],
+  "🔁 En sevdiğin filmi ilk kez izliyormuş gibi yeniden izlemek / 🆕 Hiç izlemediğin 100 harika film": [
+    "images/story-seri/eglence1-a-98c5a33c8b.webp",
+    "images/story-seri/eglence1-b-52966cdf86.webp"
+  ],
+  "🕺 Düğünde ilk dansı senin açman / 🎙️ Düğünde konuşmayı senin yapman": [
+    "images/story-seri/eglence11-a-e9ec7568ed.webp",
+    "images/story-seri/eglence11-b-eb78c7e4e1.webp"
+  ],
+  "🎤 Herkesin önünde tek başına şarkı söylemek / 💃 Herkesin önünde tek başına dans etmek": [
+    "images/story-seri/eglence16-a-fb6c6c3026.webp",
+    "images/story-seri/eglence16-b-1a774f1c28.webp"
+  ],
+  "📻 Sadece 90'lar şarkılarını dinlemek / 📲 Sadece bu yılın şarkılarını dinlemek": [
+    "images/story-seri/eglence17-a-394d0a1a95.webp",
+    "images/story-seri/eglence17-b-a588af1e99.webp"
+  ],
+  "🎸 Ünlü bir grupta 5 yıl parlayıp dağılmak / 🎻 Hiç ünlü olmadan ömür boyu müzik yapmak": [
+    "images/story-seri/eglence18-a-339c8030af.webp",
+    "images/story-seri/eglence18-b-f137973a49.webp"
+  ],
+  "🍿 Sinemada yanındakinin sürekli konuşması / 📱 Yanındakinin telefon ışığını hiç kapatmaması": [
+    "images/story-seri/eglence19-a-e7f55c6381.webp",
+    "images/story-seri/eglence19-b-eb351a1fe3.webp"
+  ],
+  "🎭 Ünlü bir dizide figüran olmak / 🎙️ Bir çizgi filmde ana karakteri seslendirmek": [
+    "images/story-seri/eglence21-a-c21ce6e96b.webp",
+    "images/story-seri/eglence21-b-ad467e99d8.webp"
+  ],
+  "🎼 Bir enstrümanı usta gibi çalmak / 🎵 Harika bir sesinin olması": [
+    "images/story-seri/eglence3-a-53ce950c4c.webp",
+    "images/story-seri/eglence3-b-c2e6083d5f.webp"
+  ],
+  "🎟️ Kendi hayatının filmini izlemek / 📕 Kendi hayatının kitabını okumak": [
+    "images/story-seri/eglence4-a-bedf2baa30.webp",
+    "images/story-seri/eglence4-b-cddada776d.webp"
+  ],
+  "📺 Her hafta bir bölüm bekleyerek izlemek / ⏩ Bütün sezonu bir gecede bitirmek": [
+    "images/story-seri/eglence7-a-671bf309c5.webp",
+    "images/story-seri/eglence7-b-e26ac5e042.webp"
+  ],
+  "🎭 Bir filmde başrol olmak / 📽️ O filmin yönetmeni olmak": [
+    "images/story-seri/eglence8-a-ac6173f494.webp",
+    "images/story-seri/eglence8-b-d089b74a02.webp"
+  ],
+  "🦸 Bir filmde kahramanı oynamak / 🦹 Bir filmde kötü karakteri oynamak": [
+    "images/story-seri/eglence9-a-4b0347690b.webp",
+    "images/story-seri/eglence9-b-dc3035aaf8.webp"
+  ],
+  "🕶️ Sanal gerçeklikte kusursuz bir hayat / 🌍 Gerçek dünyada sıradan bir hayat": [
+    "images/story-seri/oyun1-a-2d40ac3db9.webp",
+    "images/story-seri/oyun1-b-b11b002da1.webp"
+  ],
+  "👻 Gece tek başına korku oyunu / 🎉 Kalabalıkla parti oyunu": [
+    "images/story-seri/oyun22-a-647b74289a.webp",
+    "images/story-seri/oyun22-b-99d00595cc.webp"
+  ],
+  "🏆 Dünya şampiyonu bir e-sporcu olmak / 🛠️ Efsane bir oyunun yapımcısı olmak": [
+    "images/story-seri/oyun6-a-31930003b3.webp",
+    "images/story-seri/oyun6-b-b84ec4f89b.webp"
+  ],
+  "🦸 Bir oyunun kahramanı olmak / 😈 Bir oyunun son bölüm canavarı olmak": [
+    "images/story-seri/oyun7-a-9a23f473c7.webp",
+    "images/story-seri/oyun7-b-5c6e041882.webp"
+  ],
+  "🌍 Dünyada tek başına kalmak, her yer senin / 👥 Kalabalık içinde 10 metrekarelik bir odada yaşamak": [
+    "images/story-seri/ikilem13-a-1feba50b50.webp",
+    "images/story-seri/ikilem13-b-2740bc7d50.webp"
+  ],
+  "🕰️ Her gün bir saat fazla zamanın olması / 💤 Her gün bir saat fazla uykunun olması": [
+    "images/story-seri/ikilem14-a-9a9389d85b.webp",
+    "images/story-seri/ikilem14-b-2b438bcaf9.webp"
+  ],
+  "👃 Bir daha hiç koku alamamak / 👅 Bir daha hiç tat alamamak": [
+    "images/story-seri/ikilem16-a-ff2ff1ece0.webp",
+    "images/story-seri/ikilem16-b-80a39efc63.webp"
+  ],
+  "📱 Telefonunun hep %10 şarjda olması / 🐢 İnternetinin hep çok yavaş olması": [
+    "images/story-seri/ikilem19-a-e6a64804b0.webp",
+    "images/story-seri/ikilem19-b-d9e0cc9b48.webp"
+  ],
+  "🧦 Ömür boyu ıslak çorap / 👟 Ömür boyu içinde taş olan ayakkabı": [
+    "images/story-seri/ikilem7-a-f64650fdf8.webp",
+    "images/story-seri/ikilem7-b-ec2cd06f40.webp"
+  ],
+  "📵 İnternet yok ama sevdiklerin yanında / 🌐 İnternet var ama tek başınasın": [
+    "images/story-seri/ikilem8-a-5bdfa3e220.webp",
+    "images/story-seri/ikilem8-b-f4f048d011.webp"
+  ],
+  "🌍 30 ülkeyi birer gün görmek / 🏡 Tek bir ülkede 1 ay yaşamak": [
+    "images/story-seri/seyahat6-a-482ea9cb42.webp",
+    "images/story-seri/seyahat6-b-c29b23f552.webp"
+  ],
+  "📍 Her yıl aynı sevdiğin yere gitmek / 🆕 Her yıl hiç görmediğin bir yere gitmek": [
+    "images/story-seri/seyahat7-a-6e782d9d79.webp",
+    "images/story-seri/seyahat7-b-207c5a96f3.webp"
+  ],
+  "⏮️ Geçmişe gidip tek bir şeyi değiştirmek / ⏭️ Geleceğe gidip sadece izlemek": [
+    "images/story-seri/zaman0-a-5ae44d6814.webp",
+    "images/story-seri/zaman0-b-bdbca201e6.webp"
+  ],
+  "📸 Geçmişten tek bir fotoğraf çekip getirmek / 🎁 Geçmişe tek bir eşya bırakmak": [
+    "images/story-seri/zaman10-a-79036359c1.webp",
+    "images/story-seri/zaman10-b-3187dd304f.webp"
+  ],
+  "🧠 Bugünkü bilginle 500 yıl öncesine gitmek / 🔭 500 yıl sonrasına gidip hiçbir şey anlamamak": [
+    "images/story-seri/zaman13-a-3a6b32a00d.webp",
+    "images/story-seri/zaman13-b-aeac6f1c76.webp"
+  ],
+  "👵 Atalarından biriyle bir saat konuşmak / 👶 Torununun torunuyla bir saat konuşmak": [
+    "images/story-seri/zaman17-a-35187242d2.webp",
+    "images/story-seri/zaman17-b-20c688ae31.webp"
+  ],
+  "🧸 Çocukluğuna 1 günlüğüne dönmek / 🔮 Yaşlılığını 1 günlüğüne görmek": [
+    "images/story-seri/zaman4-a-b7c764ab10.webp",
+    "images/story-seri/zaman4-b-7e3528ea40.webp"
+  ],
+  "💌 10 yıl önceki kendine mektup yollamak / 📬 10 yıl sonraki kendinden mektup almak": [
+    "images/story-seri/zaman5-a-cab4692404.webp",
+    "images/story-seri/zaman5-b-43aec23b6c.webp"
+  ],
+  "👑 Beş abisi olan bir şehzade olarak doğmak / 🌾 Bir çiftçi ailesinin tek çocuğu olarak doğmak": [
+    "images/story-seri/zaman6-a-c27719ecfb.webp",
+    "images/story-seri/zaman6-b-d4bf3bea95.webp"
+  ],
+  "🧊 İsterdim / 🌅 İstemezdim": [
+    "images/story-seri/zaman7-a-c2b511c0df.webp",
+    "images/story-seri/zaman7-b-2ff1066798.webp"
+  ],
+  "💌 İlk mesajı senin atman / ⏳ Karşı tarafın yazmasını beklemek": [
+    "images/story-seri/ask1-a-57fa381a37.webp",
+    "images/story-seri/ask1-b-b11ba617dd.webp"
+  ],
+  "👀 İlk görüşte aşk / 🌱 Arkadaşlıktan doğan aşk": [
+    "images/story-seri/ask10-a-4e66e18477.webp",
+    "images/story-seri/ask10-b-006c658054.webp"
+  ],
+  "👫 Az ama öz arkadaş / 🎉 Kalabalık bir arkadaş grubu": [
+    "images/story-seri/ask2-a-3f2c5f2d0a.webp",
+    "images/story-seri/ask2-b-426f15fe9b.webp"
+  ],
+  "🤝 Acı gerçeği söyleyen bir arkadaş / 🤗 Her zaman destekleyen bir arkadaş": [
+    "images/story-seri/ask3-a-5e464cc7f2.webp",
+    "images/story-seri/ask3-b-b898f3fdd7.webp"
+  ],
+  "🌹 Yılda bir büyük romantik sürpriz / ☕ Her gün küçük güzel jestler": [
+    "images/story-seri/ask4-a-41ef37a883.webp",
+    "images/story-seri/ask4-b-7a62d24e1f.webp"
+  ],
+  "💍 Görkemli bir düğün / 🏝️ O parayla uzun bir balayı": [
+    "images/story-seri/ask5-a-37cfaf5cd4.webp",
+    "images/story-seri/ask5-b-716520544a.webp"
+  ],
+  "😂 Seni çok güldüren biri / 🧠 Seni çok düşündüren biri": [
+    "images/story-seri/ask6-a-9b67a63c42.webp",
+    "images/story-seri/ask6-b-810a9b8487.webp"
+  ],
+  "🏃 Tartışınca hemen konuşup çözmek / 🌙 Bir gece bekleyip sakin konuşmak": [
+    "images/story-seri/ask7-a-7d4cb68310.webp",
+    "images/story-seri/ask7-b-19d774881a.webp"
+  ],
+  "🕰️ Çocukluk arkadaşınla ömür boyu yakın kalmak / 🆕 Her on yılda yepyeni bir çevre kurmak": [
+    "images/story-seri/ask8-a-607727a49d.webp",
+    "images/story-seri/ask8-b-83f0ba86a5.webp"
+  ],
+  "🧳 Sevdiğin kişiden ayrı şehirde hayalindeki iş / 🏠 Aynı şehirde sıradan bir iş": [
+    "images/story-seri/ask9-a-f9603e4426.webp",
+    "images/story-seri/ask9-b-bb1e91ddcd.webp"
+  ],
+  "🏠 Hep evden çalışmak / 🏢 Hep ofisten çalışmak": [
+    "images/story-seri/okul1-a-88179264de.webp",
+    "images/story-seri/okul1-b-41e873639b.webp"
+  ],
+  "🌍 Yurt dışında okumak / 🏡 Ailenin yanında okumak": [
+    "images/story-seri/okul11-a-8d38ed2331.webp",
+    "images/story-seri/okul11-b-02759036b8.webp"
+  ],
+  "🏢 Herkesin tanıdığı dev bir şirkette sıradan biri / 🚀 Kimsenin bilmediği bir girişimde kurucu ortak": [
+    "images/story-seri/okul18-a-429a500786.webp",
+    "images/story-seri/okul18-b-71648ceb94.webp"
+  ],
+  "🔄 Her yıl başka bir meslek denemek / 🎯 Ömür boyu tek meslekte usta olmak": [
+    "images/story-seri/okul19-a-038eee1031.webp",
+    "images/story-seri/okul19-b-30cf1448ec.webp"
+  ],
+  "⏰ Sabah 6'da başlayıp öğlen çıkmak / 🌙 Öğlen başlayıp akşam geç çıkmak": [
+    "images/story-seri/okul2-a-f53ebbe53c.webp",
+    "images/story-seri/okul2-b-79a7ff1f50.webp"
+  ],
+  "🌃 Sınavdan önceki gece sabahlamak / 🗂️ Her gün yarım saat düzenli çalışmak": [
+    "images/story-seri/okul6-a-012acb3dfe.webp",
+    "images/story-seri/okul6-b-e16c9cbd06.webp"
+  ],
+  "🚌 Servisle 1 saat yol / 🚶 Yürüyerek 30 dakika yol": [
+    "images/story-seri/okul8-a-e204fd7b9c.webp",
+    "images/story-seri/okul8-b-8ef78307cf.webp"
+  ],
+  "🧙 Büyü okulunda öğrenci olmak / 🚀 Uzay akademisinde öğrenci olmak": [
+    "images/story-seri/fantastik0-a-4d45b63637.webp",
+    "images/story-seri/fantastik0-b-f145922202.webp"
+  ],
+  "🌀 Bir portaldan bilinmeyen bir dünyaya geçmek / 🔒 Portalı sonsuza dek kapatmak": [
+    "images/story-seri/fantastik13-a-a09614eefe.webp",
+    "images/story-seri/fantastik13-b-2e8fd8b756.webp"
+  ],
+  "👑 Bir krallığın hükümdarı olmak / 🧙 O krallığın baş büyücüsü olmak": [
+    "images/story-seri/fantastik14-a-c0623b1ee5.webp",
+    "images/story-seri/fantastik14-b-e7bc5500bb.webp"
+  ],
+  "👽 Uzaylılarla ilk teması kuran kişi olmak / 🌌 Yeni bir gezegene ilk ayak basan kişi olmak": [
+    "images/story-seri/fantastik2-a-a40fb623fe.webp",
+    "images/story-seri/fantastik2-b-e2e404f743.webp"
+  ],
+  "🤖 Robotların yönettiği kusursuz düzenli bir dünya / 🌿 Teknolojisiz, doğayla iç içe bir dünya": [
+    "images/story-seri/fantastik4-a-a733d264e6.webp",
+    "images/story-seri/fantastik4-b-7c0790abf1.webp"
+  ],
+  "🌕 Ay'da koloni kurmak / 🔴 Mars'ta koloni kurmak": [
+    "images/story-seri/fantastik5-a-d6f15dd7ec.webp",
+    "images/story-seri/fantastik5-b-087dd0b299.webp"
+  ],
+  "🚪 Paralel evrendeki kendinle tanışmak / 👶 Kendi çocukluğunla tanışmak": [
+    "images/story-seri/fantastik9-a-ce522428e8.webp",
+    "images/story-seri/fantastik9-b-985c520595.webp"
+  ],
+  "🌉 İstanbul'da küçük bir ev / 🌊 İzmir'de büyük bir ev": [
+    "images/story-seri/turkiye0-a-9ce1b70b63.webp",
+    "images/story-seri/turkiye0-b-e6b5d3deff.webp"
+  ],
+  "🏕️ Bayramda memlekete gitmek / ✈️ Bayramda tatile gitmek": [
+    "images/story-seri/turkiye1-a-a4a3742b01.webp",
+    "images/story-seri/turkiye1-b-0a58d8fd49.webp"
+  ],
+  "🏖️ Bütün yazı yazlıkta geçirmek / 🏔️ Bütün yazı yaylada geçirmek": [
+    "images/story-seri/turkiye12-a-4a45f2dc2f.webp",
+    "images/story-seri/turkiye12-b-0e11f4d758.webp"
+  ],
+  "🏠 Ailenle aynı apartmanda oturmak / 🗺️ Ailenden 1000 kilometre uzakta yaşamak": [
+    "images/story-seri/turkiye15-a-8696b42a60.webp",
+    "images/story-seri/turkiye15-b-df11bdbfda.webp"
+  ],
+  "🚘 Aileyle uzun yolda her mola yerinde durmak / ⏱️ 10 saat hiç durmadan gitmek": [
+    "images/story-seri/turkiye16-a-a0f3bd9407.webp",
+    "images/story-seri/turkiye16-b-e264588de8.webp"
+  ],
+  "🛒 Pazarda her şeyi tadarak almak / 🏪 Markette hiçbir şeyi tatmadan almak": [
+    "images/story-seri/turkiye19-a-8c24d68e23.webp",
+    "images/story-seri/turkiye19-b-746c0e1005.webp"
+  ],
+  "🎶 Düğünde halay başı olmak / 🪑 Düğünde masada oturup izlemek": [
+    "images/story-seri/turkiye2-a-a04fb742a2.webp",
+    "images/story-seri/turkiye2-b-78a3e2e4b9.webp"
+  ],
+  "🚢 Vapurda martılara simit atmak / 🚋 Nostaljik tramvayla caddeyi gezmek": [
+    "images/story-seri/turkiye20-a-4c9d7122a8.webp",
+    "images/story-seri/turkiye20-b-eca6c42605.webp"
+  ],
+  "🚗 İstanbul trafiğinde arabada 2 saat / 🚌 Metrobüste ayakta 1 saat": [
+    "images/story-seri/turkiye5-a-74fb711705.webp",
+    "images/story-seri/turkiye5-b-4fc2bc79a1.webp"
+  ],
+  "🛋️ Bayramda bir günde 15 evi gezmek / 🏠 Bütün akrabaların bir günde sizin eve gelmesi": [
+    "images/story-seri/turkiye8-a-a483635904.webp",
+    "images/story-seri/turkiye8-b-e219b90aa7.webp"
+  ],
+  "📐 Sayısalcı olmak / 📚 Sözelci olmak": [
+    "images/story-seri/okul0-a-9bb36346e0.webp",
+    "images/story-seri/okul0-b-76a2504ddd.webp"
+  ],
+  "🏖️ Bir yıl hiç tatil yok, sonra 3 ay tatil / 📆 Her ay bir hafta tatil": [
+    "images/story-seri/okul10-a-555222400d.webp",
+    "images/story-seri/okul10-b-1887f69c71.webp"
+  ],
+  "🏆 Sınıf birincisi olmak / 🤹 Okulun en sevilen öğrencisi olmak": [
+    "images/story-seri/okul12-a-7a3fa15209.webp",
+    "images/story-seri/okul12-b-3324595b55.webp"
+  ],
+  "🧑‍💼 Haftada 3 gün çalışıp yarı maaş / 💰 Haftada 6 gün çalışıp iki kat maaş": [
+    "images/story-seri/okul14-a-2efb965a5a.webp",
+    "images/story-seri/okul14-b-3dc9f5f353.webp"
+  ],
+  "🎓 Üniversiteyi 3 yılda bitirmek, sosyal hayat sıfır / 🎉 6 yılda bitirmek, efsane anılar": [
+    "images/story-seri/okul15-a-a007b61ed4.webp",
+    "images/story-seri/okul15-b-c209bd3c59.webp"
+  ],
+  "🧠 Bütün sınavları ezberle geçmek / 💡 Gerçekten anlayıp ortalama not almak": [
+    "images/story-seri/okul17-a-b7dd70e1f3.webp",
+    "images/story-seri/okul17-b-c56855d430.webp"
+  ],
+  "📧 Patron hakkındaki mesajı yanlışlıkla patrona atmak / 🎤 Toplantıda mikrofonun açık kaldığını fark etmemek": [
+    "images/story-seri/okul20-a-c4ee26d6b4.webp",
+    "images/story-seri/okul20-b-67d82fd7ed.webp"
+  ],
+  "🏛️ Emekliliğe kadar aynı yerde güvenli bir iş / 🌍 Her yıl başka bir ülkede proje bazlı iş": [
+    "images/story-seri/okul22-a-ff2041c7fb.webp",
+    "images/story-seri/okul22-b-8afbbb0622.webp"
+  ],
+  "🎒 Bugünkü aklınla okula baştan başlamak / 🎓 Okula bir daha asla dönmemek": [
+    "images/story-seri/okul23-a-8de274c6a8.webp",
+    "images/story-seri/okul23-b-9445cf2c44.webp"
+  ],
+  "😊 Çok tatlı ama az öğreten hoca / 🧑‍🏫 Çok sert ama çok öğreten hoca": [
+    "images/story-seri/okul3-a-e38d489b9d.webp",
+    "images/story-seri/okul3-b-decf2d8551.webp"
+  ],
+  "📅 Haftada 4 gün, günde 10 saat çalışmak / 🗓️ Haftada 6 gün, günde 6 saat çalışmak": [
+    "images/story-seri/okul4-a-3db0182416.webp",
+    "images/story-seri/okul4-b-428befa5f7.webp"
+  ],
+  "🧑‍💼 Harika patron, sıkıcı iş / 🚀 Heyecanlı iş, çekilmez patron": [
+    "images/story-seri/okul5-a-291e10d2d4.webp",
+    "images/story-seri/okul5-b-9bce45bb7b.webp"
+  ],
+  "🎓 Sevdiğin bölüm ama iş bulmak zor / 💼 Sevmediğin bölüm ama iş garanti": [
+    "images/story-seri/okul7-a-5cda67ea70.webp",
+    "images/story-seri/okul7-b-98246db34d.webp"
+  ],
+  "☕ Toplantısız bir hafta / 📧 E-postasız bir hafta": [
+    "images/story-seri/okul9-a-1617f48855.webp",
+    "images/story-seri/okul9-b-b14002851b.webp"
+  ],
+  "👋 Biri sana değil arkasındakine el sallarken karşılık vermek / 📞 Telefonu kapattım sanıp arkasından konuşmak": [
+    "images/story-seri/utanc1-a-7ff9e6fc51.webp",
+    "images/story-seri/utanc1-b-60d2715f72.webp"
+  ],
+  "🤳 Görüntülü toplantıda kameranın açık olduğunu bilmemek / 🎙️ Mikrofonun açık olduğunu bilmemek": [
+    "images/story-seri/utanc12-a-bbe6987b6e.webp",
+    "images/story-seri/utanc12-b-d4671a7f17.webp"
+  ],
+  "🍵 Misafirlikte en güzel bardağı kırmak / 🛋️ Misafirlikte beyaz koltuğa çay dökmek": [
+    "images/story-seri/utanc15-a-99b6760444.webp",
+    "images/story-seri/utanc15-b-bbe8431080.webp"
+  ],
+  "🍝 İlk buluşmada üstüne yemek dökmek / 🗣️ İlk buluşmada karşındakinin adını yanlış söylemek": [
+    "images/story-seri/utanc2-a-5073d4625a.webp",
+    "images/story-seri/utanc2-b-c191d671dd.webp"
+  ],
+  "🏃 Otobüse koşup yetişememek, herkes camdan izliyor / 🚪 Asansöre koşup kapının tam yüzüne kapanması": [
+    "images/story-seri/utanc20-a-6274a851b6.webp",
+    "images/story-seri/utanc20-b-ef115e6c8c.webp"
+  ],
+  "🕺 Düğünde kendini kaptırıp pistte tek başına kalmak / 🎤 Karaokede şarkının ortasında sözleri unutmak": [
+    "images/story-seri/utanc21-a-731a737bfc.webp",
+    "images/story-seri/utanc21-b-485c26301f.webp"
+  ],
+  "🎤 Sunumda sesinin titremesi / 😶 Sunumda her şeyi unutup donup kalmak": [
+    "images/story-seri/utanc3-a-7824d650d0.webp",
+    "images/story-seri/utanc3-b-fbab933da9.webp"
+  ],
+  "💳 Kasada kartın üç kez reddedilmesi / 🧾 Restoranda hesabı öderken cüzdanı evde unuttuğunu fark etmek": [
+    "images/story-seri/utanc7-a-7d3de4259d.webp",
+    "images/story-seri/utanc7-b-5394794cf3.webp"
+  ],
+  "🎂 Herkesin sana doğum günü şarkısı söylediği o an / 🎁 Herkesin önünde hediye açmak": [
+    "images/story-seri/utanc8-a-c37aa6775e.webp",
+    "images/story-seri/utanc8-b-fbabc3bfc2.webp"
+  ],
+  "💭 Herkesin düşüncesini duymak, kapatamadan / 🔮 Geleceği görmek, ama değiştirememek": [
+    "images/story-seri/guc1-a-9dcbf6380f.webp",
+    "images/story-seri/guc1-b-8abafeeb81.webp"
+  ],
+  "💤 Başkalarının rüyalarına girebilmek / 🎬 Kendi rüyalarını istediğin gibi yönetebilmek": [
+    "images/story-seri/guc11-a-a1f4c4ba85.webp",
+    "images/story-seri/guc11-b-372b5f92ae.webp"
+  ],
+  "👂 Hakkında yapılan bütün konuşmaları duymak / 👁️ Herkesin senin hakkında ne düşündüğünü görmek": [
+    "images/story-seri/guc18-a-e2804ef9f5.webp",
+    "images/story-seri/guc18-b-c7119dfc4c.webp"
+  ],
+  "↩️ Hayatında tek bir kararı geri almak / 🎲 Gelecekle ilgili tek bir soruya kesin cevap almak": [
+    "images/story-seri/guc19-a-ed9d65d00b.webp",
+    "images/story-seri/guc19-b-78d549ef66.webp"
+  ],
+  "🔎 Kaybettiğin her şeyi anında bulmak / 🔑 Her kilidi açabilmek": [
+    "images/story-seri/guc21-a-4cd9d2ff78.webp",
+    "images/story-seri/guc21-b-924ee39b31.webp"
+  ],
+  "🧭 Bir daha asla kaybolmamak / ⏰ Bir daha asla geç kalmamak": [
+    "images/story-seri/guc22-a-530c9ddb39.webp",
+    "images/story-seri/guc22-b-ae704cad59.webp"
+  ],
+  "♾️ Ölümsüz olmak, ama sevdiklerin değil / ⏳ Sevdiklerinle birlikte normal bir ömür": [
+    "images/story-seri/guc23-a-dc3e59ea46.webp",
+    "images/story-seri/guc23-b-13d6350a68.webp"
+  ],
+  "🌀 Işınlanabilmek, ama sadece daha önce gittiğin yerlere / 🗣️ Dünyadaki bütün dilleri konuşabilmek": [
+    "images/story-seri/guc4-a-330cd6ddb5.webp",
+    "images/story-seri/guc4-b-1616fffd05.webp"
+  ],
+  "🤥 Her yalanı anında anlamak / 🎤 Herkesi söylediğine ikna edebilmek": [
+    "images/story-seri/guc7-a-d4279bea12.webp",
+    "images/story-seri/guc7-b-1ab4689260.webp"
+  ],
+  "🍀 Her zaman şanslı olmak / 🛡️ Hiçbir şeyden zarar görmemek": [
+    "images/story-seri/guc8-a-54b69a1712.webp",
+    "images/story-seri/guc8-b-70515b88e0.webp"
+  ],
+  "🪙 30 gün boyunca her gün ikiye katlanan 1 kuruş / 💼 Hemen şimdi 1 milyon lira": [
+    "images/story-seri/para0-a-5dc848ccce.webp",
+    "images/story-seri/para0-b-15f31b2580.webp"
+  ],
+  "💰 Zengin ama kimsenin tanımadığı biri olmak / 🌟 Ünlü ama orta hâlli biri olmak": [
+    "images/story-seri/para3-a-0a6d9ba529.webp",
+    "images/story-seri/para3-b-d608835e23.webp"
+  ],
+  "📅 Ömür boyu her ay garanti 100 bin lira / 🎰 Yarı yarıya ihtimalle 100 milyon lira": [
+    "images/story-seri/para4-a-46295f8274.webp",
+    "images/story-seri/para4-b-bf63ffa81d.webp"
+  ],
+  "🏝️ 40 yaşında emekli olup sade yaşamak / 🏙️ 65 yaşına kadar çalışıp lüks yaşamak": [
+    "images/story-seri/para6-a-6075453e4f.webp",
+    "images/story-seri/para6-b-e2283c153f.webp"
+  ],
+  "🤝 Parayı en yakın arkadaşınla yarı yarıya bölüşmek / 🎲 Yazı tura atıp hepsini birinizin alması": [
+    "images/story-seri/para10-a-dafea9fd5f.webp",
+    "images/story-seri/para10-b-2b0ba82425.webp"
+  ],
+  "🛒 Marketteki her şey bedava, ama 5 dakikan var / 🏬 Tek bir mağaza bedava, 1 saatin var": [
+    "images/story-seri/para12-a-d2bc2df35a.webp",
+    "images/story-seri/para12-b-d1df048e4e.webp"
+  ],
+  "🏘️ Zengin olup eski mahallende kalmak / 🏙️ Zengin olup yepyeni bir şehre taşınmak": [
+    "images/story-seri/para14-a-8c2ad9f25e.webp",
+    "images/story-seri/para14-b-272152e1b9.webp"
+  ],
+  "🔑 Ev alıp 20 yıl kredi ödemek / 🧳 Hep kirada oturup parayı gezmeye harcamak": [
+    "images/story-seri/para15-a-19081cc592.webp",
+    "images/story-seri/para15-b-5be60031a6.webp"
+  ],
+  "💸 10 milyon lira, ama en yakın arkadaşınla bir daha hiç konuşamazsın / 🫂 Para yok, arkadaşın yanında": [
+    "images/story-seri/para16-a-1369c19399.webp",
+    "images/story-seri/para16-b-5515b504d7.webp"
+  ],
+  "🧾 Bütün borçlarının bir anda silinmesi / 💰 Borçların kalsın, eline 2 milyon lira geçsin": [
+    "images/story-seri/para17-a-0e8970289b.webp",
+    "images/story-seri/para17-b-e7346be918.webp"
+  ],
+  "📉 Bugün 1 milyon lira / 📈 10 yıl sonra 10 milyon lira": [
+    "images/story-seri/para18-a-c0c03a773f.webp",
+    "images/story-seri/para18-b-5a25951348.webp"
+  ],
+  "👨‍👩‍👧 Bütün aileni ömür boyu rahat ettirmek, sen orta hâlli kalırsın / 🚀 Sadece sen çok zengin olursun": [
+    "images/story-seri/para19-a-b20d367c62.webp",
+    "images/story-seri/para19-b-f56143b990.webp"
+  ],
+  "🍀 Piyango çıksın ama herkes duysun / 🤐 Yarısı kadar çıksın ama kimse bilmesin": [
+    "images/story-seri/para20-a-f791744905.webp",
+    "images/story-seri/para20-b-462f71b8b8.webp"
+  ],
+  "💳 Limitsiz kart, ama sadece başkaları için harcayabilirsin / 💵 Ayda 50 bin lira, sadece kendin için": [
+    "images/story-seri/para8-a-b66bb06d9e.webp",
+    "images/story-seri/para8-b-c533af5426.webp"
+  ],
+  "🧊 Bütün içeceklerin ılık olması / 🍲 Bütün yemeklerin soğuk olması": [
+    "images/story-seri/yemek8-a-340224bab7.webp",
+    "images/story-seri/yemek8-b-ebc71c0868.webp"
+  ],
+  "🍳 Kahvaltıyı ömür boyu kaçırmak / 🌙 Akşam yemeğini ömür boyu kaçırmak": [
+    "images/story-seri/yemek12-a-2eba3ee994.webp",
+    "images/story-seri/yemek12-b-6c6ecf9677.webp"
+  ],
+  "🍽️ Misafirlikte sevmediğin yemeği bitirmek / 🙊 Sevmediğini ev sahibine kibarca söylemek": [
+    "images/story-seri/yemek14-a-dbd289dd81.webp",
+    "images/story-seri/yemek14-b-c436e1db10.webp"
+  ],
+  "🥄 Bir yıl kaşıksız yaşamak / 🍴 Bir yıl çatalsız yaşamak": [
+    "images/story-seri/yemek15-a-a6d179b29f.webp",
+    "images/story-seri/yemek15-b-36470f7662.webp"
+  ],
+  "🍬 Şekeri tamamen bırakmak / ☕ Kafeini tamamen bırakmak": [
+    "images/story-seri/yemek16-a-a262b6cc23.webp",
+    "images/story-seri/yemek16-b-d94a7124ea.webp"
+  ],
+  "🍖 Mangalda bütün eti sen pişirirsin, sona kalanı yersin / 🪑 Hiçbir şey yapmazsın, en güzel parçalar senin ama herkes söylenir": [
+    "images/story-seri/yemek18-a-59f82c9f02.webp",
+    "images/story-seri/yemek18-b-7592f08456.webp"
+  ],
+  "👅 Yemek yapmayı çok sevip hiç becerememek / 😐 Çok iyi yapıp hiç sevmemek": [
+    "images/story-seri/yemek20-a-f1713c33f8.webp",
+    "images/story-seri/yemek20-b-9e7f0ccbe9.webp"
+  ],
+  "🍉 Yazın bir daha hiç karpuz yememek / 🍜 Kışın bir daha hiç sıcak çorba içmemek": [
+    "images/story-seri/yemek22-a-559120394c.webp",
+    "images/story-seri/yemek22-b-8d30bfe50a.webp"
+  ],
+  "🔁 Aynı yemeği bir hafta boyunca üç öğün / 🧪 Bir hafta boyunca sadece hiç tatmadığın yemekler": [
+    "images/story-seri/yemek23-a-16f0f96824.webp",
+    "images/story-seri/yemek23-b-86fcd73f0a.webp"
+  ],
+  "🧘 Bir hafta tam sessizlik / 🗣️ Bir hafta hiç susmamak": [
+    "images/story-seri/yasam5-a-8eb81c7dba.webp",
+    "images/story-seri/yasam5-b-20441fe372.webp"
+  ],
+  "🕰️ Her yere 1 saat erken gitmek / ⏰ Her yere 10 dakika geç kalmak": [
+    "images/story-seri/yasam7-a-97e8d65c96.webp",
+    "images/story-seri/yasam7-b-fa61606658.webp"
+  ],
+  "📱 Sosyal medyanın hayatından tamamen çıkması / 📺 Dizi ve filmlerin hayatından tamamen çıkması": [
+    "images/story-seri/yasam14-a-30fd884ec6.webp",
+    "images/story-seri/yasam14-b-bbbf33c73e.webp"
+  ],
+  "💤 Günde 4 saat uyuyup hiç yorulmamak / 😴 Günde 10 saat uyumak zorunda olmak": [
+    "images/story-seri/yasam17-a-22251c3255.webp",
+    "images/story-seri/yasam17-b-e9976a27c6.webp"
+  ],
+  "📸 Her anı fotoğraflayıp paylaşmak / 🤐 Hiçbir şey paylaşmadan yaşamak": [
+    "images/story-seri/yasam22-a-56167baada.webp",
+    "images/story-seri/yasam22-b-3e075c5c57.webp"
+  ],
+  "🔕 Bir ay hiç bildirim almamak / 📬 Bir ay hiç e-posta ve mesaj açmamak": [
+    "images/story-seri/yasam23-a-7dec1df011.webp",
+    "images/story-seri/yasam23-b-6169acc63a.webp"
+  ],
+  "📱 Bir ay telefonsuz / 💻 Bir ay bilgisayarsız": [
+    "images/story-seri/oyun0-a-cc6111aa79.webp",
+    "images/story-seri/oyun0-b-76ac572f24.webp"
+  ],
+  "🧠 Beynine çip taktırıp her şeyi bilmek / 📚 Hiçbir şey taktırmadan kendin öğrenmek": [
+    "images/story-seri/oyun2-a-84240f9257.webp",
+    "images/story-seri/oyun2-b-7ad14ad715.webp"
+  ],
+  "🤖 Kabul / 🫀 Ret": [
+    "images/story-seri/oyun3-a-eaa72a2708.webp",
+    "images/story-seri/oyun3-b-d9c6539bfc.webp"
+  ],
+  "🐢 Sonsuza kadar 30 FPS ama harika grafik / 🐇 240 FPS ama eski grafik": [
+    "images/story-seri/oyun4-a-5a7b14b59b.webp",
+    "images/story-seri/oyun4-b-ab896c1c60.webp"
+  ],
+  "💾 Kayıt almadan 10 saat oynamak / 🔁 Aynı bölümü 50 kez tekrar etmek": [
+    "images/story-seri/oyun5-a-63da22f447.webp",
+    "images/story-seri/oyun5-b-ed70e8e9ed.webp"
+  ],
+  "📵 Bir yıl sosyal medyasız / 🎬 Bir yıl video platformsuz": [
+    "images/story-seri/oyun10-a-e17cd9b612.webp",
+    "images/story-seri/oyun10-b-bc8cb272d6.webp"
+  ],
+  "🤖 Bütün kararlarını yapay zekâya bıraktırmak / 🪙 Bütün kararlarını yazı turayla vermek": [
+    "images/story-seri/oyun12-a-c2a0f5a28b.webp",
+    "images/story-seri/oyun12-b-4d18dbde01.webp"
+  ],
+  "📸 Telefonundaki bütün fotoğrafların silinmesi / 📇 Rehberindeki bütün numaraların silinmesi": [
+    "images/story-seri/oyun17-a-2dfc1afc80.webp",
+    "images/story-seri/oyun17-b-546f9c41dc.webp"
+  ],
+  "📲 Ekranı kırık ama çok hızlı bir telefon / 🐌 Ekranı sağlam ama çok yavaş bir telefon": [
+    "images/story-seri/oyun21-a-a2a1e8855c.webp",
+    "images/story-seri/oyun21-b-9a5a20a8b3.webp"
+  ],
+  "🎶 Hayatının bir fon müziği olması / 🎙️ Hayatını bir anlatıcının seslendirmesi": [
+    "images/story-seri/eglence2-a-36b2be9d27.webp",
+    "images/story-seri/eglence2-b-ad3c1dd779.webp"
+  ],
+  "🔂 Tek bir şarkıyı sonsuza dek dinlemek / 🔀 Hiçbir şarkıyı ikinci kez dinleyememek": [
+    "images/story-seri/eglence5-a-6fd5ee634c.webp",
+    "images/story-seri/eglence5-b-b7ef3391e9.webp"
+  ],
+  "⏪ Bütün filmlerin ilk 10 dakikasını kaçırmak / ⏩ Bütün filmlerin son 10 dakikasını kaçırmak": [
+    "images/story-seri/eglence6-a-b0432ca0b2.webp",
+    "images/story-seri/eglence6-b-9662b79356.webp"
+  ],
+  "🗣️ Dublajlı izlemek / 💬 Altyazılı izlemek": [
+    "images/story-seri/eglence10-a-be66cda929.webp",
+    "images/story-seri/eglence10-b-5957f5d7bf.webp"
+  ],
+  "🚫 Her şeyin sonunu önceden öğrenmek / 🕰️ Hiçbir şeyi zamanında izleyememek": [
+    "images/story-seri/eglence14-a-0cbbb546bc.webp",
+    "images/story-seri/eglence14-b-219d756bcf.webp"
+  ],
+  "🎬 En sevdiğin dizinin berbat bir finalle bitmesi / ✂️ Hiç bitmeden iptal edilmesi": [
+    "images/story-seri/eglence15-a-d669bca805.webp",
+    "images/story-seri/eglence15-b-0ab7990ad4.webp"
+  ],
+  "🎞️ Üç saatlik destansı bir film / ⏱️ Doksan dakikalık hızlı bir film": [
+    "images/story-seri/eglence20-a-fb2365d9a9.webp",
+    "images/story-seri/eglence20-b-080ad8362e.webp"
+  ],
+  "😂 Komedi filmlerine hiç gülememek / 😱 Korku filmlerinden hiç korkamamak": [
+    "images/story-seri/eglence22-a-c672ad3022.webp",
+    "images/story-seri/eglence22-b-194f6d5002.webp"
+  ],
+  "🎧 Çalma listenin herkese açık olması / 👀 İzleme geçmişinin herkese açık olması": [
+    "images/story-seri/eglence23-a-49a656d63f.webp",
+    "images/story-seri/eglence23-b-76c577de81.webp"
+  ],
+  "😤 90 dakika iyi oynayıp kaybetmek / 🍀 Kötü oynayıp şansla kazanmak": [
+    "images/story-seri/spor3-a-7342b2cbfe.webp",
+    "images/story-seri/spor3-b-51fad05247.webp"
+  ],
+  "📣 Deplasmanda son dakika galibiyeti / 🏠 Kendi sahanda şampiyonluk kutlaması": [
+    "images/story-seri/spor5-a-d49a4028ff.webp",
+    "images/story-seri/spor5-b-d350b333a7.webp"
+  ],
+  "🦵 Hiç sakatlanmayan ortalama bir sporcu olmak / 🌠 5 yıl parlayan bir efsane olmak": [
+    "images/story-seri/spor6-a-ddadb6f23e.webp",
+    "images/story-seri/spor6-b-30689378db.webp"
+  ],
+  "🏆 Takımının 10 yıl üst üste şampiyon olması / 🎢 Her sezonun son haftada belli olması": [
+    "images/story-seri/spor7-a-1ce494c961.webp",
+    "images/story-seri/spor7-b-d7d5998493.webp"
+  ],
+  "🎙️ Maçı spikersiz izlemek / 🔇 Maçı tribün sesi olmadan izlemek": [
+    "images/story-seri/spor9-a-56389c4038.webp",
+    "images/story-seri/spor9-b-c12355de3a.webp"
+  ],
+  "🔄 Ezeli rakip takımda dünya yıldızı olmak / ❤️ Kendi takımında sıradan bir oyuncu olmak": [
+    "images/story-seri/spor10-a-e262009b61.webp",
+    "images/story-seri/spor10-b-a6ccf81add.webp"
+  ],
+  "🟥 Finalde kırmızı kart görüp takımının kazanması / ⚽ Finalde 2 gol atıp takımının kaybetmesi": [
+    "images/story-seri/spor11-a-b895b7e0c8.webp",
+    "images/story-seri/spor11-b-7da01772ac.webp"
+  ],
+  "🙈 Sen bir yıl boyunca tek maç izleyemeyeceksin / 📺 Her maçı izlersin, takım şampiyon olamaz": [
+    "images/story-seri/spor12-a-265d7be9a7.webp",
+    "images/story-seri/spor12-b-f36e36f964.webp"
+  ],
+  "🌍 Milli takımın Dünya Kupası'nda yarı final oynaması / 🏆 Takımının Avrupa'da şampiyon olması": [
+    "images/story-seri/spor15-a-29e5466e64.webp",
+    "images/story-seri/spor15-b-1abfc32a63.webp"
+  ],
+  "📢 Taraftarın yuhaladığı bir yıldız olmak / 💙 Taraftarın tapındığı sıradan bir oyuncu olmak": [
+    "images/story-seri/spor22-a-91c8423030.webp",
+    "images/story-seri/spor22-b-dcd2f271a8.webp"
+  ],
+  "🧳 Tatilin ilk gününde bavulun kaybolması / 📱 Tatilin ilk gününde telefonun kaybolması": [
+    "images/story-seri/seyahat13-a-04371e1277.webp",
+    "images/story-seri/seyahat13-b-12a1157f0d.webp"
+  ],
+  "🗣️ Gittiğin her ülkenin dilini anında konuşmak / 🧭 Gittiğin her şehri yerlisi gibi bilmek": [
+    "images/story-seri/seyahat14-a-68063673cf.webp",
+    "images/story-seri/seyahat14-b-1c2d127871.webp"
+  ],
+  "🤝 En yakın arkadaşınla tatil, ama sürekli tartışacaksınız / 🧍 Tek başına tatil, ama konuşacak kimse yok": [
+    "images/story-seri/seyahat19-a-7e1df721fb.webp",
+    "images/story-seri/seyahat19-b-1b0426a5ca.webp"
+  ],
+  "✈️ Her yıl bir kez yurt dışı / 🇹🇷 Her yıl Türkiye'de 5 farklı şehir": [
+    "images/story-seri/seyahat22-a-5361419eba.webp",
+    "images/story-seri/seyahat22-b-a39ba1ef37.webp"
+  ],
+  "🫖 Misafirlikte her \"bir çay daha\" teklifini kabul etmek / 🙅 Hiç kabul etmeyip her seferinde ısrar dinlemek": [
+    "images/story-seri/turkiye4-a-05a1726484.webp",
+    "images/story-seri/turkiye4-b-5e6cdce296.webp"
+  ],
+  "👵 Komşu teyzenin her sabah habersiz gelmesi / 📞 Annenin günde 6 kez araması": [
+    "images/story-seri/turkiye6-a-31e73872d3.webp",
+    "images/story-seri/turkiye6-b-03134430e7.webp"
+  ],
+  "💍 Akrabaların \"Ne zaman evleniyorsun?\" sorusu / 💰 Akrabaların \"Ne kadar maaş alıyorsun?\" sorusu": [
+    "images/story-seri/turkiye7-a-df84f99deb.webp",
+    "images/story-seri/turkiye7-b-a8d14b74c7.webp"
+  ],
+  "🥘 Annenin yemeğini eleştirmek / 🍽️ Kayınvalidenin yemeğini eleştirmek": [
+    "images/story-seri/turkiye9-a-bed9bccae3.webp",
+    "images/story-seri/turkiye9-b-549e69047a.webp"
+  ],
+  "🧥 Annenin \"Üşürsün\" diye verdiği montu giymek / 🥶 Montu almayıp gerçekten üşümek": [
+    "images/story-seri/turkiye10-a-d62b21bbac.webp",
+    "images/story-seri/turkiye10-b-2acc6e2e7a.webp"
+  ],
+  "🩺 Herkesin \"Doktor ol\" dediği çocuk olmak / 🎨 Herkesin \"Bu da iş mi?\" dediği sanatçı olmak": [
+    "images/story-seri/turkiye11-a-f69094aa26.webp",
+    "images/story-seri/turkiye11-b-b180c6dd97.webp"
+  ],
+  "🐟 Karadeniz hamsisi / 🫒 Ege zeytinyağlıları": [
+    "images/story-seri/turkiye13-a-a5fe2a0857.webp",
+    "images/story-seri/turkiye13-b-d10e2d0b9c.webp"
+  ],
+  "🎲 Tavlada hep kazanıp çok konuşan olmak / 🀄 Okeyde hep kaybedip susan olmak": [
+    "images/story-seri/turkiye14-a-d907131447.webp",
+    "images/story-seri/turkiye14-b-9402811953.webp"
+  ],
+  "🥯 Bir daha hiç sabah simidi yememek / 🍵 Bir daha hiç akşam çayı içmemek": [
+    "images/story-seri/turkiye17-a-f13dce878c.webp",
+    "images/story-seri/turkiye17-b-30b07ad6a7.webp"
+  ],
+  "🧿 Nazara inanıp boncuk takmak / 🪵 Her iyi habere tahtaya vurmak": [
+    "images/story-seri/turkiye18-a-19b97d6402.webp",
+    "images/story-seri/turkiye18-b-b7d0d12f19.webp"
+  ],
+  "📺 Akşam haberlerini ailecek izlemek / 🔇 Kumandanın ömür boyu hiç sende olmaması": [
+    "images/story-seri/turkiye21-a-16516f64c1.webp",
+    "images/story-seri/turkiye21-b-f5d8700cd9.webp"
+  ],
+  "🍽️ Misafirlikte \"Doydum\" dedikten sonra yine yemek / 😬 Yemeyip ev sahibini kırmak": [
+    "images/story-seri/turkiye22-a-d781ea694d.webp",
+    "images/story-seri/turkiye22-b-91c93edc83.webp"
+  ],
+  "🎓 Sınav sonucunu bütün akrabaların bilmesi / 🤫 Kimsenin bilmemesi ama her bayram sorulması": [
+    "images/story-seri/turkiye23-a-c08c7a6173.webp",
+    "images/story-seri/turkiye23-b-6e4472a0ef.webp"
+  ],
+  "🏢 Her şeyini riske atıp kendi işini kurmak / 🧑‍💼 Garanti maaşlı işinde kalmak": [
+    "images/story-seri/para21-a-b250ece486.webp",
+    "images/story-seri/para21-b-57d8252d26.webp"
+  ],
+  "🛍️ Bir yıl istediğin her şeyi almak, sonra sıfıra dönmek / 🪙 Bir yıl hiçbir şey almamak, sonunda 1 milyon lira": [
+    "images/story-seri/para22-a-66e9c92280.webp",
+    "images/story-seri/para22-b-32f68a5b82.webp"
+  ],
+  "🤐 Arkadaşının sırrını ömür boyu saklamak / 🗣️ Onu korumak için sırrını söylemek": [
+    "images/story-seri/ask11-a-53f5f80d54.webp",
+    "images/story-seri/ask11-b-02fbbe7754.webp"
+  ],
+  "👨‍👩‍👧‍👦 Ailenin çok sevdiği biri / 👯 Arkadaşlarının çok sevdiği biri": [
+    "images/story-seri/ask12-a-670e3bd29c.webp",
+    "images/story-seri/ask12-b-1f905986ca.webp"
+  ],
+  "🎈 Yıl dönümünü unutmak / 🎁 Yıl dönümünde çok yanlış bir hediye almak": [
+    "images/story-seri/ask13-a-0dcb886c42.webp",
+    "images/story-seri/ask13-b-774824de78.webp"
+  ],
+  "🧩 Zıt karakterler / 🪞 Birbirine çok benzeyenler": [
+    "images/story-seri/ask14-a-84886f5b67.webp",
+    "images/story-seri/ask14-b-3e0694fca4.webp"
+  ],
+  "🕊️ Hemen affetmek / ⏳ Zamanla affetmek": [
+    "images/story-seri/ask15-a-d53c87f303.webp",
+    "images/story-seri/ask15-b-fc8687bd7e.webp"
+  ],
+  "🔓 Telefonlarınızın birbirinize tamamen açık olması / 🔒 Tamamen kapalı olması": [
+    "images/story-seri/ask16-a-a435d09e76.webp",
+    "images/story-seri/ask16-b-7f636d2897.webp"
+  ],
+  "🥂 Eski sevgilinle aynı düğünde, aynı masada oturmak / 🎤 Eski sevgilinin düğününde konuşma yapmak": [
+    "images/story-seri/ask17-a-d1d9b04165.webp",
+    "images/story-seri/ask17-b-3485a3c57c.webp"
+  ],
+  "💞 Bir büyük aşk yaşayıp kaybetmek / 🕊️ Hiç büyük aşk yaşamadan huzurlu bir ömür": [
+    "images/story-seri/ask18-a-58c8575e41.webp",
+    "images/story-seri/ask18-b-2fd50962e8.webp"
+  ],
+  "👯 En yakın arkadaşının sevgilini hiç sevmemesi / 👨‍👩‍👧 Ailenin sevgilini hiç sevmemesi": [
+    "images/story-seri/ask19-a-cdee8dd4de.webp",
+    "images/story-seri/ask19-b-91f46b1a12.webp"
+  ],
+  "🗝️ Sevgilinin bütün geçmişini bilmek / 🌫️ Geçmişi hakkında hiçbir şey bilmemek": [
+    "images/story-seri/ask20-a-1e20a3624a.webp",
+    "images/story-seri/ask20-b-d7b8abd132.webp"
+  ],
+  "💸 Arkadaşına borç verip geri istememek / 🙅 Kimseye hiç borç vermemek": [
+    "images/story-seri/ask21-a-5046985b33.webp",
+    "images/story-seri/ask21-b-a53172e957.webp"
+  ],
+  "💬 Her tartışmada haklı çıkmak / 🕊️ Hiç tartışmamak": [
+    "images/story-seri/ask22-a-0935022bac.webp",
+    "images/story-seri/ask22-b-b0313adcec.webp"
+  ],
+  "📅 Sevgilin her özel günü unutuyor ama seni çok seviyor / 💐 Her şeyi hatırlıyor ama duygularını hiç söylemiyor": [
+    "images/story-seri/ask23-a-6e38f61dfe.webp",
+    "images/story-seri/ask23-b-7b87dc07bb.webp"
+  ],
+  "💼 Hayalindeki iş, ama patronun en sevmediğin öğretmenin / 😐 Sıradan bir iş, ama patronun en yakın arkadaşın": [
+    "images/story-seri/okul13-a-ab3a284ca4.webp",
+    "images/story-seri/okul13-b-66ba9ebdf1.webp"
+  ],
+  "📣 Bütün sınıfın önünde azar işitmek / 📨 Velinin okula çağrılması": [
+    "images/story-seri/okul16-a-7ea04a4f96.webp",
+    "images/story-seri/okul16-b-8bda69e08d.webp"
+  ],
+  "👀 Maaşının herkes tarafından bilinmesi / 🙊 Herkesin maaşını senin bilmen": [
+    "images/story-seri/okul21-a-023c7e3626.webp",
+    "images/story-seri/okul21-b-36fb6d0474.webp"
+  ],
+  "🔇 Bir daha hiç konuşamamak / 🎵 Bir daha hiç müzik dinleyememek": [
+    "images/story-seri/ikilem0-a-cc5ff1339f.webp",
+    "images/story-seri/ikilem0-b-7bd476d175.webp"
+  ],
+  "🧠 Her şeyi hatırlamak / 🧽 İstediğin anıyı silebilmek": [
+    "images/story-seri/ikilem1-a-34a0f402e2.webp",
+    "images/story-seri/ikilem1-b-4400a182f9.webp"
+  ],
+  "📅 Kaç yıl yaşayacağını bilmek / ❓ Hiç bilmemek": [
+    "images/story-seri/ikilem2-a-37514a7878.webp",
+    "images/story-seri/ikilem2-b-da6b6c2af2.webp"
+  ],
+  "🤥 Hiç yalan söyleyememek / 🙉 Sana söylenen her yalana inanmak": [
+    "images/story-seri/ikilem3-a-64c2412582.webp",
+    "images/story-seri/ikilem3-b-00d916cfb4.webp"
+  ],
+  "👀 Herkesin senin düşüncelerini duyması / 📢 Senin herkesin düşüncelerini duyman": [
+    "images/story-seri/ikilem4-a-64dc43f5c1.webp",
+    "images/story-seri/ikilem4-b-6c4bd67623.webp"
+  ],
+  "🔁 Aynı günü bir yıl boyunca yaşamak / ⏩ Hayatından bir yılı atlamak": [
+    "images/story-seri/ikilem5-a-a7ef30e518.webp",
+    "images/story-seri/ikilem5-b-2de3fb9347.webp"
+  ],
+  "🗝️ Evrenin sırrını öğrenmek ama kimseye anlatamamak / 🙈 Hiç öğrenmemek": [
+    "images/story-seri/ikilem9-a-d8085a07f0.webp",
+    "images/story-seri/ikilem9-b-386fd1818b.webp"
+  ],
+  "🪞 Bir ay hiç ayna görmemek / 📸 Bir ay boyunca her anının canlı yayınlanması": [
+    "images/story-seri/ikilem10-a-052b9b3ecc.webp",
+    "images/story-seri/ikilem10-b-f0e64c8835.webp"
+  ],
+  "🕊️ Dünya barışı / 🍞 Dünyada açlığın sona ermesi": [
+    "images/story-seri/ikilem11-a-db6ef5d7cc.webp",
+    "images/story-seri/ikilem11-b-3200042b11.webp"
+  ],
+  "⌛ 200 yıl yaşamak / ✨ 80 yıl yaşayıp hiç yaşlanmamak": [
+    "images/story-seri/ikilem12-a-f3701b7380.webp",
+    "images/story-seri/ikilem12-b-958667faf3.webp"
+  ],
+  "🔮 İzlediğin her filmin sonunu önceden bilmek / 🙈 İzlediğin her filmin sonunu unutmak": [
+    "images/story-seri/ikilem15-a-9e7863f757.webp",
+    "images/story-seri/ikilem15-b-0671904cd7.webp"
+  ],
+  "📢 Her düşündüğünü yüksek sesle söylemek / 🤐 Günde sadece 100 kelime konuşabilmek": [
+    "images/story-seri/ikilem17-a-12a38c31ac.webp",
+    "images/story-seri/ikilem17-b-d9d6fd1b3e.webp"
+  ],
+  "🪑 Bir yıl hiç oturamamak / 🛏️ Bir yıl hiç uzanamamak": [
+    "images/story-seri/ikilem18-a-6f8ae1cddb.webp",
+    "images/story-seri/ikilem18-b-12484be5a2.webp"
+  ],
+  "🔙 Son 5 yılını silip yeniden yaşamak / ⏭️ Önümüzdeki 5 yılı şimdiden bilmek": [
+    "images/story-seri/ikilem20-a-2f86b50fee.webp",
+    "images/story-seri/ikilem20-b-567efae6d6.webp"
+  ],
+  "😶 Herkesin seni unutması / 🙃 Senin herkesi unutman": [
+    "images/story-seri/ikilem21-a-525ee9724d.webp",
+    "images/story-seri/ikilem21-b-001b07f88e.webp"
+  ],
+  "🥲 Bir daha hiç ağlayamamak / 😐 Bir daha hiç gülememek": [
+    "images/story-seri/ikilem22-a-7439b7ecf3.webp",
+    "images/story-seri/ikilem22-b-029bdd3bd2.webp"
+  ],
+  "💔 Hiç büyük aşk yaşamamak ama hiç acı da çekmemek / ❤️‍🩹 İkisini de sonuna kadar yaşamak": [
+    "images/story-seri/ikilem23-a-a79a5c0827.webp",
+    "images/story-seri/ikilem23-b-cf39c2468c.webp"
+  ],
+  "🧛 Ölümsüz bir vampir olmak / 🐺 Dolunayda dönüşen bir kurt adam olmak": [
+    "images/story-seri/fantastik1-a-088dd15c60.webp",
+    "images/story-seri/fantastik1-b-ca874b9b89.webp"
+  ],
+  "🪄 Tek bir büyüyü sınırsız kullanmak / 📜 Her büyüyü sadece bir kez kullanmak": [
+    "images/story-seri/fantastik3-a-0adc95dc93.webp",
+    "images/story-seri/fantastik3-b-a190f7c1b9.webp"
+  ],
+  "🧞 Üç dilek hakkı ama biri ters tepecek / ⭐ Tek dilek hakkı ama sorunsuz": [
+    "images/story-seri/fantastik6-a-4be407c75a.webp",
+    "images/story-seri/fantastik6-b-7b97197228.webp"
+  ],
+  "🕳️ Bir kara deliğin içini görmek / 🌠 Evrenin sınırına ulaşmak": [
+    "images/story-seri/fantastik7-a-8f1d14bf36.webp",
+    "images/story-seri/fantastik7-b-c8369cfa7f.webp"
+  ],
+  "👻 Hayaletlerle konuşabilmek / 🔮 Bir kehaneti bilen tek kişi olmak": [
+    "images/story-seri/fantastik8-a-6f8aa07775.webp",
+    "images/story-seri/fantastik8-b-e8ca955a15.webp"
+  ],
+  "🧪 Ölümsüzlük iksirini içmek / 🧬 İstediğin zaman gençleşebilmek": [
+    "images/story-seri/fantastik10-a-6600fc96b8.webp",
+    "images/story-seri/fantastik10-b-cc64a9b889.webp"
+  ],
+  "🦹 Kötü bir büyücünün çırağı olmak / 🧑‍🌾 Kahramanın köydeki en yakın arkadaşı olmak": [
+    "images/story-seri/fantastik11-a-b77a562bf3.webp",
+    "images/story-seri/fantastik11-b-a3ffffed0d.webp"
+  ],
+  "💍 Seni görünmez yapan bir yüzük / 🧥 Seni uçuran bir pelerin": [
+    "images/story-seri/fantastik12-a-cff2f64f4a.webp",
+    "images/story-seri/fantastik12-b-62a0865eae.webp"
+  ],
+  "🐉 Bir ejderha senin, ama apartmanda yaşıyorsun / 🦄 Bir tek boynuzlu at senin, ama onu sadece sen görebiliyorsun": [
+    "images/story-seri/fantastik15-a-34846d292c.webp",
+    "images/story-seri/fantastik15-b-dc2f47db02.webp"
+  ],
+  "🧞 Lambadaki cin senin, ama dilekleri en yakın arkadaşın tutuyor / 🪄 Sadece bir dilek, ama tamamen senin": [
+    "images/story-seri/fantastik16-a-7866d27b79.webp",
+    "images/story-seri/fantastik16-b-0ac6fa2c43.webp"
+  ],
+  "🌐 Ünlü olduğun bir evrene geçmek, ama sevdiklerin seni tanımıyor / 🏠 Kendi evreninde kalmak": [
+    "images/story-seri/fantastik17-a-b4d98d2f7d.webp",
+    "images/story-seri/fantastik17-b-7e70da3d35.webp"
+  ],
+  "👽 Uzaylıların senin şehrine inmesi / 🛸 Uzaylıların seni bir günlüğüne kaçırması": [
+    "images/story-seri/fantastik18-a-5d9d9f0279.webp",
+    "images/story-seri/fantastik18-b-2c5897a06c.webp"
+  ],
+  "🧬 Kendi klonunla tanışmak / 👴 70 yaşındaki hâlinle tanışmak": [
+    "images/story-seri/fantastik19-a-fae8a9e945.webp",
+    "images/story-seri/fantastik19-b-b444f2156e.webp"
+  ],
+  "🗡️ Kaderi belli olan seçilmiş kahraman olmak / 🎲 Kaderini kendin yazan sıradan biri olmak": [
+    "images/story-seri/fantastik20-a-93a6ac8158.webp",
+    "images/story-seri/fantastik20-b-3e33d849da.webp"
+  ],
+  "🧹 Sadece ev işlerini yapan büyüler / ⚔️ Sadece savaşta işe yarayan büyüler": [
+    "images/story-seri/fantastik21-a-a4837a8e59.webp",
+    "images/story-seri/fantastik21-b-7e7120c04d.webp"
+  ],
+  "🚀 Dünya'nın sonu yaklaşırken uzay gemisine binmek / 🏠 Sevdiklerinle Dünya'da kalmak": [
+    "images/story-seri/fantastik22-a-da57566cf0.webp",
+    "images/story-seri/fantastik22-b-d0473bb26e.webp"
+  ],
+  "🏛️ Karakola teslim etmek / 🤲 Parayı ihtiyacı olan birine vermek": [
+    "images/story-seri/vicdan0-a-79e65abef4.webp",
+    "images/story-seri/vicdan0-b-ba1835ae3f.webp"
+  ],
+  "🗣️ Hemen söylemek / 🤐 Emin olana kadar susmak": [
+    "images/story-seri/vicdan1-a-051d42626a.webp",
+    "images/story-seri/vicdan1-b-0daf487276.webp"
+  ],
+  "😊 \"Bayıldım\" demek / 🙂 Nazikçe gerçeği söylemek": [
+    "images/story-seri/vicdan2-a-f85c8a463b.webp",
+    "images/story-seri/vicdan2-b-f60532f3ae.webp"
+  ],
+  "📄 Göstermek / 🙅 Göstermemek": [
+    "images/story-seri/vicdan3-a-ee75b05b10.webp",
+    "images/story-seri/vicdan3-b-994599b9af.webp"
+  ],
+  "↩️ Geri dönüp vermek / 🤷 Fark etmemiş gibi yapmak": [
+    "images/story-seri/vicdan4-a-13d9fae72e.webp",
+    "images/story-seri/vicdan4-b-05aa311dee.webp"
+  ],
+  "📝 Telefon numaranı bırakmak / 🚶 Sessizce gitmek": [
+    "images/story-seri/vicdan5-a-f1610cd08d.webp",
+    "images/story-seri/vicdan5-b-5eb563655c.webp"
+  ],
+  "📢 Hocaya söylemek / 🤝 Grup için susmak": [
+    "images/story-seri/vicdan6-a-6970548338.webp",
+    "images/story-seri/vicdan6-b-ccd95de775.webp"
+  ],
+  "💞 Şansını denemek / 🛑 Arkadaşlığı korumak": [
+    "images/story-seri/vicdan7-a-197656c8df.webp",
+    "images/story-seri/vicdan7-b-edc30dc9cd.webp"
+  ],
+  "🫂 Arkadaşına oy vermek / 🎯 En iyi adaya oy vermek": [
+    "images/story-seri/vicdan8-a-2652a1b83c.webp",
+    "images/story-seri/vicdan8-b-6745eac738.webp"
+  ],
+  "🤐 Onun için yalan söylemek / 🗣️ Gerçeği söylemek": [
+    "images/story-seri/vicdan9-a-83e7b8ca83.webp",
+    "images/story-seri/vicdan9-b-f7e3763e44.webp"
+  ],
+  "🩺 Veterinere götürmek / 📞 Belediyeyi arayıp yoluna devam etmek": [
+    "images/story-seri/vicdan10-a-7f122bd072.webp",
+    "images/story-seri/vicdan10-b-4ed6308918.webp"
+  ],
+  "🗣️ Herkesin önünde düzeltmek / 🤫 Sonra baş başa konuşmak": [
+    "images/story-seri/vicdan11-a-7882df446e.webp",
+    "images/story-seri/vicdan11-b-0aafbb4ee6.webp"
+  ],
+  "🏅 Ödülü almak / 🙅 Ödülü reddetmek": [
+    "images/story-seri/vicdan12-a-7898a89b62.webp",
+    "images/story-seri/vicdan12-b-3fd62f01dd.webp"
+  ],
+  "⚖️ Payını kardeşinle eşitlemek / 📜 Vasiyete olduğu gibi uymak": [
+    "images/story-seri/vicdan13-a-a498d81871.webp",
+    "images/story-seri/vicdan13-b-2800f04e57.webp"
+  ],
+  "💬 Dürüstçe söylemek / 👏 Cesaretlendirip desteklemek": [
+    "images/story-seri/vicdan14-a-f9703d3206.webp",
+    "images/story-seri/vicdan14-b-5e833866f8.webp"
+  ],
+  "🙈 Hiç okumamış gibi yapmak / 📩 Gönderene haber vermek": [
+    "images/story-seri/vicdan15-a-94d5d2c88e.webp",
+    "images/story-seri/vicdan15-b-c165302551.webp"
+  ],
+  "🤝 Beklemeye devam etmek / 📄 Evden çıkmasını istemek": [
+    "images/story-seri/vicdan16-a-651d75e8f3.webp",
+    "images/story-seri/vicdan16-b-347fa3fc98.webp"
+  ],
+  "🕊️ Yalanı söylemek / ⚖️ Gerçeği söylemek": [
+    "images/story-seri/vicdan17-a-165944e4a7.webp",
+    "images/story-seri/vicdan17-b-2f822873c0.webp"
+  ],
+  "🫂 Onu korumak / ⚖️ Gördüğünü anlatmak": [
+    "images/story-seri/vicdan18-a-d107cb589c.webp",
+    "images/story-seri/vicdan18-b-228fca4fa9.webp"
+  ],
+  "🏁 Koşmaya devam etmek / 🤝 Durup yardım etmek": [
+    "images/story-seri/vicdan19-a-0ccf1d9ec6.webp",
+    "images/story-seri/vicdan19-b-30707c90cc.webp"
+  ],
+  "😋 \"Eline sağlık, harika olmuş\" / 🙂 \"Bu sefer biraz tuzlu olmuş\"": [
+    "images/story-seri/vicdan20-a-e4397d11e1.webp",
+    "images/story-seri/vicdan20-b-57ce73101b.webp"
+  ],
+  "💰 Teklifi kabul etmek / 🤝 Şirketinde kalmak": [
+    "images/story-seri/vicdan21-a-3e885afb43.webp",
+    "images/story-seri/vicdan21-b-57d493cd5e.webp"
+  ],
+  "💝 Hepsini bağışlamak / 🏡 Ailen için saklamak": [
+    "images/story-seri/vicdan22-a-724ced460d.webp",
+    "images/story-seri/vicdan22-b-0a79d90a7d.webp"
+  ],
+  "✍️ Yine de yazmak / 🙅 Nazikçe reddetmek": [
+    "images/story-seri/vicdan23-a-d5bb0ba777.webp",
+    "images/story-seri/vicdan23-b-51d82f5d56.webp"
+  ],
+  "💬 Sevgiline yazdığın mesajı yanlışlıkla annene atmak / 📤 Patronun hakkındaki mesajı yanlışlıkla patrona atmak": [
+    "images/story-seri/utanc0-a-26cc94e8b9.webp",
+    "images/story-seri/utanc0-b-59e53d737a.webp"
+  ],
+  "📸 Düğününde eski utanç verici fotoğraflarının gösterilmesi / 📹 Eski bir videonun internette ünlü olması": [
+    "images/story-seri/utanc5-a-a7a5ba1243.webp",
+    "images/story-seri/utanc5-b-6e6dd112d0.webp"
+  ],
+  "🙋 Öğretmene yanlışlıkla \"Anne\" demek / 🍽️ Garson \"Afiyet olsun\" deyince \"Size de\" demek": [
+    "images/story-seri/utanc6-a-14f058c7e2.webp",
+    "images/story-seri/utanc6-b-684d200ae7.webp"
+  ],
+  "🚪 \"Çekiniz\" yazan kapıyı herkesin önünde itmek / 🪜 Merdivende herkesin önünde tökezlemek": [
+    "images/story-seri/utanc9-a-78e28580e8.webp",
+    "images/story-seri/utanc9-b-0c5e2d32c4.webp"
+  ],
+  "🎮 Annenin oyun sohbetine \"Yemek hazır\" diye girmesi / 💻 Online derste annenin arkadan bağırması": [
+    "images/story-seri/utanc10-a-4d3671044c.webp",
+    "images/story-seri/utanc10-b-dfd8c2b8ba.webp"
+  ],
+  "😴 Derste kendi horlamanla uyanmak / 💤 Uykunda konuşup bütün odaya sır vermek": [
+    "images/story-seri/utanc11-a-2f26501df5.webp",
+    "images/story-seri/utanc11-b-6b8d2d8c5d.webp"
+  ],
+  "🎧 Kulaklık takılı sanıp herkesin içinde yüksek sesle şarkı söylemek / 🔊 Özel konuşmanın hoparlörden herkese duyulması": [
+    "images/story-seri/utanc13-a-743f3cd38c.webp",
+    "images/story-seri/utanc13-b-302c781ccd.webp"
+  ],
+  "🧑‍🏫 Eski öğretmenine sokakta \"Siz kimdiniz?\" demek / 🤗 Tanımadığın birine sarılmak üzereyken fark etmek": [
+    "images/story-seri/utanc16-a-4d6d8d34f7.webp",
+    "images/story-seri/utanc16-b-bc09c50151.webp"
+  ],
+  "🤧 Sessiz sınav salonunda hapşırık krizine girmek / 🍫 Sessiz salonda bitmeyen bir paket hışırtısı": [
+    "images/story-seri/utanc17-a-035d1671ee.webp",
+    "images/story-seri/utanc17-b-a175b40b97.webp"
+  ],
+  "🛍️ Mağazada çalışan sanıp bir müşteriye soru sormak / 🙋 Çalışan sanılıp bütün müşterilerin sana soru sorması": [
+    "images/story-seri/utanc18-a-003ffd9f5a.webp",
+    "images/story-seri/utanc18-b-8589f4b64b.webp"
+  ],
+  "🙃 \"Nasılsın?\" sorusuna \"Sen de\" diye cevap vermek / 🫡 Kalabalıkta adın yanlış okununca yine de ayağa kalkmak": [
+    "images/story-seri/utanc22-a-b97a50f4b4.webp",
+    "images/story-seri/utanc22-b-a8fa9822f0.webp"
+  ],
+  "📱 Telefonun yanlış kişiye görüntülü arama yapması / 🖼️ Ekranını paylaşırken arka planda bir şeyin açık kalması": [
+    "images/story-seri/utanc23-a-caed3cd0e2.webp",
+    "images/story-seri/utanc23-b-3092823c83.webp"
+  ],
+  "🦒 Zürafa boyunda olmak / 🐁 Fare boyunda olmak": [
+    "images/story-seri/hayvan4-a-a390ac74d0.webp",
+    "images/story-seri/hayvan4-b-f9067b2e33.webp"
+  ],
+  "🐙 Ahtapot gibi sekiz kolun olması / 🦎 Bukalemun gibi renk değiştirebilmek": [
+    "images/story-seri/hayvan5-a-2db8c19bf2.webp",
+    "images/story-seri/hayvan5-b-71386c8f42.webp"
+  ],
+  "🦇 Yarasa gibi karanlıkta yön bulmak / 👃 Köpek gibi koku almak": [
+    "images/story-seri/hayvan7-a-bc8bf12d33.webp",
+    "images/story-seri/hayvan7-b-202984ad9d.webp"
+  ],
+  "🐊 Timsahlı bir nehri kanoyla geçmek / 🐍 Yılanlı bir ormanı yürüyerek geçmek": [
+    "images/story-seri/hayvan9-a-62fe8bf174.webp",
+    "images/story-seri/hayvan9-b-78d7dbae2e.webp"
+  ],
+  "🦕 Otçul bir dinozoru evcilleştirmek / 🦣 Bir mamutu evcilleştirmek": [
+    "images/story-seri/hayvan10-a-ef9ec3c6c8.webp",
+    "images/story-seri/hayvan10-b-9fb3d6035e.webp"
+  ],
+  "🐱 Kedinin söylediği her şeyi anlamak / 🐶 Köpeğinin senin söylediğin her şeyi anlaması": [
+    "images/story-seri/hayvan13-a-392908bae5.webp",
+    "images/story-seri/hayvan13-b-5b3fcfb491.webp"
+  ],
+  "🦈 Köpek balığıyla 1 dakika aynı havuzda / 🐻 Ayıyla 1 dakika aynı odada": [
+    "images/story-seri/hayvan14-a-20ece61150.webp",
+    "images/story-seri/hayvan14-b-67ac1007d4.webp"
+  ],
+  "🐾 Bütün sokak hayvanlarına yuva bulmak / 🌍 Nesli tükenmek üzere olan bir türü kurtarmak": [
+    "images/story-seri/hayvan15-a-19c6d8f71f.webp",
+    "images/story-seri/hayvan15-b-27d1fe885f.webp"
+  ],
+  "🦜 Her duyduğunu tekrarlayan bir papağan / 🐒 Her yaptığını taklit eden bir maymun": [
+    "images/story-seri/hayvan16-a-4b562dbff2.webp",
+    "images/story-seri/hayvan16-b-7af0345fc3.webp"
+  ],
+  "🦁 Bir aslan yavrusunu büyütüp doğaya bırakmak / 🐕 Bir köpeği ömür boyu yanında tutmak": [
+    "images/story-seri/hayvan17-a-3eb2cdf1b0.webp",
+    "images/story-seri/hayvan17-b-6ff65ccf3b.webp"
+  ],
+  "🐜 Karınca gibi kendi ağırlığının 50 katını taşımak / 🦗 Çekirge gibi boyunun 20 katı zıplamak": [
+    "images/story-seri/hayvan18-a-97d58b8ef0.webp",
+    "images/story-seri/hayvan18-b-2748a90baa.webp"
+  ],
+  "🐬 Yunus kadar akıllı bir evcil hayvan / 🐶 Sıradan ama sana tapan bir köpek": [
+    "images/story-seri/hayvan19-a-864e4e3f7a.webp",
+    "images/story-seri/hayvan19-b-bd1613ce5c.webp"
+  ],
+  "🐕 Bir Kangal'ın sahibi olmak / 🐺 Vahşi bir kurdun güvenini kazanmak": [
+    "images/story-seri/hayvan20-a-170d199ecb.webp",
+    "images/story-seri/hayvan20-b-3d39820e5f.webp"
+  ],
+  "🐈 Bir günlüğüne kendi evinde kedi olmak / 🐕 Bir günlüğüne kendi evinde köpek olmak": [
+    "images/story-seri/hayvan21-a-434bf8146e.webp",
+    "images/story-seri/hayvan21-b-497bd48a9a.webp"
+  ],
+  "🐍 Evde yılan beslemek / 🕷️ Evde tarantula beslemek": [
+    "images/story-seri/hayvan22-a-63f5097ec2.webp",
+    "images/story-seri/hayvan22-b-6fac374c93.webp"
+  ],
+  "🪁 Uçurtma uçurmak / 🚲 Bisiklet sürmek": [
+    "images/story-seri/nostalji0-a-9ae05b3e58.webp",
+    "images/story-seri/nostalji0-b-52343423fc.webp"
+  ],
+  "🎂 Çocukluk doğum günü partine dönmek / 🎆 Çocukluk bayram sabahına dönmek": [
+    "images/story-seri/nostalji14-a-1fd77b9812.webp",
+    "images/story-seri/nostalji14-b-68de710656.webp"
+  ],
+  "🪙 Bayram harçlığı toplamak / 🎁 Yılbaşı çekilişinde hediye beklemek": [
+    "images/story-seri/nostalji23-a-f391463be6.webp",
+    "images/story-seri/nostalji23-b-e2fa024c11.webp"
+  ],
+  "✏️ Tek bir olayı değiştirmek / 👀 Hiçbir şeye dokunmadan sadece izlemek": [
+    "images/story-seri/zaman8-a-3465b98aa4.webp",
+    "images/story-seri/zaman8-b-d035a11c88.webp"
+  ],
+  "🧪 Dünyayı değiştiren buluşu yapıp adının unutulması / 🗺️ Küçük bir keşif yapıp adının tarihe geçmesi": [
+    "images/story-seri/zaman12-a-946d9f68b6.webp",
+    "images/story-seri/zaman12-b-ade0018fba.webp"
+  ],
+  "🔁 Hayatının en güzel gününü bir kez daha yaşamak / 🧽 Hayatının en kötü gününü hafızandan silmek": [
+    "images/story-seri/zaman16-a-43923d1935.webp",
+    "images/story-seri/zaman16-b-2aab697a48.webp"
+  ],
+  "⏪ 10 yaşına dönmek, bildiklerini unutarak / 🧳 Hiç dönmemek, bildiklerinle yoluna devam etmek": [
+    "images/story-seri/zaman18-a-77e69a84ed.webp",
+    "images/story-seri/zaman18-b-4daf51201e.webp"
+  ],
+  "🕊️ Bir savaşı önlemek, ama kimse bilmeyecek / 🏆 Bir savaşı kazanmak ve kahraman ilan edilmek": [
+    "images/story-seri/zaman20-a-2756c45169.webp",
+    "images/story-seri/zaman20-b-56bf06b37e.webp"
+  ],
+  "🔙 Gençliğini baştan yaşamak / ➕ Bugünden sonrasına 10 yıl ekstra ömür": [
+    "images/story-seri/zaman23-a-ba0a2693bd.webp",
+    "images/story-seri/zaman23-b-754cedf4fc.webp"
+  ],
+  "🐲 Son canavarı ilk denemede yenmek / 💪 100 denemede yenip hikâyesini anlatmak": [
+    "images/story-seri/oyun8-a-9378e50051.webp",
+    "images/story-seri/oyun8-b-e80c63affa.webp"
+  ],
+  "🎒 Sınırsız envanter / ❤️ Sınırsız can": [
+    "images/story-seri/oyun9-a-bb2af2d551.webp",
+    "images/story-seri/oyun9-b-e8ebcf9863.webp"
+  ],
+  "🔍 Arama geçmişinin herkese açılması / 💬 Bütün mesajlarının herkese açılması": [
+    "images/story-seri/oyun11-a-e92ab7caa2.webp",
+    "images/story-seri/oyun11-b-ce684f1a79.webp"
+  ],
+  "🎮 En sevdiğin oyunu bir daha hiç oynayamamak / 🆕 Bir daha hiç yeni oyun oynayamamak": [
+    "images/story-seri/oyun13-a-e2e4c6179f.webp",
+    "images/story-seri/oyun13-b-1014ea33dd.webp"
+  ],
+  "🧟 Zombi kıyametinde hayatta kalmak / 🛸 Uzaylı istilasında hayatta kalmak": [
+    "images/story-seri/oyun15-a-804d7d9228.webp",
+    "images/story-seri/oyun15-b-44f8f17abf.webp"
+  ],
+  "🕹️ Bir günlüğüne oyunun içine girmek / 🧩 Oyun karakterinin bir günlüğüne gerçek dünyaya gelmesi": [
+    "images/story-seri/oyun16-a-8177841d2d.webp",
+    "images/story-seri/oyun16-b-3a32fe9923.webp"
+  ],
+  "🎥 Hayatının her anının otomatik kaydedilmesi / 🌫️ Hiçbir anının hiçbir kaydının olmaması": [
+    "images/story-seri/oyun18-a-6390cc6a4f.webp",
+    "images/story-seri/oyun18-b-687ee5d527.webp"
+  ],
+  "🗝️ Oyundaki bütün gizli bölümleri bulmak / ⏱️ Oyunu rekor sürede bitirmek": [
+    "images/story-seri/oyun19-a-cec4dea4e5.webp",
+    "images/story-seri/oyun19-b-543486db14.webp"
+  ],
+  "🤝 Arkadaşlarınla aynı takımda kaybetmek / 🥇 Tanımadığın insanlarla kazanmak": [
+    "images/story-seri/oyun20-a-8ea3a4fc79.webp",
+    "images/story-seri/oyun20-b-a247a1123d.webp"
+  ],
+  "📶 Hiç kopmayan internet / 🔋 Bir hafta giden şarj": [
+    "images/story-seri/oyun23-a-7df15b331d.webp",
+    "images/story-seri/oyun23-b-2a6b8a4a2e.webp"
+  ],
+  "⏸️ Zamanı durdurabilmek, ama o sırada sen yaşlanmaya devam edersin / ⏪ Günde bir kez son 5 dakikayı geri alabilmek": [
+    "images/story-seri/guc2-a-3bc4252906.webp",
+    "images/story-seri/guc2-b-964bc8255a.webp"
+  ],
+  "🌙 Bir daha hiç uyumaya ihtiyaç duymamak / 🍽️ Bir daha hiç yemeye ihtiyaç duymamak": [
+    "images/story-seri/guc6-a-489356272e.webp",
+    "images/story-seri/guc6-b-51c72eb0ea.webp"
+  ],
+  "🦎 Her yaran anında iyileşir, ama acıyı yine hissedersin / 🧬 Hiç acı hissetmezsin, ama yaraların normal iyileşir": [
+    "images/story-seri/guc10-a-0fa3eb2135.webp",
+    "images/story-seri/guc10-b-860344492b.webp"
+  ],
+  "🧲 Eşyaları zihninle oynatmak, ama sadece 1 kilodan hafifleri / 🧱 Duvarların içinden geçmek, ama kıyafetlerin geçemiyor": [
+    "images/story-seri/guc16-a-3633ac3498.webp",
+    "images/story-seri/guc16-b-f6d1566100.webp"
+  ],
+  "⚽ Dünyanın en iyi futbolcusu olmak / 🎬 Dünyanın en iyi oyuncusu olmak": [
+    "images/story-seri/spor0-a-9de758f650.webp",
+    "images/story-seri/spor0-b-2527c2f84d.webp"
+  ],
+  "🥊 Profesyonel bir boksörle 1 raunt çıkmak / 🏀 Profesyonel bir basketbolcuyla 1'e 1 maç": [
+    "images/story-seri/spor17-a-9f9a45d37d.webp",
+    "images/story-seri/spor17-b-b2b5a2ec98.webp"
+  ],
+  "🐘 Karınca boyutunda bir fille dövüşmek / 🐜 Fil boyutunda bir karıncayla dövüşmek": [
+    "images/story-seri/ikilem6-a-8f3a084a23.webp",
+    "images/story-seri/ikilem6-b-1a13bbea04.webp"
+  ],
+  "💘 Bir kişiyi kendine âşık edebilmek / 💭 O kişinin düşüncelerini okuyabilmek": [
+    "images/story-seri/ask0-a-c61b778c5b.webp",
+    "images/story-seri/ask0-b-523ed694ba.webp"
+  ],
+  "👖 Bütün gün fermuarının açık kalması / 🥬 Bütün gün dişinde maydanozla gülümsemek": [
+    "images/story-seri/utanc4-a-9937d2040c.webp",
+    "images/story-seri/utanc4-b-e2bcb9db24.webp"
+  ],
+  "👍 Hoşlandığın kişinin 3 yıl önceki fotoğrafını yanlışlıkla beğenmek / 👀 Hikâyesine 10 kez bakarken yakalanmak": [
+    "images/story-seri/utanc14-a-5c2101882c.webp",
+    "images/story-seri/utanc14-b-f2ebbea50a.webp"
+  ],
+  "💬 Dedikodusunu yaptığın kişinin de grupta olduğunu fark etmek / 📧 Yanlışlıkla \"Tümünü yanıtla\"ya basmak": [
+    "images/story-seri/utanc19-a-431b0b025a.webp",
+    "images/story-seri/utanc19-b-85aa8da65f.webp"
+  ],
+  "🎮 Çocukken oynadığın ilk oyunu yeniden oynamak / 🎬 Çocukken izlediğin ilk filmi yeniden izlemek": [
+    "images/story-seri/nostalji16-a-94d02b4d26.webp",
+    "images/story-seri/nostalji16-b-d0e9ae65ca.webp"
+  ],
+  "🧢 Mahalle maçında kaptan olmak / 🥅 Mahalle maçında son golü atmak": [
+    "images/story-seri/nostalji19-a-912738b73b.webp",
+    "images/story-seri/nostalji19-b-0eac53b712.webp"
+  ],
+  "🧠 Bugünkü aklınla ilkokula dönmek / 🚀 Çocukluk hayalindeki mesleği yapmak": [
+    "images/story-seri/nostalji20-a-cc5e418be8.webp",
+    "images/story-seri/nostalji20-b-83fd8c4f34.webp"
+  ],
+  "🏠 Çocukluk evine bir günlüğüne dönmek / 👫 Çocukluk arkadaşlarınla bir gün yine çocuk olmak": [
+    "images/story-seri/nostalji21-a-7c63cd680c.webp",
+    "images/story-seri/nostalji21-b-ec58c385a1.webp"
+  ]
+}));
+const opt = s => { s = s.trim(); const j = s.indexOf(" "); return { e: s.slice(0, j), x: s.slice(j + 1) }; };
+const CATS = RAW.map(c => {
+  const cat = { id: c.id, name: c.name, em: c.em, h: c.h };
+  cat.qs = (c.q + "\n" + (MORE[c.id] || "")).split("\n").map(s => s.trim()).filter(Boolean).map((line, i) => {
+    let t = null, body = line.trim();
+    const k = body.indexOf(" :: ");
+    if (k > -1) { t = body.slice(0, k); body = body.slice(k + 4); }
+    const parts = body.split(" / ");
+    return { id: c.id + i, cat, i, t: t || c.heads[i % c.heads.length], a: opt(parts[0]), b: opt(parts[1]), photos: STORY_PHOTOS.get(body) };
+  });
+  return cat;
+});
+const ALL = CATS.flatMap(c => c.qs);
+const photoCache = new Map();
+function preloadPhotoPair(urls) {
+  if (photoCache.has(urls)) return photoCache.get(urls);
+  let timeout;
+  const requests = urls.map(url => new Promise(resolve => {
+    const im = new Image();
+    im.onload = () => resolve(true);
+    im.onerror = () => resolve(false);
+    im.src = url;
+  }));
+  const result = Promise.race([
+    Promise.all(requests).then(all => all.every(Boolean)),
+    new Promise(resolve => { timeout = setTimeout(() => resolve(false), 2500); })
+  ]).then(ok => { clearTimeout(timeout); if (!ok) photoCache.delete(urls); return ok; });
+  photoCache.set(urls, result);
+  return result;
+}
+const ROUND = (typeof TEMA === "object" && +TEMA.turSayisi >= 3 && +TEMA.turSayisi <= 30) ? +TEMA.turSayisi : 10;
+const HANDLE = () => (typeof TEMA === "object" && TEMA.hesap) || "@yapayzekanineserleri";
+
+const $ = id => document.getElementById(id);
+const KEY = "omubumu-v3";
+let store = { ans: {}, mode: "solo" };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ans) store = { ans: s.ans, mode: s.mode === "duel" ? "duel" : "solo" }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const secs = ms => (ms / 1000).toFixed(1).replace(".", ",") + " sn";
+const stickerColor = q => `hsl(${q.cat.h} 68% 46%)`;
+const halfBg = (q, side) => {
+  const j = (q.i * 29) % 40 - 20, h = side === "a" ? q.cat.h + j : q.cat.h + 150 + j;
+  return `linear-gradient(${side === "a" ? 200 : 20}deg, hsl(${h} 58% 36%), hsl(${h} 62% 13%))`;
+};
+
+/* ---------- Home ---------- */
+// Decorative grid art waits until the section approaches the viewport.
+const homeArtObserver = typeof IntersectionObserver === "function" ? new IntersectionObserver((entries, observer) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    target.src = target.dataset.homeSrc;
+    delete target.dataset.homeSrc;
+    observer.unobserve(target);
+  });
+}, { rootMargin: "180px 0px" }) : null;
+function homeChoiceImage(path, lazy) {
+  const im = document.createElement("img");
+  im.alt = "";
+  if (lazy) im.loading = "lazy";
+  im.decoding = "async";
+  im.className = "home-art-pending";
+  im.onload = () => { im.classList.remove("home-art-pending"); };
+  im.onerror = () => { im.hidden = true; };
+  if (lazy && homeArtObserver) { im.dataset.homeSrc = path; homeArtObserver.observe(im); }
+  else im.src = path;
+  return im;
+}
+function homeTeaserHalf(id, q, k) {
+  const box = $(id);
+  box.textContent = q[k].e;
+  box.style.background = halfBg(q, k);
+  if (q.photos) box.append(homeChoiceImage(q.photos[k === "a" ? 0 : 1], false));
+}
+let teaserQ = null, resetArmed = false;
+function renderHome() {
+  const done = ALL.filter(q => store.ans[q.id]).length;
+  $("total").textContent = `${done} / ${ALL.length} soru cevaplandı`;
+  document.querySelectorAll(".mode").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === store.mode));
+  $("leadCount").textContent = `${CATS.length} konu, ${ALL.length} ikilem.`;
+  $("mix").textContent = "Karışık başla";
+  const box = $("cats");
+  if (homeArtObserver) homeArtObserver.disconnect();
+  box.innerHTML = "";
+  CATS.forEach(c => {
+    const n = c.qs.filter(q => store.ans[q.id]).length;
+    const b = document.createElement("button");
+    b.className = "cat"; b.type = "button";
+    const cover = c.qs.find(q => q.photos);
+    b.innerHTML = `<span class="home-topic-art" aria-hidden="true"><span></span><span></span></span><b></b><small>${n} / ${c.qs.length} soru</small><span class="prog"><i style="width:${n / c.qs.length * 100}%"></i></span>`;
+    const art = b.querySelector(".home-topic-art");
+    const a = art.querySelector("span:first-child"), d = art.querySelector("span:last-child");
+    a.textContent = cover ? cover.a.e : c.em;
+    d.textContent = cover ? cover.b.e : c.em;
+    if (cover) {
+      a.append(homeChoiceImage(cover.photos[0], true));
+      d.append(homeChoiceImage(cover.photos[1], true));
+    }
+    b.querySelector("b").textContent = c.name;
+    b.addEventListener("click", () => start(c));
+    box.append(b);
+  });
+  teaserQ = ALL[Math.floor(Math.random() * ALL.length)];
+  $("teaser").style.setProperty("--sticker", stickerColor(teaserQ));
+  homeTeaserHalf("tA", teaserQ, "a");
+  homeTeaserHalf("tB", teaserQ, "b");
+  $("teaser").setAttribute("aria-label", `Öne çıkan soruyla başla: ${teaserQ.t} ${teaserQ.a.x} veya ${teaserQ.b.x}`);
+  $("tT").textContent = teaserQ.t; $("tTa").textContent = teaserQ.a.x; $("tTb").textContent = teaserQ.b.x;
+  if (typeof renderHomeExtra === "function") renderHomeExtra();
+}
+document.querySelectorAll(".mode").forEach(b => b.addEventListener("click", () => { store.mode = b.dataset.mode; save(); renderHome(); }));
+$("mix").addEventListener("click", () => start(null));
+$("teaser").addEventListener("click", () => start(null, teaserQ));
+$("reset").addEventListener("click", () => {
+  const b = $("reset");
+  if (!resetArmed) { resetArmed = true; b.textContent = "Emin misin? Silmek için tekrar bas"; setTimeout(() => { resetArmed = false; b.textContent = "İlerlemeyi sıfırla"; }, 4000); return; }
+  resetArmed = false; store.ans = {}; save(); b.textContent = "İlerlemeyi sıfırla"; renderHome();
+});
+
+/* ---------- Play ---------- */
+const story = $("story");
+let G = null;   // current game
+let advance = null, tick = null;
+
+function start(cat, firstQ) {
+  if (typeof track === "function") track(`tur/${store.mode}/${cat ? cat.id : "karisik"}`, `${store.mode === "duel" ? "Düello" : "Tek kişi"}: ${cat ? cat.name : "Karışık"}`);
+  const pool = cat ? cat.qs : ALL, mode = store.mode;
+  let deck;
+  if (mode === "crowd") deck = shuffle(pool);
+  else {
+    const fresh = shuffle(pool.filter(q => !store.ans[q.id])), old = shuffle(pool.filter(q => store.ans[q.id]));
+    deck = (mode === "solo" ? fresh.concat(old) : shuffle(pool)).slice(0, ROUND);
+  }
+  if (firstQ) deck = [firstQ].concat(deck.filter(q => q !== firstQ)).slice(0, mode === "crowd" ? deck.length : ROUND);
+  G = { cat, mode, deck, pos: 0, phase: 1, picks: [], picks2: [], times: [], votes: { a: 0, b: 0 }, locked: false, left: 0 };
+  showOnly("play");
+  $("handoff").hidden = true;
+  ["timerBtn", "clearBtn", "fsBtn"].forEach(id => $(id).hidden = mode !== "crowd");
+  story.classList.toggle("crowd", mode === "crowd");
+  layout();
+  renderQ();
+}
+function layout() {
+  if (!G) return;
+  const wide = G.mode === "crowd" && window.innerWidth > window.innerHeight * 1.15;
+  story.classList.toggle("wide", wide);
+  $("arA").textContent = wide ? "◀" : "▲"; $("arB").textContent = wide ? "▶" : "▼";
+}
+window.addEventListener("resize", layout);
+
+let photoEpoch = 0;
+function renderQ() {
+  clearTimeout(advance); stopTimer();
+  const q = G.deck[G.pos];
+  const epoch = ++photoEpoch, game = G;
+  G.locked = false; G.votes = { a: 0, b: 0 }; G.shown = performance.now();
+  G.photoPending = !!q.photos;
+  story.classList.toggle("photo-wait", G.photoPending);
+  story.setAttribute("aria-busy", String(G.photoPending));
+  $("play").style.setProperty("--sticker", stickerColor(q));
+  const modeName = G.mode === "solo" ? "Tek kişi" : G.mode === "duel" ? `Düello · ${G.phase}. oyuncu` : "Yayıncı modu";
+  $("ptitle").innerHTML = ""; $("ptitle").append(G.cat ? G.cat.name : "Karışık");
+  const sm = document.createElement("small"); sm.textContent = modeName + (G.cat ? "" : " · " + q.cat.name); $("ptitle").append(sm);
+  $("pcount").className = "pcount"; $("pcount").textContent = `${G.pos + 1} / ${G.deck.length}`;
+  $("trackFill").style.width = (G.pos / G.deck.length * 100) + "%";
+  $("qTitle").textContent = q.t;
+  for (const s of ["a", "b"]) {
+    const U = s.toUpperCase();
+    $("text" + U).textContent = q[s].x; $("glyph" + U).textContent = q[s].e;
+    const half = $("half" + U);
+    half.classList.remove("photo-ready");
+    half.style.background = halfBg(q, s);
+    half.disabled = !!q.photos;
+    $("choice" + U).disabled = !!q.photos;
+    half.setAttribute("aria-label", q[s].x);
+    half.classList.remove("picked", "lead"); $("li" + U).classList.remove("picked");
+    $("choice" + U).setAttribute("aria-label", (s === "a" ? "Üstteki: " : "Alttaki: ") + q[s].x);
+  }
+  story.classList.remove("voted");
+  const prev = curPick();
+  if (prev) markPick(prev);
+  if (G.mode === "crowd") { renderVotes(); $("hint").innerHTML = "Her tıklama bir oy. Sohbet <b>1</b> ya da <b>2</b> yazsın, sen say. Klavye: <b>1</b> / <b>2</b> oy, <b>Boşluk</b> sonraki soru."; }
+  else if (G.mode === "duel") $("hint").innerHTML = `<b>${G.phase}. oyuncu</b> seçiyor. Diğeri bakmasın.`;
+  else $("hint").innerHTML = "Bir şıkka dokun. Yanlış seçtiysen diğerine dokunman yeterli. Klavye: <b>↑</b> / <b>↓</b>, geri <b>←</b>";
+  if (prev && G.mode !== "crowd") $("hint").innerHTML = "Bu soruyu daha önce cevapladın. Değiştirmek için diğer şıkka dokun ya da sonraki soruya geç.";
+  navButtons();
+  if (q.photos) {
+    preloadPhotoPair(q.photos).then(ok => {
+      if (G !== game || epoch !== photoEpoch) return;
+      ["A", "B"].forEach((U, i) => {
+        const half = $("half" + U);
+        if (ok) {
+          half.style.backgroundImage = `url("${q.photos[i]}")`;
+          half.classList.add("photo-ready");
+        }
+        half.disabled = false;
+        $("choice" + U).disabled = false;
+      });
+      G.photoPending = false;
+      G.shown = performance.now();
+      story.classList.remove("photo-wait");
+      story.setAttribute("aria-busy", "false");
+    });
+  }
+}
+function picksArr() { return G.mode === "duel" && G.phase === 2 ? G.picks2 : G.picks; }
+function curPick() { return G && G.mode !== "crowd" ? picksArr()[G.pos] : null; }
+function markPick(side) {
+  for (const s of ["a", "b"]) { const U = s.toUpperCase(), on = s === side; $("half" + U).classList.toggle("picked", on); $("li" + U).classList.toggle("picked", on); }
+  story.classList.add("voted");
+}
+function navButtons() {
+  if (!G) return;
+  const crowd = G.mode === "crowd";
+  $("prevBtn").hidden = crowd || G.pos === 0;
+  $("nextBtn").hidden = !crowd && !curPick();
+  $("nextBtn").textContent = !crowd && G.pos === G.deck.length - 1 ? (G.mode === "duel" && G.phase === 1 ? "Sırayı devret ›" : "Sonucu gör ›") : "Sonraki soru ›";
+}
+function prevQ() {
+  if (!G || G.mode === "crowd" || G.pos === 0) return;
+  clearTimeout(advance); G.pos--; renderQ();
+}
+
+function pick(side) {
+  if (!G || G.photoPending || !$("handoff").hidden) return;
+  const q = G.deck[G.pos];
+  if (G.mode === "crowd") { if (G.locked) return; G.votes[side]++; renderVotes(); return; }
+  const changed = curPick() && curPick() !== side;
+  clearTimeout(advance);
+  markPick(side);
+  if (G.mode === "solo") {
+    const ms = performance.now() - G.shown;
+    if (!G.times[G.pos] || changed) G.times[G.pos] = ms;
+    G.picks[G.pos] = side;
+    store.ans[q.id] = side; save();
+    $("hint").innerHTML = changed ? "Seçimin değişti." : `<b>${secs(G.times[G.pos])}</b> içinde karar verdin. Yanlışsa diğerine dokun.`;
+  } else {
+    picksArr()[G.pos] = side;
+    $("hint").innerHTML = changed ? "Seçimin değişti." : "Yanlışsa diğer şıkka dokun.";
+  }
+  navButtons();
+  advance = setTimeout(next, G.mode === "solo" ? 1300 : 1000);
+}
+function next() {
+  if (!G) return;
+  clearTimeout(advance);
+  G.pos++;
+  if (G.pos < G.deck.length) return renderQ();
+  if (G.mode === "duel" && G.phase === 1) { G.phase = 2; G.pos = 0; $("handoff").hidden = false; $("trackFill").style.width = "100%"; return; }
+  if (G.mode === "crowd") { G.deck = shuffle(G.deck); G.pos = 0; return renderQ(); }
+  finish();
+}
+function renderVotes() {
+  const { a, b } = G.votes, n = a + b;
+  $("pctA").textContent = n ? "%" + Math.round(a / n * 100) : "%0";
+  $("pctB").textContent = n ? "%" + Math.round(b / n * 100) : "%0";
+  $("cntA").textContent = a + " oy"; $("cntB").textContent = b + " oy";
+  $("halfA").classList.toggle("lead", a > b); $("halfB").classList.toggle("lead", b > a);
+}
+function stopTimer() { clearInterval(tick); tick = null; if ($("timerBtn")) $("timerBtn").textContent = "15 sn sayaç"; }
+function startTimer() {
+  stopTimer(); G.locked = false; G.left = 15;
+  $("timerBtn").textContent = "Sayacı durdur";
+  const show = () => { $("pcount").className = "pcount hot"; $("pcount").textContent = "⏱ " + G.left; };
+  show();
+  tick = setInterval(() => {
+    G.left--; show();
+    if (G.left <= 0) {
+      stopTimer(); G.locked = true;
+      const { a, b } = G.votes, q = G.deck[G.pos];
+      $("pcount").textContent = "Süre doldu";
+      $("hint").innerHTML = a === b ? "<b>Berabere.</b> Sohbet ikiye bölündü." : `Kazanan: <b>${(a > b ? q.a : q.b).x}</b>`;
+    }
+  }, 1000);
+}
+
+$("halfA").addEventListener("click", () => pick("a"));
+$("halfB").addEventListener("click", () => pick("b"));
+$("choiceA").addEventListener("click", e => { e.stopPropagation(); pick("a"); });
+$("choiceB").addEventListener("click", e => { e.stopPropagation(); pick("b"); });
+$("prevBtn").addEventListener("click", prevQ);
+$("nextBtn").addEventListener("click", () => { if (G && (G.mode === "crowd" || curPick())) next(); });
+$("clearBtn").addEventListener("click", () => { G.votes = { a: 0, b: 0 }; G.locked = false; renderVotes(); });
+$("timerBtn").addEventListener("click", () => tick ? (stopTimer(), $("pcount").className = "pcount", $("pcount").textContent = `${G.pos + 1} / ${G.deck.length}`) : startTimer());
+$("fsBtn").addEventListener("click", async () => {
+  try { document.fullscreenElement ? await document.exitFullscreen() : await $("play").requestFullscreen(); }
+  catch (e) { $("hint").textContent = "Bu görünümde tam ekran açılamıyor. Sayfayı kendi sekmesinde açıp tekrar dene."; }
+});
+$("handoffGo").addEventListener("click", () => { $("handoff").hidden = true; renderQ(); });
+$("exit").addEventListener("click", goHome);
+function goHome() {
+  clearTimeout(advance); stopTimer(); G = null; P = null;
+  showOnly("home"); setHash("");
+  renderHome(); window.scrollTo(0, 0);
+}
+document.addEventListener("keydown", e => {
+  if (!G || $("play").hidden) return;
+  const k = e.key;
+  if (k === "Escape") return goHome();
+  if (!$("handoff").hidden) { if (k === "Enter" || k === " ") { e.preventDefault(); $("handoffGo").click(); } return; }
+  if (k === "1" || k === "ArrowUp" || (G.mode === "crowd" && k === "ArrowLeft")) { e.preventDefault(); pick("a"); }
+  else if (k === "2" || k === "ArrowDown" || (G.mode === "crowd" && k === "ArrowRight")) { e.preventDefault(); pick("b"); }
+  else if (G.mode === "crowd" && (k === " " || k === "Enter")) { e.preventDefault(); next(); }
+  else if (G.mode !== "crowd" && (k === "ArrowLeft" || k === "Backspace")) { e.preventDefault(); prevQ(); }
+  else if (G.mode !== "crowd" && (k === "ArrowRight" || k === "Enter") && curPick()) { e.preventDefault(); next(); }
+});
+
+/* ---------- Result ---------- */
+let lastText = "", lastCat = null, againFn = () => {};
+function fact(label, big, sub) {
+  const d = document.createElement("div"); d.className = "fact";
+  const s = document.createElement("small"); s.textContent = label;
+  const b = document.createElement("b"); b.textContent = big;
+  d.append(s, b);
+  if (sub) { const sp = document.createElement("span"); sp.textContent = sub; d.append(sp); }
+  return d;
+}
+function finish() {
+  const g = G; lastCat = g.cat; againFn = () => start(lastCat);
+  showOnly("result"); $("rExtra").hidden = true; $("result").scrollTop = 0;
+  const first = g.deck[0];
+  $("result").style.setProperty("--sticker", g.cat ? `hsl(${g.cat.h} 75% 62%)` : "var(--accent)");
+  const facts = $("rFacts"), rows = $("rRows"); facts.innerHTML = ""; rows.innerHTML = "";
+  const where = g.cat ? g.cat.name : "Karışık";
+  if (g.mode === "solo") {
+    const n = g.deck.length, avg = g.times.reduce((x, y) => x + y, 0) / n;
+    let fast = 0, slow = 0;
+    g.times.forEach((t, i) => { if (t < g.times[fast]) fast = i; if (t > g.times[slow]) slow = i; });
+    const up = g.picks.filter(p => p === "a").length;
+    const title = avg < 2000 ? "Şimşek gibi" : avg < 4000 ? "Net kararlı" : avg < 7000 ? "Tartarak seçen" : "Büyük düşünür";
+    $("rEyebrow").textContent = `${where} · ${n} soruluk tur bitti`;
+    $("rTitle").textContent = title;
+    $("rDesc").textContent = `Soru başına ortalama ${secs(avg)} düşündün. ${up} kez üstteki, ${n - up} kez alttaki dünyayı seçtin.`;
+    facts.append(
+      fact("Ortalama karar süresi", secs(avg)),
+      fact("En hızlı kararın", secs(g.times[fast]), g.deck[fast][g.picks[fast]].x),
+      fact("En çok düşündüğün", secs(g.times[slow]), `${g.deck[slow].a.x} / ${g.deck[slow].b.x}`),
+      fact("Toplam ilerleme", `${ALL.filter(q => store.ans[q.id]).length} / ${ALL.length}`)
+    );
+    g.deck.forEach((q, i) => {
+      const li = document.createElement("li"), m = document.createElement("span"); m.className = "m"; m.textContent = q[g.picks[i]].e;
+      const t = document.createElement("span"); t.textContent = q[g.picks[i]].x;
+      li.append(m, t); rows.append(li);
+    });
+    lastText = `O mu, bu mu? ${where} turu: ${title}. Ortalama karar süresi ${secs(avg)}.\n${HANDLE()}`;
+    $("again").textContent = "Sonraki tur ›";
+  } else {
+    const n = g.deck.length, same = g.deck.filter((q, i) => g.picks[i] === g.picks2[i]).length, pct = Math.round(same / n * 100);
+    const title = pct === 100 ? "Tek akıl" : pct >= 80 ? "Ruh ikizi" : pct >= 60 ? "İyi anlaşan ikili" : pct >= 40 ? "Tatlı tartışmacılar" : "Zıt kutuplar";
+    $("rEyebrow").textContent = `${where} · Düello sonucu`;
+    $("rTitle").textContent = `%${pct} uyum`;
+    $("rDesc").textContent = `${title}. ${n} sorunun ${same} tanesinde aynı seçimi yaptınız.`;
+    facts.append(fact("Aynı seçim", `${same} / ${n}`), fact("Farklı seçim", `${n - same} / ${n}`));
+    g.deck.forEach((q, i) => {
+      const ok = g.picks[i] === g.picks2[i];
+      const li = document.createElement("li"), m = document.createElement("span"); m.className = "m"; m.textContent = ok ? "✅" : "❌";
+      const t = document.createElement("span");
+      if (ok) t.textContent = `İkiniz de: ${q[g.picks[i]].x}`;
+      else { t.innerHTML = '<span class="who">1. oyuncu</span><span></span><span class="who">2. oyuncu</span><span></span>'; const sp = t.querySelectorAll("span:not(.who)"); sp[0].textContent = q[g.picks[i]].x; sp[1].textContent = q[g.picks2[i]].x; }
+      li.append(m, t); rows.append(li);
+    });
+    lastText = `O mu, bu mu? Düello sonucumuz: %${pct} uyum (${title}).\n${HANDLE()}`;
+    $("again").textContent = "Yeni düello ›";
+  }
+}
+$("again").addEventListener("click", () => againFn());
+$("toHome").addEventListener("click", goHome);
+
+
+</script>
+<script src="data-turnuva.js?v=20261118a"></script>
+<script src="data-test.js?v=20261118a"></script>
+<script src="data-test-gorselleri.js?v=1"></script>
+<script src="data-secim-gorselleri.js?v=20261213sonuc60"></script>
+<script src="app2.js?v=20261213hikaye3"></script>
+<script src="app3.js?v=20261211test"></script>
+<script src="yze-edisyon.js?v=20261210a"></script>
+<script src="yze-sade.js?v=20261210a" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "adec79fba5254d5884ee5acb022c88b4"}'></script>
+<script>
+(function () {
+  var rail = document.getElementById("discover-rail");
+  var prev = document.getElementById("discover-prev");
+  var next = document.getElementById("discover-next");
+  var controls = document.getElementById("discover-arrows");
+  var meter = document.getElementById("discover-meter");
+  if (!rail || !prev || !next || !controls || !meter) return;
+  controls.hidden = false;
+  function sync() {
+    var max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    var ratio = max ? Math.max(0, Math.min(1, rail.scrollLeft / max)) : 0;
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= max - 2;
+    meter.style.left = (ratio * 66) + "%";
+  }
+  function move(direction) {
+    var cards = rail.children;
+    if (cards.length < 2) return;
+    var distance = Math.abs(cards[1].offsetLeft - cards[0].offsetLeft);
+    rail.scrollBy({left:direction * distance, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+  }
+  prev.addEventListener("click", function () { move(-1); });
+  next.addEventListener("click", function () { move(1); });
+  rail.addEventListener("scroll", sync, {passive:true});
+  window.addEventListener("resize", sync, {passive:true});
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(rail);
+  sync();
+})();
+
+</script>
+<script>
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = matchMedia("(pointer:fine)").matches;
+  var tiles = document.querySelectorAll(".launch .tile");
+  tiles.forEach(function (t) {
+    if (fine && !reduce) {
+      t.addEventListener("pointermove", function (e) {
+        var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        t.style.setProperty("--ry", (x * 6).toFixed(2) + "deg"); t.style.setProperty("--rx", (-y * 6).toFixed(2) + "deg");
+      });
+      t.addEventListener("pointerleave", function () { t.style.removeProperty("--rx"); t.style.removeProperty("--ry"); });
+    }
+    t.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      var href = t.getAttribute("href");
+      e.preventDefault();
+      var r = t.getBoundingClientRect();
+      // dalga
+      var d = Math.max(r.width, r.height) * 2.2, rip = document.createElement("span");
+      rip.className = "ripple"; rip.style.width = rip.style.height = d + "px";
+      rip.style.left = (e.clientX - r.left - d / 2) + "px"; rip.style.top = (e.clientY - r.top - d / 2) + "px";
+      t.appendChild(rip); setTimeout(function () { rip.remove(); }, 650);
+      if (reduce) { go(href, null); return; }
+      // kart ekranı kaplayacak şekilde büyür, sonra hedefe geçilir
+      var z = document.createElement("div"), img = t.querySelector(".bg img");
+      z.className = "launch-zoom";
+      z.style.left = r.left + "px"; z.style.top = r.top + "px"; z.style.width = r.width + "px"; z.style.height = r.height + "px";
+      if (img) { var c = img.cloneNode(); z.appendChild(c); } else z.style.background = getComputedStyle(t.querySelector(".art") || t).backgroundImage || "#0b1622";
+      document.body.appendChild(z);
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        z.classList.add("full"); z.style.left = "0px"; z.style.top = "0px"; z.style.width = innerWidth + "px"; z.style.height = innerHeight + "px";
+      }); });
+      setTimeout(function () { go(href, z); }, 520);
+    });
+  });
+  function go(href, z) {
+    if (href.charAt(0) !== "#") { location.href = href; return; }
+    var target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: "instant", block: "start" });
+      history.replaceState(null, "", href);
+      target.classList.remove("flash-target"); void target.offsetWidth; target.classList.add("flash-target");
+    }
+    if (z) { z.classList.add("out"); setTimeout(function () { z.remove(); }, 400); }
+  }
+  // Geri tuşuyla giriş ekranına dönünce büyütme katmanı kalmasın
+  addEventListener("pageshow", function () { document.querySelectorAll(".launch-zoom").forEach(function (n) { n.remove(); }); });
+})();
+</script>
+</body>
+</html>
