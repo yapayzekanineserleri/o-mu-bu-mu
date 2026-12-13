@@ -5366,6 +5366,94 @@
     "images/secimler/sporcu_themes/melissa-vargas-de648b6926.webp": {
       "label": "Melissa Vargas",
       "origin": "generated"
+    },
+    "images/secimler/test-results/osmanli/hurrem.webp": {
+      "label": "Hürrem Sultan",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/osmanli/barbaros.webp": {
+      "label": "Barbaros Hayreddin Paşa",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/efsane/keloglan.webp": {
+      "label": "Keloğlan",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/efsane/koroglu.webp": {
+      "label": "Köroğlu",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/efsane/dedekorkut.webp": {
+      "label": "Dede Korkut",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/efsane/karagoz.webp": {
+      "label": "Karagöz",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/efsane/hacivat.webp": {
+      "label": "Hacivat",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/yesilcam/safcocuk.webp": {
+      "label": "Saf ama iyi kalpli Anadolu çocuğu",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/yesilcam/delikanli.webp": {
+      "label": "Mahallenin delikanlısı",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/yesilcam/zenginkiz.webp": {
+      "label": "Kalbi temiz zengin kız",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/yesilcam/anne.webp": {
+      "label": "Fedakâr anne",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/yesilcam/komik.webp": {
+      "label": "Başrolün komik arkadaşı",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/yesilcam/kotu.webp": {
+      "label": "Herkesin sevdiği kötü adam",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/muzik/pop.webp": {
+      "label": "Türk Pop",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/muzik/rock.webp": {
+      "label": "Anadolu Rock",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/muzik/rap.webp": {
+      "label": "Türkçe Rap",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/mahalle/bakkal.webp": {
+      "label": "Bakkal Amca",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/mahalle/teyze.webp": {
+      "label": "Meraklı Komşu Teyze",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/mahalle/muhtar.webp": {
+      "label": "Muhtar",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/mahalle/cayci.webp": {
+      "label": "Çaycı",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/mahalle/delikanli.webp": {
+      "label": "Mahallenin Delikanlısı",
+      "origin": "generated"
+    },
+    "images/secimler/test-results/mahalle/cocuk.webp": {
+      "label": "Sokakta Top Oynayan Çocuk",
+      "origin": "generated"
     }
   },
   "choices": [
@@ -12992,6 +13080,342 @@
         "Melissa Vargas"
       ],
       "path": "images/secimler/sporcu_themes/melissa-vargas-de648b6926.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yemek",
+        "manti"
+      ],
+      "path": "images/secimler/qyemek/manti.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yemek",
+        "adana"
+      ],
+      "path": "images/secimler/qyemek/adana-kebap.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yemek",
+        "lahmacun"
+      ],
+      "path": "images/secimler/qyemek/lahmacun.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yemek",
+        "mercimek"
+      ],
+      "path": "images/secimler/qcorba/mercimek.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yemek",
+        "iskender"
+      ],
+      "path": "images/secimler/qyemek/iskender.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yemek",
+        "sarma"
+      ],
+      "path": "images/secimler/qyemek/yaprak-sarma.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatil",
+        "bodrum"
+      ],
+      "path": "images/secimler/geo_commons/bodrum-129b727dfc.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatil",
+        "kapadokya"
+      ],
+      "path": "images/secimler/geo_illustration/kapadokya-695a306375.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatil",
+        "uzungol"
+      ],
+      "path": "images/secimler/geo_commons/uzungol-f97ca6955c.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatil",
+        "alacati"
+      ],
+      "path": "images/secimler/geo_commons/alacati-9d4e4cdceb.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatil",
+        "kas"
+      ],
+      "path": "images/secimler/geo_commons/kas-b47b47ec22.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "tatil",
+        "safranbolu"
+      ],
+      "path": "images/secimler/geo_commons/safranbolu-ca5d484992.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "osmanli",
+        "fatih"
+      ],
+      "path": "images/secimler/sultan_archive/fatih-sultan-mehmet-68ac6bf6b0.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "osmanli",
+        "kanuni"
+      ],
+      "path": "images/secimler/sultan_last/kanuni-sultan-suleyman-c045f4a0db.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "osmanli",
+        "sinan"
+      ],
+      "path": "images/secimler/bilgin_themes/mimar-sinan-be95cdab00.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "osmanli",
+        "evliya"
+      ],
+      "path": "images/secimler/bilgin_themes/evliya-celebi-0c4f781d26.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "efsane",
+        "hoca"
+      ],
+      "path": "images/secimler/bilgin_themes/nasreddin-hoca-a8582b5279.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "muzik",
+        "arabesk"
+      ],
+      "path": "images/secimler/qmuzik/arabesk-aaf1b4e720.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "muzik",
+        "turku"
+      ],
+      "path": "images/secimler/qmuzik/turku-15f040b5b2.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "muzik",
+        "sanat"
+      ],
+      "path": "images/secimler/qmuzik/turk-sanat-muzigi-fb21b9be59.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "osmanli",
+        "hurrem"
+      ],
+      "path": "images/secimler/test-results/osmanli/hurrem.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "osmanli",
+        "barbaros"
+      ],
+      "path": "images/secimler/test-results/osmanli/barbaros.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "efsane",
+        "keloglan"
+      ],
+      "path": "images/secimler/test-results/efsane/keloglan.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "efsane",
+        "koroglu"
+      ],
+      "path": "images/secimler/test-results/efsane/koroglu.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "efsane",
+        "dedekorkut"
+      ],
+      "path": "images/secimler/test-results/efsane/dedekorkut.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "efsane",
+        "karagoz"
+      ],
+      "path": "images/secimler/test-results/efsane/karagoz.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "efsane",
+        "hacivat"
+      ],
+      "path": "images/secimler/test-results/efsane/hacivat.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yesilcam",
+        "safcocuk"
+      ],
+      "path": "images/secimler/test-results/yesilcam/safcocuk.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yesilcam",
+        "delikanli"
+      ],
+      "path": "images/secimler/test-results/yesilcam/delikanli.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yesilcam",
+        "zenginkiz"
+      ],
+      "path": "images/secimler/test-results/yesilcam/zenginkiz.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yesilcam",
+        "anne"
+      ],
+      "path": "images/secimler/test-results/yesilcam/anne.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yesilcam",
+        "komik"
+      ],
+      "path": "images/secimler/test-results/yesilcam/komik.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "yesilcam",
+        "kotu"
+      ],
+      "path": "images/secimler/test-results/yesilcam/kotu.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "muzik",
+        "pop"
+      ],
+      "path": "images/secimler/test-results/muzik/pop.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "muzik",
+        "rock"
+      ],
+      "path": "images/secimler/test-results/muzik/rock.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "muzik",
+        "rap"
+      ],
+      "path": "images/secimler/test-results/muzik/rap.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "mahalle",
+        "bakkal"
+      ],
+      "path": "images/secimler/test-results/mahalle/bakkal.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "mahalle",
+        "teyze"
+      ],
+      "path": "images/secimler/test-results/mahalle/teyze.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "mahalle",
+        "muhtar"
+      ],
+      "path": "images/secimler/test-results/mahalle/muhtar.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "mahalle",
+        "cayci"
+      ],
+      "path": "images/secimler/test-results/mahalle/cayci.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "mahalle",
+        "delikanli"
+      ],
+      "path": "images/secimler/test-results/mahalle/delikanli.webp"
+    },
+    {
+      "key": [
+        "test-result",
+        "mahalle",
+        "cocuk"
+      ],
+      "path": "images/secimler/test-results/mahalle/cocuk.webp"
     }
   ]
 }
