@@ -340,6 +340,76 @@ function applyLook(name, remember) {
 })();
 </script>
 <link rel="stylesheet" href="hikaye.css?v=20261213hikaye3">
+<style>
+/* YZEAnket keşif rafı. Ana katalog ve oyunların durumunu değiştirmez. */
+#home.refinery .edition-header { min-height:67px; }
+#home.refinery .discover { padding:clamp(33px,5.4vw,78px) 0 0; }
+#home.refinery .discover-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:clamp(18px,3vw,37px); }
+#home.refinery .discover-head h1 {
+  margin:0; color:var(--ink); font:700 clamp(49px,7.45vw,108px)/.98 var(--font-body); letter-spacing:-.082em;
+}
+#home.refinery .discover-head p { margin:12px 0 0; color:var(--muted); font-size:clamp(14px,1.38vw,18px); line-height:1.55; max-width:54ch; }
+#home.refinery .discover-arrows { display:flex; gap:8px; padding-bottom:1px; flex-shrink:0; }
+#home.refinery .discover-arrows button {
+  display:grid; place-items:center; width:45px;height:45px; padding:0; border-radius:50%; border:1px solid var(--edition-rule);
+  background:transparent; color:var(--ink); font-size:20px; line-height:1; cursor:pointer;
+}
+#home.refinery .discover-arrows button:hover:not(:disabled) { background:var(--edition-paper); border-color:var(--muted); }
+#home.refinery .discover-arrows button:disabled { opacity:.36; cursor:default; }
+#home.refinery .discover-rail {
+  display:grid; grid-auto-flow:column; grid-auto-columns:clamp(245px,29.7%,352px); gap:clamp(12px,1.7vw,22px);
+  margin:0; padding:6px 5px 10px; list-style:none; overflow-x:auto; overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory; scroll-padding-inline:5px; scrollbar-width:thin;
+  scrollbar-color:var(--edition-rule) transparent;
+}
+#home.refinery .discover-rail > li { min-width:0; scroll-snap-align:start; }
+#home.refinery .discover-card {
+  position:relative; isolation:isolate; display:flex; flex-direction:column; min-height:100%; color:var(--ink);
+  background:var(--edition-paper); border:1px solid var(--edition-rule); border-radius:14px; overflow:hidden; text-decoration:none;
+}
+#home.refinery .discover-card:hover { border-color:var(--muted); }
+#home.refinery .discover-card:focus-visible { outline-offset:2px; }
+#home.refinery .discover-image { position:relative; display:flex; aspect-ratio:1.68; overflow:hidden; background:#29415a; }
+#home.refinery .discover-image img { min-width:0; display:block; width:100%; height:100%; object-fit:cover; }
+#home.refinery .discover-anket .discover-image img { width:50%; }
+#home.refinery .discover-anket .discover-image img+img { border-left:2px solid #dae5eb; object-position:62% 57%; }
+#home.refinery .discover-hikaye img { object-position:62% 52%; }
+#home.refinery .discover-dosya img { object-position:58% 55%; }
+#home.refinery .discover-birlikte .discover-image { background:radial-gradient(ellipse at 40% 5%,#566d8c,#1b3046 85%); }
+#home.refinery .discover-tokens { position:absolute; inset:0; display:grid; place-items:center; isolation:isolate; }
+#home.refinery .discover-tokens::before { content:""; position:absolute; width:66%; height:190%; border:1px solid #c8daff43; border-radius:50%; transform:rotate(-43deg); box-shadow:0 0 0 13px #bad2ee13,0 0 0 26px #bad2ee12; }
+#home.refinery .discover-tokens i { position:absolute; display:grid; place-items:center; width:31%;height:68%; border-radius:12px;
+  border:1px solid #ffffff75; box-shadow:0 15px 19px #13213972; font:700 clamp(30px,4.4vw,63px)/1 var(--font-body); }
+#home.refinery .discover-tokens i:first-child { left:25%; background:#eadcb5; color:#213247; transform:rotate(-15deg); }
+#home.refinery .discover-tokens i:last-child { right:25%; background:#314e6b; color:#edf4ff; transform:translateY(-5%) rotate(14deg); }
+#home.refinery .discover-test .discover-image { background:radial-gradient(ellipse at 72% 18%,#8c6a63,#3b3048 87%); }
+#home.refinery .discover-test-art { position:absolute; inset:0; display:flex; align-items:center;justify-content:center; gap:8%; transform:rotate(-10deg); }
+#home.refinery .discover-test-art i { width:16%;height:40%; border-radius:50% 50% 47% 52%; border:1px solid #f6e6d9a4; background:#e5b3a9;box-shadow:0 0 0 11px #bd9aaa26; }
+#home.refinery .discover-test-art i:nth-child(2) { transform:translateY(-13%);background:#f0e2c9; }
+#home.refinery .discover-test-art i:nth-child(3) { transform:translateY(-24%);background:#bbacd6; }
+#home.refinery .discover-card-copy { display:grid; gap:4px; padding:14px 41px 16px 15px; }
+#home.refinery .discover-card-copy strong { display:block; font-size:clamp(17px,1.7vw,23px); line-height:1.22; letter-spacing:-.038em; }
+#home.refinery .discover-card-copy > span { color:var(--muted); font-size:13px; line-height:1.45; }
+#home.refinery .discover-go { position:absolute; right:15px; bottom:18px; color:var(--accent); font-size:20px; }
+#home.refinery .discover-foot { display:flex; align-items:center; gap:12px; justify-content:end; padding:8px 6px 0; color:var(--muted); font-size:12px; }
+#home.refinery .discover-meter { width:83px;height:2px; background:var(--edition-rule); position:relative; display:inline-block; overflow:hidden; }
+#home.refinery .discover-meter i { position:absolute; width:34%;height:100%; background:var(--accent); left:0; }
+html #home.refinery .discover-existing { margin-top:clamp(30px,5vw,68px); padding-top:clamp(25px,3.8vw,50px); border-top:1px solid var(--edition-rule); scroll-margin-top:12px; }
+#home.refinery #home-title { color:var(--ink); font:700 clamp(34px,4vw,59px)/1.07 var(--font-body); margin:0;letter-spacing:-.068em; }
+#home.refinery #home-title .bu { display:inline; margin:0; padding:0; background:none; color:inherit; white-space:nowrap; }
+@media(max-width:640px) {
+  #home.refinery .edition-header { min-height:56px; }
+  #home.refinery .discover { padding-top:34px; }
+  #home.refinery .discover-head { display:block; margin-bottom:18px; }
+  #home.refinery .discover-head h1 { font-size:clamp(43px,12.4vw,68px); }
+  #home.refinery .discover-head p { margin-top:9px; max-width:35ch; }
+  #home.refinery .discover-arrows { display:none; }
+  #home.refinery .discover-rail { grid-auto-columns:76%; gap:12px; }
+  #home.refinery .discover-card-copy { padding-top:13px; padding-bottom:14px; }
+  #home.refinery .discover-tokens i { font-size:43px; }
+}
+
+</style>
 </head>
 <body>
 
@@ -350,19 +420,62 @@ function applyLook(name, remember) {
       <span class="edition-mark" aria-hidden="true"><i></i><i></i></span>
       <span class="edition-identity"><b>YZEAnket</b></span>
     </a>
-    <nav class="home-nav" aria-label="Ana sayfa bölümleri">
-      <a href="#rastgele">Anketler</a>
-      <a href="#birlikte">Birlikte oyna</a>
-      <a href="#diger-oyunlar">Hikâyeler</a>
-      <a href="#turnuvalar">Turnuvalar</a>
-    </nav>
   </header>
 
   <main id="home-content" tabindex="-1">
-    <div class="edition-lead">
+    <section class="discover" aria-labelledby="discover-title">
+      <div class="discover-head">
+        <div>
+          <h1 id="discover-title">O mu, bu mu?</h1>
+          <p>Bir anket seç, arkadaşınla oyna ya da hikâyenin yönünü değiştir.</p>
+        </div>
+        <div class="discover-arrows" id="discover-arrows" hidden>
+          <button type="button" id="discover-prev" aria-controls="discover-rail" aria-label="Önceki seçenekler"><span aria-hidden="true">←</span></button>
+          <button type="button" id="discover-next" aria-controls="discover-rail" aria-label="Sonraki seçenekler"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <ul class="discover-rail" id="discover-rail" role="list" aria-label="Anket ve oyun seçenekleri">
+        <li><a class="discover-card discover-anket" href="#anket-oyna">
+          <span class="discover-image" aria-hidden="true"><img src="images/secimler/qtatil/deniz-tatili.webp" alt="" width="480" height="270" fetchpriority="high" decoding="async"><img src="images/secimler/qtatil/kayak-tatili.webp" alt="" width="480" height="270" fetchpriority="high" decoding="async"></span>
+          <span class="discover-card-copy"><strong>Anketler</strong><span>İki seçenek, tek karar.</span></span>
+          <span class="discover-go" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+        </a></li>
+        <li><a class="discover-card discover-birlikte" href="#birlikte">
+          <span class="discover-image" aria-hidden="true"><span class="discover-tokens"><i>A</i><i>B</i></span></span>
+          <span class="discover-card-copy"><strong>Birlikte oyna</strong><span>Aynı sorular, farklı telefonlar.</span></span>
+          <span class="discover-go" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+        </a></li>
+        <li><a class="discover-card discover-hikaye" href="#diger-oyunlar">
+          <span class="discover-image" aria-hidden="true"><img src="images/hikaye/orman-kapak.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></span>
+          <span class="discover-card-copy"><strong>Hikâyeni seç</strong><span>Seçimlerin hikâyeyi değiştirir.</span></span>
+          <span class="discover-go" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+        </a></li>
+        <li><a class="discover-card discover-turnuva" href="#turnuvalar">
+          <span class="discover-image" aria-hidden="true"><img src="images/anasayfa/diziler.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></span>
+          <span class="discover-card-copy"><strong>Turnuvalar</strong><span>Eşleşmeleri oyna, şampiyonunu seç.</span></span>
+          <span class="discover-go" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+        </a></li>
+        <li><a class="discover-card discover-dosya" href="#dosya-acik">
+          <span class="discover-image" aria-hidden="true"><img src="images/anasayfa/dosya-acik-vitrin.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></span>
+          <span class="discover-card-copy"><strong>Dosya Açık</strong><span>Delilleri incele, gizemi çöz.</span></span>
+          <span class="discover-go" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+        </a></li>
+        <li><a class="discover-card discover-test" href="#sonuc-testleri">
+          <span class="discover-image" aria-hidden="true"><span class="discover-test-art"><i></i><i></i><i></i></span></span>
+          <span class="discover-card-copy"><strong>Sonuç testleri</strong><span>Seçimlerinin nereye çıktığını gör.</span></span>
+          <span class="discover-go" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+        </a></li>
+      </ul>
+      <div class="discover-foot">
+        <span>Kaydır, keşfet</span>
+        <span class="discover-meter" aria-hidden="true"><i id="discover-meter"></i></span>
+      </div>
+    </section>
+
+    <div class="edition-lead discover-existing" id="anket-oyna">
       <section class="edition-intro" aria-labelledby="home-title">
         <p class="home-kicker edition-label">Anketler ve oyunlar</p>
-        <h1 id="home-title"><span id="brandT1">O mu,</span> <span class="bu" id="brandT2">bu mu?</span></h1>
+        <h2 id="home-title"><span id="brandT1">O mu,</span> <span class="bu" id="brandT2">bu mu?</span></h2>
         <p class="edition-intro-deck">İki seçenek.<br> Karar senin.</p>
         <p class="notice" id="notice" hidden></p>
         <div class="edition-start">
@@ -378,7 +491,7 @@ function applyLook(name, remember) {
 
       <figure class="edition-spot edition-random" id="rastgele">
         <figcaption class="ed-caption"><span>Öne çıkan ikilem</span><span aria-hidden="true">A / B</span></figcaption>
-        <button class="teaser ed-poll" type="button" id="teaser" aria-label="Rastgele anketyla başla">
+        <button class="teaser ed-poll" type="button" id="teaser" aria-label="Rastgele anketle başla">
           <span class="ed-art-row" aria-hidden="true"><span class="th" id="tA"></span><span class="th" id="tB"></span></span>
           <span class="ed-poll-content"><span id="tT"></span>
             <span class="ed-poll-options"><span><i aria-hidden="true">A</i><span id="tTa"></span></span><span><i aria-hidden="true">B</i><span id="tTb"></span></span></span>
@@ -2695,5 +2808,36 @@ $("toHome").addEventListener("click", goHome);
 <script src="yze-edisyon.js?v=20261210a"></script>
 <script src="yze-sade.js?v=20261210a" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "adec79fba5254d5884ee5acb022c88b4"}'></script>
+<script>
+(function () {
+  var rail = document.getElementById("discover-rail");
+  var prev = document.getElementById("discover-prev");
+  var next = document.getElementById("discover-next");
+  var controls = document.getElementById("discover-arrows");
+  var meter = document.getElementById("discover-meter");
+  if (!rail || !prev || !next || !controls || !meter) return;
+  controls.hidden = false;
+  function sync() {
+    var max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    var ratio = max ? Math.max(0, Math.min(1, rail.scrollLeft / max)) : 0;
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= max - 2;
+    meter.style.left = (ratio * 66) + "%";
+  }
+  function move(direction) {
+    var cards = rail.children;
+    if (cards.length < 2) return;
+    var distance = Math.abs(cards[1].offsetLeft - cards[0].offsetLeft);
+    rail.scrollBy({left:direction * distance, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+  }
+  prev.addEventListener("click", function () { move(-1); });
+  next.addEventListener("click", function () { move(1); });
+  rail.addEventListener("scroll", sync, {passive:true});
+  window.addEventListener("resize", sync, {passive:true});
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(rail);
+  sync();
+})();
+
+</script>
 </body>
 </html>
