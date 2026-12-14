@@ -15,17 +15,9 @@ export function gpuInfo(renderer){
  try{const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
   const name=String(ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));
   const software=/SwiftShader|llvmpipe|softpipe|Software|Basic Render|Microsoft Basic/i.test(name);
-  const strong=/NVIDIA|GeForce|RTX|GTX|Quadro|Radeon RX|Radeon Pro|Radeon\(TM\) RX|Apple M\d (Pro|Max|Ultra)/i.test(name);
+  const strong=/NVIDIA|GeForce|RTX|GTX|Quadro|Radeon RX|Radeon Pro|Radeon\(TM\) RX|Apple M\d (Pro|Max|Ultra)|Intel\(R\) Arc|Arc\(TM\)/i.test(name);
   return {name,software,strong};}catch{return {name:'?',software:false,strong:false};}
 }
-export function qualityTier(renderer){
- const q=new URLSearchParams(location.search).get('kalite');
- if(q==='yuksek'||q==='hafif')return q;
- if(matchMedia('(pointer:coarse)').matches||innerWidth<760)return 'hafif';
- // Yüksek kalite yalnızca güçlü (harici) ekran kartında; dizüstü ve dahili kartlarda hafif.
- return renderer&&gpuInfo(renderer).strong?'yuksek':'hafif';
-}
-
 const GradeShader={
  uniforms:{tDiffuse:{value:null},uTime:{value:0},uRes:{value:new T.Vector2(1,1)}},
  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -48,27 +40,41 @@ const GradeShader={
  }`
 };
 
-export function setupPost({renderer,scene,camera,tier}){
+export function setupPost({renderer,scene,camera}){
  const w=innerWidth,h=innerHeight;
- const rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:tier==='yuksek'?4:0});
+ const rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:0});
  const composer=new EffectComposer(renderer,rt);
  composer.addPass(new RenderPass(scene,camera));
- let gtao=null;
- if(tier==='yuksek'){
-  gtao=new GTAOPass(scene,camera,w,h);
-  gtao.output=GTAOPass.OUTPUT.Default;
-  gtao.blendIntensity=.85;
-  gtao.updateGtaoMaterial({radius:.55,distanceExponent:1.4,thickness:1.2,scale:1.0,samples:12,distanceFallOff:1,screenSpaceRadius:false});
-  gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:12});
-  composer.addPass(gtao);
- }
- const bloom=new UnrealBloomPass(new T.Vector2(w,h).multiplyScalar(tier==='yuksek'?.5:.35),.5,.5,.85);
+ let gtao=null,aoSamples=0;
+ const bloom=new UnrealBloomPass(new T.Vector2(w,h).multiplyScalar(.5),.5,.5,.85);
  composer.addPass(bloom);
  composer.addPass(new OutputPass());
  const grade=new ShaderPass(GradeShader);composer.addPass(grade);
  function resize(W,H){composer.setSize(W,H);composer.setPixelRatio(renderer.getPixelRatio());grade.uniforms.uRes.value.set(W*renderer.getPixelRatio(),H*renderer.getPixelRatio());}
+ function makeAO(){
+  gtao=new GTAOPass(scene,camera,innerWidth,innerHeight);
+  gtao.output=GTAOPass.OUTPUT.Default;gtao.blendIntensity=.85;
+  composer.insertPass(gtao,1);gtao.setSize(innerWidth*renderer.getPixelRatio(),innerHeight*renderer.getPixelRatio());
+ }
+ /** Seviye uygular: çözünürlük, temas gölgesi (GTAO) ve kenar yumuşatma (MSAA). */
+ function setLevel(L){
+  renderer.setPixelRatio(L.ratio(devicePixelRatio));
+  if(L.ao){
+   if(!gtao)makeAO();
+   if(aoSamples!==L.ao){aoSamples=L.ao;
+    gtao.updateGtaoMaterial({radius:.55,distanceExponent:1.4,thickness:1.2,scale:1.0,samples:L.ao,distanceFallOff:1,screenSpaceRadius:false});
+    gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:L.ao});}
+   gtao.enabled=true;
+  } else if(gtao)gtao.enabled=false;
+  for(const t of [composer.renderTarget1,composer.renderTarget2])if(t.samples!==L.msaa){t.samples=L.msaa;t.dispose();}
+  resize(innerWidth,innerHeight);
+ }
+ /** Temas gölgesi kapalıyken bile gölgelendiricilerini önceden derle: sonradan açılınca takılmasın. */
+ function warm(){
+  if(!gtao)return;const was=gtao.enabled;gtao.enabled=true;composer.render();gtao.enabled=was;
+ }
  resize(w,h);
- return {composer,bloom,gtao,resize,render(t){grade.uniforms.uTime.value=t;composer.render();}};
+ return {composer,bloom,get gtao(){return gtao},resize,setLevel,warm,ensureAO(){if(!gtao){makeAO();gtao.enabled=false;}},render(t){grade.uniforms.uTime.value=t;composer.render();}};
 }
 
 /** Gece gökyüzü panoramasından yumuşak çevre yansıması (metaller ve ıslak yüzeyler için). */

@@ -9,7 +9,8 @@ import {plazaArt} from 'game:plaza-art.mjs';
 import {cityScene} from 'game:city.mjs';
 import {mountProps} from 'game:props.mjs';
 import {instanceAll,mergeStatic} from 'game:scene-batches.mjs';
-import {qualityTier,gpuInfo,setupPost,nightEnvironment,worldPBR,lightPools} from 'game:graphics.mjs';
+import {gpuInfo,setupPost,nightEnvironment,worldPBR,lightPools} from 'game:graphics.mjs';
+import {LEVELS,startLevel,createController} from 'game:quality.mjs';
 import {boardingArt} from 'game:boarding-art.mjs';
 import {shoreScene} from 'game:shoreline.mjs';
 import {addQuay} from 'game:service-quay.mjs';
@@ -33,18 +34,19 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1.55));renderer.setSize(innerWi
 renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;
 renderer.shadowMap.enabled=!cpu&&!matchMedia('(pointer:coarse)').matches;renderer.shadowMap.type=T.PCFSoftShadowMap;world.append(renderer.domElement);
 const camera=new T.PerspectiveCamera(61,innerWidth/innerHeight,.055,175);camera.rotation.order='YXZ';
-const tier=cpu?'canvas':qualityTier(renderer);
 const gpu=cpu?{name:'canvas',software:true,strong:false}:gpuInfo(renderer);
-// Hafif kalitede ekran çözünürlüğü 1 ile sınırlı: piksel sayısı yarı yarıya iner.
-if(tier==='hafif')renderer.setPixelRatio(Math.min(devicePixelRatio,1));
-let post=null;
-if(!cpu){try{post=setupPost({renderer,scene,camera,tier});}catch(e){console.warn('Son işleme kapalı',e);}
+const mobileDevice=matchMedia('(pointer:coarse)').matches&&innerWidth<1100;
+let post=null,quality=null;
+if(!cpu){try{post=setupPost({renderer,scene,camera});}catch(e){console.warn('Son işleme kapalı',e);}
+ const s0=startLevel(gpu,{mobile:mobileDevice});
+ quality=createController({gpuName:gpu.name,...s0,apply:l=>{const L=LEVELS[l];if(post)post.setLevel(L);else renderer.setPixelRatio(L.ratio(devicePixelRatio));renderer.shadowMap.needsUpdate=true;}});
+ if(new URLSearchParams(location.search).has('tanilama'))globalThis.__quality=quality,globalThis.__qualityLog=[];
  nightEnvironment({renderer,scene,src:globalThis.offlineAsset('ui/gokyuzu_gece.webp'),intensity:.5});}
 const START_YAW=-.32;
 let yaw=START_YAW,pitch=-.055,playing=false,inspecting=false,near=null,bob=0,drag=null,mouseAnchor=null,last=performance.now();
 const point=new T.Vector3(),vdir=new T.Vector3(),targetVec=new T.Vector3(),gazeVec=new T.Vector3();
 const base=new T.Vector3(5.72,1.66,24.34),pos=base.clone(),view=new T.Vector3(),viewTarget=new T.Vector3();
-let updateActor=null, frame=0, avg=.016, ratio=Math.min(devicePixelRatio,tier==='hafif'?1:1.55), resolutionAt=0;
+let updateActor=null, frame=0, avg=.016;
 const detailLight=new T.PointLight("#ffe4cf",0,3.3,1.75);scene.add(detailLight);
 const debug=new URLSearchParams(location.search).has("tanilama");
 if(debug)globalThis.__scene=scene;
@@ -340,7 +342,8 @@ props.ready.then(()=>{if(cpu)return;
  // İlk görüşte takılmayı önle: bütün gölgelendiricileri derle, dokuları ekran kartına şimdiden yükle.
  const texs=new Set();scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms)for(const k of ['map','normalMap','roughnessMap','emissiveMap','metalnessMap','alphaMap','aoMap'])if(m[k])texs.add(m[k]);});
  for(const t of texs){try{renderer.initTexture(t);}catch{}}
- (renderer.compileAsync?renderer.compileAsync(scene,camera):Promise.resolve(renderer.compile(scene,camera))).catch(()=>{}).finally(()=>{globalThis.__propsReady=true;});
+ if(post&&quality&&quality.max>=2&&!mobileDevice)post.ensureAO();
+ (renderer.compileAsync?renderer.compileAsync(scene,camera):Promise.resolve(renderer.compile(scene,camera))).catch(()=>{}).finally(()=>{try{post?.warm();}catch{}quality?.quiet(clock.value,3);globalThis.__propsReady=true;});
  renderer.shadowMap.needsUpdate=true;});
 let gpuActors=null;
 const crowdImages=new Map();
@@ -381,16 +384,16 @@ const PHOTO={receipt:'ui/delil_fis.webp',ticket:'ui/delil_bilet.webp',ledger:'ui
 const ICON={receipt:'fis',ticket:'bilet',ledger:'defter',bag:'canta',decoy:'canta',sailor:'kisi',witness:'kisi',stranger:'kisi'};
 const NEEDED=['receipt','ticket','ledger','bag','witness'];
 const HIDDEN_TITLE={receipt:'Gişe kaydı',ticket:'Kayıp bilet',ledger:'Emanet kaydı',bag:'Sahipsiz çanta',witness:'Çantanın sahibi'};
-if(/\/son-sefer\//.test(location.pathname)){const b=$('back-site');if(b)b.hidden=false;}
+if(/\/son-sefer\//.test(location.pathname)){for(const id of ['back-site','p-site']){const b=$(id);if(b)b.hidden=false;}}
 for(const el of document.querySelectorAll('[data-asset]')){try{el.src=globalThis.offlineAsset(el.dataset.asset);}catch{}}
 {const css=k=>{try{return `url("${globalThis.offlineAsset(k)}")`;}catch{return 'none';}};const st=document.documentElement.style;
  st.setProperty('--acilis',css('ui/acilis.webp'));st.setProperty('--kart',css('ui/vaka_karti.webp'));st.setProperty('--sayfa',css('ui/not_defteri_sayfa.webp'));}
 if(gpu.software&&!cpu){const w=$('gpu-warn');if(w)w.hidden=false;}
 let fpsOn=false,fpsAcc=0,fpsN=0,fpsAt=0;
-function fpsPanel(now,dt){if(!fpsOn)return;fpsAcc+=dt;fpsN++;if(now-fpsAt<.5)return;const el=$('fps');el.textContent=`${Math.round(fpsN/Math.max(fpsAcc,.001))} FPS · ${(1000*fpsAcc/Math.max(fpsN,1)).toFixed(1)} ms · ${renderer.info.render.calls} çizim · ${tier==='yuksek'?'Yüksek':'Hafif'} · ${gpu.name.replace(/ANGLE \((.*)\)/,'$1').slice(0,60)}`;fpsAcc=0;fpsN=0;fpsAt=now;}
+function fpsPanel(now,dt){if(!fpsOn)return;fpsAcc+=dt;fpsN++;if(now-fpsAt<.5)return;const el=$('fps');el.textContent=`${Math.round(fpsN/Math.max(fpsAcc,.001))} FPS · ${(1000*fpsAcc/Math.max(fpsN,1)).toFixed(1)} ms · ${renderer.info.render.calls} çizim · ${quality?LEVELS[quality.level].name+(quality.manual?' (sabit)':' (oto)'):'Basit'} · ${gpu.name.replace(/ANGLE \((.*)\)/,'$1').slice(0,60)}`;fpsAcc=0;fpsN=0;fpsAt=now;}
 let boundTimer=0;function boundaryWarning(){const el=$('boundary');el.hidden=false;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(boundTimer);boundTimer=setTimeout(()=>{el.hidden=true;},3200);}
 let toastTimer=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('on'),2600);}
-function showSheet(id,on){$(id).hidden=!on;overlay=['brief','notebook','result'].some(k=>!$(k).hidden);movement.clear();if(on&&document.pointerLockElement)document.exitPointerLock();}
+function showSheet(id,on){$(id).hidden=!on;overlay=['brief','notebook','result','pause'].some(k=>!$(k).hidden);movement.clear();if(on&&document.pointerLockElement)document.exitPointerLock();}
 function minutes(){return Math.max(1,Math.round((clock.value-caseStart)/60));}
 function openNotebook(){
  if(!playing)return;
@@ -418,10 +421,22 @@ $('nb-close').onclick=()=>showSheet('notebook',false);
 $('brief-go').onclick=()=>{showSheet('brief',false);enter();};
 $('res-again').onclick=()=>{showSheet('result',false);showSheet('brief',true);};
 $('res-close').onclick=()=>showSheet('result',false);
-{const q=$('quality');const cur=cpu?'Basit':tier==='yuksek'?'Yüksek':'Hafif';q.textContent='Grafik: '+cur;if(cpu)q.hidden=true;
- q.onclick=()=>{const u=new URL(location.href);u.searchParams.set('kalite',tier==='yuksek'?'hafif':'yuksek');location.href=u.toString();};}
+// Oyun içi menü: oyundan pencereyi kapatmadan çıkabilmek için.
+function openPause(on){if(on){if(inspecting)close();for(const id of ['notebook','result','brief'])$(id).hidden=true;}showSheet('pause',on);}
+function goHome(){showSheet('pause',false);for(const id of ['notebook','result','brief','inspection'])$(id).hidden=true;
+ if(inspecting)close();playing=false;movement.clear();$('hint').hidden=true;$('mark').hidden=true;$('boundary').hidden=true;$('entry').hidden=false;}
+$('menu-btn').onclick=()=>openPause(true);
+$('p-resume').onclick=()=>openPause(false);
+$('p-restart').onclick=()=>{openPause(false);showSheet('brief',true);};
+$('p-home').onclick=goHome;
+{const q=$('quality');if(cpu)q.hidden=true;
+ // Döngü: Otomatik → Düşük → Orta → Yüksek → Çok yüksek → Ultra → Otomatik. Sayfa yenilenmeden uygulanır.
+ const label=()=>{if(!quality)return;q.textContent='Grafik: '+(quality.manual?LEVELS[quality.level].name:'Otomatik');q.title=quality.manual?'Sabit seviye':'Şu an: '+LEVELS[quality.level].name;};
+ label();setInterval(label,1500);
+ q.onclick=()=>{if(!quality)return;if(!quality.manual)quality.setManual(0,clock.value);else if(quality.level<LEVELS.length-1)quality.setManual(quality.level+1,clock.value);else quality.setManual(null,clock.value);label();};}
 T.DefaultLoadingManager.onProgress=(u,loaded,total)=>{const b=$('loadbar');if(b)b.style.width=Math.round(100*loaded/Math.max(1,total))+'%';};
 function enter(){
+ quality?.quiet(clock.value,3);
  playing=true;inspecting=false;file=NEW_CASE();caseStart=clock.value;wrongReports=0;plazaCrowd.reset();family=newFamily();witness=newWitness();pos.copy(base);yaw=START_YAW;pitch=-.055;mouseAnchor=null;movement.clear();
  for(const a of people)if(a.c.route){
   a.trip=newTrip(a.c.route);
@@ -476,6 +491,7 @@ Promise.race([Promise.all([peopleLoaded,plazaCrowd.ready,props.ready]),new Promi
 window.addEventListener('keydown',e=>{
  if(!playing)return;
  const k=e.key.toLowerCase();
+ if(k==='m'||(k==='escape'&&!inspecting&&(!overlay||!$('pause').hidden))){e.preventDefault();openPause($('pause').hidden);return;}
  if(k==='f'&&!inspecting){fpsOn=!fpsOn;$('fps').hidden=!fpsOn;return;}
  if(k==='n'&&!inspecting){e.preventDefault();$('notebook').hidden?openNotebook():showSheet('notebook',false);return;}
  if(overlay){if(k==='escape'){for(const id of ['notebook','result'])showSheet(id,false);}return;}
@@ -532,9 +548,7 @@ function animate(t){
  const raw=(t-last)/1000,dt=Math.min(raw,.06);last=t;clock.value+=dt;const now=clock.value;frame++;
  if(playing&&raw>0&&raw<.2){
   avg+=.04*(raw-avg);
-  // Otomatik kalite: önce temas gölgelerini (GTAO), sonra çözünürlüğü düşür.
-  if(!cpu&&playing&&now>resolutionAt+4&&avg>.028&&post?.gtao?.enabled){post.gtao.enabled=false;resolutionAt=now;}
-  else if(!cpu&&now>resolutionAt+5&&avg>.035&&ratio>.6){ratio=Math.max(.6,ratio*.83);renderer.setPixelRatio(ratio);post?.resize(innerWidth,innerHeight);resolutionAt=now;}
+  quality?.sample(raw,now,!inspecting);
  }
  detailLight.intensity=0;
  if(playing&&!inspecting){advanceFamily(family,dt);advanceWitness(witness,dt,isWitnessHandoff(file));}
