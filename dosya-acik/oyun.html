@@ -246,15 +246,19 @@ function rLog(){const L=$('log');if(!L)return;L.textContent='';const h=S.hist[cu
  h.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.role==='user'?'q':'a');if(m.role!=='user'){const b=document.createElement('b');b.textContent=s.ad;d.append(b)}d.append(document.createTextNode(m.role==='user'?(m.show||m.content):clean(m.content)));L.append(d)});
  L.scrollTop=L.scrollHeight;$('left').textContent='Kalan soru: '+(MAXQ-S.used);$('send').disabled=busy||S.used>=MAXQ||!!S.done||!sample}
 async function ask(){const q=$('q').value.trim(),evId=$('ev').value;if((!q&&!evId)||busy||S.used>=MAXQ)return;
- if(!(await ensureSid()))return;
+ const suspect=curS,question=$('q'),evidence=$('ev'),session=S;
+ busy=true;rLog();
+ if(!(await ensureSid())||S!==session||!question.isConnected||suspect!==curS){busy=false;rLog();return}
  const e=EV.find(x=>x.id===evId);
  const content=(e?`[DELİL: ${e.k} - ${e.h}. ${e.b.replace(/<[^>]+>/g,'')}]\n`:'')+(q||'Buna ne diyeceksin?');
  const show=(e?'Delil gösterildi: '+e.h+'\n':'')+(q||'Buna ne diyeceksin?');
- const h=S.hist[curS]=S.hist[curS]||[];h.push({role:'user',content,show});S.used++;busy=true;$('q').value='';$('ev').value='';
+ const h=S.hist[curS]=S.hist[curS]||[];h.push({role:'user',content,show});S.used++;
  const pend={role:'assistant',content:'…'};h.push(pend);rLog();
  try{const r=await api('/sorgu',{sid:S.sid,s:curS,h:h.slice(0,-1).map(m=>({role:m.role,content:m.content}))});
-  pend.content=(r.text||'').trim()||'…';if(typeof r.used==='number')S.used=r.used;const mk=moodOf(pend.content);if(mk)setMood(mk)}
- catch(err){h.pop();h.pop();S.used--;toast(err.msg||'Cevap alınamadı, tekrar dene.')}
+  if(S!==session){busy=false;rLog();return}
+  if(question.value.trim()===q&&evidence.value===evId){question.value='';evidence.value=''}
+  pend.content=(r.text||'').trim()||'…';if(typeof r.used==='number')S.used=r.used;const mk=moodOf(pend.content);if(mk&&curS===suspect)setMood(mk)}
+ catch(err){h.pop();h.pop();session.used--;toast(err.msg||'Cevap alınamadı, tekrar dene.')}
  busy=false;save();rLog()}
 // --- rapor ---
 function rapor(){panel=true;

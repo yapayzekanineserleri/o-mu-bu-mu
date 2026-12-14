@@ -191,7 +191,8 @@ async function api(p,b){const h={},t=get('dosya-acik-token');if(t)h.authorizatio
 const rankOf=xp=>{let r=RANKS[0];for(const k of RANKS)if(xp>=k.xp)r=k;return r};
 const save=()=>{try{return JSON.parse(get(KEY)||'null')}catch(e){return null}};
 
-function drawCase(){const s=save(),live=s&&s.sid&&!s.done;
+function hasProgress(s){return !!(s&&!s.done&&(s.sid||s.used||s.ip||Object.keys(s.seen||{}).length||Object.keys(s.found||{}).length))}
+function drawCase(){const s=save(),live=hasProgress(s);
  const tags=[];if(COZDU)tags.push('<span class="tag ok">✓ Çözüldü</span>');else if(live)tags.push('<span class="tag go">Devam ediyor</span>');else tags.push('<span class="tag">Yeni</span>');
  tags.push('<span class="tag">4 şüpheli</span><span class="tag">~15 dk</span>');$('stat').innerHTML=tags.join('');
  $('devam').disabled=!live;
@@ -200,7 +201,7 @@ function drawCase(){const s=save(),live=s&&s.sid&&!s.done;
  $('basla').innerHTML=COZDU?'▶ TEKRAR OYNA':'▶ OYUNA BAŞLA';
  $('not').textContent=COZDU?'Bu vakayı çözdün. Tekrar oynayabilirsin ama puanın değişmez; yeni vakalar yakında.':live?'Süren işliyor: devam ettiğinde kaldığın yerden sürer. Yeni başlarsan süre sıfırlanır.':USER?'':'Giriş yapmadan da gezebilirsin, ama rapor teslim etmek için giriş gerekir.'}
 let sure=0;
-$('basla').onclick=()=>{const s=save();if(s&&s.sid&&!s.done&&Date.now()-sure>4000){sure=Date.now();$('not').textContent='Kaydedilmiş bir oyunun var. Yeni başlarsan o ilerleme silinir; emin isen OYUNA BAŞLA’ya tekrar bas.';$('basla').innerHTML='▶ EVET, YENİDEN BAŞLA';return}
+$('basla').onclick=()=>{const s=save();if(hasProgress(s)&&Date.now()-sure>4000){sure=Date.now();$('not').textContent='Kaydedilmiş bir oyunun var. Yeni başlarsan o ilerleme silinir; emin isen OYUNA BAŞLA’ya tekrar bas.';$('basla').innerHTML='▶ EVET, YENİDEN BAŞLA';return}
  location.href='oyun.html?yeni=1'};
 $('devam').onclick=()=>{location.href='oyun.html'};
 

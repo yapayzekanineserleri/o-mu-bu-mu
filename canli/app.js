@@ -13,12 +13,29 @@ const read = (store, key) => { try { const v = JSON.parse(store.getItem(key)); r
 let cfg = {}, data = null;
 try { cfg = await fetch('config.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}); } catch {}
 const API = (cfg.api || '').replace(/\/$/, '');
-try { data = await fetch('questions.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }); }
+// Preserve the deck and wording for invitations issued before the catalog update.
+const inviteParams = new URLSearchParams(location.hash.slice(1));
+const requestedRoom = inviteParams.get('oda');
+const previous = read(sessionStorage,S_KEY);
+const savedRoom = previous?.room === requestedRoom ? previous : requestedRoom ? read(localStorage,L_PRE+requestedRoom) : previous;
+const legacy = savedRoom ? !savedRoom.catalog : !!(requestedRoom && inviteParams.get('davet') && inviteParams.get('v')!=='2');
+try { data = await fetch(legacy ? 'questions-v1.json' : 'questions.json?v=2', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }); }
 catch { msg('Sorular yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.', true); throw new Error('veri yok'); }
 
 // ---------- Soru havuzları ----------
-const bankIds = key => key === 'hepsi' ? [...bankIds('konular'), ...bankIds('hizli')]
+const rawIds = key => key === 'hepsi' ? [...rawIds('konular'), ...rawIds('hizli')]
   : data.groups[key] ? data.groups[key].flatMap(k => data.banks[k]) : (data.banks[key] || []);
+function bankIds(key) {
+  const ids = rawIds(key);
+  if (!['hepsi','konular','hizli'].includes(key)) return ids;
+  const seen = new Set();
+  return ids.filter(id => {
+    const pair = JSON.stringify(data.questions[id].slice(1,3).sort());
+    if (seen.has(pair)) return false;
+    seen.add(pair);
+    return true;
+  });
+}
 const bankName = key => ({ hepsi: 'Tüm anketler', konular: 'Tüm konu anketleri', hizli: 'Tüm Hızlı Seçim ikilemleri' })[key] || data.labels[key] || key;
 (function fillBanks() {
   const sel = $('bank');
@@ -33,6 +50,7 @@ function fillLengths() {
   const n = bankIds($('bank').value).length, box = $('len');
   const opts = LENGTHS.filter(x => x < n).concat(['all']);
   if (!opts.includes(length)) length = opts[0];
+  $('create').textContent = 'Odayı aç · ' + (length === 'all' ? n : length) + ' soru';
   box.replaceChildren(...opts.map(v => {
     const b = document.createElement('button'); b.type = 'button';
     b.textContent = v === 'all' ? 'Tümü · ' + n : v + ' soru';
@@ -41,7 +59,7 @@ function fillLengths() {
     return b;
   }));
 }
-$('bank').onchange = fillLengths; fillLengths();
+$('bank').onchange = () => { if(length === 'all') length=10; fillLengths(); }; fillLengths();
 
 function shuffled(arr) {
   const a = arr.slice(), r = new Uint32Array(a.length); crypto.getRandomValues(r);
@@ -72,7 +90,7 @@ function forget() {
   wsOpen = false; clearTimeout(retryTimer); clearInterval(pollTimer); pollTimer = 0;
   $('conn').hidden = true;
 }
-function fail(text) { fatal = true; forget(); history.replaceState(null, '', location.pathname); show('setup'); msg(text, true); fatal = false; }
+function fail(text) { fatal = true; forget(); if (legacy) { location.replace(location.pathname); return; } history.replaceState(null, '', location.pathname); show('setup'); msg(text, true); fatal = false; }
 
 async function http(op, p = {}) {
   const path = op === 'create' ? '/v1/create' : '/v1/' + op + '/' + (op === 'join' ? p.room : cred.room);
@@ -162,7 +180,7 @@ function draw(s, force) {
 
   if (s.waiting) {
     show('lobby');
-    if (cred.invite) $('invite').value = location.origin + location.pathname + '#oda=' + s.room + '&davet=' + cred.invite;
+    if (cred.invite) $('invite').value = location.origin + location.pathname + '#oda=' + s.room + '&davet=' + cred.invite + (cred.catalog ? '&v=2' : '');
     msg(''); return;
   }
   if (s.done) return drawResult(s);
@@ -251,7 +269,7 @@ $('setup').onsubmit = async e => {
     const key = $('bank').value, ids = shuffled(bankIds(key));
     const deck = length === 'all' ? ids : ids.slice(0, length);
     const x = await http('create', { deck, version: data.version, bank: key });
-    start({ room: x.room, token: x.token, invite: x.invite, role: 'host' });
+    start({ room: x.room, token: x.token, invite: x.invite, role: 'host', catalog:legacy ? 0 : 2 });
   } catch (err) { msg(err.message, true); }
   finally { btn.disabled = false; }
 };
@@ -261,7 +279,7 @@ $('join').onclick = async () => {
   btn.disabled = true; msg('Odaya katılıyorsun…');
   try {
     const x = await http('join', { room: hp.get('oda'), invite: hp.get('davet') });
-    start({ room: hp.get('oda'), token: x.token, role: 'guest' });
+    start({ room: hp.get('oda'), token: x.token, role: 'guest', catalog:legacy ? 0 : 2 });
     draw(x.state);
   } catch (err) {
     msg(err.code === 409 ? 'Bu odada zaten iki oyuncu var. Arkadaşından yeni bir davet iste.' : err.message, true);
@@ -278,6 +296,7 @@ $('share').onclick = async () => {
 };
 $('invite').onfocus = () => $('invite').select();
 
+$('newRoom').onclick = () => { forget(); location.replace(location.pathname); };
 // ---------- Açılış ----------
 (function boot() {
   if (!API) { show('setup'); msg('Canlı oda sunucusu henüz ayarlanmadı.', true); $('create').disabled = true; return; }

@@ -358,16 +358,19 @@ function testResult() {
   keys.forEach(k => score[k] = 0);
   t.qs.forEach((q, i) => { const k = q.o[TS.ans[i]] && q.o[TS.ans[i]][1]; if (k in score) score[k]++; });
   const total = t.qs.length, order = keys.slice().sort((a, b) => score[b] - score[a] || keys.indexOf(a) - keys.indexOf(b));
-  const win = t.results[order[0]], second = t.results[order[1]];
+  const leaders = order.filter(k => score[k] === score[order[0]]);
+  const tied = leaders.length > 1;
+  const win = tied ? {em:"🤝", t:"Eşit sonuç", x:leaders.map(k=>t.results[k].t).join(" · ") + " aynı puanı aldı. Her biri için " + score[order[0]] + " seçim yaptın."} : t.results[order[0]];
+  const second = t.results[order[1]];
   const hist = lsGet("omubumu-test", {}); hist[t.id] = win.t; lsSet("omubumu-test", hist);
   showOnly("result"); $("result").scrollTop = 0;
   $("result").style.setProperty("--sticker", `hsl(${t.h} 80% 64%)`);
   $("rEyebrow").textContent = `${t.em} ${t.name}`;
   $("rTitle").textContent = `${win.em} ${win.t}`;
   $("rDesc").textContent = win.x;
-  showQuestionResultPhoto(questionPhoto("test-result", t.id, order[0]));
+  if (!tied) showQuestionResultPhoto(questionPhoto("test-result", t.id, order[0]));
   const facts = $("rFacts"), rows = $("rRows"); facts.innerHTML = ""; rows.innerHTML = "";
-  facts.append(fact("Uyum", "%" + Math.round(score[order[0]] / total * 100)), fact("Yakın sonuç", second.t, "%" + Math.round(score[order[1]] / total * 100)));
+  facts.append(fact("Uyum", "%" + Math.round(score[order[0]] / total * 100)), tied ? fact("Eşit puan", leaders.length + " sonuç") : fact("Yakın sonuç", second.t, "%" + Math.round(score[order[1]] / total * 100)));
   order.forEach(k => {
     const r = t.results[k], pct = Math.round(score[k] / total * 100), li = el("li"), tx = el("span"), bar = el("span", "pbar"), fill = el("i");
     fill.style.width = pct + "%"; bar.append(fill);

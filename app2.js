@@ -20,8 +20,18 @@ if (typeof MAIN_POLL_REVISIONS !== "undefined") {
 
 /* ---------- Ortak yardımcılar ---------- */
 const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
-const setHash = h => { try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) { try { location.hash = h; } catch (e2) {} } };
+const setHash = h => { try { history.replaceState(history.state, "", h ? "#" + h : location.pathname + location.search); } catch (e) { try { location.hash = h; } catch (e2) {} } };
 function showOnly(id) {
+  if (id !== "home" && !$("home").hidden) {
+    gameSection = $("home").dataset.sec || "birlikte";
+    if (!location.hash.startsWith("#kod-")) {
+      history.pushState({yzePlay:true}, "", location.href);
+    }
+  }
+  if (id === "result") {
+    const labels = {"konular":"Konulara", "anket-oyna":"Rastgele ikileme", "diger-oyunlar":"Hikâyelere", "birlikte":"Birlikte oynamaya", "sonuc-testleri":"Testlere", "turnuvalar":"Turnuvalara"};
+    $("toHome").textContent = (labels[gameSection] || "Menüye") + " dön";
+  }
   ["home", "play", "quiz", "share", "result"].forEach(v => $(v).hidden = v !== id);
   if (id === "result") {
     $("rImg").innerHTML = "";
@@ -889,10 +899,10 @@ function renderHomeExtra() {
   $("quickCount").textContent = `${QCATS.length} liste, ${QALL.length} ikilem`;
   const treeCount = PLAYABLE_STORY_TREES.size;
   $("storyCount").textContent = treeCount
-    ? `${STORIES.length} hikâye · ${treeCount} dallanan hikâye`
+    ? `${STORIES.length} hikâye · ${[...PLAYABLE_STORY_TREES.values()].reduce((n,t)=>n+storyTerminalPaths(t).length,0).toLocaleString("tr-TR")} final yolu`
     : `${STORIES.length} hikâye, her birinde 3 farklı son`;
-  $("total").textContent = `${done} / ${total} ikilem cevaplandı`;
-  $("leadCount").textContent = (typeof TEMA === "object" && TEMA.giris) ? TEMA.giris + " " : `${total.toLocaleString("tr-TR")} ikilem · ${STORIES.length} hikâye`;
+  $("total").textContent = `${ALL.filter(q=>store.ans[q.id]).length} / ${ALL.length} konu sorusu cevaplandı`;
+  $("leadCount").textContent = (typeof TEMA === "object" && TEMA.giris) ? TEMA.giris + " " : `${ALL.length} konu sorusu · ${QALL.length.toLocaleString("tr-TR")} hızlı eşleşme (Canlı oda)`;
 }
 
 $("pairT").addEventListener("click", () => openPacks("T"));

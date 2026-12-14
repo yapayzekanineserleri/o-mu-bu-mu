@@ -528,7 +528,7 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
         <span class="gate-copy">
           <span class="gate-kicker">O mu, bu mu?</span>
           <strong>ANKETLER</strong>
-          <span class="gate-sub">Günün ikilemi · Konular · Turnuvalar · Sonuç testleri</span>
+          <span class="gate-sub">Rastgele ikilem · Konular · Turnuvalar · Sonuç testleri</span>
           <span class="gate-btn">Gir <span aria-hidden="true">→</span></span>
         </span>
       </a>
@@ -547,7 +547,7 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
     <nav class="hub" data-hub="anket" aria-labelledby="hub-anket-title">
       <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-anket-title">Anketler</h1></div>
       <ol class="hub-list">
-        <li style="--i:0"><a href="#anket-oyna" data-img="images/secimler/qtatil/deniz-tatili.webp"><strong>Günün ikilemi</strong><small>Rastgele bir soruyla hemen başla</small><img src="images/secimler/qtatil/deniz-tatili.webp" alt="" loading="lazy"></a></li>
+        <li style="--i:0"><a href="#anket-oyna" data-img="images/secimler/qtatil/deniz-tatili.webp"><strong>Rastgele ikilem</strong><small>10 soruluk karışık tura başla</small><img src="images/secimler/qtatil/deniz-tatili.webp" alt="" loading="lazy"></a></li>
         <li style="--i:1"><a href="#konular" data-img="images/secimler/qtatil/festival.webp"><strong>Konular</strong><small>Kategorilere ayrılmış yüzlerce anket</small><img src="images/secimler/qtatil/festival.webp" alt="" loading="lazy"></a></li>
         <li style="--i:2"><a href="#turnuvalar" data-img="images/anasayfa/diziler.webp"><strong>Turnuvalar</strong><small>Eşleşmelerde seç, şampiyonunu bul</small><img src="images/anasayfa/diziler.webp" alt="" loading="lazy"></a></li>
         <li style="--i:3"><a href="#sonuc-testleri" data-img="images/secimler/qtatil/kamp.webp"><strong>Sonuç testleri</strong><small>Seçimlerin seni nereye çıkarıyor?</small><img src="images/secimler/qtatil/kamp.webp" alt="" loading="lazy"></a></li>
@@ -638,7 +638,8 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
     </div>
 
     <section class="home-section ed-topics" id="konular" aria-labelledby="konular-baslik">
-      <div class="section-head ed-section-head"><div><h2 id="konular-baslik">Anketler</h2></div><span>Bir konu seç, turu başlat.</span></div>
+      <div class="section-head ed-section-head"><div><h2 id="konular-baslik">Anketler</h2></div><span><span id="topicMode"></span></span></div>
+      <div id="topicModes"></div>
       <div class="cats home-topics" id="cats"></div>
     </section>
 
@@ -785,7 +786,7 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
   </div>
 </section>
 
-<script src="data-anket.js?v=20261210b"></script>
+<script src="data-anket.js?v=qa14b"></script>
 <script src="data-hizli.js?v=20261118a"></script>
 <script src="data-pair0.js?v=20261118a"></script>
 <script src="data-paketler.js?v=20261211p"></script>
@@ -2536,22 +2537,23 @@ const CATS = RAW.map(c => {
   return cat;
 });
 const ALL = CATS.flatMap(c => c.qs);
-const photoCache = new Map();
-function preloadPhotoPair(urls) {
-  if (photoCache.has(urls)) return photoCache.get(urls);
-  let timeout;
-  const requests = urls.map(url => new Promise(resolve => {
-    const im = new Image();
-    im.onload = () => resolve(true);
-    im.onerror = () => resolve(false);
-    im.src = url;
-  }));
-  const result = Promise.race([
-    Promise.all(requests).then(all => all.every(Boolean)),
-    new Promise(resolve => { timeout = setTimeout(() => resolve(false), 2500); })
-  ]).then(ok => { clearTimeout(timeout); if (!ok) photoCache.delete(urls); return ok; });
-  photoCache.set(urls, result);
-  return result;
+// Editorial changes retain the original illustration lookup.
+const pollEdits = {
+ para0:["30. günün bakiyesi mi, bugün nakit mi?", "İlk gün 1 kuruşla başlayıp her gün ikiye katlanan hesabın yalnız 30. günkü bakiyesi"],
+ para1:["Gelecekteki hâlinle bir saat mi, 1 milyon lira mı?"],
+ para4:["Aylık güvence mi, büyük ikramiye mi?", null, "%50 ihtimalle 100 milyon lira, aksi hâlde hiçbir şey"],
+ para12:["Hangi alışverişi seçerdin?", "Markette 20 dakika ücretsiz alışveriş", "Giyim mağazasında 5 dakika ücretsiz alışveriş"],
+ para17:["Bugün borçsuz kalmak mı, bir yıl sonra nakit mi?", "Bugün 1,5 milyon liralık borcun silinsin", "Borcun kalsın, bir yıl sonra 2 milyon lira al"],
+ para22:["Temel giderlerin karşılanıyor. Hangisini seçersin?", "Bir yıl dilediğin gibi harca, yıl sonunda elinde para kalmasın", "Bir yıl keyfî harcama yapma, sonunda 1 milyon lira al"],
+ spor5:["Nasıl şampiyon olmak isterdin?", "Deplasmanda son dakika golüyle", "Kendi sahanda rahat bir galibiyetle"]
+};
+for (const q of ALL) {
+  const edit = pollEdits[q.id];
+  if (!edit) continue;
+  q.t = edit[0];
+  if (edit[1]) q.a.x = edit[1];
+  if (edit[2]) q.b.x = edit[2];
+  if (edit[1] || edit[2]) q.id += "-r3";
 }
 const ROUND = (typeof TEMA === "object" && +TEMA.turSayisi >= 3 && +TEMA.turSayisi <= 30) ? +TEMA.turSayisi : 10;
 const HANDLE = () => (typeof TEMA === "object" && TEMA.hesap) || "@yapayzekanineserleri";
@@ -2598,7 +2600,11 @@ function homeTeaserHalf(id, q, k) {
   if (q.photos) box.append(homeChoiceImage(q.photos[k === "a" ? 0 : 1], false));
 }
 let teaserQ = null, resetArmed = false;
+const topicModes = $("modes").cloneNode(true);
+topicModes.removeAttribute("id");
+$("topicModes").append(topicModes);
 function renderHome() {
+  $("topicMode").textContent = (store.mode === "duel" ? "Düello · 2 oyuncu" : "Tek kişi") + " · " + ROUND + " soru";
   const done = ALL.filter(q => store.ans[q.id]).length;
   $("total").textContent = `${done} / ${ALL.length} soru cevaplandı`;
   document.querySelectorAll(".mode").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === store.mode));
@@ -2644,6 +2650,7 @@ $("reset").addEventListener("click", () => {
 
 /* ---------- Play ---------- */
 const story = $("story");
+let gameSection = "";
 let G = null;   // current game
 let advance = null, tick = null;
 
@@ -2659,6 +2666,7 @@ function start(cat, firstQ) {
   if (firstQ) deck = [firstQ].concat(deck.filter(q => q !== firstQ)).slice(0, mode === "crowd" ? deck.length : ROUND);
   G = { cat, mode, deck, pos: 0, phase: 1, picks: [], picks2: [], times: [], votes: { a: 0, b: 0 }, locked: false, left: 0 };
   showOnly("play");
+  $("exit").textContent = gameSection === "anket-oyna" ? "‹ Rastgele ikilem" : "‹ Konular";
   $("handoff").hidden = true;
   ["timerBtn", "clearBtn", "fsBtn"].forEach(id => $(id).hidden = mode !== "crowd");
   story.classList.toggle("crowd", mode === "crowd");
@@ -2679,7 +2687,7 @@ function renderQ() {
   const q = G.deck[G.pos];
   const epoch = ++photoEpoch, game = G;
   G.locked = false; G.votes = { a: 0, b: 0 }; G.shown = performance.now();
-  G.photoPending = !!q.photos;
+  G.photoPending = false;
   story.classList.toggle("photo-wait", G.photoPending);
   story.setAttribute("aria-busy", String(G.photoPending));
   $("play").style.setProperty("--sticker", stickerColor(q));
@@ -2695,8 +2703,8 @@ function renderQ() {
     const half = $("half" + U);
     half.classList.remove("photo-ready");
     half.style.background = halfBg(q, s);
-    half.disabled = !!q.photos;
-    $("choice" + U).disabled = !!q.photos;
+    half.disabled = false;
+    $("choice" + U).disabled = false;
     half.setAttribute("aria-label", q[s].x);
     half.classList.remove("picked", "lead"); $("li" + U).classList.remove("picked");
     $("choice" + U).setAttribute("aria-label", (s === "a" ? "Üstteki: " : "Alttaki: ") + q[s].x);
@@ -2709,24 +2717,18 @@ function renderQ() {
   else $("hint").innerHTML = "Bir şıkka dokun. Yanlış seçtiysen diğerine dokunman yeterli. Klavye: <b>↑</b> / <b>↓</b>, geri <b>←</b>";
   if (prev && G.mode !== "crowd") $("hint").innerHTML = "Bu soruyu daha önce cevapladın. Değiştirmek için diğer şıkka dokun ya da sonraki soruya geç.";
   navButtons();
-  if (q.photos) {
-    preloadPhotoPair(q.photos).then(ok => {
-      if (G !== game || epoch !== photoEpoch) return;
-      ["A", "B"].forEach((U, i) => {
-        const half = $("half" + U);
-        if (ok) {
-          half.style.backgroundImage = `url("${q.photos[i]}")`;
-          half.classList.add("photo-ready");
-        }
-        half.disabled = false;
-        $("choice" + U).disabled = false;
-      });
-      G.photoPending = false;
-      G.shown = performance.now();
-      story.classList.remove("photo-wait");
-      story.setAttribute("aria-busy", "false");
-    });
-  }
+  // Never block the answer controls on the network.
+  q.photos?.forEach((url,i) => {
+    if (!url) return;
+    const img = new Image();
+    img.onload = () => {
+      if (G !== game || epoch !== photoEpoch || $("play").hidden) return;
+      const half = $(i ? "halfB" : "halfA");
+      half.style.backgroundImage = 'url("' + url + '")';
+      half.classList.add("photo-ready");
+    };
+    img.src = url;
+  });
 }
 function picksArr() { return G.mode === "duel" && G.phase === 2 ? G.picks2 : G.picks; }
 function curPick() { return G && G.mode !== "crowd" ? picksArr()[G.pos] : null; }
@@ -2813,11 +2815,22 @@ $("fsBtn").addEventListener("click", async () => {
 });
 $("handoffGo").addEventListener("click", () => { $("handoff").hidden = true; renderQ(); });
 $("exit").addEventListener("click", goHome);
-function goHome() {
-  clearTimeout(advance); stopTimer(); G = null; P = null;
-  showOnly("home"); setHash("");
+function goHome(fromHistory = false) {
+  clearTimeout(advance); clearTimeout(pairTimer); clearTimeout(brTimer); clearTimeout(tsTimer);
+  stopTimer(); G = P = S = BR = TS = null;
+  const section = gameSection || $("home").dataset.sec || "birlikte";
+  gameSection = "";
+  showOnly("home");
+  if (fromHistory !== true) {
+    if (history.state?.yzePlay) history.back();
+    else { setHash(section); window.dispatchEvent(new Event("hashchange")); }
+  }
   renderHome(); window.scrollTo(0, 0);
 }
+window.addEventListener("popstate", () => {
+  if (!$("home").hidden) return;
+  goHome(true);
+});
 document.addEventListener("keydown", e => {
   if (!G || $("play").hidden) return;
   const k = e.key;
@@ -2897,8 +2910,8 @@ $("toHome").addEventListener("click", goHome);
 <script src="data-test.js?v=20261118a"></script>
 <script src="data-test-gorselleri.js?v=1"></script>
 <script src="data-secim-gorselleri.js?v=20261213sonuc60"></script>
-<script src="app2.js?v=20261213hikaye3"></script>
-<script src="app3.js?v=20261211test"></script>
+<script src="app2.js?v=qa14b"></script>
+<script src="app3.js?v=qa14b"></script>
 <script src="yze-edisyon.js?v=20261210a"></script>
 <script src="yze-sade.js?v=20261210a" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "adec79fba5254d5884ee5acb022c88b4"}'></script>
@@ -2939,7 +2952,7 @@ $("toHome").addEventListener("click", goHome);
   if (!home) return;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var SEC = {"anket-oyna":"anket","konular":"anket","turnuvalar":"anket","sonuc-testleri":"anket","hizli-secim":"anket","birlikte":"oyun","diger-oyunlar":"oyun","dosya-acik":"oyun"};
-  var NAMES = {"anket-oyna":"Günün ikilemi","konular":"Konular","turnuvalar":"Turnuvalar","sonuc-testleri":"Sonuç testleri","hizli-secim":"Turnuvalar","birlikte":"Birlikte oyna","diger-oyunlar":"Hikâyeni seç","dosya-acik":"Dosya Açık"};
+  var NAMES = {"anket-oyna":"Rastgele ikilem","konular":"Konular","turnuvalar":"Turnuvalar","sonuc-testleri":"Sonuç testleri","hizli-secim":"Turnuvalar","birlikte":"Birlikte oyna","diger-oyunlar":"Hikâyeni seç","dosya-acik":"Dosya Açık"};
   var gate = home.querySelector(".gate");
   function set(view, hub, sec) {
     var changed = home.dataset.view !== view || home.dataset.sec !== (sec || "") || home.dataset.hub !== (hub || "");
@@ -2948,7 +2961,9 @@ $("toHome").addEventListener("click", goHome);
       var back = document.getElementById("secBack");
       back.href = hub === "oyun" ? "#oyunlar" : "#anketler";
       back.textContent = hub === "oyun" ? "← Oyunlar" : "← Anketler";
-      document.getElementById("secName").textContent = NAMES[sec] || "";
+      const caption = document.getElementById("secName");
+      caption.textContent = NAMES[sec] || "";
+      caption.hidden = document.getElementById(sec)?.querySelector("h2")?.textContent.trim() === caption.textContent;
     }
     if (gate) gate.classList.remove("go-anket", "go-oyun");
     if (changed) { scrollTo(0, 0); requestAnimationFrame(function () { scrollTo(0, 0); }); setTimeout(function () { scrollTo(0, 0); }, 60); }
