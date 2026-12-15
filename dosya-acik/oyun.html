@@ -476,11 +476,11 @@ const LG={st:[],shop:[]};let LGRP='st';
 const pl=(c,i,x,y,z,d)=>{const l=new W.PointLight(c,i,d||10,2);l.position.set(x,y,z);scene.add(l);LG[LGRP].push(l);return l};
 const sp=(c,i,x,y,z,tx,ty,tz,ang,pen,d,sh)=>{const l=new W.SpotLight(c,i,d||9,ang,pen,1.6);l.position.set(x,y,z);l.target.position.set(tx,ty,tz);scene.add(l);scene.add(l.target);LG[LGRP].push(l);if(sh){l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-.0004;l.shadow.normalBias=.02;l.shadow.camera.near=.2}return l};
 // ofis: tavan floresanı + masa lambası
-sp(0xc6dcff,.39,-3.95,2.7,.2,-3.95,0,-.1,1.25,.7,9,true);pl(0xe6f2ff,.24,-3.95,2.5,0,7);
-sp(0xffb967,2.15,-4.96,1.35,-.83,-4.6,.75,-.55,.9,.6,3.2,true);pl(0xffb870,.14,-4.9,1.15,-.7,1.5);
+sp(0xc6dcff,.38,-3.95,2.7,.2,-3.95,0,-.1,1.25,.7,9,true);pl(0xe6f2ff,.24,-3.95,2.5,0,7);
+sp(0xffb967,2.65,-4.96,1.35,-.83,-4.6,.75,-.55,.9,.6,3.2,true);pl(0xffb870,.14,-4.9,1.15,-.7,1.5);
 // koridor floresanları (biri titrer)
 sp(0xffda98,1.53,-4.55,2.34,-1.66,-4.55,1.56,-2.09,1.18,.88,2.25,false);
- sp(0xffda9d,2.9,-6.20,2.18,.06,-3.32,.14,-.8,.74,.66,5.75,true);
+ sp(0xffdfb3,3.7,-6.20,2.18,.06,-3.32,.14,-.8,.74,.66,5.75,true);
  const cL1=pl(0xdfeaff,1.1,0,2.6,1.7,7),cL2=pl(0xdfeaff,1.1,0,2.6,-1.3,7);
 // sorgu: tek sarkıt lamba, sert ışık
 sp(0xffdca0,5,3.345,1.95,-.04,3.345,0,-.04,.72,.5,6,true);pl(0x8899aa,.12,4.6,2.4,1.2,5);
@@ -551,10 +551,11 @@ function dress(root,k){const ns=/lamba|floresan|tavan|lamp|avize/.test(k||'');ro
  if(k==='ofis_saksi.glb'&&/plant|leaf/.test(m.name)){m.color.setHex(0x385135);return}
  if(k==='antika_arka_oda_perde'&&m.name==='shop_burgundy'){boxUV(o,.84);o.material=mt('antika_duvar_boya',.84,0xb18a8e,{roughness:.94});return}
  if(k==='oda_ofis_kabuk.glb'&&m.name==='wall'){
-  boxUV(o,2);o.material=mt('karakol_duvar_siva',2,0x54716b);return}
+  boxUV(o,2);o.material=mt('karakol_duvar_siva',2,0x4c6761);return}
  if(k==='ofis_jaluzi.glb'||k==='ofis_pencere.glb'&&m.name==='cream'){
   boxUV(o,1.3);o.material=mt('ahsap_cilali_koyu',1.3,0xbd956f);return}
- if(m.name==='clear_glass'){m.envMapIntensity=.68;m.opacity=.095;m.roughness=.16;m.depthWrite=false;o.castShadow=false;return}
+ if(m.name==='clear_glass'){m.envMapIntensity=1.18;m.opacity=.085;m.roughness=.075;
+ m.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('vec4( outgoingLight, diffuseColor.a )','vec4( outgoingLight, min(.59,diffuseColor.a+.54*pow(1.-abs(dot(normal,normalize(vViewPosition))),3.)) )')};m.depthWrite=false;o.castShadow=false;return}
  if(['brass','bronze','antique_gold'].includes(m.name)){m.envMapIntensity=.94;m.roughness=.31;return}
  const f=MAP[m.name];
  if(!f){if(m.isMeshStandardMaterial&&m.envMapIntensity===1)m.envMapIntensity=.15;return}
@@ -619,11 +620,11 @@ $('fade').textContent='Karakol yükleniyor…';$('fade').classList.add('on');bui
 // ---------- OLAY YERİ: MODA ANTİKA (ChatGPT Paket 2) ----------
 // ön salon x:±2.7 z:-3.575..3.575 · arka oda x:-0.94..2.7 z:-5.84..-3.575 · zemin üstü 0.06
 const OX=100,FY=.06;
-LGRP='shop';sp(0xffcf91,1.78,OX,2.7,1.,OX,0,.3,1.0,.7,8,true);pl(0xffd9a0,.45,OX,2.4,-2,6);pl(0xffe2b8,.6,OX+.9,2.3,-5,4);pl(0xffc786,1.35,OX-1.68,1.68,1.12,2.49);
+LGRP='shop';sp(0xffcf91,1.39,OX,2.7,1.,OX,0,.3,1.0,.7,8,true);pl(0xffd9a0,.45,OX,2.4,-2,6);pl(0xffe2b8,.6,OX+.9,2.3,-5,4);pl(0xffc786,1.35,OX-1.68,1.68,1.12,2.49);
 sp(0xffc578,2.45,OX-1.7,2.12,-1.27,OX-1.18,1.46,-3.45,1.06,.78,4,true);
  pl(0xffb765,1.55,OX+1.75,2,-1.1,3.5);
  pl(0xffdb91,.64,OX,.983,.33,1.38);
- pl(0xffdc98,1.12,OX+1.84,1.7,1.32,3.3);
+ pl(0xffdc98,.78,OX+1.84,1.7,1.32,3.3);
  seg(OX-2.7,-3.575,OX-2.7,3.575);seg(OX+2.7,-5.84,OX+2.7,3.575);seg(OX-2.7,3.575,OX+2.7,3.575);
 seg(OX-2.7,-3.575,OX+.95,-3.575);seg(OX+1.91,-3.575,OX+2.7,-3.575);
 seg(OX-.94,-5.84,OX-.94,-3.575);seg(OX-.94,-5.84,OX+2.7,-5.84);seg(OX+1.02,-4.36,OX+2.7,-4.36);
@@ -793,9 +794,9 @@ function interiors(){
  }
  const plaster=texture('wall');
  if(plaster){
- const tint=mt('karakol_duvar_siva',2,0x54716b);tint.map=plaster;tint.color.setHex(0x4d6e68);tint.needsUpdate=true;
+ const tint=mt('karakol_duvar_siva',2,0x4c6761);tint.map=plaster;tint.color.setHex(0x4d6e68);tint.needsUpdate=true;
  }
- const oak=texture('oak'),wal=mat(0xb48c76,.47,.04,oak),ebony=mat(0x614539,.41,.02,oak),brass=mat(0xcd9045,.32,.7,null,{envMapIntensity:.86}),bronze=mat(0x946338,.39,.62),ink=mat(0x191c1b),ivory=mat(0xead2a0),panelWood=mat(0x89553d,.56,0,oak),led=(c)=>new W.MeshBasicMaterial({color:c,toneMapped:false}),glow=led(0xffdfa1);
+ const oak=texture('oak'),wal=mat(0xb48c76,.47,.04,oak),ebony=mat(0x794f38,.38,.02,oak),brass=mat(0xbb803c,.39,.64,null,{envMapIntensity:.86}),bronze=mat(0x946338,.39,.62),ink=mat(0x191c1b),ivory=mat(0xead2a0),panelWood=mat(0x89553d,.56,0,oak),led=(c)=>new W.MeshBasicMaterial({color:c,toneMapped:false}),glow=led(0xffdfa1);
  const boardBase=mat(0x3c2920,.87,0,oak),tile=new W.PlaneGeometry(1,1),cube=new W.BoxGeometry(),ball=new W.SphereGeometry(1,18,12),pipe=new W.CylinderGeometry(1,1,1,24),ring=new W.TorusGeometry(1,.036,6,42);
  const mesh=(geo,m,x,y,z,a,b,c,r=0,rx=0,rz=0)=>{
   let buckets=groups.get(geo);if(!buckets)groups.set(geo,buckets=new Map());
@@ -819,7 +820,7 @@ function interiors(){
   const g=new W.PlaneGeometry(w,d);g.setAttribute('uv2',g.attributes.uv.clone());
   for(let i=0;i<4;i++)g.attributes.uv.setXY(i,g.attributes.uv.getX(i)*w/2.35,g.attributes.uv.getY(i)*d/2.35);
   const light=texture(key);light.wrapS=light.wrapT=W.ClampToEdgeWrapping;
-  const o=new W.Mesh(g,mat(key==='bureau'?0xb19a89:0x997665,.52,.02,floor,{normalMap:n,normalScale:new W.Vector2(.45,.45),lightMap:light,lightMapIntensity:.85,envMapIntensity:.21}));
+  const o=new W.Mesh(g,mat(key==='bureau'?0xb19a89:0xa88061,.43,.02,floor,{normalMap:n,normalScale:new W.Vector2(.45,.45),lightMap:light,lightMapIntensity:.85,envMapIntensity:.21}));
   o.rotation.x=-H;o.position.set(x,y,z);o.receiveShadow=true;scene.add(o);bounce(o)
  }
  ground(-3.955,.102,0,4.8,4.2,'bureau');ground(OX,.061,0,5.4,7.15,'salon');
@@ -909,6 +910,48 @@ function interiors(){
  for(const [x,z,w,d] of [[0,.3,2.3,1.53],[1.7,-1.6,2.54,1.34],[-1.4,-1.9,.89,.8],[-2,-2.53,1.48,.95],[-2.36,.88,1.1,3.5],[2.34,1,1.07,3.5]])shade(OX+x,.077,z,w,d);
  // Rectangular archive bindings and antiquarian books, batched by material.
  const spines=[0x6b2421,0x1c4141,0x28333a,0x955934,0x44302a,0x31463a,0x926134,0x6b5e48].map(c=>mat(c));
+ // Stamped leather bindings and stamped linen box files, a shared atlas per room.
+ const titles=['İSTANBUL','MİMARİ','TARİH','SEYAHAT','ŞİİR','SANAT','HARİTALAR','ATLAS','DENİZ','ANADOLU','ROMAN','RESİM'];
+ const covers=art(1536,1536,(ctx,w,h)=>{
+  for(let i=0;i<48;i++){
+   ctx.save();ctx.translate(i%12*128,Math.floor(i/12)*384);
+   const file=i>=24;
+   const bg=ctx.createLinearGradient(0,0,128,0);
+   const colors=['#4c1715','#233630','#221d1a','#74442a','#333431','#1b2831','#612123','#493223'];
+   bg.addColorStop(0,'#130d0a');bg.addColorStop(.18,colors[i%8]);bg.addColorStop(.69,colors[i%8]);bg.addColorStop(1,'#130d0a');
+   ctx.fillStyle=bg;ctx.fillRect(0,0,128,384);
+   for(let j=0;j<3600;j++){ctx.fillStyle=rand()<.5?'#f4cb8329':'#130c0a43';ctx.fillRect(rand()*128,rand()*384,rand()*4,1.6)}
+   ctx.textAlign='center';
+   if(file){
+    ctx.fillStyle='#d4c5a5';ctx.fillRect(18,35,92,212);ctx.fillStyle='#7a2417';ctx.fillRect(18,52,92,14);
+    ctx.fillStyle='#392e22';ctx.font='bold 17px monospace';ctx.fillText('ARŞİV',64,102);
+    ctx.font='bold 25px monospace';ctx.fillText(String(1999+i-24),64,143);
+    for(let j=0;j<4;j++)ctx.fillRect(29,166+j*18,70,1);
+    ctx.fillStyle='#21170e';ctx.font='15px monospace';ctx.fillText('K / '+(i+1),64,214);
+    for(let r of [21,17]){ctx.fillStyle=r===21?'#bd9760':'#0b0b0b';ctx.beginPath();ctx.arc(64,312,r,0,7);ctx.fill()}
+   }else{
+    ctx.fillStyle='#cb9d52';for(const y of [15,20,65,69,294,299,360,366])ctx.fillRect(7,y,114,2);
+    ctx.strokeStyle='#c49a58';ctx.lineWidth=2;ctx.strokeRect(16,84,96,193);
+    ctx.font='bold 25px Georgia';ctx.fillText(['I','II','III','IV'][i%4],64,340);
+    ctx.translate(64,180);ctx.rotate(-H);ctx.font='bold 31px Georgia';ctx.fillText(titles[i%12],0,10,174);
+    ctx.fillText('❖',138,11);
+   }
+   ctx.restore()
+  }
+ });
+ const coversMat=mat(0xffeed3,.57,.07,covers),bindings=[[],[]];
+ function bind(x,y,z,r,w,h,i){
+  const o=new W.PlaneGeometry(w,h),uv=o.attributes.uv;
+  for(let j=0;j<4;j++)uv.setXY(j,(i%12+.014+.972*uv.getX(j))/12,1-(Math.floor(i/12)+.01+.98*(1-uv.getY(j)))/4);
+  o.rotateY(r);o.translate(x,y,z);bindings[+(x>50)].push(o.toNonIndexed())
+ }
+ function finishBindings(){
+  bindings.forEach((list,i)=>{
+   const g=new W.BufferGeometry();
+   for(const key of ['position','normal','uv'])g.setAttribute(key,new W.Float32BufferAttribute(list.flatMap(o=>Array.from(o.attributes[key].array)),key==='uv'?2:3));
+   const o=new W.Mesh(g,coversMat);o.receiveShadow=true;(i?storeDecor:officeDecor).add(o)
+  })
+ }
  function shelves(x,z,r,w,h,rows,files){
   const at=(m,a,y,d,b,c,e)=>B(m,x+a*Math.cos(r)+d*Math.sin(r),y,z-a*Math.sin(r)+d*Math.cos(r),b,c,e,r);
   let base=files?.14:.09,dy=(h-base)/rows;
@@ -921,10 +964,7 @@ function interiors(){
     if(!files&&i%2===0&&Math.abs(u)<.235){u=.25;continue}
     let a=u+width/2,m=spines[Math.floor(rand()*spines.length)];
     at(m,a,y+.027+ht/2,d/2+.01,width-.003,ht,d);
-    if(files){
-     at(ivory,a,y+.025+ht*.64,d+.012,width*.71,ht*.46,.007);at(ink,a,y+.025+ht*.69,d+.016,width*.53,.009,.003);
-     at(brass,a,y+.025+ht*.22,d+.015,width*.38,.027,.007)
-    }else for(const k of [.15,.73,.88])at(brass,a,y+.025+ht*k,d+.012,width*.93,.006,.004);
+    bind(x+a*Math.cos(r)+(d+.0115)*Math.sin(r),y+.027+ht/2,z-a*Math.sin(r)+(d+.0115)*Math.cos(r),r,width-.003,ht,(files?24:0)+Math.floor(rand()*24));
     u+=width
    }
   }
@@ -934,7 +974,7 @@ function interiors(){
  solid(-3.82,1.88,3.25,.395);
  shelves(-5.972,-2.045,0,.635,2.28,5,true);solid(-5.972,-1.87,.65,.36);
  for(const z of [.17,1.49]){shelves(OX+2.625,z,-H,1.31,2.25,5,false);
-  for(let i=0;i<3;i++)put(['antika_ibrik_bakir','antika_saat_masa','antika_fotograf_makinesi'][i],2.446,.115+i*.864,z,-90)}
+  for(let i of (z>1?[0,1,2]:[0,2]))put(['antika_ibrik_bakir','antika_saat_masa','antika_fotograf_makinesi'][i],2.446,.115+i*.864,z,-90)}
  solid(OX+2.46,.83,.46,2.68);
  pic(new W.MeshBasicMaterial({map:texture('window'),toneMapped:false}),-6.334,1.635,0,.935,1.208,H);
  const coast=texture('view'),painting=texture('irises');
@@ -1040,6 +1080,175 @@ function interiors(){
   }
  }
  plant(-5.92,.48,1.536,1.49);plant(OX+2.375,.06,2.785,1.49);solid(OX+2.375,2.785,.42,.42);
+ // Keycap legends follow the existing GLTF keyboard and typewriter pitches.
+ const legends=art(1024,512,(c,w,h)=>{
+  const rows=['ZXCVBNMÖÇ.,','ASDFGHJKLŞİ','QWERTYUIOPĞ','1234567890+','ZXCVBNMÖ','ASDFGHJK','QWERTYUI','12345678'];
+  c.fillStyle='#211e1c';c.textAlign='center';c.textBaseline='middle';c.font='bold 45px monospace';
+  rows.forEach((s,i)=>Array.from(s).forEach((v,j)=>c.fillText(v,32+j*64,32+i*64)))
+ });
+ const keysGeo=[];
+ for(let row=0;row<8;row++)for(let j=0;j<(row<4?11:8);j++){
+  const typ=row>=4,k=row%4,r=typ?0:PI/36;
+  let x=typ?-4.611+.036*j+.005*(k%2):-4.1782+.030882*j-.002615*k;
+  let y=typ?1.0506+.004*k:.9616,z=typ?-.679-.029*k:-.5584-.002702*j-.02989*k;
+  const g=new W.PlaneGeometry(.014,.014),v=g.attributes.uv;
+  for(let i=0;i<4;i++)v.setXY(i,(j+v.getX(i))/16,1-(row+1-v.getY(i))/8);
+  g.rotateX(-H);g.rotateY(r);g.translate(x,y,z);keysGeo.push(g.toNonIndexed())
+ }
+ const kg=new W.BufferGeometry();
+ for(const a of ['position','normal','uv'])kg.setAttribute(a,new W.Float32BufferAttribute(keysGeo.flatMap(g=>Array.from(g.attributes[a].array)),a==='uv'?2:3));
+ const printKeys=new W.Mesh(kg,mat(0xffffff,.69,0,legends,{alphaTest:.36}));printKeys.receiveShadow=true;officeDecor.add(printKeys);
+ const numPad=art(300,400,(c,w,h)=>{
+  c.fillStyle='#2b2b28';c.fillRect(0,0,w,h);
+  c.textAlign='center';c.textBaseline='middle';c.font='bold 53px monospace';
+  Array.from('123456789*0#').forEach((s,i)=>{const x=100*(i%3),y=100*Math.floor(i/3);
+   c.fillStyle='#978975';c.fillRect(x+7,y+11,86,83);c.fillStyle='#e4dac7';c.fillRect(x+7,y+4,86,83);
+   c.fillStyle='#161611';c.fillText(s,x+50,y+46)})
+ });
+ pic(mat(0xffffff,.43,0,numPad),-4.889,1.0202,-.418,.105,.119,0,-H);
+ // Period wall sconces with turned brass sockets.
+ for(const k of [-1,1]){
+  let x=OX+k*2.53,z=-1.82;
+  B(ebony,x,1.81,z,.125,.424,.162);
+  B(bronze,x-k*.065,1.81,z,.025,.354,.128);
+  B(brass,x-k*.145,1.743,z,.25,.023,.035);
+  C(bronze,x-k*.26,1.809,z,.036,.151);
+  E(glow,x-k*.26,1.998,z,.092,.137,.092);
+  for(const h of [1.894,2.099])C(brass,x-k*.26,h,z,.077,.027);
+  bloom(x-k*.28,1.99,z,.792)
+ }
+ const cabinetIDs=art(768,768,(c,w,h)=>{
+  c.fillStyle='#e6d3a8';c.fillRect(0,0,w,h);
+  c.font='bold 42px monospace';c.textAlign='center';c.fillStyle='#2d2017';
+  for(let i=0;i<18;i++)c.fillText('K / '+String(i+1).padStart(2,'0'),128+256*(i%3),81+128*Math.floor(i/3))
+ });
+ const labels=[];
+ for(let j=0;j<6;j++)for(let i=0;i<3;i++){
+  const plane=new W.PlaneGeometry(.092,.029),uv=plane.attributes.uv;
+  for(let k=0;k<4;k++)uv.setXY(k,(i+uv.getX(k))/3,(j+uv.getY(k))/6);
+  plane.translate(-2.44+(i-1)*.89/3,.198+(j+.5)*1.192/6,-1.4515);labels.push(plane.toNonIndexed())
+ }
+ const fronts=new W.BufferGeometry();
+ for(const a of ['position','normal','uv'])fronts.setAttribute(a,new W.Float32BufferAttribute(labels.flatMap(g=>Array.from(g.attributes[a].array)),a==='uv'?2:3));
+ const stamps=new W.Mesh(fronts,mat(0xfff6df,.9,0,cabinetIDs));stamps.receiveShadow=true;officeDecor.add(stamps);
+ finishBindings();
+ // Walnut dado, mitred cornices and gilded rails.
+ function joinery(x,z,r,w,cols,top){
+  const trim=(m,a,y,d,b,h,t)=>B(m,x+a*Math.cos(r)+d*Math.sin(r),y,z-a*Math.sin(r)+d*Math.cos(r),b,h,t,r);
+  trim(panelWood,0,(top+.105)/2,.003,w,top-.105,.021);
+  for(const [y,h,d,m] of [[.14,.093,.053,ebony],[.203,.014,.045,bronze],[top-.036,.053,.05,wal],[top,.018,.066,brass],[top+.019,.023,.08,ebony],[2.608,.054,.066,ebony],[2.642,.016,.082,brass],[2.674,.049,.103,wal],[2.721,.045,.144,ebony],[2.746,.011,.17,bronze]])trim(m,0,y,.01,w,h,d);
+  const step=w/cols;
+  for(let i=0;i<cols;i++){
+   const a=step*(i+.5)-w/2;
+   trim(ebony,a,(top+.15)/2,.016,step-.073,top-.317,.01);
+   trim(panelWood,a,(top+.15)/2,.026,step-.119,top-.37,.012);
+   for(let k of [-1,1]){
+    trim(wal,a+k*(step-.097)/2,(top+.15)/2,.034,.019,top-.314,.019);
+    trim(wal,a,(top+.15)/2+k*(top-.333)/2,.034,step-.103,.017,.019)
+   }
+  }
+ }
+ joinery(-3.955,-2.011,0,4.66,7,.96);
+ joinery(-6.264,0,H,4.04,6,.949);
+ joinery(-1.64,-1.32,-H,1.41,2,.96);joinery(-1.64,1.32,-H,1.41,2,.96);
+ joinery(OX-.846,-3.48,0,3.48,5,.76);
+ for(const k of [-1,1])joinery(OX+2.602*k,0,-H*k,6.96,9,.76);
+ const aged=mat(0x965a32,.34,.46,oak,{envMapIntensity:.68});
+ for(const k of [-1,1]){
+  for(const z of [-3.35,-.603,2.31,3.34]){
+   const x=OX+k*2.528;
+   B(ebony,x,1.665,z,.115,1.862,.158);
+   for(let j=-2;j<=2;j++)B(j%2?aged:wal,x-.058*k,1.67,z+.027*j,.021,1.694,.015);
+   for(const y of [.798,.852,2.486,2.538])B(bronze,x,y,z,.158,.032,.208)
+  }
+ }
+ for(let i=0;i<7;i++){
+  const z=-3.23+i*1.066;
+  B(ebony,OX,2.721,z,5.18,.092,.087);
+  B(bronze,OX,2.668,z,5.14,.011,.039)
+ }
+ // Brass-studded frame, typed page and carbon ledger.
+ frame(-2.675,2.039,-2.001,.921,.622,0,ebony);
+ frame(-2.675,2.039,-1.991,.956,.656,0,bronze);
+ const ledger=art(1024,708,(c,w,h)=>{
+  c.fillStyle='#efe4cc';c.fillRect(0,0,w,h);
+  for(let i=0;i<2;i++){
+   const x=38+512*i;c.fillStyle='#39312a';c.font='bold 27px monospace';
+   c.fillText(i?'İFADE KAYDI':'OLAY YERİ TUTANAĞI',x,70);
+   c.fillStyle='#902d21';c.font='bold 21px monospace';c.fillText('KADIKÖY  /  001',x,116);
+   c.fillStyle='#594c3e';c.font='21px monospace';
+   const lines=i?['İfade veren','Tarih ve saat','İmza']:['Moda Antika','Kayıp eşya: cep saati','İnceleyen'];
+   lines.forEach((a,j)=>{c.fillText(a,x,175+j*156);for(let n=0;n<3;n++){c.fillStyle='#988976';c.fillRect(x,206+j*156+n*33,424,2)}c.fillStyle='#594c3e'});
+   c.save();c.translate(x+342,585);c.rotate(-.16);c.strokeStyle='#832a24';c.lineWidth=4;c.strokeRect(-81,-31,157,49);c.fillStyle='#832a24';c.font='bold 24px monospace';c.fillText('DOSYA 001',-67,1);c.restore()
+  }
+  let g=c.createLinearGradient(460,0,568,0);g.addColorStop(0,'#25140800');g.addColorStop(.49,'#25140877');g.addColorStop(.53,'#25140822');g.addColorStop(1,'#25140800');c.fillStyle=g;c.fillRect(460,0,108,h)
+ });
+ pic(mat(0xfffbef,.86,0,ledger),-4.375,.940,-.446,.319,.224,0,-H);
+ const letter=art(340,238,(c,w,h)=>{
+  c.fillStyle='#f4ead1';c.fillRect(0,0,w,h);c.font='bold 15px monospace';c.fillStyle='#3e342e';
+  c.fillText('KADIKÖY İLÇE EMNİYET',29,28);c.fillText('Konu: Moda Antika',29,57);
+  for(let j=0;j<11;j++)for(let i=0;i<34;i++)if(rand()>.18)c.fillRect(26+i*8,83+j*12,6,3+rand()*4)
+ });
+ pic(mat(0xffffff,.93,0,letter),-4.485,1.141,-.860,.244,.138);
+ const label=signTex([['KADIKÖY',38,55],['ASAYİŞ BÜRO',25,94]],340,120,'#1a2421','#f0d69a');
+ B(ebony,-4.505,.61,-.357,.415,.125,.02);
+ 
+ pic(mat(0xffe6b7,.43,.19,label),-4.505,.61,-.345,.397,.115);
+ function cable(pts,rad,m){
+  const o=new W.Mesh(new W.TubeGeometry(new W.CatmullRomCurve3(pts),pts.length,rad,5,false),m);
+  o.castShadow=o.receiveShadow=true;officeDecor.add(o)
+ }
+ const cord=[];
+ for(let j=0;j<=200;j++){const t=j/200,q=t*PI*46;
+ cord.push(new W.Vector3(-5.076-.084*Math.sin(t*PI)+.009*Math.cos(q),.92+.054*(1-t)**6+.009*Math.sin(q),-.38-.167*t))}
+ cable(cord,.0026,ink);
+ // Office pinboard thread sits above the cards so it casts its own shadow.
+ for(const [x,y,z,s] of [[-4.505,.101,-1.395,1.04],[102.264,.061,-4.71,.81]]){
+  for(let j=1;j<6;j++)for(let k=-2;k<=2;k++)if((j+k)%2===0){
+   const u=k/3,v=j/6;
+   E(bronze,x+.2785*u*s,y+(.51+.68*v)*s,z+s*(-.093-.0816*(v-.5)+.011*u*u),.011,.011,.009)
+  }
+ }
+ const pin=mat(0x8a1012,.33,.17);
+ const pinPts=[[287,463],[720,102],[1020,105],[1340,88],[588,440],[834,490],[1080,440],[1326,490]].map(([x,y])=>new W.Vector3(BX+(x/1600-.5)*2.095,1.78+(.5-y/800)*1.054,-1.936));
+ for(const v of pinPts)E(pin,v.x,v.y,v.z,.015,.015,.013);
+ for(const [i,j] of [[0,4],[1,4],[4,5],[2,6],[3,7],[5,6],[6,7],[0,1]]){
+  const a=pinPts[i],b=pinPts[j],d=b.clone().sub(a);
+  B(pin,(a.x+b.x)/2,(a.y+b.y)/2,-1.935,d.length(),.004,.003,0,0,Math.atan2(d.y,d.x))
+ }
+ // Iznik-inspired glazed ceramic with underglaze vegetal ornament.
+ const enamel=art(1024,512,(c,w,h)=>{
+  c.fillStyle='#efe6ce';c.fillRect(0,0,w,h);
+  for(let y of [15,32,103,120,384,401,483,498]){
+   c.fillStyle='#163657';c.fillRect(0,y,w,8);c.fillStyle='#ad782e';c.fillRect(0,y+9,w,3)
+  }
+  for(let j=0;j<12;j++){
+   c.save();c.translate(42+j*w/12,254);c.scale(.72,1.87);
+   for(let k=0;k<12;k++){
+    c.rotate(PI/6);c.beginPath();c.ellipse(0,34,7.2,23,0,0,PI*2);c.fillStyle=k%2?'#085d69':'#234179';c.fill()
+   }
+   c.beginPath();c.arc(0,0,15,0,PI*2);c.fillStyle='#aa3820';c.fill();c.restore()
+  }
+ });
+ const china=mat(0xfff7df,.21,.035,enamel,{envMapIntensity:.82,side:W.DoubleSide});
+ function urn(x,y,z,s){
+  const section=[[0,.05],[.014,.09],[.024,.09],[.042,.063],[.085,.09],[.13,.118],[.17,.122],[.2,.109],[.231,.084],[.248,.054],[.29,.049],[.31,.065],[.321,.065],[.321,.057],[.29,.043],[.248,.047]].map(([h,r])=>new W.Vector2(r,h));
+  const geo=new W.LatheGeometry(section,40);const o=new W.Mesh(geo,china);
+  o.position.set(x,y,z);o.scale.setScalar(s);o.castShadow=o.receiveShadow=true;storeDecor.add(o);
+  C(brass,x,y+.323*s,z,.066*s,.006*s);C(ink,x,y+.327*s,z,.056*s,.003*s)
+ }
+ urn(OX+1.158,.925,-1.462,1.06);
+ urn(OX+2.427,.979,.17,.92);
+ // Lacquered glass-case trim and velvet lining.
+ for(let k of [-1,1]){
+  B(aged,OX+.564*k,.721,.622,.024,.749,.045);
+  B(brass,OX+.564*k,.721,.648,.008,.742,.006);
+  if(k===1)for(const y of [.371,1.091])B(bronze,OX,y,.642,1.16,.025,.027);
+  B(bronze,OX+k*.603,1.204,.3,.015,.014,.623);
+  B(bronze,OX,1.204,.3+k*.306,1.214,.014,.014)
+ }
+ const lining=mat(0x571521,.91,0,null,{normalMap:texture('hide',true),normalScale:new W.Vector2(.22,.22)});
+ B(lining,OX,.365,.3,1.11,.012,.529);
  for(const [geo,buckets] of groups)for(const [m,items] of buckets){
   for(let area=0;area<2;area++){
    let matrices=items.filter(o=>(o.elements[12]>50)==!!area);if(!matrices.length)continue;
@@ -1055,12 +1264,22 @@ function interiors(){
  async function install(){
  if(!window.Atelier||!window.DecompressionStream)return;
  const timber=c=>mat(c,.41,.035,oak,{normalMap:texture('grain',true),normalScale:new W.Vector2(.21,.21)});
- const finishes={walnut:timber(0xa27359),wood:timber(0xd5a477),gold:mat(0xe8ad55,.29,.77,null,{envMapIntensity:1.1}),brass,bronze,leather:mat(0x40231c,.5,.04,null,{normalMap:texture('hide',true)}),piping:mat(0x885231),paper:mat(0xecd3a1),jade:mat(0x08714f,.19,.06,null,{emissive:0x07492e,side:W.DoubleSide,envMapIntensity:1.2}),velvet:mat(0x781a24,.98)};
+ const finishes={walnut:timber(0xa27359),wood:timber(0xd5a477),gold:mat(0xb77c35,.36,.73,null,{envMapIntensity:1.1}),brass,bronze,leather:mat(0x351d17,.58,.02,null,{side:W.DoubleSide,normalMap:texture('hide',true)}),piping:mat(0x885231),paper:mat(0xecd3a1),jade:mat(0x06372b,.21,.06,null,{emissive:0x03291b,side:W.DoubleSide,envMapIntensity:1.2}),velvet:mat(0x781a24,.98)};
  const parts=await Promise.all(Atelier.parts.map(async ([room,m,n,data])=>{
  const stream=new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));
  const buf=await new Response(stream).arrayBuffer(),g=new W.BufferGeometry();
  g.setAttribute('position',new W.BufferAttribute(Float32Array.from(new Int16Array(buf,0,n*3),x=>x/4000),3));
  g.setIndex(new W.BufferAttribute(new Uint16Array(buf,n*6),1));
+ // Seat back is the final 37 by 47 vertex grid in each leather batch.
+ if(m==='leather' && n===(room?2027:2051)){
+  const pos=g.attributes.position;
+  for(let i=n-37*47;i<n;i++){
+   const u=((i-n+37*47)%37-18)/18;
+   const v=Math.floor((i-n+37*47)/37)/46;
+   const quilt=Math.abs(Math.sin(Math.PI*(1.5*u+3*v))*Math.sin(Math.PI*(1.5*u-3*v)));
+   pos.setZ(i,(room?-4.71:-1.395)+(room?.81:1.04)*(-.103-.0816*(v-.5)+.044*Math.sqrt(quilt)+.011*u*u))
+  }
+ }
  if(['leather','jade','piping'].includes(m))g.computeVertexNormals();
  const mesh=new W.Mesh(g.toNonIndexed(),finishes[m]);if(!mesh.geometry.attributes.normal)mesh.geometry.computeVertexNormals();
  mesh.name='Atölye '+m;mesh.castShadow=mesh.receiveShadow=true;boxUV(mesh,m==='leather'?.39:1.12);mesh.position.x=room*100;
@@ -1081,6 +1300,56 @@ function interiors(){
 
  const officeDecor=new W.Group(),storeDecor=new W.Group();scene.add(officeDecor,storeDecor);
  const animateRooms=interiors();
+ // View-space contact occlusion; keep the original MSAA renderer on smaller devices.
+ function interiorCamera(){
+  if(!ren.capabilities.isWebGL2||!FINE||navigator.deviceMemory<4)return null;
+  const rt=new W.WebGLRenderTarget(2,2,{encoding:W.sRGBEncoding,minFilter:W.LinearFilter,magFilter:W.LinearFilter});
+  rt.depthTexture=new W.DepthTexture(2,2,W.UnsignedIntType);
+  const screen=new W.Scene(),lens=new W.OrthographicCamera(-1,1,1,-1,0,1),px=new W.Vector2(),span=new W.Vector2();
+  const shader=new W.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{rgb:{value:rt.texture},depthTex:{value:rt.depthTexture},pixel:{value:px},extent:{value:span}},
+  vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader:`varying vec2 v;
+  uniform vec2 pixel,extent;
+  uniform sampler2D rgb,depthTex;
+  vec3 atUV(vec2 q){
+   float z=10./(200.-texture2D(depthTex,q).r*199.95);
+   return vec3((q*2.-1.)*extent,-1.)*z;
+  }
+  void main(){
+   vec3 pos=atUV(v);
+   vec3 n=normalize(cross(dFdx(pos),dFdy(pos)));
+   float obsc=0.;
+   vec2 ray=vec2(.89,.456);
+   float screenR=min(.105,.108/max(.15,-pos.z*extent.y));
+   for(int i=0;i<16;i++){
+    float f=(float(i)+1.)/16.;
+    vec2 q=clamp(v+vec2(extent.y/extent.x,1.)*ray*screenR*(.05+.95*f*f),pixel,1.-pixel);
+    vec3 d=atUV(q)-pos;
+    float r=length(d);
+    obsc+=max(0.,dot(n,d)/max(r,.001)-.095)*(1.-smoothstep(.04,.32,r))*smoothstep(.001,.009,r);
+    ray=mat2(-.73737,.67549,-.67549,-.73737)*ray;
+   }
+   vec3 c=texture2D(rgb,v).rgb;
+   vec3 a=texture2D(rgb,v+vec2(pixel.x,0.)).rgb,b=texture2D(rgb,v-vec2(pixel.x,0.)).rgb;
+   vec3 u=texture2D(rgb,v+vec2(0.,pixel.y)).rgb,l=texture2D(rgb,v-vec2(0.,pixel.y)).rgb;
+   vec3 mid=(a+b+u+l)*.25;
+   c=mix(c,mid,smoothstep(.13,.42,length(c-mid))*.39);
+   c*=1.-min(.52,obsc*.091);
+   c=clamp((c-.36)*1.065+.36,0.,1.);
+   c+=vec3(.026,.015,.004)*smoothstep(.55,.98,c.r);
+   c*=1.-.22*dot(v-.5,v-.5);
+   gl_FragColor=vec4(c,1.);
+  }`});
+  screen.add(new W.Mesh(new W.PlaneGeometry(2,2),shader));
+  return ()=>{
+   const scale=ren.domElement.width*ren.domElement.height<980000&&ren.getPixelRatio()>=1?1.22:1;
+   const w=Math.floor(ren.domElement.width*scale),h=Math.floor(ren.domElement.height*scale);
+   if(!w||!h||w*h>4000000){ren.render(scene,cam);return}
+   rt.setSize(w,h);px.set(1/w,1/h);span.set(1/cam.projectionMatrix.elements[0],1/cam.projectionMatrix.elements[5]);
+   ren.setRenderTarget(rt);ren.render(scene,cam);ren.setRenderTarget(null);ren.render(screen,lens)
+  }
+ }
+ const shoot=interiorCamera();
  // ---------- DÖNGÜ ----------
 const clock=new W.Clock();let tHud=0,where='',bob=0,stepN=0,flick=0,curArea='',shDirty=3,fpsN=0,fpsT=0,drawnUnder=false,shopMoving=0;const PRMAX=Math.min(devicePixelRatio||1,1.55);ren.setPixelRatio(PRMAX);
 function loop(){const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
@@ -1115,8 +1384,8 @@ function loop(){const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
  if(shDirty>0){ren.shadowMap.needsUpdate=true;shDirty--}
  // uyarlanır çözünürlük: yavaş cihazda keskinliği biraz düşür
  fpsN++;fpsT+=dt;if(fpsT>2){const fps=fpsN/fpsT;fpsN=0;fpsT=0;let pr=ren.getPixelRatio();
-  if(fps<34&&pr>.82){ren.setPixelRatio(Math.max(.82,pr-.12))}else if(fps>57&&pr<PRMAX){ren.setPixelRatio(Math.min(PRMAX,pr+.1))}}
- if(!panel||(fpsN%12===0))ren.render(scene,cam);requestAnimationFrame(loop)}
+  if(fps<34&&pr>(FINE?1:.82)){ren.setPixelRatio(Math.max(FINE?1:.82,pr-.12))}else if(fps>57&&pr<PRMAX){ren.setPixelRatio(Math.min(PRMAX,pr+.1))}}
+ if(!panel||(fpsN%12===0)){if(shoot&&(P.x<-1.55||P.x>50))shoot();else ren.render(scene,cam);}requestAnimationFrame(loop)}
 loop();toast('Ofisindesin. Masadaki dosyalara bak, sonra koridora çık.');
 }
 </script>
