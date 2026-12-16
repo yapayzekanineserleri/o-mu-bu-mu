@@ -1,0 +1,57 @@
+#start .card,#desk article{background:linear-gradient(120deg,#182529,#10191d 75%);border:1px solid #485255;border-radius:12px;box-shadow:0 22px 80px #0007}
+#start .card{max-height:85dvh;overflow:auto;padding:24px;box-sizing:border-box}
+#start h2,#desk h2{font:normal clamp(30px,5vw,46px) Georgia,serif;margin:12px 0;color:#fff3da}
+#desk{position:fixed;inset:0;z-index:15;background:#051015ac;display:grid;place-items:center}
+#desk[hidden]{display:none}
+#desk article{width:min(850px,96vw);max-height:94dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;color:#e7e6df;line-height:1.6}
+#desk nav{display:flex;flex-wrap:wrap;gap:4px;position:sticky;top:0;background:#101a1e;padding:10px;border-bottom:1px solid #344044;z-index:2}
+#page{padding:clamp(14px,4vw,34px)}
+#page p{max-width:65ch;color:#d4dad8}
+button,select,input{font:inherit;background:#223337;color:#f1ede4;border:1px solid #435558;border-radius:6px;padding:9px 12px;cursor:pointer;max-width:100%;box-sizing:border-box}
+button:hover,button.on,button:focus-visible,.primary{background:#f3c56d;color:#161912;border-color:#f3c56d}
+button:disabled{opacity:.5;cursor:default}
+nav button{font-size:14px;padding:8px}
+#desk small,#start small{color:#efbf71;letter-spacing:2px;font-size:11px;font-weight:700}
+#desk button:hover small{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin:15px 0}
+.grid button{text-align:left;display:grid;gap:5px}
+.grid span,#desk aside{font-size:13px;opacity:.78}
+#desk blockquote{border-left:2px solid #edbb68;padding:6px 18px;margin:18px 0;font:20px/1.55 Georgia,serif}
+#desk section,#desk details{background:#0a13179c;padding:14px;border-radius:6px;margin:12px 0}
+#desk summary{cursor:pointer}
+#desk label{display:block;padding:6px;cursor:pointer}
+#desk input[type=checkbox]{accent-color:#efbf71}
+#desk output{color:#ffd087;display:block;margin-top:10px}
+#desk select{margin:5px 0}
+#desk .line{padding:9px 0;border-bottom:1px solid #ffffff20}
+#desk .line b{display:inline-block;width:88px;color:#eac783}
+#count,#hint{pointer-events:auto;cursor:pointer;background:#101a1ee8;color:#ffda92;border:1px solid #ffffff30;padding:10px 14px;border-radius:8px}
+#hint:empty{display:none}
+#mapwrap{height:auto;width:min(86vw,55vh);margin:auto}
+#mapwrap img{display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);border-radius:100%;background:#ffcd4f;color:black;font:bold 11px/19px system-ui;text-align:center;width:19px;border:1px solid #222}
+#me{z-index:1}
+@media(max-width:650px),(max-height:530px){#keys{display:none}#room{top:55px}nav button{font-size:12px;padding:6px}#start .card{padding:16px}#desk blockquote{font-size:17px}#hint{width:max-content;max-width:90vw}}
+#mapwrap{width:min(100%,60vh);min-width:min(100%,300px)}
+.pin{width:clamp(14px,2.7vh,20px);font-size:clamp(9px,1.7vh,12px);line-height:clamp(14px,2.7vh,20px)}
+#desk nav button:last-child{margin-left:auto}
+#memo{width:100%;box-sizing:border-box;font:inherit;line-height:1.9;color:#f4e8cb;border:1px solid #53605e;padding:10px;background:repeating-linear-gradient(transparent 0,transparent 1.84em,#435354 1.9em);resize:vertical}
+#desk .row{display:block;width:100%;padding:5px;margin:5px 0}
+.track{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;text-align:center;font:600 17px/1.65 monospace}
+.track i{font-style:normal;border-left:1px solid #8997a044}
+.track .diff{color:#fa9578;text-decoration:line-through}
+.on .diff,.row:hover .diff{color:#822}
+#desk nav{gap:3px}
+#desk select{width:100%;min-width:0;text-overflow:ellipsis}
+#desk section{min-width:0}
+#desk .grid section{margin:0}
+#desk article{scrollbar-color:#596968 #142227}
+#page output{white-space:pre-line}
+#desk button[data-act=close]{color:#f7d28b;background:#192528}
+.progress{display:flex;gap:7px;flex-wrap:wrap}
+.progress b{font-size:13px;color:#f1ce8b;border-bottom:2px solid #917852;padding:4px 8px}
+#desk nav button{padding:7px}
+#desk article{scrollbar-gutter:stable}
+#desk nav{position:sticky}
+#desk button small{letter-spacing:1px}
+@media(max-width:500px){#desk nav button{font-size:12px;padding:5px}#desk nav{padding:6px}#page{padding:12px}}

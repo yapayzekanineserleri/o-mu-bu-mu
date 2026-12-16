@@ -484,6 +484,7 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
 /* Merkez menüler: büyük başlıklar */
 .hub{padding:clamp(18px,4vw,56px) 0 clamp(30px,5vw,70px);animation:secIn .6s cubic-bezier(.2,.8,.2,1) both}
 .hub-top{display:flex;flex-direction:column;gap:10px;margin-bottom:clamp(18px,3vw,36px)}
+.hub-hesap{margin:0;font-size:14px;color:var(--muted)}.hub-hesap b{color:var(--ink)}.hub-hesap button{margin-left:8px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
 .hub-top h1{margin:0;font:800 clamp(18px,1.6vw,22px)/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hub-back{align-self:flex-start;color:var(--muted);text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid var(--edition-rule,#34475e);border-radius:30px;transition:color .2s,border-color .2s}
 .hub-back:hover{color:var(--ink);border-color:var(--ink)}
@@ -555,12 +556,13 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
     </nav>
 
     <nav class="hub" data-hub="oyun" aria-labelledby="hub-oyun-title">
-      <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-oyun-title">Oyunlar</h1></div>
+      <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-oyun-title">Oyunlar</h1><p class="hub-hesap" id="hub-hesap" aria-live="polite"></p></div>
       <ol class="hub-list">
-        <li style="--i:0"><a href="son-sefer/" data-img="images/anasayfa/son-sefer.webp"><strong>Son Sefer <em>YENİ · 3B</em></strong><small>Gece yarısı, son vapurdan önce kayıp çantanın sahibini bul</small><img src="images/anasayfa/son-sefer.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:1"><a href="dosya-acik/" data-img="images/anasayfa/dosya-acik-vitrin.webp"><strong>Dosya Açık</strong><small>Delilleri incele, şüphelileri sorgula</small><img src="images/anasayfa/dosya-acik-vitrin.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:2"><a href="#birlikte" data-img="images/secimler/qtatil/karavan.webp"><strong>Birlikte oyna</strong><small>Aynı sorular, farklı telefonlar</small><img src="images/secimler/qtatil/karavan.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:3"><a href="#diger-oyunlar" data-img="images/hikaye/orman-kapak.webp"><strong>Hikâyeni seç</strong><small>Seçimlerin hikâyeyi değiştirir</small><img src="images/hikaye/orman-kapak.webp" alt="" loading="lazy"></a></li>
+        <li style="--i:0"><a href="son-kayit/" data-img="images/anasayfa/son-kayit.webp"><strong>Son Kayıt <em>YENİ · 3B</em></strong><small>Bodrum'da havuzlu bir villa, beş şüpheli, tek gece: katili delillerle bul</small><img src="images/anasayfa/son-kayit.webp" alt="" loading="lazy"></a></li>
+        <li style="--i:1"><a href="son-sefer/" data-img="images/anasayfa/son-sefer.webp"><strong>Son Sefer <em>3B</em></strong><small>Gece yarısı, son vapurdan önce kayıp çantanın sahibini bul</small><img src="images/anasayfa/son-sefer.webp" alt="" loading="lazy"></a></li>
+        <li style="--i:2"><a href="dosya-acik/" data-img="images/anasayfa/dosya-acik-vitrin.webp"><strong>Dosya Açık</strong><small>Delilleri incele, şüphelileri sorgula</small><img src="images/anasayfa/dosya-acik-vitrin.webp" alt="" loading="lazy"></a></li>
+        <li style="--i:3"><a href="#birlikte" data-img="images/secimler/qtatil/karavan.webp"><strong>Birlikte oyna</strong><small>Aynı sorular, farklı telefonlar</small><img src="images/secimler/qtatil/karavan.webp" alt="" loading="lazy"></a></li>
+        <li style="--i:4"><a href="#diger-oyunlar" data-img="images/hikaye/orman-kapak.webp"><strong>Hikâyeni seç</strong><small>Seçimlerin hikâyeyi değiştirir</small><img src="images/hikaye/orman-kapak.webp" alt="" loading="lazy"></a></li>
       </ol>
     </nav>
 
@@ -2995,6 +2997,8 @@ $("toHome").addEventListener("click", goHome);
   document.querySelectorAll(".hub-list a").forEach(function (a) {
     a.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      // Oyunlara girmek için ortak hesap (Gmail ya da e-posta) gerekir; giriş bitince seçilen oyun açılır
+      if (a.closest('[data-hub="oyun"]') && window.YZEHesap && !YZEHesap.girisli()) { e.preventDefault(); YZEHesap.iste(function () { a.click(); }); return; }
       var href = a.getAttribute("href"), img = a.querySelector("img");
       e.preventDefault();
       if (reduce || !img) { go(href); return; }
@@ -3012,5 +3016,17 @@ $("toHome").addEventListener("click", goHome);
 })();
 </script>
 
+<script src="oyun-hesap.js"></script>
+<script>
+(function () {
+  var el = document.getElementById("hub-hesap"); if (!el || !window.YZEHesap) return;
+  function draw() {
+    var u = YZEHesap.kullanici();
+    if (YZEHesap.girisli()) { el.innerHTML = "Giriş yapıldı: <b></b> <button type=\"button\">Çıkış</button>"; el.querySelector("b").textContent = (u && (u.ad || u.email)) || "hesabın"; el.querySelector("button").onclick = function () { YZEHesap.cikis(); draw(); }; }
+    else { el.innerHTML = "Oyunlar tek hesapla oynanır. <button type=\"button\">Gmail ya da e-postayla giriş</button>"; el.querySelector("button").onclick = function () { YZEHesap.iste(draw); }; }
+  }
+  addEventListener("yzehesap", draw); draw();
+})();
+</script>
 </body>
 </html>
