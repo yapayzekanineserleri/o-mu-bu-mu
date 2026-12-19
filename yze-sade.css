@@ -287,7 +287,7 @@ html #home.edition.refinery .case-section .case-feature h2 { font-size:clamp(29p
   }
   #home.refinery .edition-intro h1 span { display:block; }
   #home.refinery .edition-intro h1 .bu { margin-top:.11em; }
-  #home.refinery .edition-intro-deck { font:500 clamp(26px,3.05vw,43px)/1.02 Georgia,serif; letter-spacing:-.052em; margin:21px 0 18px; }
+  #home.refinery .edition-intro-deck { font:600 clamp(26px,3.05vw,43px)/1.02 var(--font-body); letter-spacing:-.052em; margin:21px 0 18px; }
   #home.refinery .edition-random .ed-art-row .th { aspect-ratio:1.03; max-height:412px; }
 }
 #home.refinery .edition-intro h1 .bu { color:var(--accent); }

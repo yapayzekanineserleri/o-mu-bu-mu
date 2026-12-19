@@ -3015,8 +3015,7 @@ $("toHome").addEventListener("click", goHome);
   document.querySelectorAll(".hub-list a").forEach(function (a) {
     a.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      // Oyunlara girmek için ortak hesap (Gmail ya da e-posta) gerekir; giriş bitince seçilen oyun açılır
-      if (a.closest('[data-hub="oyun"]') && window.YZEHesap && !YZEHesap.girisli()) { e.preventDefault(); YZEHesap.iste(function () { a.click(); }); return; }
+      // Oyunlar girişsiz açılır; giriş isteğe bağlıdır (menünün üstündeki düğme).
       var href = a.getAttribute("href"), img = a.querySelector("img");
       e.preventDefault();
       if (reduce || !img) { go(href); return; }
@@ -3029,7 +3028,12 @@ $("toHome").addEventListener("click", goHome);
       setTimeout(function () { go(href); if (href.charAt(0) === "#") { z.classList.add("out"); setTimeout(function () { z.remove(); }, 400); } }, 560);
     });
   });
-  function go(href) { if (href.charAt(0) === "#") location.hash = href.slice(1); else location.href = href; }
+  function go(href) {
+    if (href.charAt(0) !== "#") { location.href = href; return; }
+    location.hash = href.slice(1);
+    // "Rastgele ikilem" menüde "10 soruluk karışık tura başla" der: ara ekran yerine tur doğrudan açılır.
+    if (href === "#anket-oyna") setTimeout(function () { if (typeof start === "function" && home.dataset.sec === "anket-oyna") start(null); }, 40);
+  }
   addEventListener("pageshow", function () { document.querySelectorAll(".hub-zoom").forEach(function (n) { n.remove(); }); if (gate) gate.classList.remove("go-anket", "go-oyun"); });
 })();
 </script>
@@ -3043,7 +3047,7 @@ $("toHome").addEventListener("click", goHome);
   function draw() {
     var u = YZEHesap.kullanici();
     if (YZEHesap.girisli()) { el.innerHTML = "Giriş yapıldı: <b></b> <button type=\"button\">Çıkış</button>"; el.querySelector("b").textContent = (u && (u.ad || u.email)) || "hesabın"; el.querySelector("button").onclick = function () { YZEHesap.cikis(); draw(); }; }
-    else { el.innerHTML = "Oyunlar tek hesapla oynanır. <button type=\"button\">Gmail ya da e-postayla giriş</button>"; el.querySelector("button").onclick = function () { YZEHesap.iste(draw); }; }
+    else { el.innerHTML = "Giriş isteğe bağlı. Tek hesapla bütün oyunlar. <button type=\"button\">Gmail ya da e-postayla giriş</button>"; el.querySelector("button").onclick = function () { YZEHesap.iste(draw); }; }
   }
   addEventListener("yzehesap", draw); draw();
 })();
