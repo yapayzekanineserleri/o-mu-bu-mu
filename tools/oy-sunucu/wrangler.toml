@@ -1,0 +1,10 @@
+name = "yze-oy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Önce panelden ya da "wrangler d1 create yze-oylar" ile veritabanını oluşturun,
+# çıkan database_id'yi aşağıya yazın.
+[[d1_databases]]
+binding = "DB"
+database_name = "yze-oylar"
+database_id = "BURAYA-D1-KIMLIGI"

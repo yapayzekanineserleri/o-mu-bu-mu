@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' https://accounts.google.com https://cloudflareinsights.com https://*.goatcounter.com https://fonts.googleapis.com https://fonts.gstatic.com https://dosya-acik-api.yapayzekanineserleri.workers.dev; manifest-src 'self'; frame-src https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.goatcounter.com; connect-src https://yze-oy.yapayzekanineserleri.workers.dev 'self' https://accounts.google.com https://cloudflareinsights.com https://*.goatcounter.com https://fonts.googleapis.com https://fonts.gstatic.com https://dosya-acik-api.yapayzekanineserleri.workers.dev; manifest-src 'self'; frame-src https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>YZEAnket · O mu, bu mu? Anketler ve oyunlar</title>
 <meta name="description" content="O mu, bu mu? Görselli anketler, Türk dizileri turnuvası, arkadaşlarınla oynayabileceğin oyunlar ve Dosya Açık dedektiflik vitrini.">
@@ -135,7 +135,10 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .story.voted .half:not(.picked) { filter: grayscale(.9) brightness(.42); }
 .story.voted .half.picked { flex: 1.22; }
 .votes { position: absolute; z-index: 2; left: 0; right: 0; text-align: center; display: none; font-variant-numeric: tabular-nums; }
-.story.crowd .votes { display: block; }
+.story.crowd .votes, .story.herkes .votes { display: block; }
+.story.herkes .votes b { font-size: clamp(34px, 7vh, 72px); }
+.story.herkes .votes small { text-transform: lowercase; letter-spacing: .04em; }
+.story.herkes .half.lead .votes b { color: var(--accent); }
 .votes b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 9vh, 96px); line-height: 1; text-shadow: 0 4px 18px rgba(0,0,0,.5); }
 .votes small { font-size: 14px; font-weight: 700; opacity: .9; }
 .story:not(.wide) .half.a .votes { top: 14px; } .story:not(.wide) .half.b .votes { bottom: 14px; }
@@ -721,7 +724,7 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
   </div>
   <div class="foot">
     <span class="total" id="total"></span>
-    <span>Anket cevapların yalnızca bu tarayıcıda saklanır.</span>
+    <span>Cevapların bu tarayıcıda saklanır. "Herkes ne seçti?" için yalnızca seçtiğin şık, kimliğin olmadan toplam sayıya eklenir.</span>
     <button class="link" type="button" id="reset">İlerlemeyi sıfırla</button>
   </div>
 
@@ -2729,6 +2732,7 @@ function renderQ() {
   story.classList.remove("voted");
   const prev = curPick();
   if (prev) markPick(prev);
+  if (typeof herkesTemizle === "function") herkesTemizle(q, G.mode === "solo" ? prev : null);
   if (G.mode === "crowd") { renderVotes(); $("hint").innerHTML = "Her tıklama bir oy. Sohbet <b>1</b> ya da <b>2</b> yazsın, sen say. Klavye: <b>1</b> / <b>2</b> oy, <b>Boşluk</b> sonraki soru."; }
   else if (G.mode === "duel") $("hint").innerHTML = `<b>${G.phase}. oyuncu</b> seçiyor. Diğeri bakmasın.`;
   else $("hint").innerHTML = "Bir şıkka dokun. Yanlış seçtiysen diğerine dokunman yeterli. Klavye: <b>↑</b> / <b>↓</b>, geri <b>←</b>";
@@ -2777,13 +2781,14 @@ function pick(side) {
     if (!G.times[G.pos] || changed) G.times[G.pos] = ms;
     G.picks[G.pos] = side;
     store.ans[q.id] = side; save();
-    $("hint").innerHTML = changed ? "Seçimin değişti." : `<b>${secs(G.times[G.pos])}</b> içinde karar verdin. Yanlışsa diğerine dokun.`;
+    $("hint").innerHTML = changed ? "Seçimin değişti." : `<b>${secs(G.times[G.pos])}</b> içinde karar verdin.`;
+    if (typeof herkesOy === "function") herkesOy(q, side);
   } else {
     picksArr()[G.pos] = side;
     $("hint").innerHTML = changed ? "Seçimin değişti." : "Yanlışsa diğer şıkka dokun.";
   }
   navButtons();
-  advance = setTimeout(next, G.mode === "solo" ? 1300 : 1000);
+  advance = setTimeout(next, G.mode === "solo" ? 2100 : 1000);
 }
 function next() {
   if (!G) return;
@@ -3032,6 +3037,7 @@ $("toHome").addEventListener("click", goHome);
 </script>
 
 <script src="oyun-hesap.js"></script>
+<script src="herkes.js?v=1" defer></script>
 <script>
 (function () {
   var el = document.getElementById("hub-hesap"); if (!el || !window.YZEHesap) return;
