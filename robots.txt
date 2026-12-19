@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /set/
+Disallow: /tools/
+Disallow: /tests/
+
+Sitemap: https://yzeanket.com/sitemap.xml

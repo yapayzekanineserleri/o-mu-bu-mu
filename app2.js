@@ -492,11 +492,27 @@ function storyChapterRange(tree, prefix = "") {
 const storyRangeLabel = ({ min, max }) => min === max ? `${max}` : `${min}–${max}`;
 const STORIES = parseStoryGraph(STORY_RAW);
 const PLAYABLE_STORY_TREES = new Map();
-if (typeof STORY_TREES !== "undefined") {
+function fillStoryTrees() {
+  if (typeof STORY_TREES === "undefined" || PLAYABLE_STORY_TREES.size) return;
   for (const s of STORIES) {
     if (storyOwn(STORY_TREES, s.id) && validateStoryTree(STORY_TREES[s.id])) PLAYABLE_STORY_TREES.set(s.id, STORY_TREES[s.id]);
   }
 }
+fillStoryTrees();
+// Dallanan hikâyeler (1,3 MB) ilk açılışı yavaşlatmasın: sayfa boşa çıkınca ya da hikâye açılınca yüklenir.
+const STORY_TREE_FILES = ["data-hikaye-agac.js?v=20261213hikaye3", "hikaye-gorseller.js?v=20261213hikaye3"];
+let storyTreeLoad = null, storyTreeDone = false;
+function loadStoryTrees() {
+  if (typeof STORY_TREES !== "undefined" && typeof STORY_ART !== "undefined") { fillStoryTrees(); return Promise.resolve(); }
+  return storyTreeLoad ||= Promise.all(STORY_TREE_FILES.map(src => new Promise(ok => {
+    const sc = document.createElement("script"); sc.src = src; sc.async = false;
+    sc.onload = sc.onerror = () => ok(); document.head.append(sc);
+  }))).then(() => {
+    storyTreeDone = true; fillStoryTrees();
+    if (!$("home").hidden && typeof renderHomeExtra === "function") renderHomeExtra();
+  });
+}
+(window.requestIdleCallback || (f => setTimeout(f, 2500)))(() => loadStoryTrees(), { timeout: 6000 });
 const TREE_STORY_SEEN = "omubumu-st-tree-v1";
 const REVISED_TREE_STORY_SEEN = "omubumu-st-tree-revisions-v1";
 const LEGACY_STORY_SEEN = "omubumu-st";
@@ -578,6 +594,7 @@ function storyResolvedEnding(run) {
 
 let S = null;
 function playStory(s) {
+  if (typeof STORY_TREES === "undefined" && !storyTreeDone) { loadStoryTrees().then(() => playStory(s)); return; }
   clearTimeout(pairTimer);
   track(`hikaye/${s.id}`, `Hikâye: ${s.title}`);
   S = { s, tree: PLAYABLE_STORY_TREES.get(s.id) || null, pos: 0, stage: "decision", picks: [] }; P = null;

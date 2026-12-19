@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://yze-set.yapayzekanineserleri.workers.dev; connect-src 'self' https://yze-set.yapayzekanineserleri.workers.dev; base-uri 'none'; form-action 'none'">
+<title>O mu Bu mu · Arkadaşının seti</title>
+<meta name="theme-color" content="#f7f6f0">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="set.css?v=1">
+</head>
+<body>
+<main class="sayfa oyun">
+  <header class="ust-cubuk">
+    <a class="geri" href="../">← O mu Bu mu</a>
+    <span class="ust-kucuk">Kişisel set</span>
+  </header>
+
+  <section class="panel kapak" id="kapak" hidden>
+    <p class="ust-yazi">Sana özel bir set</p>
+    <h1 id="setAd"></h1>
+    <p id="setBilgi"></p>
+    <button class="dugme ana" type="button" id="basla">Başla</button>
+    <p class="ince">Seçimlerin yalnızca bu cihazda görünür, hiçbir yere gönderilmez.</p>
+  </section>
+
+  <section id="oyun" hidden>
+    <div class="ilerleme"><i id="ilerleme"></i></div>
+    <div id="kart"></div>
+    <div class="oyun-alt">
+      <button class="dugme kucuk" type="button" id="onceki">← Önceki</button>
+      <button class="dugme kucuk" type="button" id="atla">Atla →</button>
+    </div>
+  </section>
+
+  <section class="panel" id="sonuc" hidden>
+    <p class="ust-yazi">Bitti</p>
+    <h2 class="bolum-baslik" id="sonucBaslik">Senin seçimlerin</h2>
+    <p class="ince">Seçimlerini ekran görüntüsü alıp seti hazırlayan kişiye gönderebilirsin.</p>
+    <ol class="sonuc-liste" id="sonucListe"></ol>
+    <div class="dugmeler">
+      <button class="dugme" type="button" id="tekrar">Tekrar oyna</button>
+      <a class="dugme ana" href="olustur.html">Sen de set hazırla</a>
+    </div>
+  </section>
+
+  <p class="durum" id="durum" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="oyna.js?v=1"></script>
+</body>
+</html>
