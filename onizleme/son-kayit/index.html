@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><base href="/son-kayit/"><meta name="robots" content="noindex, nofollow"><script>/* Önizleme: sayfa /onizleme/ adresinde, dosyalar ise canlı sitedeki yerlerinden (<base>) gelir. Yalnızca # ile başlayan bağlantılar ve adres güncellemeleri önizleme sayfasında kalsın. */ (function(){['pushState','replaceState'].forEach(function(k){var o=history[k].bind(history);history[k]=function(s,t,u){if(typeof u==='string'&&u.charAt(0)==='#')u=location.pathname+location.search+u;return o(s,t,u)}}); addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();location.hash=a.getAttribute('href').slice(1)});})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Son Kayıt • Dedektif Sürümü</title>
+<meta name="description" content="Bodrum&#39;da havuzlu bir villa, beş şüpheli, tek gece. Delilleri topla, katili bul. Tarayıcıda oynanan 3B dedektif oyunu.">
+<link rel="canonical" href="https://yzeanket.com/son-kayit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YZEAnket">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://yzeanket.com/son-kayit/">
+<meta property="og:title" content="Son Kayıt · 3B dedektif oyunu">
+<meta property="og:description" content="Bodrum&#39;da havuzlu bir villa, beş şüpheli, tek gece. Delilleri topla, katili bul.">
+<meta property="og:image" content="https://yzeanket.com/images/paylasim-son-kayit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Son Kayıt · 3B dedektif oyunu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Son Kayıt · 3B dedektif oyunu">
+<meta name="twitter:description" content="Bodrum&#39;da havuzlu bir villa, beş şüpheli, tek gece. Delilleri topla, katili bul.">
+<meta name="twitter:image" content="https://yzeanket.com/images/paylasim-son-kayit.jpg">
+<meta name="claude:search" content="Birinci şahıs bakışla gezilen üç boyutlu bir cinayet oyunu sahnesi: havuzlu modern bir villa, polis şeridi ve sarı kanıt numaraları. Oyuncu WASD ile odaları gezer, kapılar yaklaşınca açılır, kanıtları inceler, televizyonu ve lambaları açar. Dedektif, gizem, olay yeri inceleme oyunu.">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d0f12;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f3f0ea}
+  canvas{display:block}
+  #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0d0f12;z-index:20}
+  #loading h1{font-weight:600;letter-spacing:.04em;margin:0;font-size:28px}
+  .bar{width:260px;height:4px;background:#2a2d33;border-radius:2px;overflow:hidden}
+  #loadbar{height:100%;width:0;background:#f2c12e;transition:width .2s}
+  #start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,10,12,.55);z-index:10;cursor:pointer}
+  #start .card{max-width:440px;padding:28px 30px;background:rgba(18,20,24,.92);border:1px solid #2d3038;border-radius:14px;line-height:1.5}
+  #start h2{margin:0 0 6px;font-size:22px}
+  #start p{margin:6px 0;color:#c9c4ba;font-size:15px}
+  #start kbd{background:#2a2d33;border-radius:4px;padding:1px 6px;font-size:13px;color:#fff}
+  #start .go{margin-top:16px;display:inline-block;background:#f2c12e;color:#111;font-weight:600;padding:9px 18px;border-radius:8px}
+  #ui{position:fixed;inset:0;pointer-events:none}
+  #cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.75)}
+  #hint{position:absolute;left:50%;top:calc(50% + 26px);transform:translateX(-50%);font-size:15px;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:6px}
+  #hint:empty{display:none}
+  #room{position:absolute;left:50%;top:28px;transform:translateX(-50%);font-size:20px;letter-spacing:.06em;opacity:0;transition:opacity .5s;text-shadow:0 1px 6px #000}
+  #room.show{opacity:1}
+  #count{position:absolute;right:18px;top:16px;font-size:14px;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:6px}
+  #keys{position:absolute;left:18px;bottom:16px;font-size:12px;color:#d8d3c9;background:rgba(0,0,0,.4);padding:6px 10px;border-radius:6px}
+  #clue{position:absolute;left:50%;bottom:40px;transform:translate(-50%,20px);max-width:520px;width:calc(100% - 40px);background:rgba(16,18,22,.93);border-left:4px solid #f2c12e;padding:14px 18px;border-radius:8px;opacity:0;transition:.35s}
+  #clue.show{opacity:1;transform:translate(-50%,0)}
+  #cluetitle{font-weight:600;margin-bottom:4px}
+  #cluetext{color:#d8d3c9;font-size:15px;line-height:1.45}
+  #map{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,10,12,.7);z-index:6}
+  #map.show{display:flex}
+  #mapwrap{position:relative;height:92vh;aspect-ratio:1178/1276}
+  #mapwrap img{width:100%;height:100%;border-radius:8px}
+  #me{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#e33;border:2px solid #fff;box-shadow:0 0 8px #000}
+  #board{position:fixed;right:18px;top:56px;width:360px;max-height:75vh;overflow:auto;background:rgba(16,18,22,.94);border-radius:10px;padding:14px 18px;display:none;z-index:5}
+  #board.show{display:block}
+  #board h3{margin:0 0 8px}
+  #board ul{list-style:none;padding:0;margin:0}
+  #board li{padding:7px 0;border-top:1px solid #2a2d33;color:#888;font-size:14px}
+  #board li.f{color:#f3f0ea}
+  #board li span{display:block;color:#bdb7ac;font-size:13px;margin-top:3px}
+</style><link rel="stylesheet" href="arayuz.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }
+</script>
+<script src="/onizleme/oyun-hesap.js" data-davet="1"></script>
+</head>
+<body><div id="onizleme-bant" style="position:fixed;left:50%;bottom:12px;translate:-50% 0;z-index:2147483600;background:#9fe1cb;color:#0d0b1e;font:700 13px/1.2 system-ui,sans-serif;padding:8px 14px;border-radius:30px;box-shadow:0 6px 20px #0008;pointer-events:none">ÖNİZLEME · canlı site değişmedi</div>
+<div id="loading"><h1>SON KAYIT</h1><div class="bar"><div id="loadbar"></div></div><div style="color:#888;font-size:13px">Olay yeri yükleniyor…</div></div>
+<div id="start"><div class="card">
+  <small>DOSYA 01　 /　 BODRUM • YALIKAVAK</small><h2>Son Kayıt</h2>
+<p>20 Temmuz 2026　·　07.10</p><p>“Şezlong devrilmişti. Önce minder sandım. Sonra suyun altında kol saatini gördüm.”</p><p>Bahçıvan İlyas Karaca’nın ihbarı üzerine Aslan Villası’na geldin. Havuzdan başla. Beş kişinin anlattığı geceler birbirini tutmuyor.</p>
+<p><kbd>WASD</kbd> Yürü　<kbd>E</kbd> İncele　<kbd>Tab</kbd> Dosya　<kbd>P</kbd> Plan</p><p>Dokunmatik ekranda solda yürü, sağda bak. İncelemek için ekrandaki yazıya dokun.</p>
+<span class="go">Villaya gir　→</span>
+</div></div>
+<div id="ui">
+  <div id="cross"></div><div id="hint"></div><div id="room"></div>
+  <div id="count">Dosya</div>
+  <div id="keys">WASD yürü · E incele · L lambalar · Tab kanıtlar · P plan · M ses</div>
+  <div id="clue"><div id="cluetitle"></div><div id="cluetext"></div></div>
+</div>
+<div id="map"><div id="mapwrap"><img src="plan.png" alt="Kat planı"><div id="me"></div></div></div>
+<div id="desk" hidden><article><nav id="tabs"></nav><div id="page"></div></article></div><div id="board"><h3>Kanıt listesi</h3><ul id="boardlist"></ul></div>
+<script type="module" src="/onizleme/son-kayit/main.js"></script>
+</body>
+</html>

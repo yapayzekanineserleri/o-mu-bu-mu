@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><base href="/dosya-acik/"><meta name="robots" content="noindex, nofollow"><script>/* Önizleme: sayfa /onizleme/ adresinde, dosyalar ise canlı sitedeki yerlerinden (<base>) gelir. Yalnızca # ile başlayan bağlantılar ve adres güncellemeleri önizleme sayfasında kalsın. */ (function(){['pushState','replaceState'].forEach(function(k){var o=history[k].bind(history);history[k]=function(s,t,u){if(typeof u==='string'&&u.charAt(0)==='#')u=location.pathname+location.search+u;return o(s,t,u)}}); addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();location.hash=a.getAttribute('href').slice(1)});})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dosya Açık · Dedektiflik oyunu</title>
+<meta name="description" content="Dosya Açık: 3D karakolda delilleri incele, faili bul, rütbe atla. Günlük, haftalık ve genel sıralama.">
+<link rel="canonical" href="https://yzeanket.com/dosya-acik/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YZEAnket">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://yzeanket.com/dosya-acik/">
+<meta property="og:title" content="Dosya Açık · Dedektiflik oyunu">
+<meta property="og:description" content="Delilleri incele, şüphelileri sorgula, faili bul. Haftalık ve genel sıralama.">
+<meta property="og:image" content="https://yzeanket.com/images/paylasim-dosya-acik.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dosya Açık · Dedektiflik oyunu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dosya Açık · Dedektiflik oyunu">
+<meta name="twitter:description" content="Delilleri incele, şüphelileri sorgula, faili bul. Haftalık ve genel sıralama.">
+<meta name="twitter:image" content="https://yzeanket.com/images/paylasim-dosya-acik.jpg">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Onest:wght@400;500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gece mesaisi, karakol koridoru; ciddi ama davetkâr
+   COLOUR: lacivert-siyah gece, krem kâğıt, kiremit mühür, yeşil onay
+   TYPE: Barlow Condensed başlık, Onest metin, daktilo ayrıntı */
+:root{--gece:#0f1115;--panel:#171a20;--cizgi:#2a2e37;--kagit:#f4efe2;--murekkep:#2c241c;--kiremit:#c4643e;--kiremit2:#e69863;--yesil:#2f6b52;--soluk:#9aa0ab;--yazi:#efe9dd}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--gece);color:var(--yazi);font:500 15px/1.5 'Onest',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 75% -10%,#2a1d14 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#142019 0%,transparent 60%),var(--gece)}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--kiremit2);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 18px 40px}
+header{display:flex;align-items:center;gap:14px;padding:6px 0 18px;border-bottom:1px solid var(--cizgi)}
+header img{height:38px;width:auto}
+header .back{color:var(--soluk);text-decoration:none;font-size:13px;margin-right:auto}
+header .back:hover{color:var(--yazi)}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border:1px solid var(--cizgi);border-radius:999px;background:var(--panel);font-size:13px}
+.chip img{width:26px;height:26px}
+.chip button{background:none;border:0;color:var(--soluk);padding:0 0 0 6px;text-decoration:underline}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:26px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.kick{font:700 11px/1.2 'Onest',sans-serif;letter-spacing:.16em;color:var(--kiremit2);text-transform:uppercase;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.kick::before{content:'';width:14px;height:2px;background:var(--kiremit2)}
+h1{font:800 clamp(52px,8vw,96px)/.9 'Barlow Condensed','Arial Narrow',sans-serif;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--kiremit)}
+.lead{font-size:17px;color:#d8d0c2;max-width:46ch;margin:12px 0 22px}
+.case{position:relative;overflow:hidden;border:1px solid #3a2f25;border-radius:18px;padding:22px;background:linear-gradient(90deg,#16120ef2 40%,#16120e99),url(../images/anasayfa/dosya-acik-hero.webp) right center/cover;box-shadow:0 20px 50px #0008}
+.case .no{font:400 13px 'Special Elite',monospace;color:var(--kiremit2)}
+.case h2{font:800 34px/1 'Barlow Condensed',sans-serif;margin:6px 0 6px}
+.case p{margin:0 0 16px;color:#d8d0c2;max-width:44ch}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff22;margin:0 6px 14px 0}
+.tag.ok{background:#2f6b5233;border-color:#4f9a7a;color:#bfe7d3}
+.tag.go{background:#c4643e33;border-color:#c4643e;color:#ffd2bd}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:54px;padding:0 22px;border-radius:12px;border:0;font-weight:800;font-size:16px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.btn.p{background:var(--kiremit);color:#fff;box-shadow:0 6px 0 #7c3a21}
+.btn.p:hover{filter:brightness(1.07)}
+.btn.p:active{transform:translateY(3px);box-shadow:0 3px 0 #7c3a21}
+.btn.s{background:var(--kagit);color:var(--murekkep);box-shadow:0 6px 0 #b9ad95}
+.btn.s:active{transform:translateY(3px);box-shadow:0 3px 0 #b9ad95}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn small{font-weight:600;font-size:12px;opacity:.8}
+.note{font-size:13px;color:var(--soluk);margin:14px 0 0}
+@media(max-width:560px){.acts .btn{width:100%;justify-content:center}}
+.card{border:1px solid var(--cizgi);border-radius:16px;background:var(--panel);padding:18px}
+.card h3{font:800 24px/1 'Barlow Condensed',sans-serif;margin:0 0 12px;letter-spacing:.01em}
+.prof{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;margin-top:22px}
+.prof .rz{width:76px;height:76px}
+.prof b{display:block;font-size:20px}
+.prof .rk{color:var(--kiremit2);font-weight:700}
+.bar{height:14px;border-radius:999px;background:#0b0d10;border:1px solid var(--cizgi);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--kiremit),var(--kiremit2));border-radius:999px;transition:width .8s}
+.barl{display:flex;justify-content:space-between;font-size:13px;color:var(--soluk)}
+.ladder{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.ladder li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--cizgi);background:#12151a}
+.ladder li img{width:40px;height:40px}
+.ladder li b{display:block;font-size:15px}
+.ladder li span{font-size:12px;color:var(--soluk)}
+.ladder li em{font-style:normal;font-size:12px;font-weight:700;color:var(--soluk);white-space:nowrap}
+.ladder li.on{border-color:var(--kiremit);background:#2a1a12}
+.ladder li.on em{color:var(--kiremit2)}
+.ladder li.lock{opacity:.6}
+.tabs{display:flex;gap:6px;margin-bottom:12px;background:#0f1115;padding:4px;border-radius:10px;border:1px solid var(--cizgi)}
+.tabs button{flex:1;min-height:38px;border:0;border-radius:8px;background:none;color:var(--soluk);font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--kagit);color:var(--murekkep)}
+ol.lb{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.lb li{counter-increment:s;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid #222630}
+ol.lb li::before{content:counter(s);font:800 20px/1 'Barlow Condensed',sans-serif;color:var(--soluk);text-align:center}
+ol.lb li:nth-child(1)::before{color:#f0c36b}ol.lb li:nth-child(2)::before{color:#c9ccd2}ol.lb li:nth-child(3)::before{color:#d99b6c}
+ol.lb li b{font-size:15px}
+ol.lb li small{display:block;font-size:12px;color:var(--soluk);font-weight:500}
+ol.lb li strong{font:800 20px/1 'Barlow Condensed',sans-serif}
+ol.lb li.me{background:#2a1a12;border-radius:8px}
+ol.lb li.empty{counter-increment:none;color:var(--soluk);text-align:center;padding:16px 6px}ol.lb li.empty::before{content:none}
+.empty{color:var(--soluk);padding:18px 4px;text-align:center}
+.login p{color:#cfc6b6;margin:0 0 10px}
+.row{display:flex;gap:8px;margin-top:8px}
+.row input{flex:1;min-height:44px;border-radius:10px;border:1px solid #3a3f4a;background:#0f1115;color:var(--yazi);padding:0 12px;font:inherit}
+.row button{min-height:44px;border:0;border-radius:10px;padding:0 14px;background:var(--yesil);color:#fff;font-weight:700}
+.gbtn{min-height:44px;margin:4px 0 10px}
+.or{display:flex;align-items:center;gap:10px;color:var(--soluk);font-size:12px;margin:8px 0}.or::before,.or::after{content:'';flex:1;height:1px;background:var(--cizgi)}
+.msg{font-size:13px;color:#ffb59a;margin:8px 0 0}.msg.ok{color:#9fe0c0}.msg:empty{display:none}
+details{margin-top:18px}
+details summary{cursor:pointer;font-weight:700;color:var(--kiremit2)}
+details ul{margin:10px 0 0;padding-left:18px;color:#d8d0c2}
+details li{margin:4px 0}
+.side{display:grid;gap:18px}
+footer{margin-top:34px;color:var(--soluk);font-size:12px;text-align:center}
+footer a{color:var(--soluk)}
+</style>
+</head>
+<body><div id="onizleme-bant" style="position:fixed;left:50%;bottom:12px;translate:-50% 0;z-index:2147483600;background:#9fe1cb;color:#0d0b1e;font:700 13px/1.2 system-ui,sans-serif;padding:8px 14px;border-radius:30px;box-shadow:0 6px 20px #0008;pointer-events:none">ÖNİZLEME · canlı site değişmedi</div>
+<div class="wrap">
+<header>
+ <a class="back" href="/onizleme/">← YZEAnket</a>
+ <img src="ui/logo_01_arsiv.svg" alt="Dosya Açık">
+ <div class="chip" id="chip" hidden></div>
+</header>
+
+<div class="grid">
+ <main>
+  <p class="kick">Dedektiflik oyunu</p>
+  <h1>Dosya Açık<span>.</span></h1>
+  <p class="lead">3D karakolda dosyaları incele, delilleri birleştir, faili bul. Her çözdüğün vaka puan getirir, puan rütbe getirir. Hızlı ve doğru çözen sıralamada öne geçer.</p>
+
+  <section class="case" aria-labelledby="vk">
+   <span class="no">VAKA 001 · ÇAYLAK DOSYASI</span>
+   <h2 id="vk">Moda’da Kayıp Cep Saati</h2>
+   <p>Kadıköy’deki bir antikacının kilitli vitrininden Abdülhamid tuğralı altın bir cep saati kayboldu. Kapı zorlanmamış, şüpheli dört kişi.</p>
+   <div id="stat"></div>
+   <div class="acts">
+    <button class="btn p" id="basla" type="button">▶ OYUNA BAŞLA</button>
+    <button class="btn s" id="devam" type="button" disabled>⟲ KALDIĞIN YERDEN DEVAM ET</button>
+   </div>
+   <p class="note" id="not"></p>
+  </section>
+
+  <section class="card prof-card" id="profil" style="margin-top:22px" hidden></section>
+  <section class="card login" id="login" style="margin-top:22px" hidden>
+   <h3>Giriş yap</h3>
+   <p>Rütben, puanın ve vakaların her cihazda seninle gelsin. Rapor teslim etmek ve sıralamaya girmek için giriş gerekli.</p>
+   <div id="gbtn" class="gbtn"></div>
+   <div class="or"><span>ya da e-postayla</span></div>
+   <div class="row" id="m1"><input id="mail" type="email" autocomplete="email" inputmode="email" placeholder="ornek@mail.com" aria-label="E-posta adresin"><button type="button" id="kod">Kod gönder</button></div>
+   <div class="row" id="m2" hidden><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 haneli kod" aria-label="E-postana gelen kod"><button type="button" id="gir">Giriş</button></div>
+   <p class="msg" id="lmsg" role="status"></p>
+  </section>
+
+  <details>
+   <summary>Nasıl oynanır?</summary>
+   <ul>
+    <li>Ofisindeki masaya yaklaş, <b>E</b> ile dosyaları aç. Telefonda sağ alttaki düğmeye dokun.</li>
+    <li>Tutanakları, ifadeleri, kamera kayıtlarını ve fotoğrafları oku. Saatleri ve ayrıntıları karşılaştır.</li>
+    <li>Faili, sebebini ve kilit delili bulunca daktiloya geçip raporunu yaz. Rapor tek seferlik.</li>
+    <li>Puan: fail 600, sebep 200, delil 200 ve hızlı çözersen süre bonusu. İpucu ve sorgu soruları puan düşürür.</li>
+    <li><b>Pilot vaka:</b> bu ilk dosyada olay yeri ve sorgu odası herkese açık. Sonraki vakalarda bu yetkiler rütbeyle açılacak.</li>
+   </ul>
+  </details>
+ </main>
+
+ <aside class="side">
+  <section class="card" aria-labelledby="lbh">
+   <h3 id="lbh">Sıralama · İlk 10</h3>
+   <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-d="gun" aria-selected="false">Günlük</button>
+    <button type="button" role="tab" data-d="hafta" aria-selected="true">Haftalık</button>
+    <button type="button" role="tab" data-d="genel" aria-selected="false">Genel</button>
+   </div>
+   <ol class="lb" id="lb"></ol>
+   <p class="note" id="lbn"></p>
+  </section>
+  <section class="card" aria-labelledby="rh">
+   <h3 id="rh">Rütbeler</h3>
+   <ul class="ladder" id="ladder"></ul>
+  </section>
+ </aside>
+</div>
+<footer><a href="../gizlilik.html">Gizlilik</a> · yzeanket.com</footer>
+</div>
+
+<script>
+(function(){
+const API='https://dosya-acik-api.yapayzekanineserleri.workers.dev';
+const GCID='61544177006-ess1drp5li9257o9poc0ne3cqqtt7p5o.apps.googleusercontent.com';
+const RANKS=[
+ {id:'caylak',ad:'Çaylak',rz:'rozet_01_stajyer',xp:0,acik:'Masa ve dosyalar, 2 ipucu hakkı'},
+ {id:'komiser_yrd',ad:'Komiser Yardımcısı',rz:'rozet_02_komiser_yardimcisi',xp:1000,acik:'Olay yerine ışınlanma'},
+ {id:'komiser',ad:'Komiser',rz:'rozet_03_komiser',xp:3000,acik:'Şüphelileri kendin sorgularsın (10 soru)'},
+ {id:'baskomiser',ad:'Başkomiser',rz:'rozet_04_baskomiser',xp:6000,acik:'Zor vakalar, 7 soru, ağır süre cezası'},
+ {id:'mudur',ad:'Emniyet Müdürü',rz:'rozet_05_emniyet_muduru',xp:10000,acik:'En zor vakalar, 5 soru, 30 dk sınır'}];
+const KEY='dosya-acik-001-v1';
+const $=id=>document.getElementById(id);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('tr-TR');
+let USER=(()=>{try{return JSON.parse(get('dosya-acik-user')||'null')}catch(e){return null}})(),COZDU=false;
+async function api(p,b){const h={},t=get('dosya-acik-token');if(t)h.authorization='Bearer '+t;if(b)h['content-type']='application/json';
+ let r;try{r=await fetch(API+p,b?{method:'POST',headers:h,body:JSON.stringify(b)}:{headers:h})}catch(e){throw{msg:'Bağlantı sorunu, tekrar dene.'}}
+ let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw{msg:j.hata||'Bağlantı sorunu, tekrar dene.',st:r.status};return j}
+const rankOf=xp=>{let r=RANKS[0];for(const k of RANKS)if(xp>=k.xp)r=k;return r};
+const save=()=>{try{return JSON.parse(get(KEY)||'null')}catch(e){return null}};
+
+function hasProgress(s){return !!(s&&!s.done&&(s.sid||s.used||s.ip||Object.keys(s.seen||{}).length||Object.keys(s.found||{}).length))}
+function drawCase(){const s=save(),live=hasProgress(s);
+ const tags=[];if(COZDU)tags.push('<span class="tag ok">✓ Çözüldü</span>');else if(live)tags.push('<span class="tag go">Devam ediyor</span>');else tags.push('<span class="tag">Yeni</span>');
+ tags.push('<span class="tag">4 şüpheli</span><span class="tag">~15 dk</span>');$('stat').innerHTML=tags.join('');
+ $('devam').disabled=!live;
+ if(live){const dk=Math.max(0,Math.round((Date.now()-(s.start||Date.now()))/60000));const ns=Object.keys(s.seen||{}).length;$('devam').innerHTML=`⟲ KALDIĞIN YERDEN DEVAM ET <small>${ns} belge okundu · ${dk} dk</small>`}
+ else $('devam').innerHTML='⟲ KALDIĞIN YERDEN DEVAM ET';
+ $('basla').innerHTML=COZDU?'▶ TEKRAR OYNA':'▶ OYUNA BAŞLA';
+ $('not').textContent=COZDU?'Bu vakayı çözdün. Tekrar oynayabilirsin ama puanın değişmez; yeni vakalar yakında.':live?'Süren işliyor: devam ettiğinde kaldığın yerden sürer. Yeni başlarsan süre sıfırlanır.':USER?'':'Giriş yapmadan da gezebilirsin, ama rapor teslim etmek için giriş gerekir.'}
+let sure=0;
+$('basla').onclick=()=>{const s=save();if(hasProgress(s)&&Date.now()-sure>4000){sure=Date.now();$('not').textContent='Kaydedilmiş bir oyunun var. Yeni başlarsan o ilerleme silinir; emin isen OYUNA BAŞLA’ya tekrar bas.';$('basla').innerHTML='▶ EVET, YENİDEN BAŞLA';return}
+ location.href='oyun.html?yeni=1'};
+$('devam').onclick=()=>{location.href='oyun.html'};
+
+function drawLadder(xp){const cur=rankOf(xp);$('ladder').innerHTML=RANKS.map(r=>`<li class="${r.id===cur.id?'on':xp<r.xp?'lock':''}"><img src="ui/${r.rz}.svg" alt=""><div><b>${r.ad}</b><span>${r.acik}</span></div><em>${r.xp?fmt(r.xp)+' puan':'Başlangıç'}</em></li>`).join('')}
+function drawUser(){
+ if(!USER){$('chip').hidden=true;$('profil').hidden=true;$('login').hidden=false;drawLadder(0);gsi();drawCase();return}
+ const xp=USER.xp||0,cur=rankOf(xp),i=RANKS.indexOf(cur),nx=RANKS[i+1];
+ $('chip').hidden=false;$('chip').innerHTML=`<img src="ui/${cur.rz}.svg" alt=""><span>${esc(USER.ad||'Rumuz seç')}</span><button type="button" id="cikis">Çıkış</button>`;
+ $('cikis').onclick=async()=>{try{await api('/cikis',{})}catch(e){}set('dosya-acik-token',null);set('dosya-acik-user',null);USER=null;COZDU=false;drawUser()};
+ const pct=nx?Math.min(100,Math.round((xp-cur.xp)/(nx.xp-cur.xp)*100)):100;
+ $('profil').hidden=false;$('login').hidden=true;
+ $('profil').innerHTML=`<h3>Dedektif dosyan</h3><div class="prof"><img class="rz" src="ui/${cur.rz}.svg" alt="${cur.ad} rozeti"><div>${USER.ad?`<b>${esc(USER.ad)}</b>`:`<div class="row" style="margin:0"><input id="adIn" maxlength="20" placeholder="Rumuzunu seç, ör. Komiser Kedi" aria-label="Rumuz"><button type="button" id="adK">Kaydet</button></div><p class="msg" id="amsg"></p>`}<span class="rk">${cur.ad}</span> · ${fmt(xp)} puan</div></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Sonraki rütbeye ilerleme"><i style="width:${pct}%"></i></div>
+  <div class="barl"><span>${cur.ad} · ${fmt(cur.xp)}</span><span>${nx?`${nx.ad} · ${fmt(nx.xp)}`:'En yüksek rütbe'}</span></div>
+  <p class="note">${nx?`<b style="color:var(--yazi)">${nx.ad}</b> rütbesine <b style="color:var(--kiremit2)">${fmt(nx.xp-xp)} puan</b> kaldı. Açılacak: ${nx.acik}.`:'Tüm yetkiler açık.'}</p>`;
+ if($('adK'))$('adK').onclick=async()=>{try{const r=await api('/ben',{ad:$('adIn').value});USER=r.kullanici;set('dosya-acik-user',JSON.stringify(USER));drawUser()}catch(e){$('amsg').textContent=e.msg}};
+ drawLadder(xp);drawCase()}
+
+function gsi(){const g=$('gbtn');if(g.dataset.done)return;g.dataset.done=1;const go=()=>{try{google.accounts.id.initialize({client_id:GCID,ux_mode:'popup',callback:async res=>{try{done(await api('/giris/google',{credential:res.credential}))}catch(e){$('lmsg').textContent=e.msg}}});google.accounts.id.renderButton(g,{theme:'filled_black',size:'large',text:'continue_with',shape:'pill',locale:'tr',width:Math.min(320,g.clientWidth||320)})}catch(e){}};
+ if(window.google&&google.accounts)go();else{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=go;document.head.appendChild(s)}}
+function done(r){set('dosya-acik-token',r.token);set('dosya-acik-user',JSON.stringify(r.kullanici));USER=r.kullanici;me()}
+const L=(t,ok)=>{$('lmsg').textContent=t;$('lmsg').className='msg'+(ok?' ok':'')};
+$('kod').onclick=async()=>{const m=$('mail').value.trim();if(!m){L('E-posta adresini yaz.');return}$('kod').disabled=true;L('Kod gönderiliyor…',1);
+ try{await api('/giris/kod-iste',{email:m});$('m1').hidden=true;$('m2').hidden=false;$('code').focus();L('Kod '+m+' adresine gönderildi. Gelmediyse spam klasörüne bak.',1)}catch(e){L(e.msg)}$('kod').disabled=false};
+$('gir').onclick=async()=>{try{done(await api('/giris/kod-dogrula',{email:$('mail').value.trim(),kod:$('code').value}))}catch(e){L(e.msg)}};
+$('mail').onkeydown=e=>{if(e.key==='Enter')$('kod').click()};$('code').onkeydown=e=>{if(e.key==='Enter')$('gir').click()};
+
+async function me(){if(!get('dosya-acik-token')){USER=null;drawUser();return}
+ try{const r=await api('/ben');USER=r.kullanici;COZDU=!!r.cozdu;set('dosya-acik-user',JSON.stringify(USER))}catch(e){if(e.st===401){set('dosya-acik-token',null);set('dosya-acik-user',null);USER=null}}
+ drawUser();lb(cur)}
+
+let cur='hafta';
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));cur=b.dataset.d;lb(cur)});
+async function lb(d){$('lb').innerHTML='<li class="empty" style="display:block">Yükleniyor…</li>';$('lbn').textContent='';
+ try{const j=await api('/siralama?donem='+d);const l=(j.liste||[]).slice(0,10);
+  if(!l.length){$('lb').innerHTML=`<li class="empty" style="display:block">${d==='gun'?'Bugün henüz kimse çözmedi.':d==='hafta'?'Bu hafta henüz kimse çözmedi.':'Henüz sıralama yok.'} İlk sen ol!</li>`;return}
+  $('lb').innerHTML=l.map(x=>`<li class="${USER&&USER.ad&&x.ad===USER.ad?'me':''}"><div><b>${esc(x.ad)}</b><small>${d==='genel'?(RANKS.find(r=>r.id===x.rutbe)||RANKS[0]).ad:`${x.dk} dk${x.q?' · '+x.q+' soru':''}`}</small></div><strong>${fmt(x.puan)}</strong></li>`).join('');
+  $('lbn').textContent=d==='gun'?'Bugün teslim edilen raporlar (gece yarısı sıfırlanır).':d==='hafta'?'Bu hafta teslim edilen raporlar (pazartesi sıfırlanır).':'Tüm vakalardan toplanan puan.'}
+ catch(e){$('lb').innerHTML=`<li class="empty" style="display:block">${esc(e.msg)}</li>`}}
+drawUser();me();if(!get('dosya-acik-token'))lb(cur);
+addEventListener('pageshow',()=>drawCase());
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "adec79fba5254d5884ee5acb022c88b4"}'></script>
+</body>
+</html>

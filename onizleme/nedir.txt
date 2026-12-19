@@ -1,0 +1,2 @@
+Bu klasör yzeanket.com iyileştirmelerinin önizlemesidir (dal: iyilestirmeler). Arama motorlarına kapalıdır.
+Onaydan sonra değişiklikler canlı siteye alınır ve bu klasör silinir.
