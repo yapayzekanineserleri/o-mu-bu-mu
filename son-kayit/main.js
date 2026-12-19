@@ -43,7 +43,9 @@ addEventListener('resize', () => {
 addEventListener('error', (e) => { const l = $('loading'); if (l) l.lastElementChild.textContent = 'Hata: ' + e.message; });
 addEventListener('unhandledrejection', (e) => { const l = $('loading'); if (l) l.lastElementChild.textContent = 'Yüklenemedi: ' + (e.reason && e.reason.message || e.reason); });
 // .glb ve .hdr dosyaları sayfa sunucusunda base64 JSON olarak duruyor; burada çözülüp yükleniyor
-const urlOf=n=>window.ASSETS?.[n]||n
+// villa.glb sunucuda gzip'li de duruyor (47 MB yerine 30 MB); tarayıcı açabiliyorsa küçüğü indirilir.
+const GZ=typeof DecompressionStream==='function'&&!window.ASSETS
+const urlOf=n=>window.ASSETS?.[n]||(GZ&&n==='villa.glb'?'villa.glb.gz':n)
 const resource=n=>fetch(urlOf(n))
 const fast=false;
 const sizes={'villa.glb':47147000,'sky.hdr':1784400,'lm_arch.png':4637563,'lm_ext.png':1489574,'lm_furn.png':1081814}
@@ -54,7 +56,8 @@ async function grab(url) {
   const r = await resource(url);
   if (!r.ok) throw new Error(url + ' ' + r.status);
   const stream=url==='villa.glb'&&window.gzVilla?r.body.pipeThrough(new DecompressionStream('gzip')):r.body
-  const bytes=new Uint8Array(await new Response(stream).arrayBuffer())
+  let bytes=new Uint8Array(await new Response(stream).arrayBuffer())
+  if(url==='villa.glb'&&!window.gzVilla&&bytes[0]===0x1f&&bytes[1]===0x8b)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
   got[url]=bytes.length;bar()
   if(window.ASSETS?.[url])URL.revokeObjectURL(window.ASSETS[url])
   return bytes
