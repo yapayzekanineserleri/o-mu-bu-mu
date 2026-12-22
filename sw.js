@@ -2,7 +2,7 @@
    Sayfa ve kod dosyaları: önce internetten (sunucu "değişmedi" derse çok küçük bir yanıt gelir), internet yoksa telefondaki kopyadan.
    Böylece güncellemeler hemen görünür, eski ve yeni dosyalar asla karışmaz, site internetsiz de açılır.
    Yazı tipleri ve ikonlar: telefondaki kopyadan (değişmedikleri için). */
-const CACHE = "omubumu-v8";
+const CACHE = "omubumu-v9";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.png"];
 
 self.addEventListener("install", e => {
@@ -17,7 +17,7 @@ self.addEventListener("fetch", e => {
   if (url.pathname.includes("/dosya-acik/") || url.pathname.includes("/son-sefer/") || url.pathname.includes("/son-kayit/") || url.pathname.endsWith("/admin.html") || url.hostname === "api.github.com" || url.hostname.endsWith("goatcounter.com") || url.hostname === "gc.zgo.at") return;
   const same = url.origin === self.location.origin;
   const font = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
-  const staticAsset = same && /\.(png|webp|jpg|svg)$/i.test(url.pathname);
+  const staticAsset = same && /\.(png|webp|jpg|svg|woff2)$/i.test(url.pathname);
   if (!same && !font) return;
 
   if (font || staticAsset) {   // değişmeyen dosyalar: önce telefondaki kopya

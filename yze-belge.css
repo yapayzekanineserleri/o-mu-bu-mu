@@ -1,0 +1,19 @@
+/* Gizlilik ve görsel kaynakları gibi metin sayfaları. */
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;color:#f1eefc;font:17px/1.65 "Onest",system-ui,sans-serif;background:radial-gradient(70vmax 460px at 0 -80px,#3d387a,transparent 70%) no-repeat,#0d0b1e}
+main{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+main.genis{max-width:1160px}
+a{color:#9fe1cb;text-underline-offset:.2em}
+.geri{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #f1eefc57;border-radius:999px;color:#b9b4d6;font-size:14px;font-weight:600;text-decoration:none}
+.geri:hover{color:#f1eefc;border-color:#f1eefc}
+a:focus-visible{outline:3px solid #9fe1cb;outline-offset:3px}
+h1{margin:28px 0 12px;font:800 clamp(42px,7vw,76px)/.95 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.045em}
+main>h2{margin:44px 0 8px;font:700 26px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.025em}
+.small{color:#b9b4d6;font-size:15px}
+.genis>p{color:#b9b4d6;max-width:62ch}
+.genis ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 28px}
+.genis li{display:flex;gap:14px;min-width:0;padding:14px 0;border-top:1px solid #f1eefc26}
+.genis li img{flex:none;width:92px;height:69px;object-fit:cover;border-radius:8px}
+.genis li>div{min-width:0}
+.genis li h2{margin:0;font:700 17px/1.25 "Bricolage Grotesque",system-ui,sans-serif}
+.genis li p{margin:4px 0 0;font-size:14px;line-height:1.5;color:#b9b4d6;overflow-wrap:anywhere}

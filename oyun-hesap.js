@@ -21,12 +21,12 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw { msg: j.hata || 'Bağlantı sorunu, tekrar dene.', st: r.status }; return j; }); },
             function () { throw { msg: 'Bağlantı sorunu, tekrar dene.' }; });
   }
-  var css = '.yh-bg{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:18px;background:rgba(8,10,20,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;animation:yhf .25s ease-out}' +
+  var css = '.yh-bg{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:18px;background:rgba(8,10,20,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;animation:yhf .25s ease-out}' +
     '@keyframes yhf{from{opacity:0}}' +
-    '.yh-box{position:relative;width:min(400px,100%);background:#15132b;color:#f1eefc;border:1px solid #9fe1cb40;border-radius:18px;padding:26px 22px 20px;box-shadow:0 30px 80px #000a;text-align:center;animation:yhp .3s ease-out}' +
+    '.yh-box{position:relative;width:min(400px,100%);background:#15132b;color:#f1eefc;border:1px solid #9fe1cb40;border-radius:18px;padding:26px 22px 20px;box-shadow:0 30px 80px #000a;text-align:left;animation:yhp .3s ease-out}' +
     '@keyframes yhp{from{transform:translateY(14px) scale(.97);opacity:0}}' +
-    '.yh-box h2{margin:0 0 6px;font-size:22px;letter-spacing:-.01em}.yh-box p{margin:0 0 16px;color:#b9b4d6;font-size:14px;line-height:1.5}' +
-    '.yh-g{display:flex;justify-content:center;min-height:44px;margin-bottom:12px}' +
+    '.yh-box h2{margin:0 0 10px;font:800 32px/1 "Bricolage Grotesque",Onest,system-ui,sans-serif;letter-spacing:-.035em}.yh-box p{margin:0 0 16px;color:#b9b4d6;font-size:14px;line-height:1.5}' +
+    '.yh-g{display:flex;justify-content:flex-start;min-height:44px;margin-bottom:12px}' +
     '.yh-or{display:flex;align-items:center;gap:10px;color:#8a85ad;font-size:12px;margin:4px 0 12px}.yh-or:before,.yh-or:after{content:"";flex:1;height:1px;background:#ffffff1f}' +
     '.yh-row{display:flex;gap:8px}.yh-row input{flex:1;min-width:0;padding:12px 12px;border-radius:10px;border:1px solid #ffffff2a;background:#0d0b1e;color:#fff;font-size:16px}' +
     '.yh-row button,.yh-x{padding:12px 14px;border-radius:10px;border:0;background:#9fe1cb;color:#0d0b1e;font-weight:700;font-size:15px;cursor:pointer}.yh-row button:disabled{opacity:.6}' +

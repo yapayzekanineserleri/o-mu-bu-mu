@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.goatcounter.com; connect-src https://yze-oy.yapayzekanineserleri.workers.dev 'self' https://accounts.google.com https://cloudflareinsights.com https://*.goatcounter.com https://fonts.googleapis.com https://fonts.gstatic.com https://dosya-acik-api.yapayzekanineserleri.workers.dev; manifest-src 'self'; frame-src https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.goatcounter.com; connect-src https://yze-oy.yapayzekanineserleri.workers.dev 'self' https://accounts.google.com https://cloudflareinsights.com https://*.goatcounter.com https://fonts.googleapis.com https://fonts.gstatic.com https://dosya-acik-api.yapayzekanineserleri.workers.dev; manifest-src 'self'; frame-src https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>YZEAnket · O mu, bu mu? Anketler ve oyunlar</title>
 <meta name="description" content="O mu, bu mu? Görselli anketler, Türk dizileri turnuvası, arkadaşlarınla oynayabileceğin oyunlar ve Dosya Açık dedektiflik vitrini.">
@@ -30,9 +30,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="O mu bu mu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yze-yazi.css?v=1">
 <style>
 /* Layout idea: a poster-like home (huge condensed title, topic tiles in their own colours)
    and a full-screen play view built around one story card split into two worlds,
@@ -303,13 +303,10 @@ button.ptile:hover { transform: translateY(-3px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
-<link rel="stylesheet" href="anasayfa.css?v=20261210b">
-<link rel="stylesheet" href="yze-edisyon.css?v=20261210c">
 <link rel="stylesheet" href="test-gorselleri.css?v=1">
-<link rel="stylesheet" href="yze-sade.css?v=20261210c">
 <link rel="stylesheet" href="secim-gorselleri.css?v=1">
 <link rel="stylesheet" href="paket-gorselleri.css?v=1">
-<script src="data-tema.js?v=20261118a"></script>
+<script src="data-tema.js?v=20261222a"></script>
 <script>
 /* Gündüz, varsayılan görünümdür. Gece paleti yönetim panelindeki TEMA'dan gelir. */
 var LOOK_PREF = "omubumu-tema-tercihi";
@@ -339,7 +336,7 @@ function applyLook(name, remember) {
 }
 (function () {
   var T = typeof TEMA === "object" ? TEMA : {}, r = document.documentElement.style;
-  var fonts = [T.fontBaslik, T.fontMetin].filter(function (f) { return f && f !== "Barlow Condensed" && f !== "Onest"; });
+  var fonts = [T.fontBaslik, T.fontMetin].filter(function (f) { return f && f !== "Bricolage Grotesque" && f !== "Onest"; });
   if (fonts.length) {
     var l = document.createElement("link"); l.rel = "stylesheet";
     l.href = "https://fonts.googleapis.com/css2?" + fonts.map(function (f) { return "family=" + encodeURIComponent(f) + ":wght@400;500;700;800"; }).join("&") + "&display=swap";
@@ -358,175 +355,7 @@ function applyLook(name, remember) {
 })();
 </script>
 <link rel="stylesheet" href="hikaye.css?v=20261213hikaye3">
-<style>
-/* YZEAnket keşif rafı. Ana katalog ve oyunların durumunu değiştirmez. */
-#home.refinery .edition-header { min-height:67px; }
-#home.refinery .discover { padding:clamp(33px,5.4vw,78px) 0 0; }
-#home.refinery .discover-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:clamp(18px,3vw,37px); }
-#home.refinery .discover-head h1 {
-  margin:0; color:var(--ink); font:700 clamp(49px,7.45vw,108px)/.98 var(--font-body); letter-spacing:-.082em;
-}
-#home.refinery .discover-head p { margin:12px 0 0; color:var(--muted); font-size:clamp(14px,1.38vw,18px); line-height:1.55; max-width:54ch; }
-#home.refinery .discover-arrows { display:flex; gap:8px; padding-bottom:1px; flex-shrink:0; }
-#home.refinery .discover-arrows button {
-  display:grid; place-items:center; width:45px;height:45px; padding:0; border-radius:50%; border:1px solid var(--edition-rule);
-  background:transparent; color:var(--ink); font-size:20px; line-height:1; cursor:pointer;
-}
-#home.refinery .discover-arrows button:hover:not(:disabled) { background:var(--edition-paper); border-color:var(--muted); }
-#home.refinery .discover-arrows button:disabled { opacity:.36; cursor:default; }
-#home.refinery .discover-rail {
-  display:grid; grid-auto-flow:column; grid-auto-columns:clamp(245px,29.7%,352px); gap:clamp(12px,1.7vw,22px);
-  margin:0; padding:6px 5px 10px; list-style:none; overflow-x:auto; overscroll-behavior-x:contain;
-  scroll-snap-type:x mandatory; scroll-padding-inline:5px; scrollbar-width:thin;
-  scrollbar-color:var(--edition-rule) transparent;
-}
-#home.refinery .discover-rail > li { min-width:0; scroll-snap-align:start; }
-#home.refinery .discover-card {
-  position:relative; isolation:isolate; display:flex; flex-direction:column; min-height:100%; color:var(--ink);
-  background:var(--edition-paper); border:1px solid var(--edition-rule); border-radius:14px; overflow:hidden; text-decoration:none;
-}
-#home.refinery .discover-card:hover { border-color:var(--muted); }
-#home.refinery .discover-card:focus-visible { outline-offset:2px; }
-#home.refinery .discover-image { position:relative; display:flex; aspect-ratio:1.68; overflow:hidden; background:#29415a; }
-#home.refinery .discover-image img { min-width:0; display:block; width:100%; height:100%; object-fit:cover; }
-#home.refinery .discover-anket .discover-image img { width:50%; }
-#home.refinery .discover-anket .discover-image img+img { border-left:2px solid #dae5eb; object-position:62% 57%; }
-#home.refinery .discover-hikaye img { object-position:62% 52%; }
-#home.refinery .discover-dosya img { object-position:58% 55%; }
-#home.refinery .discover-birlikte .discover-image { background:radial-gradient(ellipse at 40% 5%,#566d8c,#1b3046 85%); }
-#home.refinery .discover-tokens { position:absolute; inset:0; display:grid; place-items:center; isolation:isolate; }
-#home.refinery .discover-tokens::before { content:""; position:absolute; width:66%; height:190%; border:1px solid #c8daff43; border-radius:50%; transform:rotate(-43deg); box-shadow:0 0 0 13px #bad2ee13,0 0 0 26px #bad2ee12; }
-#home.refinery .discover-tokens i { position:absolute; display:grid; place-items:center; width:31%;height:68%; border-radius:12px;
-  border:1px solid #ffffff75; box-shadow:0 15px 19px #13213972; font:700 clamp(30px,4.4vw,63px)/1 var(--font-body); }
-#home.refinery .discover-tokens i:first-child { left:25%; background:#eadcb5; color:#213247; transform:rotate(-15deg); }
-#home.refinery .discover-tokens i:last-child { right:25%; background:#314e6b; color:#edf4ff; transform:translateY(-5%) rotate(14deg); }
-#home.refinery .discover-test .discover-image { background:radial-gradient(ellipse at 72% 18%,#8c6a63,#3b3048 87%); }
-#home.refinery .discover-test-art { position:absolute; inset:0; display:flex; align-items:center;justify-content:center; gap:8%; transform:rotate(-10deg); }
-#home.refinery .discover-test-art i { width:16%;height:40%; border-radius:50% 50% 47% 52%; border:1px solid #f6e6d9a4; background:#e5b3a9;box-shadow:0 0 0 11px #bd9aaa26; }
-#home.refinery .discover-test-art i:nth-child(2) { transform:translateY(-13%);background:#f0e2c9; }
-#home.refinery .discover-test-art i:nth-child(3) { transform:translateY(-24%);background:#bbacd6; }
-#home.refinery .discover-card-copy { display:grid; gap:4px; padding:14px 41px 16px 15px; }
-#home.refinery .discover-card-copy strong { display:block; font-size:clamp(17px,1.7vw,23px); line-height:1.22; letter-spacing:-.038em; }
-#home.refinery .discover-card-copy > span { color:var(--muted); font-size:13px; line-height:1.45; }
-#home.refinery .discover-go { position:absolute; right:15px; bottom:18px; color:var(--accent); font-size:20px; }
-#home.refinery .discover-foot { display:flex; align-items:center; gap:12px; justify-content:end; padding:8px 6px 0; color:var(--muted); font-size:12px; }
-#home.refinery .discover-meter { width:83px;height:2px; background:var(--edition-rule); position:relative; display:inline-block; overflow:hidden; }
-#home.refinery .discover-meter i { position:absolute; width:34%;height:100%; background:var(--accent); left:0; }
-html #home.refinery .discover-existing { margin-top:clamp(30px,5vw,68px); padding-top:clamp(25px,3.8vw,50px); border-top:1px solid var(--edition-rule); scroll-margin-top:12px; }
-#home.refinery #home-title { color:var(--ink); font:700 clamp(34px,4vw,59px)/1.07 var(--font-body); margin:0;letter-spacing:-.068em; }
-#home.refinery #home-title .bu { display:inline; margin:0; padding:0; background:none; color:inherit; white-space:nowrap; }
-@media(max-width:640px) {
-  #home.refinery .edition-header { min-height:56px; }
-  #home.refinery .discover { padding-top:34px; }
-  #home.refinery .discover-head { display:block; margin-bottom:18px; }
-  #home.refinery .discover-head h1 { font-size:clamp(43px,12.4vw,68px); }
-  #home.refinery .discover-head p { margin-top:9px; max-width:35ch; }
-  #home.refinery .discover-arrows { display:none; }
-  #home.refinery .discover-rail { grid-auto-columns:76%; gap:12px; }
-  #home.refinery .discover-card-copy { padding-top:13px; padding-bottom:14px; }
-  #home.refinery .discover-tokens i { font-size:43px; }
-}
-
-/* --- Giriş kapısı, iki ana bölüm ve büyük başlıklı menüler --- */
-#home[data-view] #home-content > *{display:none!important}
-#home[data-view="gate"] #home-content > .gate{display:flex!important}
-#home[data-view="hub"][data-hub="anket"] #home-content > .hub[data-hub="anket"],#home[data-view="hub"][data-hub="oyun"] #home-content > .hub[data-hub="oyun"]{display:block!important}
-#home[data-view="sec"] #home-content > .secbar{display:flex!important}
-#home[data-view="sec"][data-sec="anket-oyna"] #home-content > #anket-oyna,#home[data-view="sec"][data-sec="birlikte"] #home-content > #birlikte,#home[data-view="sec"][data-sec="konular"] #home-content > #konular,#home[data-view="sec"][data-sec="diger-oyunlar"] #home-content > #diger-oyunlar,#home[data-view="sec"][data-sec="turnuvalar"] #home-content > #turnuvalar,#home[data-view="sec"][data-sec="dosya-acik"] #home-content > .case-section,#home[data-view="sec"][data-sec="sonuc-testleri"] #home-content > .ed-shelves{display:block!important;animation:secIn .55s cubic-bezier(.2,.8,.2,1) both}
-#home[data-view="sec"][data-sec="sonuc-testleri"] .ed-shelves > :not(#sonuc-testleri){display:none!important}
-#home[data-view="gate"] .edition-header,#home[data-view="gate"] .sitefoot{display:none}
-html:has(#home[data-view="gate"]:not([hidden])),html:has(#home[data-view="gate"]:not([hidden])) body{overflow:hidden;height:100%}
-@keyframes secIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.gate{position:fixed;inset:0;z-index:60;display:none;background:#0a121b;overflow:hidden}
-.gate-panel{container-type:inline-size;position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-end;padding:clamp(24px,5vw,72px);color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:flex-grow .7s cubic-bezier(.65,0,.2,1);-webkit-tap-highlight-color:transparent;animation:panelIn 1s cubic-bezier(.2,.85,.25,1) both}
-.gate-oyun{animation-delay:.12s}
-@keyframes panelIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-.gate-bg{position:absolute;inset:0;z-index:-2;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),filter .7s}
-.gate-bg img{width:100%;height:100%;object-fit:cover;display:block}
-.gate-mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#0a121b}
-.gate-panel:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#07101a55 0%,#07101a33 35%,#07101ae6 100%);transition:background .6s}
-.gate-anket:after{background:linear-gradient(180deg,#12233a66,#12233a40 35%,#0c1828ee)}
-.gate-panel+.gate-panel{border-left:1px solid #ffffff2a}
-.gate-copy{display:grid;gap:10px;max-width:560px;animation:copyIn .9s .45s cubic-bezier(.2,.85,.25,1) both}
-@keyframes copyIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-.gate-kicker{font:600 clamp(13px,1.2vw,16px)/1.2 var(--font-body);color:#e9eef2;letter-spacing:.02em;display:flex;gap:8px;align-items:center}
-.gate-new{background:#f2c46d;color:#1d1408;padding:4px 8px;border-radius:20px;font-size:11px;letter-spacing:.06em}
-.gate-panel strong{font:800 clamp(40px,17cqi,150px)/.86 var(--font-body);letter-spacing:-.06em;text-shadow:0 6px 40px #0008;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-origin:left bottom}
-.gate-sub{color:#cfd9e1;font-size:clamp(13px,1.2vw,16px);max-width:40ch;opacity:.85;transition:opacity .4s}
-.gate-btn{justify-self:start;margin-top:8px;display:inline-flex;gap:10px;align-items:center;padding:13px 24px;border-radius:40px;background:#fff;color:#0d1620;font:700 16px/1 var(--font-body);box-shadow:0 10px 30px #0006;transition:transform .35s cubic-bezier(.2,1.4,.4,1),background .3s}
-.gate-oyun .gate-btn{background:#f2c46d}
-.gate-logo{position:absolute;left:50%;top:clamp(18px,4vh,44px);translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;animation:logoIn 1s .2s cubic-bezier(.2,1.4,.4,1) both}
-.gate-logo img{width:clamp(64px,7vw,96px);height:clamp(64px,7vw,96px);border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #ffffffcc,0 14px 40px #000b}
-.gate-logo b{font:800 15px/1 var(--font-body);letter-spacing:.02em;color:#fff;text-shadow:0 2px 10px #000a;padding:6px 12px;border-radius:20px;background:#07101a99;backdrop-filter:blur(6px)}
-@keyframes logoIn{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
-@media (hover:hover) and (min-width:761px){
- .gate:has(.gate-panel:hover) .gate-panel{flex-grow:.72}
- .gate:has(.gate-panel:hover) .gate-panel:hover{flex-grow:1.4}
- .gate-panel:hover .gate-bg{transform:scale(1.06)}
- .gate:has(.gate-panel:hover) .gate-panel:not(:hover) .gate-bg{filter:grayscale(.7) brightness(.55)}
- .gate:has(.gate-panel:hover) .gate-panel:not(:hover) .gate-sub,.gate:has(.gate-panel:hover) .gate-panel:not(:hover) .gate-btn{opacity:0}
- .gate-panel:hover .gate-btn{transform:translateX(6px)}
-}
-.gate.go-anket .gate-anket,.gate.go-oyun .gate-oyun{flex-grow:30!important}
-.gate.go-anket .gate-oyun,.gate.go-oyun .gate-anket{flex-grow:0!important;padding:0}
-.gate.go-anket .gate-copy,.gate.go-oyun .gate-copy{opacity:0;transform:scale(1.05);transition:all .4s}
-.gate.go-anket .gate-logo,.gate.go-oyun .gate-logo{opacity:0;transition:opacity .3s}
-@media (max-width:760px){
- .gate{flex-direction:column}.gate-panel{padding:22px 22px 26px}.gate-panel+.gate-panel{border-left:0;border-top:1px solid #ffffff2a}
- .gate-panel strong{font-size:clamp(46px,15cqi,72px)}.gate-sub{font-size:13px}.gate-btn{padding:11px 20px;font-size:15px}
- .gate-logo{top:50%;translate:-50% -50%}.gate-logo b{display:none}.gate-logo img{width:64px;height:64px}
- .gate-anket .gate-copy{padding-bottom:26px}.gate-oyun .gate-copy{padding-top:20px}
- .gate-kicker{font-size:12px}
-}
-
-/* --- Aurora arka plan (varsayılan görünüm) --- */
-.aurora{display:none}
-html[data-look="lacivert"] .aurora{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#0d0b1e}
-.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
-.aurora i:nth-child(1){width:70vmax;height:55vmax;left:-20vmax;top:-25vmax;background:#7f77dd;animation:au1 26s ease-in-out infinite alternate}
-.aurora i:nth-child(2){width:60vmax;height:50vmax;right:-22vmax;top:5vmax;background:#1d9e75;opacity:.45;animation:au2 32s ease-in-out infinite alternate}
-.aurora i:nth-child(3){width:65vmax;height:45vmax;left:5vmax;bottom:-30vmax;background:#d4537e;opacity:.38;animation:au3 29s ease-in-out infinite alternate}
-.aurora:after{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@keyframes au1{to{transform:translate(18vmax,12vmax) scale(1.15)}}
-@keyframes au2{to{transform:translate(-20vmax,16vmax) scale(.9)}}
-@keyframes au3{to{transform:translate(14vmax,-14vmax) scale(1.2)}}
-@media (prefers-reduced-motion:reduce){.aurora i{animation:none!important}}
-html[data-look="lacivert"] body{background:#0d0b1e}
-html[data-look="lacivert"] #home,html[data-look="lacivert"] #home .edition-header,html[data-look="lacivert"] #home .sitefoot{background:transparent}
-html[data-look="lacivert"] #home .edition-header{background:#0d0b1e8c;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-html[data-look="lacivert"] .gate{background:#0d0b1e}
-html[data-look="lacivert"] .gate-anket:after{background:linear-gradient(180deg,#2a1f5e66,#1a133a40 35%,#120e2aee)}
-html[data-look="lacivert"] .gate-oyun:after{background:linear-gradient(180deg,#0b2a2455,#0b1f1a33 35%,#0a1a17e6)}
-html[data-look="lacivert"] .gate-panel+.gate-panel{border-color:#9fe1cb44}
-html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate-new{background:#9fe1cb;color:#0d0b1e}
-/* Merkez menüler: büyük başlıklar */
-.hub{padding:clamp(18px,4vw,56px) 0 clamp(30px,5vw,70px);animation:secIn .6s cubic-bezier(.2,.8,.2,1) both}
-.hub-top{display:flex;flex-direction:column;gap:10px;margin-bottom:clamp(18px,3vw,36px)}
-.hub-hesap{margin:0;font-size:14px;color:var(--muted)}.hub-hesap b{color:var(--ink)}.hub-hesap button{margin-left:8px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
-.hub-top h1{margin:0;font:800 clamp(18px,1.6vw,22px)/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.hub-back{align-self:flex-start;color:var(--muted);text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid var(--edition-rule,#34475e);border-radius:30px;transition:color .2s,border-color .2s}
-.hub-back:hover{color:var(--ink);border-color:var(--ink)}
-.hub-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--edition-rule,#34475e)}
-.hub-list li{border-bottom:1px solid var(--edition-rule,#34475e);overflow:hidden;animation:rowIn .7s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(.1s + var(--i)*.08s)}
-@keyframes rowIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-.hub-list a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 24px;padding:clamp(16px,2.4vw,30px) 0;color:var(--ink);text-decoration:none}
-.hub-list strong{font:800 clamp(38px,7.4vw,112px)/.92 var(--font-body);letter-spacing:-.06em;transition:transform .6s cubic-bezier(.2,.8,.2,1),color .3s;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.hub-list strong em{font:700 12px/1 var(--font-body);font-style:normal;letter-spacing:.08em;background:#f2c46d;color:#1d1408;padding:6px 9px;border-radius:20px;align-self:center}
-.hub-list small{grid-column:1;color:var(--muted);font-size:clamp(14px,1.3vw,17px);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.hub-list img{grid-column:2;grid-row:1/3;width:clamp(84px,14vw,200px);aspect-ratio:16/10;object-fit:cover;border-radius:12px;opacity:.55;filter:grayscale(.6);transition:all .6s cubic-bezier(.2,.8,.2,1)}
-.hub-list a:after{content:"→";position:absolute;right:calc(clamp(84px,14vw,200px) + 28px);top:50%;translate:0 -50%;font-size:clamp(26px,3vw,44px);opacity:0;transform:translateX(-14px);transition:all .45s}
-.hub-list a:hover strong,.hub-list a:focus-visible strong{transform:translateX(clamp(8px,1.6vw,26px));color:#f2c46d}
-.hub-list a:hover small{transform:translateX(clamp(8px,1.6vw,26px))}
-.hub-list a:hover img,.hub-list a:focus-visible img{opacity:1;filter:none;transform:scale(1.06) rotate(-2deg)}
-.hub-list a:hover:after{opacity:1;transform:none}
-.hub-zoom{position:fixed;z-index:9999;overflow:hidden;border-radius:12px;pointer-events:none;transition:all .55s cubic-bezier(.65,0,.2,1)}
-.hub-zoom img{width:100%;height:100%;object-fit:cover}
-.hub-zoom.full{border-radius:0}.hub-zoom.out{opacity:0;transition:opacity .35s}
-.secbar{align-items:center;gap:14px;padding:clamp(14px,2vw,22px) 0 6px}
-.secbar span{font:700 15px/1 var(--font-body);color:var(--ink)}
-@media (max-width:640px){.hub-list a:after{display:none}.hub-list img{width:76px;border-radius:10px;opacity:.9;filter:none}.hub-list strong{font-size:clamp(34px,11vw,52px)}}
-@media (prefers-reduced-motion:reduce){.gate *,.gate,.hub,.hub *,#home main > *{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="yze-tasarim.css?v=20261222a">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -538,26 +367,25 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
       <img class="brand-robot" src="images/logo/robot-256.webp" alt="" width="42" height="42">
       <span class="edition-identity"><b>YZEAnket</b></span>
     </a>
+    <nav class="site-nav" aria-label="Ana bölümler"><a href="#anketler">Anketler</a><a href="#oyunlar">Oyunlar</a></nav>
   </header>
 
   <main id="home-content" tabindex="-1">
     <section class="gate" aria-label="Ne yapmak istersin?">
       <a class="gate-panel gate-anket" href="#anketler" data-go="anketler">
-        <span class="gate-bg gate-mosaic" aria-hidden="true"><img src="images/secimler/qtatil/deniz-tatili.webp" alt=""><img src="images/secimler/qtatil/kayak-tatili.webp" alt=""><img src="images/secimler/qtatil/festival.webp" alt=""><img src="images/secimler/qtatil/kamp.webp" alt=""></span>
+        <span class="gate-bg gate-mosaic" aria-hidden="true"><img src="images/secimler/qtatil/deniz-tatili.webp" alt=""><img src="images/secimler/qtatil/kayak-tatili.webp" alt=""></span>
         <span class="gate-copy">
-          <span class="gate-kicker">O mu, bu mu?</span>
-          <strong>ANKETLER</strong>
-          <span class="gate-sub">Rastgele ikilem · Konular · Turnuvalar · Sonuç testleri</span>
-          <span class="gate-btn">Gir <span aria-hidden="true">→</span></span>
+          <strong>Anketler</strong>
+          <span class="gate-sub">O mu, bu mu? İkilemler, turnuvalar ve sonuç testleri.</span>
+          <span class="gate-btn">Anketlere gir</span>
         </span>
       </a>
       <a class="gate-panel gate-oyun" href="#oyunlar" data-go="oyunlar">
         <span class="gate-bg" aria-hidden="true"><img src="images/anasayfa/son-sefer.webp" alt=""></span>
         <span class="gate-copy">
-          <span class="gate-kicker"><b class="gate-new">YENİ</b> Son Sefer · 3B dedektif</span>
-          <strong>OYUNLAR</strong>
-          <span class="gate-sub">Son Sefer · Dosya Açık · Birlikte oyna · Hikâyeni seç</span>
-          <span class="gate-btn">Gir <span aria-hidden="true">→</span></span>
+          <strong>Oyunlar</strong>
+          <span class="gate-sub">3B dedektif oyunları, seçimli hikâyeler ve arkadaşınla oynayacakların.</span>
+          <span class="gate-btn">Oyunlara gir</span>
         </span>
       </a>
       <div class="gate-logo" aria-hidden="true"><img src="images/logo/robot-256.webp" alt="" width="96" height="96"><b>YZEAnket</b></div>
@@ -576,10 +404,10 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
     <nav class="hub" data-hub="oyun" aria-labelledby="hub-oyun-title">
       <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-oyun-title">Oyunlar</h1><p class="hub-hesap" id="hub-hesap" aria-live="polite"></p></div>
       <ol class="hub-list">
-        <li style="--i:0"><a href="son-kayit/" data-img="images/anasayfa/son-kayit.webp"><strong>Son Kayıt <em>YENİ · 3B</em></strong><small>Bodrum'da havuzlu bir villa, beş şüpheli, tek gece: katili delillerle bul</small><img src="images/anasayfa/son-kayit.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:1"><a href="son-sefer/" data-img="images/anasayfa/son-sefer.webp"><strong>Son Sefer <em>3B</em></strong><small>Gece yarısı, son vapurdan önce kayıp çantanın sahibini bul</small><img src="images/anasayfa/son-sefer.webp" alt="" loading="lazy"></a></li>
+        <li style="--i:0"><a href="son-kayit/" data-img="images/anasayfa/son-kayit.webp"><strong>Son Kayıt <em>Yeni</em></strong><small>Bodrum'da havuzlu bir villa, beş şüpheli, tek gece: katili delillerle bul</small><img src="images/anasayfa/son-kayit.webp" alt="" loading="lazy"></a></li>
+        <li style="--i:1"><a href="son-sefer/" data-img="images/anasayfa/son-sefer.webp"><strong>Son Sefer</strong><small>Gece yarısı, son vapurdan önce kayıp çantanın sahibini bul</small><img src="images/anasayfa/son-sefer.webp" alt="" loading="lazy"></a></li>
         <li style="--i:2"><a href="dosya-acik/" data-img="images/anasayfa/dosya-acik-vitrin.webp"><strong>Dosya Açık</strong><small>Delilleri incele, şüphelileri sorgula</small><img src="images/anasayfa/dosya-acik-vitrin.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:3"><a href="#birlikte" data-img="images/secimler/qtatil/karavan.webp"><strong>Birlikte oyna</strong><small>Aynı sorular, farklı telefonlar</small><img src="images/secimler/qtatil/karavan.webp" alt="" loading="lazy"></a></li>
+        <li style="--i:3"><a href="#birlikte" data-img="images/story-seri/ask6-a-9b67a63c42.webp"><strong>Birlikte oyna</strong><small>Aynı sorular, farklı telefonlar</small><img src="images/story-seri/ask6-a-9b67a63c42.webp" alt="" loading="lazy"></a></li>
         <li style="--i:4"><a href="#diger-oyunlar" data-img="images/hikaye/orman-kapak.webp"><strong>Hikâyeni seç</strong><small>Seçimlerin hikâyeyi değiştirir</small><img src="images/hikaye/orman-kapak.webp" alt="" loading="lazy"></a></li>
       </ol>
     </nav>
@@ -594,7 +422,7 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
         <p class="notice" id="notice" hidden></p>
         <div class="edition-start">
           <button class="cta ed-button" type="button" id="mix">Karışık başla</button>
-          <a class="ed-together-link" id="togetherEntry" href="#birlikte">Birlikte oyna <span aria-hidden="true">→</span></a>
+          <a class="ed-together-link" id="togetherEntry" href="#birlikte">Birlikte oyna</a>
         </div>
         <div class="modes" id="modes" role="group" aria-label="Anket oyun biçimi">
           <button class="mode" type="button" data-mode="solo" title="Kendi hızında, tek kişilik tur"><b>Tek kişi</b></button>
@@ -658,18 +486,14 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
     </div>
 
     <section class="home-section ed-topics" id="konular" aria-labelledby="konular-baslik">
-      <div class="section-head ed-section-head"><div><h2 id="konular-baslik">Anketler</h2></div><span><span id="topicMode"></span></span></div>
+      <div class="section-head ed-section-head"><div><h2 id="konular-baslik">Konular</h2></div><span><span id="topicMode"></span></span></div>
       <div id="topicModes"></div>
       <div class="cats home-topics" id="cats"></div>
     </section>
 
     <section class="home-section ed-stories" id="diger-oyunlar" aria-labelledby="hikaye-baslik">
       <div class="section-head ed-section-head"><div><h2 id="hikaye-baslik">Hikâyeni seç</h2></div><span id="storyCount"></span></div>
-      <div class="ed-story-feature" id="editionStories" hidden></div>
-      <details class="ed-directory-details">
-        <summary>Tüm hikâyeler <span aria-hidden="true"></span></summary>
-        <div class="cats ed-directory" id="stories"></div>
-      </details>
+      <div class="cats" id="stories"></div>
     </section>
 
     <section class="home-section ed-tournaments" id="turnuvalar" aria-labelledby="turnuva-baslik">
@@ -744,8 +568,8 @@ html[data-look="lacivert"] .gate-oyun .gate-btn,html[data-look="lacivert"] .gate
       <div class="sticker">
         <h2 id="qTitle"></h2>
         <ol>
-          <li id="liA"><button class="choice" type="button" id="choiceA"><span class="arrow" id="arA">▲</span><span id="textA"></span><span class="check" aria-hidden="true">✓</span></button></li>
-          <li id="liB"><button class="choice" type="button" id="choiceB"><span class="arrow" id="arB">▼</span><span id="textB"></span><span class="check" aria-hidden="true">✓</span></button></li>
+          <li id="liA"><button class="choice" type="button" id="choiceA"><span class="arrow" id="arA">A</span><span id="textA"></span><span class="check" aria-hidden="true">✓</span></button></li>
+          <li id="liB"><button class="choice" type="button" id="choiceB"><span class="arrow" id="arB">B</span><span id="textB"></span><span class="check" aria-hidden="true">✓</span></button></li>
         </ol>
       </div>
       <div class="handoff" id="handoff" hidden>
@@ -2695,7 +2519,7 @@ function layout() {
   if (!G) return;
   const wide = G.mode === "crowd" && window.innerWidth > window.innerHeight * 1.15;
   story.classList.toggle("wide", wide);
-  $("arA").textContent = wide ? "◀" : "▲"; $("arB").textContent = wide ? "▶" : "▼";
+  $("arA").textContent = "A"; $("arB").textContent = "B";
 }
 window.addEventListener("resize", layout);
 
@@ -2725,7 +2549,7 @@ function renderQ() {
     $("choice" + U).disabled = false;
     half.setAttribute("aria-label", q[s].x);
     half.classList.remove("picked", "lead"); $("li" + U).classList.remove("picked");
-    $("choice" + U).setAttribute("aria-label", (s === "a" ? "Üstteki: " : "Alttaki: ") + q[s].x);
+    $("choice" + U).setAttribute("aria-label", (s === "a" ? "A: " : "B: ") + q[s].x);
   }
   story.classList.remove("voted");
   const prev = curPick();
@@ -2733,7 +2557,7 @@ function renderQ() {
   if (typeof herkesTemizle === "function") herkesTemizle(q, G.mode === "solo" ? prev : null);
   if (G.mode === "crowd") { renderVotes(); $("hint").innerHTML = "Her tıklama bir oy. Sohbet <b>1</b> ya da <b>2</b> yazsın, sen say. Klavye: <b>1</b> / <b>2</b> oy, <b>Boşluk</b> sonraki soru."; }
   else if (G.mode === "duel") $("hint").innerHTML = `<b>${G.phase}. oyuncu</b> seçiyor. Diğeri bakmasın.`;
-  else $("hint").innerHTML = "Bir şıkka dokun. Yanlış seçtiysen diğerine dokunman yeterli. Klavye: <b>↑</b> / <b>↓</b>, geri <b>←</b>";
+  else $("hint").innerHTML = "Bir şıkka dokun. Yanlış seçtiysen diğerine dokunman yeterli. <span class=\"kbd\">Klavye: <b>1</b> ve <b>2</b> seçer, <b>←</b> geri gider.</span>";
   if (prev && G.mode !== "crowd") $("hint").innerHTML = "Bu soruyu daha önce cevapladın. Değiştirmek için diğer şıkka dokun ya da sonraki soruya geç.";
   navButtons();
   // Never block the answer controls on the network.
@@ -2888,7 +2712,7 @@ function finish() {
     const title = avg < 2000 ? "Şimşek gibi" : avg < 4000 ? "Net kararlı" : avg < 7000 ? "Tartarak seçen" : "Büyük düşünür";
     $("rEyebrow").textContent = `${where} · ${n} soruluk tur bitti`;
     $("rTitle").textContent = title;
-    $("rDesc").textContent = `Soru başına ortalama ${secs(avg)} düşündün. ${up} kez üstteki, ${n - up} kez alttaki dünyayı seçtin.`;
+    $("rDesc").textContent = `Soru başına ortalama ${secs(avg)} düşündün. ${up} kez A, ${n - up} kez B şıkkını seçtin.`;
     facts.append(
       fact("Ortalama karar süresi", secs(avg)),
       fact("En hızlı kararın", secs(g.times[fast]), g.deck[fast][g.picks[fast]].x),
@@ -2930,42 +2754,10 @@ $("toHome").addEventListener("click", goHome);
 <script src="data-test.js?v=20261118a"></script>
 <script src="data-test-gorselleri.js?v=1"></script>
 <script src="data-secim-gorselleri.js?v=20261213sonuc60"></script>
-<script src="app2.js?v=20261219a"></script>
-<script src="app3.js?v=qa14b"></script>
-<script src="yze-edisyon.js?v=20261210a"></script>
+<script src="app2.js?v=20261222a"></script>
+<script src="app3.js?v=20261222a"></script>
 <script src="yze-sade.js?v=20261210a" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "adec79fba5254d5884ee5acb022c88b4"}'></script>
-<script>
-(function () {
-  var rail = document.getElementById("discover-rail");
-  var prev = document.getElementById("discover-prev");
-  var next = document.getElementById("discover-next");
-  var controls = document.getElementById("discover-arrows");
-  var meter = document.getElementById("discover-meter");
-  if (!rail || !prev || !next || !controls || !meter) return;
-  controls.hidden = false;
-  function sync() {
-    var max = Math.max(0, rail.scrollWidth - rail.clientWidth);
-    var ratio = max ? Math.max(0, Math.min(1, rail.scrollLeft / max)) : 0;
-    prev.disabled = rail.scrollLeft <= 2;
-    next.disabled = rail.scrollLeft >= max - 2;
-    meter.style.left = (ratio * 66) + "%";
-  }
-  function move(direction) {
-    var cards = rail.children;
-    if (cards.length < 2) return;
-    var distance = Math.abs(cards[1].offsetLeft - cards[0].offsetLeft);
-    rail.scrollBy({left:direction * distance, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
-  }
-  prev.addEventListener("click", function () { move(-1); });
-  next.addEventListener("click", function () { move(1); });
-  rail.addEventListener("scroll", sync, {passive:true});
-  window.addEventListener("resize", sync, {passive:true});
-  if (window.ResizeObserver) new ResizeObserver(sync).observe(rail);
-  sync();
-})();
-
-</script>
 <script>
 (function () {
   var home = document.getElementById("home");
@@ -3000,6 +2792,8 @@ $("toHome").addEventListener("click", goHome);
   }
   addEventListener("hashchange", route);
   route();
+  // İlk açılışta tarayıcı bağlantıdaki bölüme atlamasın: başlık görünür kalsın.
+  addEventListener("load", function () { if (home.dataset.view === "sec") scrollTo(0, 0); });
   // Kapıdaki iki panel: tıklanan panel ekranı kaplayarak açılır
   document.querySelectorAll(".gate-panel").forEach(function (p) {
     p.addEventListener("click", function (e) {
@@ -3038,7 +2832,7 @@ $("toHome").addEventListener("click", goHome);
 })();
 </script>
 
-<script src="oyun-hesap.js"></script>
+<script src="oyun-hesap.js?v=2"></script>
 <script src="herkes.js?v=1" defer></script>
 <script src="paylas.js?v=1" defer></script>
 <script>

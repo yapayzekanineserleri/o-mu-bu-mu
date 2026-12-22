@@ -187,7 +187,7 @@ function renderMatch() {
   const roundName = ROUND_NAME[phase];
   const nextLabel = phase === 2 ? "Şampiyonu ilan et ›"
     : BR.i + 1 === matches ? `Sonraki tur: ${ROUND_NAME[nextRound]} ›` : "Sonraki eşleşme ›";
-  $("qMode").textContent = `${BR.b.em} ${BR.b.name}`;
+  $("qMode").textContent = BR.b.name;
   $("qCount").textContent = `${BR.log.length + 1} / ${BR.size - 1}`;
   const played = BR.log.length; $("qTrack").style.width = (played / (BR.size - 1) * 100) + "%";
   bracketStageRail(phase);
@@ -318,7 +318,7 @@ function renderTestQ() {
   quizPlain();
   const q = $("quiz"), t = TS.t, item = t.qs[TS.pos], n = t.qs.length;
   q.classList.add("u"); q.style.setProperty("--sticker", `hsl(${t.h} 70% 52%)`);
-  $("qMode").textContent = `${t.em} ${t.name}`;
+  $("qMode").textContent = t.name;
   $("qCount").textContent = `${TS.pos + 1} / ${n}`;
   $("qTrack").style.width = (TS.pos / n * 100) + "%";
   $("qWho").textContent = TS.ans[TS.pos] != null ? "Bu soruyu cevapladın. Değiştirmek için başka bir şıkka dokun." : "Sana en yakın olanı seç.";
@@ -442,7 +442,7 @@ function renderGames() {
     const sub = withProgress(progress)
       ? `${current === classic ? "Klasik kadroya devam et" : "Devam et"} · ${progress.picks.length}/${current.list.length - 1} eşleşme`
       : `${size} aday · ${size - 1} eşleşme${last ? ` · Son şampiyon: ${last}` : ""}`;
-    const card = tile({ h: b.h, em: b.em, name: classicName || b.name, sub, go: () => playBracket(current) });
+    const card = tile({ h: b.h, em: b.em, name: classicName || b.name, sub, art: b.list.map(o => bracketPhoto(b, o.x)).filter(Boolean).slice(0, 2), go: () => playBracket(current) });
     card.dataset.bracketId = b.id;
     if (b.id === "dizi") { card.classList.add("dizi-tile"); card.prepend(el("span", "home-tile-label", "Öne çıkan turnuva")); }
     return card;
@@ -465,7 +465,7 @@ function renderGames() {
   }
   TESTS.forEach(t => {
     const last = ts[t.id];
-    tx.append(tile({ h: t.h, em: t.em, name: t.name, sub: last ? `Sonucun: ${last}` : `${t.qs.length} soru`, go: () => playTest(t) }));
+    tx.append(tile({ h: t.h, em: t.em, name: t.name, art: [`images/testler/${t.id}-01.webp`], sub: last ? `Sonucun: ${last}` : `${t.qs.length} soru`, go: () => playTest(t) }));
   });
   $("brCount").textContent = `${BRACKETS.length} turnuva`;
   $("tsCount").textContent = `${TESTS.length} test`;

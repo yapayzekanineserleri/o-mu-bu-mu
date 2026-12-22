@@ -49,6 +49,12 @@ function panel(...nodes) { const p = $("panel"); p.innerHTML = ""; p.append(...n
 function tile(o) {
   const b = el("button", "cat" + (o.cls ? " " + o.cls : "")); b.type = "button";
   b.style.background = `linear-gradient(155deg, hsl(${o.h} 58% 38%), hsl(${o.h} 62% 16%))`;
+  const art = (o.art || []).filter(Boolean).slice(0, 2);
+  if (art.length) {
+    const box = el("span", "card-art" + (art.length === 1 ? " tek" : "")); box.setAttribute("aria-hidden", "true");
+    art.forEach(src => { const half = el("span", null, o.em); half.append(homeChoiceImage(src, true)); box.append(half); });
+    b.append(box);
+  }
   b.append(el("span", "em", o.em), el("b", null, o.name));
   if (o.sub) b.append(el("small", null, o.sub));
   if (o.badge) b.append(el("span", "ends", o.badge));
@@ -140,10 +146,14 @@ const CODE_RE = /[0-9A-Za-z]{4}(?:-[0-9A-Za-z]{1,4}){1,7}/g;
 const MODE_NAME = { T: "Beni ne kadar tanıyor?", U: "Uyum testi", F: "Aile ve grup anketi", G: "Aile ve grup anketi" };
 
 /* ---------- Paket seçimi ---------- */
+function packArt(p) {
+  const src = typeof PACK_QUESTION_ART === "undefined" ? null : Object.values(PACK_QUESTION_ART[p.id] || {})[0];
+  return src ? [`images/paketler/${src}.svg`] : [];
+}
 function openPacks(kind) {
   const list = PACKS.filter(p => p.modes.includes(kind)).sort((a, b) => kind === "G" ? (b.fam ? 1 : 0) - (a.fam ? 1 : 0) : 0);
   const grid = el("div", "packs");
-  list.forEach(p => grid.append(tile({ h: p.h, em: p.em, name: p.name, sub: `${p.qs.length} soruluk havuz`, go: () => kind === "G" ? newGroup(p) : startPair(kind, p) })));
+  list.forEach(p => grid.append(tile({ h: p.h, em: p.em, name: p.name, art: packArt(p), sub: `${p.qs.length} soruluk havuz`, go: () => kind === "G" ? newGroup(p) : startPair(kind, p) })));
   panel(
     el("p", "eyebrow", "Bir konu paketi seç. Her oyunda paketten rastgele 12 soru gelir."),
     el("h2", null, MODE_NAME[kind]),
@@ -656,7 +666,7 @@ function renderScene() {
   const length = tree ? storyChapterRange(tree, incoming?.path || "") : { min: s.scenes.length, max: s.scenes.length };
   quiz.classList.remove("story-final-mode");
   quiz.classList.add("storymode"); quiz.classList.remove("u"); quiz.style.setProperty("--sticker", `hsl(${s.h} 70% 45%)`);
-  $("qMode").textContent = `${s.em} ${s.title}`;
+  $("qMode").textContent = s.title;
   $("qCount").textContent = `Bölüm ${pos + 1} / ${storyRangeLabel(length)}`;
   $("qTrack").style.width = (pos / length.max * 100) + "%";
   $("qWho").textContent = pos === 0 ? (tree?.intro || s.intro) : "";
@@ -804,12 +814,14 @@ function storyCard(o) {
         return y;
       };
       x.textBaseline = "top";
-      const T = typeof TEMA === "object" ? TEMA : {}, FD = `"${T.fontBaslik || "Barlow Condensed"}", "Arial Narrow", sans-serif`, FB = `"${T.fontMetin || "Onest"}", system-ui, sans-serif`;
+      const T = typeof TEMA === "object" ? TEMA : {}, FD = `"${T.fontBaslik || "Bricolage Grotesque"}", "Arial Narrow", sans-serif`, FB = `"${T.fontMetin || "Onest"}", system-ui, sans-serif`;
       x.fillStyle = T.renkVurgu || "#ffd23f"; x.font = "800 72px " + FD; x.fillText(`${T.baslik1 || "O mu,"} ${T.baslik2 || "bu mu?"}`.toLocaleUpperCase("tr"), 90, 150);
       x.fillStyle = "rgba(255,255,255,.85)"; x.font = "500 46px " + FB;
       let y = wrap(o.kicker, 560, 60, 2);
       x.fillStyle = "#fff"; x.font = "800 156px " + FD;
-      y = wrap(String(o.title).toLocaleUpperCase("tr"), y + 30, 150, 4);
+      const big = String(o.title).toLocaleUpperCase("tr"); let px = 156;
+      while (px > 70 && big.split(" ").some(w => x.measureText(w).width > 900)) { px -= 6; x.font = `800 ${px}px ` + FD; }
+      y = wrap(big, y + 30, Math.round(px * .96), 4);
       x.fillStyle = "rgba(255,255,255,.92)"; x.font = "500 50px " + FB;
       wrap(o.sub, y + 50, 70, 8);
       x.fillStyle = "#fff"; x.font = "700 46px " + FB; x.fillText(HANDLE(), 90, 1740);
@@ -820,7 +832,7 @@ function storyCard(o) {
       out.append(img, side); box.innerHTML = ""; box.append(out);
     } catch (e) {}
   };
-  const f = document.fonts && document.fonts.load ? Promise.all([document.fonts.load(`800 156px "${(typeof TEMA === "object" && TEMA.fontBaslik) || "Barlow Condensed"}"`), document.fonts.load(`500 50px "${(typeof TEMA === "object" && TEMA.fontMetin) || "Onest"}"`)]) : Promise.resolve();
+  const f = document.fonts && document.fonts.load ? Promise.all([document.fonts.load(`800 156px "${(typeof TEMA === "object" && TEMA.fontBaslik) || "Bricolage Grotesque"}"`), document.fonts.load(`500 50px "${(typeof TEMA === "object" && TEMA.fontMetin) || "Onest"}"`)]) : Promise.resolve();
   f.then(draw, draw);
 }
 
@@ -910,7 +922,7 @@ function renderHomeExtra() {
     const archived = storyArchivedSeen(s, tree);
     const sub = storyOwn(tree, "maxDecisions")
       ? `${storyRangeLabel(storyChapterRange(tree))} bölüm${archived.length ? ` · Önceki keşif: ${archived.reduce((n, entry) => n + entry.paths.length, 0)} son` : ""}` : "";
-    st.append(tile({ cls: "tale", h: s.h, em: s.em, name: s.title, sub, badge: `${storySeen(s, tree).length} / ${count} son`, go: () => playStory(s) }));
+    st.append(tile({ cls: "tale", h: s.h, em: s.em, name: s.title, sub, art: [typeof questionPhoto === "function" ? questionPhoto("story-opening", s.id, s.title) : null], badge: `${storySeen(s, tree).length} / ${count} son`, go: () => playStory(s) }));
   });
   const total = ALL.length + QALL.length, done = ALL.filter(q => store.ans[q.id]).length + QALL.filter(q => store.ans[q.id]).length;
   $("quickCount").textContent = `${QCATS.length} liste, ${QALL.length} ikilem`;

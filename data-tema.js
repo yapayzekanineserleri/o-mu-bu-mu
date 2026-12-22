@@ -11,7 +11,7 @@ const TEMA = {
   "renkYazi": "#f4f1ea",
   "renkSoluk": "#9aa0ad",
   "renkCizgi": "#2a2f3b",
-  "fontBaslik": "Barlow Condensed",
+  "fontBaslik": "Bricolage Grotesque",
   "fontMetin": "Onest",
   "turSayisi": 10,
   "duyuru": "",
