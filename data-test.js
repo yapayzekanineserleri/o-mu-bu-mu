@@ -16,8 +16,8 @@ const TESTLER = [
   {q:"Arkadaş grubunda sen kimsin?", o:[["🦁 Lider","fatih"],["🧠 Herkesi idare eden akıllı","hurrem"],["📖 Hikâye anlatan","evliya"],["⚖️ Kavgaları çözen","kanuni"]]},
   {q:"Hangi yeteneğin olsun isterdin?", o:[["🗣️ Yedi dil konuşmak","fatih"],["🏗️ Dünyanın en iyi mimarı olmak","sinan"],["🎭 Herkesi ikna edebilmek","hurrem"],["⛵ Her denizde yön bulmak","barbaros"]]},
   {q:"Bir sorunla karşılaştığında…", o:[["⚔️ Hemen üstüne giderim","barbaros"],["⏳ Sabırla çözüm ararım","sinan"],["♟️ Satranç gibi plan kurarım","hurrem"],["📜 Kurala ve adalete bakarım","kanuni"]]},
-  {q:"Hangi hediye seni daha çok mutlu eder?", o:[["📔 Bir seyahat günlüğü","evliya"],["🗡️ Tarihi bir kılıç","fatih"],["💎 Göz alıcı bir mücevher","hurrem"],["📐 Kaliteli çizim aletleri","sinan"]]},
-  {q:"Tatilde hangisi?", o:[["🏝️ Tekneyle koy koy gezmek","barbaros"],["🏛️ Tarihi şehirleri dolaşmak","evliya"],["🏰 Büyük bir şehri fethedercesine gezmek","fatih"],["🌳 Saray bahçesinde huzur","kanuni"]]},
+  {q:"Hangi hediye seni daha çok mutlu eder?", o:[["📔 Bir seyahat günlüğü","evliya"],["🗡️ Tarihî bir kılıç","fatih"],["💎 Göz alıcı bir mücevher","hurrem"],["📐 Kaliteli çizim aletleri","sinan"]]},
+  {q:"Tatilde hangisi?", o:[["🏝️ Tekneyle koy koy gezmek","barbaros"],["🏛️ Tarihî şehirleri dolaşmak","evliya"],["🏰 Büyük bir şehri fethedercesine gezmek","fatih"],["🌳 Saray bahçesinde huzur","kanuni"]]},
   {q:"İnsanlar seni en çok neyle anar?", o:[["🏆 Cesaretimle","fatih"],["🧩 Zekâmla","hurrem"],["🛠️ Emeğimle","sinan"],["😄 Hikâyelerimle","evliya"]]},
   {q:"Seni en çok ne sinirlendirir?", o:[["😤 Haksızlık","kanuni"],["🐌 Yavaşlık ve kararsızlık","barbaros"],["🤫 Hafife alınmak","hurrem"],["🏠 Bir yere kapanıp kalmak","evliya"]]}
  ]},
@@ -34,7 +34,7 @@ const TESTLER = [
   {q:"İdeal hafta sonun?", o:[["🎉 Kalabalık bir şehir gezintisi","istanbul"],["🏖️ Sahilde uzanmak","antalya"],["☕ Sakin bir kafede kitap","ankara"],["🏞️ Yaylada kamp","trabzon"]]},
   {q:"Kahvaltıda olmazsa olmaz?", o:[["🥐 Boyoz ve yumurta","izmir"],["🧈 Kuymak","trabzon"],["🥯 Simit ve çay","istanbul"],["🌶️ Bol baharatlı kahvaltı","mardin"]]},
   {q:"Hangi kelime seni anlatır?", o:[["⚡ Enerjik","trabzon"],["🕊️ Özgür","izmir"],["📏 Düzenli","ankara"],["🔮 Gizemli","mardin"]]},
-  {q:"Tatil fotoğrafın nasıl olur?", o:[["🌇 Gün batımında deniz","antalya"],["🏰 Tarihi sokaklarda","mardin"],["🌉 Köprü manzaralı","istanbul"],["🚲 Sahil yolunda bisiklet","izmir"]]},
+  {q:"Tatil fotoğrafın nasıl olur?", o:[["🌇 Gün batımında deniz","antalya"],["🏰 Tarihî sokaklarda","mardin"],["🌉 Köprü manzaralı","istanbul"],["🚲 Sahil yolunda bisiklet","izmir"]]},
   {q:"Arkadaşların seni nasıl tanımlar?", o:[["😂 Ortamın neşesi","antalya"],["🤝 Güvenilir dost","ankara"],["🔥 Tutkulu","trabzon"],["🌀 Her an bir şey yapan","istanbul"]]},
   {q:"Hangi müzik?", o:[["🪕 Kemençe ve horon","trabzon"],["🎸 Sahilde gitar","izmir"],["🎻 Klasik konser","ankara"],["🎶 Uzun hava ve türkü","mardin"]]},
   {q:"Yeni bir yerde ilk ne yaparsın?", o:[["🗺️ Önce müzeye","ankara"],["🍽️ Yerel lokantayı bulurum","mardin"],["🏊 Denize girerim","antalya"],["🛍️ Çarşıda kaybolurum","istanbul"]]},
@@ -128,7 +128,7 @@ const TESTLER = [
  qs:[
   {q:"Bir akşam ne yaparsın?", o:[["🕺 Dans edilecek bir mekân","pop"],["🎸 Konser","rock"],["🍽️ Fasıl gecesi","sanat"],["🔥 Ateş başında sohbet","turku"]]},
   {q:"Hangi kelime seni anlatır?", o:[["💔 Duygusal","arabesk"],["🗯️ Keskin","rap"],["🌹 Zarif","sanat"],["🌈 Neşeli","pop"]]},
-  {q:"Seni ne etkiler?", o:[["📜 Güçlü sözler","rap"],["🎻 Ince bir melodi","sanat"],["🏞️ Memleket özlemi","turku"],["⚡ Güçlü bir ritim","rock"]]},
+  {q:"Seni ne etkiler?", o:[["📜 Güçlü sözler","rap"],["🎻 İnce bir melodi","sanat"],["🏞️ Memleket özlemi","turku"],["⚡ Güçlü bir ritim","rock"]]},
   {q:"Kalbin kırıldığında?", o:[["😢 Hüzünlü şarkılarla ağlarım","arabesk"],["✍️ Hissettiklerimi yazarım","rap"],["🪕 Bir türkü açarım","turku"],["💃 Dans edip unuturum","pop"]]},
   {q:"Tarzın?", o:[["🧥 Deri ceket","rock"],["🧢 Bol kıyafet ve şapka","rap"],["👔 Şık ve klasik","sanat"],["✨ Moda neyse o","pop"]]},
   {q:"Hangi yolculuk?", o:[["🚌 Gece otobüsü, cam kenarı","arabesk"],["🏍️ Motorla uzun yol","rock"],["🚂 Köye giden tren","turku"],["✈️ Hafta sonu şehir kaçamağı","pop"]]},
@@ -138,7 +138,7 @@ const TESTLER = [
 {id:"icecek", name:"Hangi Türk içeceğisin?", em:"🍵", h:190,
  results:{
   cay:{t:"Demli Çay", em:"🍵", x:"Her sohbetin, her kahvaltının, her dertleşmenin baş tacısın. Sensiz bir gün düşünülemez."},
-  kahve:{t:"Türk Kahvesi", em:"☕", x:"Az ama öz birisin. Seninle geçen kırk yılın hatırı unutulmaz; derin sohbetlerin insanısın."},
+  kahve:{t:"Türk Kahvesi", em:"☕", x:"Az ama öz birisin. Bir fincanının kırk yıl hatırı var; derin sohbetlerin insanısın."},
   ayran:{t:"Ayran", em:"🥛", x:"Ferah, sade ve dürüstsün. Her yemeğe, her ortama uyarsın; seninle her şey daha hafif."},
   salgam:{t:"Şalgam", em:"🧃", x:"Ya çok seversin ya hiç; sen de öylesin. Karakterli, güçlü ve unutulmazsın."},
   salep:{t:"Salep", em:"🌸", x:"Sıcacık ve yumuşaksın. Soğuk günlerde herkesin aradığı o tatlı sığınaksın."},
@@ -168,7 +168,7 @@ const TESTLER = [
   {q:"Valizinde mutlaka?", o:[["🤿 Dalış maskesi","kas"],["👗 Şık kıyafetler","bodrum"],["🧥 Yağmurluk","uzungol"],["📷 Fotoğraf makinesi","safranbolu"]]},
   {q:"Akşam ne yaparsın?", o:[["🎶 Canlı müzik","bodrum"],["🌌 Yıldız izlerim","kapadokya"],["🍽️ Butik bir restoran","alacati"],["🏘️ Konakta sohbet","safranbolu"]]},
   {q:"Seni en iyi anlatan?", o:[["🌊 Özgürlük","kas"],["🌫️ Huzur","uzungol"],["✨ Hayal","kapadokya"],["🎨 Estetik","alacati"]]},
-  {q:"Hangi aktivite?", o:[["🚤 Tekne turu","kas"],["🎈 Balon turu","kapadokya"],["🏄 Rüzgâr sörfü","alacati"],["🏛️ Tarihi ev gezisi","safranbolu"]]},
+  {q:"Hangi aktivite?", o:[["🚤 Tekne turu","kas"],["🎈 Balon turu","kapadokya"],["🏄 Rüzgâr sörfü","alacati"],["🏛️ Tarihî ev gezisi","safranbolu"]]},
   {q:"Tatil arkadaşın?", o:[["👯 Kalabalık bir grup","bodrum"],["🧍 Tek başıma","uzungol"],["💑 Sevgilim","kapadokya"],["👨‍👩‍👧 Ailem","safranbolu"]]},
   {q:"Hediyelik olarak ne alırsın?", o:[["🍬 Lokum","safranbolu"],["🧿 El yapımı takı","kas"],["🌿 Bitki çayı","uzungol"],["👜 Butik çanta","alacati"]]},
   {q:"Tatilden dönerken hissin?", o:[["🎉 Eğlencenin bitmesine üzgün","bodrum"],["🔋 Tamamen dinlenmiş","uzungol"],["🧭 Yeni yerler keşfetmiş","kas"],["💭 Rüyadan uyanmış gibi","kapadokya"]]}

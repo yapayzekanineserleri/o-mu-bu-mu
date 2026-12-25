@@ -355,12 +355,19 @@ function applyLook(name, remember) {
 })();
 </script>
 <link rel="stylesheet" href="hikaye.css?v=20261213hikaye3">
-<link rel="stylesheet" href="yze-tasarim.css?v=20261222a">
+<link rel="stylesheet" href="yze-tasarim.css?v=20261225a">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <div class="wrap edition refinery" id="home">
+  <script>
+  /* Açılış ekranı sayfa çizilmeden belli olur; menüler bir an görünüp kaybolmaz. */
+  (function(){var h=location.hash.slice(1),d=document.getElementById("home").dataset;
+    if(h==="anketler"||h==="oyunlar"){d.view="hub";d.hub=h==="oyunlar"?"oyun":"anket";}
+    else if(!h||h==="giris"||h==="home"||h==="home-content"||!/^(anket-oyna|konular|turnuvalar|sonuc-testleri|hizli-secim|hizli-baslik|birlikte|diger-oyunlar|dosya-acik)$/.test(h))d.view="gate";
+    else d.view="wait";})();
+  </script>
   <a class="home-skip" href="#home-content">İçeriğe geç</a>
   <header class="edition-header">
     <a class="home-signature" href="#home" aria-label="YZEAnket ana sayfası">
@@ -373,7 +380,7 @@ function applyLook(name, remember) {
   <main id="home-content" tabindex="-1">
     <section class="gate" aria-label="Ne yapmak istersin?">
       <a class="gate-panel gate-anket" href="#anketler" data-go="anketler">
-        <span class="gate-bg gate-mosaic" aria-hidden="true"><img src="images/secimler/qtatil/deniz-tatili.webp" alt=""><img src="images/secimler/qtatil/kayak-tatili.webp" alt=""></span>
+        <span class="gate-bg gate-mosaic" aria-hidden="true"><img src="images/story-pilot/19-a.webp" alt="" fetchpriority="high"><img src="images/story-pilot/19-b.webp" alt="" fetchpriority="high"></span>
         <span class="gate-copy">
           <strong>Anketler</strong>
           <span class="gate-sub">O mu, bu mu? İkilemler, turnuvalar ve sonuç testleri.</span>
@@ -394,21 +401,21 @@ function applyLook(name, remember) {
     <nav class="hub" data-hub="anket" aria-labelledby="hub-anket-title">
       <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-anket-title">Anketler</h1></div>
       <ol class="hub-list">
-        <li style="--i:0"><a href="#anket-oyna" data-img="images/secimler/qtatil/deniz-tatili.webp"><strong>Rastgele ikilem</strong><small>10 soruluk karışık tura başla</small><img src="images/secimler/qtatil/deniz-tatili.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:1"><a href="#konular" data-img="images/secimler/qtatil/festival.webp"><strong>Konular</strong><small>Kategorilere ayrılmış yüzlerce anket</small><img src="images/secimler/qtatil/festival.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:2"><a href="#turnuvalar" data-img="images/anasayfa/diziler.webp"><strong>Turnuvalar</strong><small>Eşleşmelerde seç, şampiyonunu bul</small><img src="images/anasayfa/diziler.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:3"><a href="#sonuc-testleri" data-img="images/secimler/qtatil/kamp.webp"><strong>Sonuç testleri</strong><small>Seçimlerin seni nereye çıkarıyor?</small><img src="images/secimler/qtatil/kamp.webp" alt="" loading="lazy"></a></li>
+        <li style="--i:0"><a href="#anket-oyna"><span class="hub-bg ikili" aria-hidden="true"><img src="images/story-seri/ikilem6-a-8f3a084a23.webp" alt=""><img src="images/story-seri/ikilem6-b-1a13bbea04.webp" alt=""></span><span class="hub-yazi"><strong>Rastgele ikilem</strong><small>10 soruluk karışık tura başla</small></span></a></li>
+        <li style="--i:1"><a href="#konular"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/fantastik12-b-62a0865eae.webp" alt=""></span><span class="hub-yazi"><strong>Konular</strong><small>18 konuda 432 ikilem</small></span></a></li>
+        <li style="--i:2"><a href="#turnuvalar"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/oyun6-a-31930003b3.webp" alt=""></span><span class="hub-yazi"><strong>Turnuvalar</strong><small>Eşleşmelerde seç, şampiyonunu bul</small></span></a></li>
+        <li style="--i:3"><a href="#sonuc-testleri"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/hayvan5-a-2db8c19bf2.webp" alt=""></span><span class="hub-yazi"><strong>Sonuç testleri</strong><small>Sekiz soruda hangi karakter olduğunu öğren</small></span></a></li>
       </ol>
     </nav>
 
     <nav class="hub" data-hub="oyun" aria-labelledby="hub-oyun-title">
       <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-oyun-title">Oyunlar</h1><p class="hub-hesap" id="hub-hesap" aria-live="polite"></p></div>
       <ol class="hub-list">
-        <li style="--i:0"><a href="son-kayit/" data-img="images/anasayfa/son-kayit.webp"><strong>Son Kayıt <em>Yeni</em></strong><small>Bodrum'da havuzlu bir villa, beş şüpheli, tek gece: katili delillerle bul</small><img src="images/anasayfa/son-kayit.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:1"><a href="son-sefer/" data-img="images/anasayfa/son-sefer.webp"><strong>Son Sefer</strong><small>Gece yarısı, son vapurdan önce kayıp çantanın sahibini bul</small><img src="images/anasayfa/son-sefer.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:2"><a href="dosya-acik/" data-img="images/anasayfa/dosya-acik-vitrin.webp"><strong>Dosya Açık</strong><small>Delilleri incele, şüphelileri sorgula</small><img src="images/anasayfa/dosya-acik-vitrin.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:3"><a href="#birlikte" data-img="images/story-seri/ask6-a-9b67a63c42.webp"><strong>Birlikte oyna</strong><small>Aynı sorular, farklı telefonlar</small><img src="images/story-seri/ask6-a-9b67a63c42.webp" alt="" loading="lazy"></a></li>
-        <li style="--i:4"><a href="#diger-oyunlar" data-img="images/hikaye/orman-kapak.webp"><strong>Hikâyeni seç</strong><small>Seçimlerin hikâyeyi değiştirir</small><img src="images/hikaye/orman-kapak.webp" alt="" loading="lazy"></a></li>
+        <li style="--i:0"><a href="son-kayit/"><span class="hub-bg" aria-hidden="true"><img src="images/anasayfa/son-kayit.webp" alt=""></span><span class="hub-yazi"><strong>Son Kayıt <em>Yeni</em></strong><small>Bodrum'da bir villa, beş şüpheli, tek gece</small></span></a></li>
+        <li style="--i:1"><a href="son-sefer/"><span class="hub-bg" aria-hidden="true"><img src="images/anasayfa/son-sefer.webp" alt=""></span><span class="hub-yazi"><strong>Son Sefer</strong><small>Son vapurdan önce çantanın sahibini bul</small></span></a></li>
+        <li style="--i:2"><a href="dosya-acik/"><span class="hub-bg" aria-hidden="true"><img src="images/anasayfa/dosya-acik-vitrin.webp" alt=""></span><span class="hub-yazi"><strong>Dosya Açık</strong><small>Delilleri incele, şüphelileri sorgula</small></span></a></li>
+        <li style="--i:3"><a href="#birlikte"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/ask6-a-9b67a63c42.webp" alt=""></span><span class="hub-yazi"><strong>Birlikte oyna</strong><small>Aynı sorular, farklı telefonlar</small></span></a></li>
+        <li style="--i:4"><a href="#diger-oyunlar"><span class="hub-bg" aria-hidden="true"><img src="images/hikaye/orman-kapak.webp" alt=""></span><span class="hub-yazi"><strong>Hikâyeni seç</strong><small>30 hikâye, her seçimde başka bir son</small></span></a></li>
       </ol>
     </nav>
 
@@ -630,7 +637,7 @@ function applyLook(name, remember) {
   </div>
 </section>
 
-<script src="data-anket.js?v=qa14b"></script>
+<script src="data-anket.js?v=20261225a"></script>
 <script src="data-hizli.js?v=20261118a"></script>
 <script src="data-pair0.js?v=20261118a"></script>
 <script src="data-paketler.js?v=20261211p"></script>
@@ -1373,7 +1380,7 @@ const STORY_PHOTOS = new Map(Object.entries({
     "images/story-seri/turkiye16-a-a0f3bd9407.webp",
     "images/story-seri/turkiye16-b-e264588de8.webp"
   ],
-  "🛒 Pazarda her şeyi tadarak almak / 🏪 Markette hiçbir şeyi tatmadan almak": [
+  "🛒 Pazarda tadarak seçmek, ama poşetleri eve taşımak / 🏪 Markette tatmadan almak, ama siparişin kapına gelmesi": [
     "images/story-seri/turkiye19-a-8c24d68e23.webp",
     "images/story-seri/turkiye19-b-746c0e1005.webp"
   ],
@@ -1665,7 +1672,7 @@ const STORY_PHOTOS = new Map(Object.entries({
     "images/story-seri/oyun10-a-e17cd9b612.webp",
     "images/story-seri/oyun10-b-bc8cb272d6.webp"
   ],
-  "🤖 Bütün kararlarını yapay zekâya bıraktırmak / 🪙 Bütün kararlarını yazı turayla vermek": [
+  "🤖 Bütün kararlarını yapay zekâya bırakmak / 🪙 Bütün kararlarını yazı turayla vermek": [
     "images/story-seri/oyun12-a-c2a0f5a28b.webp",
     "images/story-seri/oyun12-b-4d18dbde01.webp"
   ],
@@ -1741,11 +1748,11 @@ const STORY_PHOTOS = new Map(Object.entries({
     "images/story-seri/spor11-a-b895b7e0c8.webp",
     "images/story-seri/spor11-b-7da01772ac.webp"
   ],
-  "🙈 Sen bir yıl boyunca tek maç izleyemeyeceksin / 📺 Her maçı izlersin, takım şampiyon olamaz": [
+  "🙈 Takımın şampiyon olur, ama sen bir yıl tek maç izleyemezsin / 📺 Her maçı izlersin, ama takımın şampiyon olamaz": [
     "images/story-seri/spor12-a-265d7be9a7.webp",
     "images/story-seri/spor12-b-f36e36f964.webp"
   ],
-  "🌍 Milli takımın Dünya Kupası'nda yarı final oynaması / 🏆 Takımının Avrupa'da şampiyon olması": [
+  "🌍 Millî takımın Dünya Kupası'nda yarı final oynaması / 🏆 Takımının Avrupa'da şampiyon olması": [
     "images/story-seri/spor15-a-29e5466e64.webp",
     "images/story-seri/spor15-b-1abfc32a63.webp"
   ],
@@ -1809,7 +1816,7 @@ const STORY_PHOTOS = new Map(Object.entries({
     "images/story-seri/turkiye18-a-19b97d6402.webp",
     "images/story-seri/turkiye18-b-b7d0d12f19.webp"
   ],
-  "📺 Akşam haberlerini ailecek izlemek / 🔇 Kumandanın ömür boyu hiç sende olmaması": [
+  "📺 Her akşam haberleri ailecek izlemek zorunda olmak / 🔇 Evde kumandanın hiçbir zaman sende olmaması": [
     "images/story-seri/turkiye21-a-16516f64c1.webp",
     "images/story-seri/turkiye21-b-f5d8700cd9.webp"
   ],
@@ -1957,7 +1964,7 @@ const STORY_PHOTOS = new Map(Object.entries({
     "images/story-seri/ikilem22-a-7439b7ecf3.webp",
     "images/story-seri/ikilem22-b-029bdd3bd2.webp"
   ],
-  "💔 Hiç büyük aşk yaşamamak ama hiç acı da çekmemek / ❤️‍🩹 İkisini de sonuna kadar yaşamak": [
+  "🌿 Ne büyük acı ne büyük sevinç, hep sakin bir hayat / ❤️‍🩹 Acısıyla sevinciyle her duyguyu sonuna kadar yaşamak": [
     "images/story-seri/ikilem23-a-a79a5c0827.webp",
     "images/story-seri/ikilem23-b-cf39c2468c.webp"
   ],
@@ -2029,7 +2036,7 @@ const STORY_PHOTOS = new Map(Object.entries({
     "images/story-seri/vicdan0-a-79e65abef4.webp",
     "images/story-seri/vicdan0-b-ba1835ae3f.webp"
   ],
-  "🗣️ Hemen söylemek / 🤐 Emin olana kadar susmak": [
+  "🗣️ Arkadaşına hemen söylemek / 🤐 Karışmayıp kendisinin fark etmesini beklemek": [
     "images/story-seri/vicdan1-a-051d42626a.webp",
     "images/story-seri/vicdan1-b-0daf487276.webp"
   ],
@@ -2161,7 +2168,7 @@ const STORY_PHOTOS = new Map(Object.entries({
     "images/story-seri/utanc18-a-003ffd9f5a.webp",
     "images/story-seri/utanc18-b-8589f4b64b.webp"
   ],
-  "🙃 \"Nasılsın?\" sorusuna \"Sen de\" diye cevap vermek / 🫡 Kalabalıkta adın yanlış okununca yine de ayağa kalkmak": [
+  "🙃 \"Nasılsın?\" sorusuna \"Sen de\" diye cevap vermek / 🫡 Kalabalıkta başkasının adı okununca ayağa kalkmak": [
     "images/story-seri/utanc22-a-b97a50f4b4.webp",
     "images/story-seri/utanc22-b-a8fa9822f0.webp"
   ],
@@ -2750,12 +2757,12 @@ $("toHome").addEventListener("click", goHome);
 
 
 </script>
-<script src="data-turnuva.js?v=20261118a"></script>
-<script src="data-test.js?v=20261118a"></script>
-<script src="data-test-gorselleri.js?v=1"></script>
+<script src="data-turnuva.js?v=20261225a"></script>
+<script src="data-test.js?v=20261225a"></script>
+<script src="data-test-gorselleri.js?v=20261225a"></script>
 <script src="data-secim-gorselleri.js?v=20261213sonuc60"></script>
 <script src="app2.js?v=20261222a"></script>
-<script src="app3.js?v=20261222a"></script>
+<script src="app3.js?v=20261225a"></script>
 <script src="yze-sade.js?v=20261210a" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "adec79fba5254d5884ee5acb022c88b4"}'></script>
 <script>
