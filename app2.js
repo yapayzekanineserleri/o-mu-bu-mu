@@ -29,7 +29,7 @@ function showOnly(id) {
     }
   }
   if (id === "result") {
-    const labels = {"konular":"Konulara", "anket-oyna":"Rastgele ikileme", "diger-oyunlar":"Hikâyelere", "birlikte":"Birlikte oynamaya", "sonuc-testleri":"Testlere", "turnuvalar":"Turnuvalara"};
+    const labels = {"konular":"Konulara", "anket-oyna":"Rastgele ikileme", "diger-oyunlar":"Hikâyelere", "birlikte":"Testlere", "sonuc-testleri":"Testlere", "turnuvalar":"Turnuvalara"};
     $("toHome").textContent = (labels[gameSection] || "Menüye") + " dön";
   }
   ["home", "play", "quiz", "share", "result"].forEach(v => $(v).hidden = v !== id);
@@ -151,14 +151,14 @@ function packArt(p) {
   return src ? [`images/paketler/${src}.svg`] : [];
 }
 function openPacks(kind) {
-  const list = PACKS.filter(p => p.modes.includes(kind)).sort((a, b) => kind === "G" ? (b.fam ? 1 : 0) - (a.fam ? 1 : 0) : 0);
+  const list = PACKS.filter(p => p.modes.includes(kind)).sort((a, b) => kind === "G" ? (b.fam ? 1 : 0) - (a.fam ? 1 : 0) : (b.id === "biz" ? 1 : 0) - (a.id === "biz" ? 1 : 0));
   const grid = el("div", "packs");
-  list.forEach(p => grid.append(tile({ h: p.h, em: p.em, name: p.name, art: packArt(p), sub: `${p.qs.length} soruluk havuz`, go: () => kind === "G" ? newGroup(p) : startPair(kind, p) })));
+  list.forEach(p => grid.append(tile({ h: p.h, em: p.em, name: p.name, art: packArt(p), sub: p.id === "biz" ? "Eşler ve sevgililer için" : `${p.qs.length} soru`, go: () => kind === "G" ? newGroup(p) : startPair(kind, p) })));
   panel(
-    el("p", "eyebrow", "Bir konu paketi seç. Her oyunda paketten rastgele 12 soru gelir."),
+    el("p", "eyebrow", kind === "T" ? "1. Konu seç, 12 soruyu cevapla. 2. Bağlantıyı gönder. 3. Kaçını bildiğini gör." : "Bir konu seç, karşına 12 soru gelsin."),
     el("h2", null, MODE_NAME[kind]),
     grid,
-    (() => { const r = el("div", "ractions"); r.append(btn("Ana sayfa", "pill", goHome)); return r; })()
+    (() => { const r = el("div", "ractions"); r.append(btn("← Testler", "pill", goHome)); return r; })()
   );
 }
 
@@ -240,21 +240,22 @@ $("qBack").addEventListener("click", () => { if (S && !$("quiz").hidden && $("qu
 $("qExit").addEventListener("click", goHome);
 
 function pairShare() {
-  const code = fmtCode(encCode(P.kind, P.pack, P.seed, P.a, null, P.pool)), msg = `O mu, bu mu? “${MODE_NAME[P.kind]}” oyununa davetlisin (${P.pack.name}). Siteyi aç, “Kodun mu var?” kutusuna yapıştır: ${code}`;
+  const code = fmtCode(encCode(P.kind, P.pack, P.seed, P.a, null, P.pool)), link = location.href.split("#")[0] + "#kod-" + code.toLowerCase(),
+    msg = (P.kind === "T" ? "Beni ne kadar tanıyorsun? 12 soruyu cevapladım, sen tahmin et:" : "Uyum testini çözdüm, sıra sende. Bakalım yüzde kaç uyumluyuz:") + " " + (framed ? "yzeanket.com, Testler, “Oyun kodum var”: " + code : link);
   setHash("kod-" + code.toLowerCase());
   const acts = el("div", "ractions");
   acts.append(
-    btn("Davet mesajını kopyala", "pill solid", b => copyTo(b, msg)),
-    framed ? "" : btn("Bağlantıyı kopyala", "pill", b => copyTo(b, location.href.split("#")[0] + "#kod-" + code.toLowerCase())),
+    btn("Bağlantıyı gönder", "pill solid", b => navigator.share ? navigator.share({ text: msg }).catch(e => { if (e.name !== "AbortError") copyTo(b, msg); }) : copyTo(b, msg)),
+    framed ? "" : btn("Bağlantıyı kopyala", "pill", b => copyTo(b, link)),
     btn("Aynı telefonda devam et", "pill", () => { P.role = "B"; P.b = []; P.pos = 0; showOnly("quiz"); renderPairQ(); }),
     btn("Ana sayfa", "pill", goHome)
   );
   panel(
     el("p", "eyebrow", `${MODE_NAME[P.kind]} · ${P.pack.name}`),
-    el("h2", null, "Kodun hazır"),
+    el("h2", null, "Şimdi sıra onda"),
     el("p", "desc", P.kind === "T"
-      ? "Bu kodu karşı tarafa gönder. O da aynı 12 soruda senin ne cevap verdiğini tahmin edecek."
-      : "Bu kodu karşı tarafa gönder. O da aynı 12 soruyu kendisi için cevaplayacak."),
+      ? "Bağlantıyı gönder. O da aynı 12 soruda senin ne cevap verdiğini tahmin etsin."
+      : "Bağlantıyı gönder. O da aynı 12 soruyu kendisi için cevaplasın."),
     el("div", "codebox", code),
     acts,
     el("p", "sendback", "Sonucu sen nasıl göreceksin? O bitirince ekranında bir sonuç kodu çıkacak. Sana göndersin; aynı kutuya yapıştırınca sonucu sen de görürsün.")
@@ -289,7 +290,7 @@ function pairResult() {
   });
   $("rExtra").hidden = false; $("rCode").textContent = code;
   setHash("kod-" + code.toLowerCase());
-  lastText = `O mu, bu mu? ${MODE_NAME[P.kind]} (${P.pack.name}): ${big}, ${title}.\nSonucu görmek için bu kodu sitedeki “Kodun mu var?” kutusuna yapıştır: ${code}\n${HANDLE()}`;
+  lastText = `O mu, bu mu? ${MODE_NAME[P.kind]} (${P.pack.name}): ${big}, ${title}.\nSonucu görmek için bu kodu sitede Testler, “Oyun kodum var” kutusuna yapıştır: ${code}\n${HANDLE()}`;
   const kind = P.kind;
   $("again").textContent = "Yeni oyun ›"; againFn = () => openPacks(kind);
   storyCard({ kicker: `${MODE_NAME[kind]} · ${P.pack.name}`, title: big, sub: title, h: tahmin ? 338 : 262 });
@@ -299,7 +300,7 @@ function pairResult() {
 function newGroup(pack) {
   track(`aile/${pack.id}`, `Aile anketi: ${pack.name}`);
   const seed = Math.floor(Math.random() * 46656), code = fmtCode(encCode("G", pack, seed, null, null, pack.pool));
-  const msg = `O mu, bu mu? “${pack.name}” anketini başlattım. Siteyi aç, “Kodun mu var?” kutusuna şunu yapıştır: ${code}\nBitince çıkan cevap satırını bu gruba at.`;
+  const msg = `O mu, bu mu? “${pack.name}” anketini başlattım. yzeanket.com’da Testler’i aç, “Oyun kodum var” kutusuna şunu yapıştır: ${code}\nBitince çıkan cevap satırını bu gruba at.`;
   const acts = el("div", "ractions");
   acts.append(btn("Davet mesajını kopyala", "pill solid", b => copyTo(b, msg)), btn("Ben de cevaplayayım ›", "pill", () => nameStep(pack, seed, pack.pool)), btn("Ana sayfa", "pill", goHome));
   const steps = el("ul", "rows");
@@ -329,7 +330,7 @@ function groupDone() {
   acts.append(btn("Cevap satırımı kopyala", "pill solid", b => copyTo(b, line)), btn("Ana sayfa", "pill", goHome));
   panel(
     el("p", "eyebrow", `Aile ve grup anketi · ${P.pack.name}`), el("h2", null, "Cevabın hazır"),
-    el("p", "desc", "Bu satırı gruba gönder. Herkes gönderdikten sonra biri bütün satırları kopyalayıp ana sayfadaki “Kodun mu var?” kutusuna yapıştırsın."),
+    el("p", "desc", "Bu satırı gruba gönder. Herkes gönderdikten sonra biri bütün satırları kopyalayıp Testler’deki “Oyun kodum var” kutusuna yapıştırsın."),
     el("div", "copyline", line), acts,
     el("p", "eyebrow", "Kendi cevabın bu telefonda saklandı; sonuçları bu telefonda birleştirirsen satırını ayrıca yapıştırmana gerek yok.")
   );

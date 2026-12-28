@@ -54,13 +54,15 @@ html[data-look="lacivert"] :is(.play,.quiz,.result){background:
 .site-nav{display:flex;gap:clamp(2px,1vw,10px)}
 .site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;border-radius:999px;transition:color .2s,background .2s}
 .site-nav a:hover{color:var(--ink)}
-#home[data-hub="anket"] .site-nav a[href="#anketler"],#home[data-hub="oyun"] .site-nav a[href="#oyunlar"]{color:var(--ink);background:color-mix(in srgb,var(--ink) 11%,transparent)}
+@media (max-width:480px){.edition-identity{display:none}.site-nav a{padding:0 13px}}
+#home[data-hub="anket"] .site-nav a[href="#anketler"],#home[data-hub="test"] .site-nav a[href="#testler"],#home[data-hub="oyun"] .site-nav a[href="#oyunlar"]{color:var(--ink);background:color-mix(in srgb,var(--ink) 11%,transparent)}
 
 /* ---- Görünümler ---- */
 main#home-content{flex:1;width:100%;max-width:calc(var(--page) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter);outline:none}
 #home[data-view] #home-content>*{display:none!important}
 #home[data-view="gate"] #home-content>.gate{display:flex!important}
 #home[data-view="hub"][data-hub="anket"] #home-content>.hub[data-hub="anket"],
+#home[data-view="hub"][data-hub="test"] #home-content>.hub[data-hub="test"],
 #home[data-view="hub"][data-hub="oyun"] #home-content>.hub[data-hub="oyun"]{display:block!important}
 #home[data-view="sec"] #home-content>.secbar{display:flex!important}
 #home[data-view="sec"][data-sec="birlikte"] #home-content>#birlikte,
@@ -77,7 +79,7 @@ html:has(#home[data-view="gate"]:not([hidden])),html:has(#home[data-view="gate"]
 /* ---- Giriş kapısı ---- */
 .gate{position:fixed;inset:0;z-index:60;display:none;background:var(--night);overflow:hidden}
 .gate-panel{container-type:inline-size;position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-end;padding:clamp(24px,4.4vw,68px);color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:flex-grow .7s cubic-bezier(.65,0,.2,1);-webkit-tap-highlight-color:transparent}
-.gate-oyun{box-shadow:-2px 0 0 #fff}
+.gate-test,.gate-oyun{box-shadow:-2px 0 0 #fff}
 .gate-bg{position:absolute;inset:0;z-index:-2;transition:transform 1.2s var(--ease),filter .6s}
 .gate-bg img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
 .gate-mosaic{display:grid;grid-template-rows:1fr 1fr;gap:2px;background:#fff}
@@ -90,28 +92,30 @@ html:has(#home[data-view="gate"]:not([hidden])),html:has(#home[data-view="gate"]
 .gate-sub{color:#e6e3f2;font-size:clamp(15px,1.25vw,19px);line-height:1.45;max-width:34ch;transition:opacity .35s}
 .gate-btn{justify-self:start;margin-top:8px;display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#c5bbff;color:#17123a;font:700 17px/1 var(--font-body);transition:opacity .35s,background .2s}
 .gate-oyun .gate-btn{background:#9fe1cb;color:#0b2019}
+.gate-test .gate-btn{background:#ffc7d9;color:#3a0f20}
+.gate-test::after{background:linear-gradient(180deg,#3a102033 0,#3a10201a 40%,#2a0c18e0 84%,#230913 100%)}
+.gate-test .gate-bg img{object-position:34% 40%}
 .gate-panel:hover .gate-btn{background:#fff}
-.gate-logo{position:absolute;left:50%;top:clamp(20px,4.4vh,46px);translate:-50% 0;z-index:3;display:grid;justify-items:center;gap:10px;pointer-events:none;transition:left .7s cubic-bezier(.65,0,.2,1)}
-.gate-logo img{width:clamp(68px,6.6vw,94px);height:clamp(68px,6.6vw,94px);border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 12px 36px #0009}
+.gate-logo{position:absolute;left:clamp(20px,2.6vw,40px);top:clamp(18px,3vh,32px);z-index:3;display:flex;align-items:center;gap:12px;pointer-events:none}
+.gate-logo img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 12px 36px #0009}
 .gate-logo b{font:800 17px/1 var(--font-display);color:#17123a;background:#fff;padding:7px 13px 8px;border-radius:999px}
 @media (hover:hover) and (min-width:761px){
-  .gate:has(.gate-anket:hover) .gate-anket,.gate:has(.gate-oyun:hover) .gate-oyun{flex-grow:1.35}
-  .gate:has(.gate-anket:hover) .gate-logo{left:57.45%}.gate:has(.gate-oyun:hover) .gate-logo{left:42.55%}
+  .gate-panel:hover{flex-grow:1.35}
   .gate:has(.gate-panel:hover) .gate-panel:not(:hover) .gate-bg{filter:saturate(.45) brightness(.62)}
-  .gate:has(.gate-panel:hover) .gate-panel:not(:hover) :is(.gate-sub,.gate-btn){opacity:0}
 }
-.gate.go-anket .gate-anket,.gate.go-oyun .gate-oyun{flex-grow:30!important}
-.gate.go-anket .gate-oyun,.gate.go-oyun .gate-anket{flex-grow:0!important;padding:0}
-.gate:is(.go-anket,.go-oyun) :is(.gate-copy,.gate-logo){opacity:0;transition:opacity .3s}
+.gate.go-anket .gate-anket,.gate.go-test .gate-test,.gate.go-oyun .gate-oyun{flex-grow:30!important}
+.gate.go-anket :is(.gate-test,.gate-oyun),.gate.go-test :is(.gate-anket,.gate-oyun),.gate.go-oyun :is(.gate-anket,.gate-test){flex-grow:0!important;padding:0}
+.gate:is(.go-anket,.go-test,.go-oyun) :is(.gate-copy,.gate-logo){opacity:0;transition:opacity .3s}
 @media (max-width:760px){
   .gate{flex-direction:column}
-  .gate-panel{padding:22px 22px 28px}
+  .gate-panel{padding:16px 22px 20px}
   .gate-mosaic{grid-template:1fr/1fr 1fr}
-  .gate-oyun{box-shadow:0 -2px 0 #fff}
+  .gate-test,.gate-oyun{box-shadow:0 -2px 0 #fff}
   .gate-panel strong{font-size:clamp(46px,15.5cqi,76px)}
   .gate-copy{gap:9px}.gate-btn{min-height:46px;padding:0 22px;font-size:15px;margin-top:4px}
-  .gate-anket .gate-copy{padding-bottom:20px}
-  .gate-logo{top:50%;translate:-50% -50%}.gate-logo b{display:none}.gate-logo img{width:66px;height:66px}
+  .gate-btn{display:none}
+  .gate-test .gate-bg img{object-position:50% 22%}
+  .gate-logo{left:18px;top:16px}.gate-logo img{width:46px;height:46px;box-shadow:0 0 0 2px #fff}
 }
 
 /* ---- Bölüm başlıkları ---- */
@@ -130,7 +134,7 @@ html:has(#home[data-view="gate"]:not([hidden])),html:has(#home[data-view="gate"]
 #home[data-view="hub"] .edition-header{background:var(--night);backdrop-filter:none;-webkit-backdrop-filter:none}
 #home:not([data-view]) #home-content>*,#home[data-view="wait"] #home-content>*{display:none!important}
 .hub-top{display:flex;align-items:center;justify-content:flex-end;padding:10px max(var(--gutter),calc((100vw - var(--page))/2))}
-.hub[data-hub="anket"] .hub-top,.hub-top .hub-back{display:none}
+.hub:is([data-hub="anket"],[data-hub="test"]) .hub-top,.hub-top .hub-back{display:none}
 .hub-top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hub-hesap{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;color:var(--muted);font-size:14px}
 .hub-hesap b{color:var(--ink)}
@@ -142,6 +146,9 @@ html:has(#home[data-view="gate"]:not([hidden])),html:has(#home[data-view="gate"]
 .hub-bg img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
 .hub-bg.ikili{grid-template-rows:1fr 1fr;gap:3px;background:var(--ink)}
 .hub-list a[href="#turnuvalar"] img{object-position:78% 50%}
+.hub-list a[href="#beni-tani"] img{object-position:92% 50%}
+.hub-list a[href="#uyum-testi"] img{object-position:12% 50%}
+.hub-list a[href="canli/"] img{object-position:16% 50%}
 .hub-list a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 38%,#0d0b1ecc 78%,#0d0b1ef2)}
 .hub-yazi{display:grid;gap:10px;padding:clamp(18px,2vw,32px)}
 .hub-list strong{font:800 clamp(30px,3.3vw,54px)/.98 var(--font-display);letter-spacing:-.04em}
@@ -167,6 +174,12 @@ html:has(#home[data-view="gate"]:not([hidden])),html:has(#home[data-view="gate"]
   .hub-yazi{gap:6px;padding:18px var(--gutter)}
   .hub-top{justify-content:flex-start}
 }
+/* Testler: gönderilen kodu açma satırı */
+.hub-kod{margin:0;padding:22px max(var(--gutter),calc((100vw - var(--page))/2));background:var(--card);border-top:3px solid var(--ink);color:var(--ink)}
+.hub-kod summary{cursor:pointer;font-size:clamp(22px,2.2vw,30px)}
+.hub-kod form{max-width:720px}
+.hub-kod .err{color:#ffa3a3}html.light .hub-kod .err{color:#981f33}
+@media (min-width:901px){.hub[data-hub="test"] .hub-list strong{font-size:clamp(26px,2.7vw,46px)}}
 .hub-zoom{position:fixed;z-index:9999;overflow:hidden;border-radius:var(--r-m);pointer-events:none;transition:all .5s cubic-bezier(.65,0,.2,1)}
 .hub-zoom img{width:100%;height:100%;object-fit:cover}
 .hub-zoom.full{border-radius:0}.hub-zoom.out{opacity:0;transition:opacity .3s}

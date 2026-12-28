@@ -355,7 +355,7 @@ function applyLook(name, remember) {
 })();
 </script>
 <link rel="stylesheet" href="hikaye.css?v=20261213hikaye3">
-<link rel="stylesheet" href="yze-tasarim.css?v=20261225a">
+<link rel="stylesheet" href="yze-tasarim.css?v=20261228a">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -374,7 +374,7 @@ function applyLook(name, remember) {
       <img class="brand-robot" src="images/logo/robot-256.webp" alt="" width="42" height="42">
       <span class="edition-identity"><b>YZEAnket</b></span>
     </a>
-    <nav class="site-nav" aria-label="Ana bölümler"><a href="#anketler">Anketler</a><a href="#oyunlar">Oyunlar</a></nav>
+    <nav class="site-nav" aria-label="Ana bölümler"><a href="#anketler">Anketler</a><a href="#testler">Testler</a><a href="#oyunlar">Oyunlar</a></nav>
   </header>
 
   <main id="home-content" tabindex="-1">
@@ -383,15 +383,23 @@ function applyLook(name, remember) {
         <span class="gate-bg gate-mosaic" aria-hidden="true"><img src="images/story-pilot/19-a.webp" alt="" fetchpriority="high"><img src="images/story-pilot/19-b.webp" alt="" fetchpriority="high"></span>
         <span class="gate-copy">
           <strong>Anketler</strong>
-          <span class="gate-sub">O mu, bu mu? İkilemler, turnuvalar ve sonuç testleri.</span>
+          <span class="gate-sub">O mu, bu mu? İkilemler ve turnuvalar.</span>
           <span class="gate-btn">Anketlere gir</span>
+        </span>
+      </a>
+      <a class="gate-panel gate-test" href="#testler" data-go="testler">
+        <span class="gate-bg" aria-hidden="true"><img src="images/story-seri/ask8-a-607727a49d.webp" alt="" fetchpriority="high"></span>
+        <span class="gate-copy">
+          <strong>Testler</strong>
+          <span class="gate-sub">Eşin seni ne kadar tanıyor? Uyum ve kişilik testleri.</span>
+          <span class="gate-btn">Testlere gir</span>
         </span>
       </a>
       <a class="gate-panel gate-oyun" href="#oyunlar" data-go="oyunlar">
         <span class="gate-bg" aria-hidden="true"><img src="images/anasayfa/son-sefer.webp" alt=""></span>
         <span class="gate-copy">
           <strong>Oyunlar</strong>
-          <span class="gate-sub">3B dedektif oyunları, seçimli hikâyeler ve arkadaşınla oynayacakların.</span>
+          <span class="gate-sub">3B dedektif oyunları ve seçimli hikâyeler.</span>
           <span class="gate-btn">Oyunlara gir</span>
         </span>
       </a>
@@ -404,8 +412,25 @@ function applyLook(name, remember) {
         <li style="--i:0"><a href="#anket-oyna"><span class="hub-bg ikili" aria-hidden="true"><img src="images/story-seri/ikilem6-a-8f3a084a23.webp" alt=""><img src="images/story-seri/ikilem6-b-1a13bbea04.webp" alt=""></span><span class="hub-yazi"><strong>Rastgele ikilem</strong><small>10 soruluk karışık tura başla</small></span></a></li>
         <li style="--i:1"><a href="#konular"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/fantastik12-b-62a0865eae.webp" alt=""></span><span class="hub-yazi"><strong>Konular</strong><small>18 konuda 432 ikilem</small></span></a></li>
         <li style="--i:2"><a href="#turnuvalar"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/oyun6-a-31930003b3.webp" alt=""></span><span class="hub-yazi"><strong>Turnuvalar</strong><small>Eşleşmelerde seç, şampiyonunu bul</small></span></a></li>
-        <li style="--i:3"><a href="#sonuc-testleri"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/hayvan5-a-2db8c19bf2.webp" alt=""></span><span class="hub-yazi"><strong>Sonuç testleri</strong><small>Sekiz soruda hangi karakter olduğunu öğren</small></span></a></li>
       </ol>
+    </nav>
+
+    <nav class="hub" data-hub="test" aria-labelledby="hub-test-title">
+      <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-test-title">Testler</h1></div>
+      <ol class="hub-list">
+        <li style="--i:0"><a href="#beni-tani"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/ask6-a-9b67a63c42.webp" alt=""></span><span class="hub-yazi"><strong>Beni ne kadar tanıyor?</strong><small>Sen cevapla, eşin ya da arkadaşın tahmin etsin</small></span></a></li>
+        <li style="--i:1"><a href="#uyum-testi"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/ask14-b-3e0694fca4.webp" alt=""></span><span class="hub-yazi"><strong>Uyum testi</strong><small>İkiniz de cevaplayın, uyum yüzdeniz çıksın</small></span></a></li>
+        <li style="--i:2"><a href="#sonuc-testleri"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/hayvan5-a-2db8c19bf2.webp" alt=""></span><span class="hub-yazi"><strong>Sen kimsin?</strong><small>Sekiz soruda hangi karakter olduğunu öğren</small></span></a></li>
+        <li style="--i:3"><a href="#aile-anketi"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/ask12-a-670e3bd29c.webp" alt=""></span><span class="hub-yazi"><strong>Aile ve grup</strong><small>Herkes cevaplasın, ortak kararınızı görün</small></span></a></li>
+        <li style="--i:4"><a href="canli/"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/ask16-a-a435d09e76.webp" alt=""></span><span class="hub-yazi"><strong>Canlı oda</strong><small>İki telefon, aynı anda aynı sorular</small></span></a></li>
+      </ol>
+        <details class="join join-fold hub-kod">
+        <summary>Oyun kodum var</summary>
+        <form id="joinForm">
+          <div class="joinrow"><textarea id="joinCode" rows="2" autocomplete="off" spellcheck="false" placeholder="Oyun kodunu yapıştır" aria-label="Oyun kodu"></textarea><button class="pill solid" type="submit">Aç</button></div>
+          <small class="err" id="joinErr" hidden></small>
+        </form>
+      </details>
     </nav>
 
     <nav class="hub" data-hub="oyun" aria-labelledby="hub-oyun-title">
@@ -414,8 +439,7 @@ function applyLook(name, remember) {
         <li style="--i:0"><a href="son-kayit/"><span class="hub-bg" aria-hidden="true"><img src="images/anasayfa/son-kayit.webp" alt=""></span><span class="hub-yazi"><strong>Son Kayıt <em>Yeni</em></strong><small>Bodrum'da bir villa, beş şüpheli, tek gece</small></span></a></li>
         <li style="--i:1"><a href="son-sefer/"><span class="hub-bg" aria-hidden="true"><img src="images/anasayfa/son-sefer.webp" alt=""></span><span class="hub-yazi"><strong>Son Sefer</strong><small>Son vapurdan önce çantanın sahibini bul</small></span></a></li>
         <li style="--i:2"><a href="dosya-acik/"><span class="hub-bg" aria-hidden="true"><img src="images/anasayfa/dosya-acik-vitrin.webp" alt=""></span><span class="hub-yazi"><strong>Dosya Açık</strong><small>Delilleri incele, şüphelileri sorgula</small></span></a></li>
-        <li style="--i:3"><a href="#birlikte"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/ask6-a-9b67a63c42.webp" alt=""></span><span class="hub-yazi"><strong>Birlikte oyna</strong><small>Aynı sorular, farklı telefonlar</small></span></a></li>
-        <li style="--i:4"><a href="#diger-oyunlar"><span class="hub-bg" aria-hidden="true"><img src="images/hikaye/orman-kapak.webp" alt=""></span><span class="hub-yazi"><strong>Hikâyeni seç</strong><small>30 hikâye, her seçimde başka bir son</small></span></a></li>
+        <li style="--i:3"><a href="#diger-oyunlar"><span class="hub-bg" aria-hidden="true"><img src="images/hikaye/orman-kapak.webp" alt=""></span><span class="hub-yazi"><strong>Hikâyeni seç</strong><small>30 hikâye, her seçimde başka bir son</small></span></a></li>
       </ol>
     </nav>
 
@@ -429,7 +453,7 @@ function applyLook(name, remember) {
         <p class="notice" id="notice" hidden></p>
         <div class="edition-start">
           <button class="cta ed-button" type="button" id="mix">Karışık başla</button>
-          <a class="ed-together-link" id="togetherEntry" href="#birlikte">Birlikte oyna</a>
+          <a class="ed-together-link" id="togetherEntry" href="#testler">Eşinle, arkadaşınla</a>
         </div>
         <div class="modes" id="modes" role="group" aria-label="Anket oyun biçimi">
           <button class="mode" type="button" data-mode="solo" title="Kendi hızında, tek kişilik tur"><b>Tek kişi</b></button>
@@ -457,13 +481,6 @@ function applyLook(name, remember) {
         <button class="ptile know" type="button" id="pairT"><b>Beni ne kadar tanıyor?</b><small>12 soruyu cevapla, arkadaşın seçimlerini tahmin etsin.</small></button>
         <button class="ptile match" type="button" id="pairU"><b>Uyum testi</b><small>İkiniz de cevaplayın, kaç seçiminiz aynı görün.</small></button>
         <button class="ptile fam" type="button" id="grpNew"><b>Aile ve grup anketi</b><small>Davet koduyla cevapları toplayın, ortak kararınızı görün.</small></button>
-        <details class="ptile join join-fold">
-          <summary>Oyun kodum var</summary>
-          <form id="joinForm">
-            <div class="joinrow"><textarea id="joinCode" rows="2" autocomplete="off" spellcheck="false" placeholder="Oyun kodunu yapıştır" aria-label="Oyun kodu"></textarea><button class="pill solid" type="submit">Aç</button></div>
-            <small class="err" id="joinErr" hidden></small>
-          </form>
-        </details>
       </div>
     </section>
 
@@ -516,7 +533,7 @@ function applyLook(name, remember) {
       <p class="photo-credits"><a href="gorsel-kaynaklari.html">Görsel kaynakları ve lisanslar</a></p>
       </section>
       <section class="home-section ed-tests" id="sonuc-testleri" aria-labelledby="testler-baslik">
-        <div class="section-head ed-section-head"><div><h2 id="testler-baslik">Sonuç testleri</h2></div><span id="tsCount"></span></div>
+        <div class="section-head ed-section-head"><div><h2 id="testler-baslik">Sen kimsin?</h2></div><span id="tsCount"></span></div>
         <div class="cats ed-directory" id="tests"></div>
       </section>
     </div>
@@ -2761,7 +2778,7 @@ $("toHome").addEventListener("click", goHome);
 <script src="data-test.js?v=20261225a"></script>
 <script src="data-test-gorselleri.js?v=20261225a"></script>
 <script src="data-secim-gorselleri.js?v=20261213sonuc60"></script>
-<script src="app2.js?v=20261222a"></script>
+<script src="app2.js?v=20261228a"></script>
 <script src="app3.js?v=20261225a"></script>
 <script src="yze-sade.js?v=20261210a" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "adec79fba5254d5884ee5acb022c88b4"}'></script>
@@ -2770,21 +2787,22 @@ $("toHome").addEventListener("click", goHome);
   var home = document.getElementById("home");
   if (!home) return;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var SEC = {"anket-oyna":"anket","konular":"anket","turnuvalar":"anket","sonuc-testleri":"anket","hizli-secim":"anket","birlikte":"oyun","diger-oyunlar":"oyun","dosya-acik":"oyun"};
-  var NAMES = {"anket-oyna":"Rastgele ikilem","konular":"Konular","turnuvalar":"Turnuvalar","sonuc-testleri":"Sonuç testleri","hizli-secim":"Turnuvalar","birlikte":"Birlikte oyna","diger-oyunlar":"Hikâyeni seç","dosya-acik":"Dosya Açık"};
+  var SEC = {"anket-oyna":"anket","konular":"anket","turnuvalar":"anket","sonuc-testleri":"test","hizli-secim":"anket","diger-oyunlar":"oyun","dosya-acik":"oyun"};
+  var NAMES = {"anket-oyna":"Rastgele ikilem","konular":"Konular","turnuvalar":"Turnuvalar","sonuc-testleri":"Sen kimsin?","hizli-secim":"Turnuvalar","birlikte":"Birlikte oyna","diger-oyunlar":"Hikâyeni seç","dosya-acik":"Dosya Açık"};
+  var TEST = {"beni-tani":"pairT","uyum-testi":"pairU","aile-anketi":"grpNew"};
   var gate = home.querySelector(".gate");
   function set(view, hub, sec) {
     var changed = home.dataset.view !== view || home.dataset.sec !== (sec || "") || home.dataset.hub !== (hub || "");
     home.dataset.view = view; home.dataset.hub = hub || ""; home.dataset.sec = sec || "";
     if (view === "sec") {
       var back = document.getElementById("secBack");
-      back.href = hub === "oyun" ? "#oyunlar" : "#anketler";
-      back.textContent = hub === "oyun" ? "← Oyunlar" : "← Anketler";
+      back.href = hub === "oyun" ? "#oyunlar" : hub === "test" ? "#testler" : "#anketler";
+      back.textContent = hub === "oyun" ? "← Oyunlar" : hub === "test" ? "← Testler" : "← Anketler";
       const caption = document.getElementById("secName");
       caption.textContent = NAMES[sec] || "";
       caption.hidden = document.getElementById(sec)?.querySelector("h2")?.textContent.trim() === caption.textContent;
     }
-    if (gate) gate.classList.remove("go-anket", "go-oyun");
+    if (gate) gate.classList.remove("go-anket", "go-test", "go-oyun");
     if (changed) { scrollTo(0, 0); requestAnimationFrame(function () { scrollTo(0, 0); }); setTimeout(function () { scrollTo(0, 0); }, 60); }
   }
   function route() {
@@ -2792,6 +2810,11 @@ $("toHome").addEventListener("click", goHome);
     if (!h || h === "giris" || h === "home" || h === "home-content") return set("gate");
     if (h === "anketler") return set("hub", "anket");
     if (h === "oyunlar") return set("hub", "oyun");
+    if (h === "testler" || h === "birlikte") return set("hub", "test"); // #birlikte: eski bağlantılar
+    if (TEST[h]) { // paylaşılabilir kısa yol: testi doğrudan açar, geri tuşu Testler'e döner
+      set("hub", "test"); history.replaceState(history.state, "", "#testler");
+      document.getElementById(TEST[h]).click(); return;
+    }
     if (h === "hizli-secim" || h === "hizli-baslik") return set("sec", "anket", "turnuvalar");
     if (SEC[h]) return set("sec", SEC[h], h);
     // Oda kodu gibi başka bağlantılar: görünümü bozmadan bırak; ilk açılışta kapı göster
@@ -2808,7 +2831,7 @@ $("toHome").addEventListener("click", goHome);
       e.preventDefault();
       var to = p.dataset.go;
       if (reduce) { location.hash = to; return; }
-      gate.classList.add(to === "anketler" ? "go-anket" : "go-oyun");
+      gate.classList.add(to === "anketler" ? "go-anket" : to === "testler" ? "go-test" : "go-oyun");
       setTimeout(function () { location.hash = to; }, 620);
     });
   });
@@ -2835,7 +2858,7 @@ $("toHome").addEventListener("click", goHome);
     // "Rastgele ikilem" menüde "10 soruluk karışık tura başla" der: ara ekran yerine tur doğrudan açılır.
     if (href === "#anket-oyna") setTimeout(function () { if (typeof start === "function" && home.dataset.sec === "anket-oyna") start(null); }, 40);
   }
-  addEventListener("pageshow", function () { document.querySelectorAll(".hub-zoom").forEach(function (n) { n.remove(); }); if (gate) gate.classList.remove("go-anket", "go-oyun"); });
+  addEventListener("pageshow", function () { document.querySelectorAll(".hub-zoom").forEach(function (n) { n.remove(); }); if (gate) gate.classList.remove("go-anket", "go-test", "go-oyun"); });
 })();
 </script>
 
