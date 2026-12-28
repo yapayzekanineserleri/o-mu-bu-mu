@@ -106,3 +106,42 @@ ${s[2]} ilk bilgi kaynağın hangisi?|Kayıtlar|Tanıklar|Çevredeki izler|Kendi
 ${s[3]} yeni bir fikir geldi. Ne yaparsın?|Bildiğim yolda kalırım|Onay ararım|Önce küçük ölçekte denerim|Hemen uygularım
 ${s[4]} zamanını nasıl ayarlarsın?|Akışına bırakırım|Bir bitiş saati seçerim|İşleri sıraya dizerim|Gecikme payı da koyarım
 ${s[5]} nasıl bir iz bırakmak istersin?|Bir gülümseme|Güzel bir anı|Tekrarlanan bir buluşma|Kalıcı bir eser`;
+
+// İlk turda soyut özellikler yerine her dünyanın kendi kararlarını kullan.
+const KARAR={
+osmanli:[
+'Rıhtım için yer öneririm|İskele çizimini yaparım|Ustalarla iş bölümü yaparım|Limanın bütün işlerini yönetirim',
+'Kendi defterimden ilerlerim|Bir kılavuzla çalışırım|Keşif ekibi kurarım|Tüm birliklerin görüşlerini toplarım',
+'Eski haritaları karşılaştırırım|Kayıkçılara sorarım|Akışı kıyıdan gözlerim|Yatağı yerinde ölçerim',
+'Bilinen yolda kalırım|Önce haber beklerim|Girişe kadar keşfe çıkarım|Geçidi aşmayı denerim',
+'Hazırlığı yolda yaparım|Varış noktasını belirlerim|Konakları sıraya dizerim|Yedek güzergâh ve erzak planlarım',
+'Bir meclisteki neşe|Dilden dile dolaşan bir yolculuk|Ustadan çırağa geçen bir hüner|Yüzyıllar sonra okunan bir eser'],
+efsane:[
+'Kuyunun yerini tarif ederim|Su taşırım|Köylüleri nöbete bölerim|Yeni su yolunun sorumluluğunu alırım',
+'Yalnız yola çıkarım|Sırrımı tek bir dosta açarım|Üç yol arkadaşı seçerim|Bütün köyü aramaya çağırırım',
+'Eski bir masalı okurum|Mağaradan dönenlere sorarım|Uzaktan iz sürerim|Mağarayı incelerim',
+'Geldiğim patikadan dönerim|Gün ışığını beklerim|Meşaleyle birkaç adım atarım|Sesin peşinden giderim',
+'İlk kapıyı açarım|En büyük kapıyı ararım|İşaretleri sıraya dizerim|Kapıları ve dönüş yolunu haritalarım',
+'Kahramanın son şakası|Birlikte kutlanan zafer|Her bahar tekrarlanan şölen|Taşa kazınmış bir destan'],
+yesilcam:[
+'İmza veririm|Afişleri asarım|Esnafı toplarım|Salonun işletmesini üstlenirim',
+'Tek başıma hazırlarım|Bir arkadaşımla kurarım|Oyuncularla görev paylaşırım|Bütün mahalleyi sahneye katarım',
+'Eski adres defterini okurum|Postacıya sorarım|Sokağa gelenleri izlerim|Teslimat yolunu yürürüm',
+'Sabahki vapuru seçer|Gişeden haber bekler|İskeleye kadar koşup bakar|Kestirmeden hemen yola çıkar',
+'Oyunculara bırakırım|Buluşma yerini seçerim|Sahneyi prova ederim|İkinci bir final de hazırlarım',
+'Bir bakışta kopan kahkaha|Filmin son sahnesi|Her yıl birlikte izlenen bir film|Gelecek kuşaklara kalan bir hikâye'],
+mahalle:[
+'Bir öneri bırakırım|Fidan dikerim|Gönüllüleri toplarım|Park projesini yönetirim',
+'Kendi yemeğimi getiririm|Yan komşumla pişiririm|Birkaç evle menüyü paylaşırım|Sokağın tamamıyla sofra kurarım',
+'Son görüldüğü adresi okurum|Esnafa sorarım|Pencereden bahçeyi izlerim|Sokakları tek tek dolaşırım',
+'Şenliği ertelerim|Yağmurun dinmesini beklerim|Üstü kapalı küçük bir alan denerim|Meydanı çadırlarla hemen düzenlerim',
+'Takımlar gelince başlarız|Bitiş saatini belirlerim|Fikstürü önceden çıkarırım|Yedek saha ve hakem ayarlarım',
+'Bir komşunun gülümsemesi|Unutulmayan bir sokak şenliği|Her ay yapılan takas pazarı|Çocukların kullanacağı bir kütüphane']
+};
+for(const [id,secimler] of Object.entries(KARAR)){
+ GRUP[id]=GRUP[id].trim().split('\n').map((line,i)=>{
+  const fields=line.split('|');
+  fields.splice(2,4,...secimler[i].split('|'));
+  return fields.join('|');
+ }).join('\n');
+}
