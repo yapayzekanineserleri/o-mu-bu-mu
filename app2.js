@@ -18,6 +18,23 @@ if (typeof MAIN_POLL_REVISIONS !== "undefined") {
   }
 }
 
+// Konusu değişen sorularda eski fotoğraf ve eski ilerleme kullanılmaz.
+if (typeof POLL_20261229 !== "undefined") {
+  for (const q of ALL) {
+    const edit = POLL_20261229[q.id];
+    if (!edit) continue;
+    const [title, left, right, icons] = edit;
+    q.id += "-r4";
+    q.t = title;
+    q.a.x = left;
+    q.b.x = right;
+    if (icons) {
+      [q.a.e, q.b.e] = Array.from(icons);
+      q.photos = ["a", "b"].map(side => `images/beta29/${q.id.slice(0, -3)}-${side}.webp`);
+    }
+  }
+}
+
 /* ---------- Ortak yardımcılar ---------- */
 const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 const setHash = h => { try { history.replaceState(history.state, "", h ? "#" + h : location.pathname + location.search); } catch (e) { try { location.hash = h; } catch (e2) {} } };
@@ -138,7 +155,7 @@ function decCode(raw) {
   const pool = L === 17 || L === 29 ? pack.pools[0] : pack.pools.slice().reverse().find(n => chkFor(pack, body, n) === last);
   if (!pool) return null;
   const seed = parseInt(rest.slice(0, 3), 36); if (isNaN(seed)) return null;
-  const N = L === 16 || L === 26 ? SORU_N : PAIR_N, qs = pickPair(pack, seed, pool, N), d = rest.slice(3).split("").map(c => B36.indexOf(c));
+  const N = kind === "G" || L === 16 || L === 26 ? SORU_N : PAIR_N, qs = pickPair(pack, seed, pool, N), d = rest.slice(3).split("").map(c => B36.indexOf(c));
   if (d.some((v, i) => v < 0 || v >= qs[i % N].o.length)) return null;
   return { kind, pack, seed, pool, qs, a: d.slice(0, N), b: d.length > N ? d.slice(N) : null };
 }
@@ -154,9 +171,9 @@ function packArt(p) {
 function openPacks(kind) {
   const list = PACKS.filter(p => p.modes.includes(kind)).sort((a, b) => kind === "G" ? (b.fam ? 1 : 0) - (a.fam ? 1 : 0) : (b.id === "biz" ? 1 : 0) - (a.id === "biz" ? 1 : 0));
   const grid = el("div", "packs");
-  list.forEach(p => grid.append(tile({ h: p.h, em: p.em, name: p.name, art: packArt(p), sub: p.id === "biz" ? "Eşler ve sevgililer için" : `${p.qs.length} soru`, go: () => kind === "G" ? newGroup(p) : startPair(kind, p) })));
+  list.forEach(p => grid.append(tile({ h: p.h, em: p.em, name: p.name, art: packArt(p), sub: p.id === "biz" ? "Eşler ve sevgililer için" : `${p.qs.length} soruluk havuz`, go: () => kind === "G" ? newGroup(p) : startPair(kind, p) })));
   panel(
-    el("p", "eyebrow", kind === "T" ? "1. Konu seç, 10 soruyu cevapla. 2. Bağlantıyı gönder. 3. Kaçını bildiğini gör." : "Bir konu seç, karşına 10 soru gelsin."),
+    el("p", "eyebrow", kind === "T" ? "1. Konu seç, 10 soruyu cevapla. 2. Yanıtlarını içeren bağlantıyı güvendiğin kişiye gönder. 3. Kaçını bildiğini gör." : "Bir konu seç. Havuzdan 10 soru gelecek. Cevap kodunu alanlar seçimlerini görebilir."),
     el("h2", null, MODE_NAME[kind]),
     grid,
     (() => { const r = el("div", "ractions"); r.append(btn("← Testler", "pill", goHome)); return r; })()
@@ -173,6 +190,7 @@ function startPair(kind, pack) {
   showOnly("quiz"); renderPairQ();
 }
 function quizPlain() {
+  $("quiz").scrollTop = 0;
   $("qPackArt")?.remove();
   const q = $("quiz"); q.classList.remove("storymode", "story-final-mode"); q.style.removeProperty("--sticker");
   $("qStory").hidden = true; $("qNext").hidden = true; $("qText").hidden = false; $("qOpts").hidden = false;
@@ -255,8 +273,8 @@ function pairShare() {
     el("p", "eyebrow", `${MODE_NAME[P.kind]} · ${P.pack.name}`),
     el("h2", null, "Şimdi sıra onda"),
     el("p", "desc", P.kind === "T"
-      ? "Bağlantıyı gönder. O da aynı 10 soruda senin ne cevap verdiğini tahmin etsin."
-      : "Bağlantıyı gönder. O da aynı 10 soruyu kendisi için cevaplasın."),
+      ? "Yanıtlarını içeren bağlantıyı güvendiğin kişiye gönder. O da aynı 10 soruda senin ne cevap verdiğini tahmin etsin."
+      : "Yanıtlarını içeren bağlantıyı güvendiğin kişiye gönder. O da aynı 10 soruyu kendisi için cevaplasın."),
     el("div", "codebox", code),
     acts,
     el("p", "sendback", "Sonucu sen nasıl göreceksin? O bitirince ekranında bir sonuç kodu çıkacak. Sana göndersin; aynı kutuya yapıştırınca sonucu sen de görürsün.")
@@ -304,42 +322,43 @@ function pairResult() {
 }
 
 /* ---------- Aile ve grup anketi ---------- */
+const sessionGroups = Object.create(null);
 function newGroup(pack) {
   track(`aile/${pack.id}`, `Aile anketi: ${pack.name}`);
   const seed = Math.floor(Math.random() * 46656), code = fmtCode(encCode("G", pack, seed, null, null, pack.pool));
-  const msg = `O mu, bu mu? “${pack.name}” anketini başlattım. yzeanket.com’da Testler’i aç, “Oyun kodum var” kutusuna şunu yapıştır: ${code}\nBitince çıkan cevap satırını bu gruba at.`;
+  const msg = `O mu, bu mu? “${pack.name}” anketini başlattım. yzeanket.com’da Testler’i aç, “Oyun kodum var” kutusuna şunu yapıştır: ${code}\nTakma ad kullan. Cevap satırını paylaşırsan gruptakiler seçimlerini görebilir.`;
   const acts = el("div", "ractions");
   acts.append(btn("Davet mesajını kopyala", "pill solid", b => copyTo(b, msg)), btn("Ben de cevaplayayım ›", "pill", () => nameStep(pack, seed, pack.pool)), btn("Ana sayfa", "pill", goHome));
   const steps = el("ul", "rows");
-  ["Davet mesajını aile ya da arkadaş grubuna gönder.", "Herkes kodu girip adını yazar, 10 soruyu cevaplar.", "Herkes kendi cevap satırını gruba atar.", "Biri gruptaki bütün cevap satırlarını kopyalayıp “Oyun kodum var” kutusuna yapıştırır: ortak sonuç çıkar."]
+  ["Davet mesajını aile ya da arkadaş grubuna gönder.", "Herkes kodu girip takma adını yazar, 10 soruyu cevaplar.", "Herkes kendi cevap satırını gruba atar.", "Biri gruptaki bütün cevap satırlarını kopyalayıp “Oyun kodum var” kutusuna yapıştırır: ortak sonuç çıkar."]
     .forEach((t, i) => { const li = el("li"); li.append(el("span", "m", String(i + 1)), el("span", null, t)); steps.append(li); });
   panel(el("p", "eyebrow", `Aile ve grup anketi · ${pack.name}`), el("h2", null, "Davet kodu"), el("div", "codebox", code), acts, steps);
 }
 function nameStep(pack, seed, pool) {
   pool = pool || pack.pool;
-  const input = el("input", "field"); input.type = "text"; input.maxLength = 16; input.placeholder = "Örneğin: Ayşe"; input.id = "nameField"; input.setAttribute("aria-label", "Adın");
+  const input = el("input", "field"); input.type = "text"; input.maxLength = 16; input.placeholder = "Örneğin: Çınar"; input.id = "nameField"; input.autocomplete = "off"; input.setAttribute("aria-label", "Takma adın");
   const err = el("p", "eyebrow", "");
   const go = () => {
     const name = input.value.replace(/[:👉\]\[\n]/g, "").trim();
-    if (!name) { err.textContent = "Sonuçta kimin ne dediği görünsün diye bir ad yaz."; input.focus(); return; }
+    if (!/^[A-Za-zÇĞİÖŞÜçğıöşü]{2,16}$/.test(name)) { err.textContent = "Yalnızca harflerden oluşan 2–16 karakterlik bir takma ad yaz."; input.focus(); return; }
     P = { kind: "F", pack, seed, pool, qs: pickPair(pack, seed, pool), role: "A", a: [], b: [], pos: 0, name };
     showOnly("quiz"); renderPairQ();
   };
   input.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
   const acts = el("div", "ractions"); acts.append(btn("Başla ›", "pill solid", go), btn("Ana sayfa", "pill", goHome));
-  panel(el("p", "eyebrow", `Aile ve grup anketi · ${pack.name}`), el("h2", null, "Adın ne?"), input, err, acts);
+  panel(el("p", "eyebrow", `Aile ve grup anketi · ${pack.name}`), el("h2", null, "Takma adını seç"), el("p", "desc", "Gerçek adını yazma. Grup içinde farklı bir takma ad seç. Cevap kodunu alanlar yanıtlarını görebilir. Kodunu yalnızca güvendiğin kişilerle paylaş."), input, err, acts);
   setTimeout(() => input.focus(), 50);
 }
 function groupDone() {
   const code = fmtCode(encCode("F", P.pack, P.seed, P.a, null, P.pool)), line = `${P.name} 👉 ${code}`, key = P.pack.ch + P.seed + "/" + P.pool + "/" + P.qs.length;
-  const mine = lsGet("omubumu-grp", {}); mine[key] = line; lsSet("omubumu-grp", mine);
+  sessionGroups[key] = line;
   const acts = el("div", "ractions");
   acts.append(btn("Cevap satırımı kopyala", "pill solid", b => copyTo(b, line)), btn("Ana sayfa", "pill", goHome));
   panel(
     el("p", "eyebrow", `Aile ve grup anketi · ${P.pack.name}`), el("h2", null, "Cevabın hazır"),
-    el("p", "desc", "Bu satırı gruba gönder. Herkes gönderdikten sonra biri bütün satırları kopyalayıp Testler’deki “Oyun kodum var” kutusuna yapıştırsın."),
+    el("p", "desc", "Bu satır yanıtlarını içerir. Paylaşmak istersen yalnızca bu gruba gönder. Herkes gönderdikten sonra biri bütün satırları kopyalayıp Testler’deki “Oyun kodum var” kutusuna yapıştırsın."),
     el("div", "copyline", line), acts,
-    el("p", "eyebrow", "Kendi cevabın bu telefonda saklandı; sonuçları bu telefonda birleştirirsen satırını ayrıca yapıştırmana gerek yok.")
+    el("p", "eyebrow", "Sayfayı yenilemeden burada birleştirirsen yanıtın otomatik eklenir. Daha sonra kullanmak için kendi satırını kopyala.")
   );
 }
 function parseCodes(text) {
@@ -370,11 +389,14 @@ function joinAny(text) {
 function mergeGroup(fs) {
   const groups = {};
   fs.forEach(d => { const k = d.pack.ch + d.seed + "/" + d.pool + (d.qs.length === PAIR_N ? "" : "/" + d.qs.length); (groups[k] = groups[k] || []).push(d); });
+  if (Object.keys(groups).length > 1) return "Birden fazla davet var. Sadece aynı davete ait cevapları birleştir.";
   const key = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length)[0], list = groups[key];
-  const own = lsGet("omubumu-grp", {})[key];
+  const own = sessionGroups[key];
   if (own) { const o = parseCodes(own)[0]; if (o && !list.some(d => d.a.join("") === o.a.join("") && d.name === o.name)) list.push(o); }
   const seen = {}, people = [];
   list.forEach(d => { const id = d.name + "|" + d.a.join(""); if (seen[id]) return; seen[id] = 1; people.push({ name: d.name || `Kişi ${people.length + 1}`, a: d.a }); });
+  const aliases = people.map(p => p.name.toLocaleLowerCase("tr"));
+  if (new Set(aliases).size !== aliases.length) return "Aynı takma adla farklı cevaplar var. Her katılımcı için farklı bir takma ad kullan.";
   if (people.length < 2) return "Sonuç için en az iki kişinin cevap satırı gerekli. Gruptaki satırların hepsini birlikte yapıştır.";
   groupResult(list[0].pack, list[0].qs, people);
   return null;
@@ -393,7 +415,7 @@ function groupResult(pack, qs, people) {
     t.append(el("span", "q", q.s));
     if (tops.length === 1) {
       const o = q.o[tops[0]];
-      t.append(max === n ? `Herkes: ${o.e} ${o.x}` : `Çoğunluk: ${o.e} ${o.x} (${max} / ${n})`);
+      t.append(max === n ? `Herkes: ${o.e} ${o.x}` : `En çok oy alan: ${o.e} ${o.x} (${max} / ${n})`);
       const others = people.filter(p => p.a[i] !== tops[0]).map(p => `${p.name}: ${q.o[p.a[i]].x}`);
       if (others.length) t.append(el("span", "q", others.join(" · ")));
     } else {
@@ -406,19 +428,15 @@ function groupResult(pack, qs, people) {
   const match = (x, y) => x.a.filter((v, i) => v === y.a[i]).length;
   let best = null;
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const m = match(people[i], people[j]); if (!best || m > best.m) best = { m, x: people[i], y: people[j] }; }
-  facts.append(fact("Herkesin aynı dediği soru", `${unan} / ${N}`), fact("En uyumlu ikili", `${best.m} / ${N}`, `${best.x.name} ve ${best.y.name}`));
-  if (n >= 3) {
-    const avg = people.map(p => ({ p, v: people.reduce((s, o) => o === p ? s : s + match(p, o), 0) / (n - 1) })).sort((a, b) => a.v - b.v);
-    facts.append(fact("Aykırı ses", avg[0].p.name, "Diğerleriyle en az ortak cevabı o verdi"), fact("Ortak akıl", avg[avg.length - 1].p.name, "Çoğunluğa en yakın cevapları o verdi"));
-  }
-  const title = pct >= 85 ? "Tek yürek" : pct >= 65 ? "Çoğu konuda anlaşıyor" : pct >= 45 ? "Tatlı tartışmalı" : "Herkes ayrı telden";
+  facts.append(fact("Herkesin aynı dediği soru", `${unan} / ${N}`), fact("En yüksek eşleşmelerden biri", `${best.m} / ${N}`, `${best.x.name} ve ${best.y.name}`));
+  const title = `En yüksek oy paylarının ortalaması %${pct}`;
   $("rEyebrow").textContent = `Aile ve grup anketi · ${pack.name} · ${n} kişi`;
-  $("rTitle").textContent = `%${pct} hemfikir`;
-  $("rDesc").textContent = `${title}. ${N} sorunun ${unan} tanesinde herkes aynı cevabı verdi.`;
+  $("rTitle").textContent = `${unan} / ${N} oy birliği`;
+  $("rDesc").textContent = `En çok seçilen şıkların ortalama oy payı %${pct}. Beraberlik olan sorularda eşit oy alan seçeneklerin hepsi gösterilir.`;
   $("rExtra").hidden = true;
-  lastText = `O mu, bu mu? ${pack.name} anketi (${n} kişi): %${pct} hemfikir, ${title}. En uyumlu ikili: ${best.x.name} ve ${best.y.name}.\n${HANDLE()}`;
+  lastText = `O mu, bu mu? ${pack.name} anketi (${n} kişi): ${unan} / ${N} oy birliği, ${title}.\n${HANDLE()}`;
   $("again").textContent = "Yeni anket ›"; againFn = () => openPacks("G");
-  storyCard({ kicker: `${pack.name} · ${n} kişi`, title: `%${pct} hemfikir`, sub: `${title}. En uyumlu ikili: ${best.x.name} ve ${best.y.name}.`, h: 24 });
+  storyCard({ kicker: `${pack.name} · ${n} kişi`, title: `${unan} / ${N} oy birliği`, sub: `${title}.`, h: 24 });
 }
 
 /* ---------- Seçimli hikâyeler ---------- */
