@@ -295,12 +295,13 @@ function showTestQuestionArt(photo) {
   $("qText").after(art);
   $("quiz").classList.add("test-visual-mode");
 }
+const sessionTests = {};
 let TS = null, tsTimer = null;
 function playTest(t) {
   clearTimeout(tsTimer);
   P = null; S = null; BR = null;
   TS = { t, pos: 0, ans: [] };
-  track(`test/${t.id}`, `Test: ${t.name}`);
+
   showOnly("quiz"); renderTestQ();
 }
 function renderTestQ() {
@@ -311,7 +312,7 @@ function renderTestQ() {
   $("qMode").textContent = t.name;
   $("qCount").textContent = `${TS.pos + 1} / ${n}`;
   $("qTrack").style.width = (TS.pos / n * 100) + "%";
-  $("qWho").textContent = TS.ans[TS.pos] != null ? "Bu soruyu cevapladın. Değiştirmek için başka bir şıkka dokun." : "Sana en yakın olanı seç.";
+  $("qWho").textContent = TS.ans[TS.pos] != null ? "Bu soruyu cevapladın. Değiştirmek için başka bir şıkka dokun." : TS.pos === 0 ? "Eğlence amaçlıdır. Sonucun yalnızca bu sayfa açıkken hatırlanır." : "Sana en yakın olanı seç.";
   $("qText").textContent = item.q;
   const testArt = typeof testQuestionVisual === "function" ? testQuestionVisual(t.id, item) : undefined;
   showTestQuestionArt(testArt?.scene);
@@ -352,25 +353,26 @@ function testResult() {
   const total = t.qs.length, order = keys.slice().sort((a, b) => score[b] - score[a] || (last[b] ?? -1) - (last[a] ?? -1));
   const win = t.results[order[0]];
   const second = t.results[order[1]];
-  const hist = lsGet("omubumu-test", {}); hist[t.id] = win.t; lsSet("omubumu-test", hist);
+  sessionTests[t.id] = win.t;
   showOnly("result"); $("result").scrollTop = 0;
   $("result").style.setProperty("--sticker", `hsl(${t.h} 80% 64%)`);
   $("rEyebrow").textContent = `${t.em} ${t.name}`;
   $("rTitle").textContent = `${win.em} ${win.t}`;
-  $("rDesc").textContent = win.x;
+  const tied = score[order[0]] === score[order[1]];
+  $("rDesc").textContent = win.x + (tied ? " Eşit puanlı sonuçlardan en son desteklediğin öne çıktı." : "") + " Eğlence amaçlı bir benzetmedir. Puanlar, her sonuca giden seçim sayını gösterir.";
   showQuestionResultPhoto(questionPhoto("test-result", t.id, order[0]));
   const facts = $("rFacts"), rows = $("rRows"); facts.innerHTML = ""; rows.innerHTML = "";
-  facts.append(fact("Uyum", "%" + Math.round(score[order[0]] / total * 100)), fact("Yakın sonuç", second.t, "%" + Math.round(score[order[1]] / total * 100)));
+  facts.append(fact("Bu sonuca giden seçim", score[order[0]] + " / " + total), fact(tied ? "Eşit puan" : "Yakın sonuç", second.t, score[order[1]] + " seçim"));
   order.forEach(k => {
     const r = t.results[k], pct = Math.round(score[k] / total * 100), li = el("li"), tx = el("span"), bar = el("span", "pbar"), fill = el("i");
     fill.style.width = pct + "%"; bar.append(fill);
-    tx.append(el("span", "q", `%${pct}`), r.t, bar);
+    tx.append(el("span", "q", score[k] + " seçim"), r.t, bar);
     li.append(el("span", "m", r.em), tx); rows.append(li);
   });
   $("rExtra").hidden = true;
   lastText = `O mu, bu mu? “${t.name}” testinin sonucu: ${win.t}! ${win.x}\nSen de dene: ${location.origin}\n${HANDLE()}`;
   $("again").textContent = "Testi tekrar çöz ›"; againFn = () => playTest(t);
-  track(`test-sonuc/${t.id}`, `${t.name}: ${win.t}`);
+
   storyCard({ kicker: `${t.em} ${t.name}`, title: win.t, sub: win.x, h: t.h });
 }
 
@@ -414,7 +416,7 @@ function jumpToBracketHubForLegacyLink() {
   if (["#hizli-secim", "#hizli-baslik"].includes(location.hash) && !$("home").hidden) $("turnuvalar")?.scrollIntoView();
 }
 function renderGames() {
-  const tr = lsGet("omubumu-tr", {}), ts = lsGet("omubumu-test", {});
+  const tr = lsGet("omubumu-tr", {}), ts = sessionTests;
   const bx = $("brackets"), tx = $("tests"); if (!bx || !tx) return;
   bx.innerHTML = ""; tx.innerHTML = "";
   organizeBracketHome();
