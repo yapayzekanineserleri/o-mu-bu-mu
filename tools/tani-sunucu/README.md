@@ -1,6 +1,6 @@
 # "Beni ne kadar tanıyorsun?" sunucusu (`yze-tani`)
 
-Kişi kendisiyle ilgili 3-10 soruluk bir test hazırlar (hazır sorularla ya da kendi yazdıklarıyla), 6 harfli kodunu ya da bağlantısını paylaşır. Çözenlerin sonucu testi hazırlayana görünür. Sayfa: `tani/`.
+Kişi kendisiyle ilgili 10 soruluk bir test hazırlar (hazır sorularla ya da kendi yazdıklarıyla), 6 harfli kodunu ya da bağlantısını paylaşır. Çözenlerin sonucu testi hazırlayana görünür. Sayfa: `tani/`.
 
 - Hesap yok. Hazırlayana gizli bir anahtar verilir; sunucuda yalnızca özeti durur. Sonuçları yalnızca bu anahtarla açılan sayfa gösterir.
 - Doğru cevaplar, çözen kişi testi bitirmeden gönderilmez.
