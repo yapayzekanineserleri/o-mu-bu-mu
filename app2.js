@@ -93,15 +93,16 @@ PACKS.forEach(p => {
       o: splitOpts(a.length === 1 ? p.opts : a[a.length - 1]), artKey: presetArtKey(l, p.opts) };
   });
 });
-const PAIR_N = 12, B36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+// Yeni testler 10 soru. PAIR_N yalnızca soru havuzlarını tanımak ve eski 12 soruluk kodları açmak için duruyor.
+const SORU_N = 10, PAIR_N = 12, B36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 PACKS.forEach(p => { p.pools = (p.pools && p.pools.length ? p.pools : [p.pool]).filter(n => n >= PAIR_N && n <= p.qs.length); if (!p.pools.length) p.pools = [Math.min(p.qs.length, Math.max(PAIR_N, p.pool || p.qs.length))]; p.pool = p.pools[p.pools.length - 1]; });
-function pickPair(pack, seed, pool) {
+function pickPair(pack, seed, pool, n = SORU_N) {
   pool = pool || pack.pool;
   let x = seed + 1;
   const r = () => { x = (Math.imul(x, 1103515245) + 12345) & 0x7fffffff; return x / 0x80000000; };
   const idx = Array.from({ length: pool }, (_, i) => i);
   for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-  return idx.slice(0, PAIR_N).map(i => pack.qs[i]);
+  return idx.slice(0, n).map(i => pack.qs[i]);
 }
 const chk = s => B36[[...s].reduce((a, c, i) => a + c.charCodeAt(0) * (i + 1), 0) % 36];
 /* T tahmin, U uyum, F grup cevabı (tek cevap seti) · S tahmin sonucu, V uyum sonucu (iki set) · G grup daveti */
@@ -131,15 +132,15 @@ function decCode(raw) {
   const body = s.slice(0, -1), last = s.slice(-1);
   let pack, rest;
   if ((L === 17 && "TU".includes(kind)) || (L === 29 && "SV".includes(kind))) { pack = PACKS[0]; rest = s.slice(1, -1); if (chk(body) !== last) return null; }   // ilk sürümün kodları
-  else if ((L === 18 && "TUF".includes(kind)) || (L === 30 && "SV".includes(kind)) || (L === 6 && kind === "G")) { pack = PACKS.find(p => p.ch === s[1]); rest = s.slice(2, -1); }
+  else if (((L === 18 || L === 16) && "TUF".includes(kind)) || ((L === 30 || L === 26) && "SV".includes(kind)) || (L === 6 && kind === "G")) { pack = PACKS.find(p => p.ch === s[1]); rest = s.slice(2, -1); }
   else return null;
   if (!pack) return null;
   const pool = L === 17 || L === 29 ? pack.pools[0] : pack.pools.slice().reverse().find(n => chkFor(pack, body, n) === last);
   if (!pool) return null;
   const seed = parseInt(rest.slice(0, 3), 36); if (isNaN(seed)) return null;
-  const qs = pickPair(pack, seed, pool), d = rest.slice(3).split("").map(c => B36.indexOf(c));
-  if (d.some((v, i) => v < 0 || v >= qs[i % PAIR_N].o.length)) return null;
-  return { kind, pack, seed, pool, qs, a: d.slice(0, PAIR_N), b: d.length > PAIR_N ? d.slice(PAIR_N) : null };
+  const N = L === 16 || L === 26 ? SORU_N : PAIR_N, qs = pickPair(pack, seed, pool, N), d = rest.slice(3).split("").map(c => B36.indexOf(c));
+  if (d.some((v, i) => v < 0 || v >= qs[i % N].o.length)) return null;
+  return { kind, pack, seed, pool, qs, a: d.slice(0, N), b: d.length > N ? d.slice(N) : null };
 }
 const fmtCode = c => c.match(/.{1,4}/g).join("-");
 const CODE_RE = /[0-9A-Za-z]{4}(?:-[0-9A-Za-z]{1,4}){1,7}/g;
@@ -155,7 +156,7 @@ function openPacks(kind) {
   const grid = el("div", "packs");
   list.forEach(p => grid.append(tile({ h: p.h, em: p.em, name: p.name, art: packArt(p), sub: p.id === "biz" ? "Eşler ve sevgililer için" : `${p.qs.length} soru`, go: () => kind === "G" ? newGroup(p) : startPair(kind, p) })));
   panel(
-    el("p", "eyebrow", kind === "T" ? "1. Konu seç, 12 soruyu cevapla. 2. Bağlantıyı gönder. 3. Kaçını bildiğini gör." : "Bir konu seç, karşına 12 soru gelsin."),
+    el("p", "eyebrow", kind === "T" ? "1. Konu seç, 10 soruyu cevapla. 2. Bağlantıyı gönder. 3. Kaçını bildiğini gör." : "Bir konu seç, karşına 10 soru gelsin."),
     el("h2", null, MODE_NAME[kind]),
     grid,
     (() => { const r = el("div", "ractions"); r.append(btn("← Testler", "pill", goHome)); return r; })()
@@ -182,7 +183,7 @@ function pairAdvance() {
   if (!P || $("quiz").hidden) return;
   const mine = P.role === "A" ? P.a : P.b;
   if (mine[P.pos] == null) return;
-  if (++P.pos < PAIR_N) return renderPairQ();
+  if (++P.pos < P.qs.length) return renderPairQ();
   P.kind === "F" ? groupDone() : P.role === "A" ? pairShare() : pairResult();
 }
 function renderPackQuestionArt(q, pack, optionsIllustrated, box) {
@@ -205,8 +206,8 @@ function renderPairQ() {
   const q = P.qs[P.pos], mine = P.role === "A" ? P.a : P.b, guess = P.kind === "T" && P.role === "B";
   $("quiz").classList.toggle("u", P.kind !== "T");
   $("qMode").textContent = `${MODE_NAME[P.kind]} · ${P.pack.name}`;
-  $("qCount").textContent = `${P.pos + 1} / ${PAIR_N}`;
-  $("qTrack").style.width = (P.pos / PAIR_N * 100) + "%";
+  $("qCount").textContent = `${P.pos + 1} / ${P.qs.length}`;
+  $("qTrack").style.width = (P.pos / P.qs.length * 100) + "%";
   $("qWho").textContent = guess ? "Tahmin et: o bu soruya ne cevap verdi?"
     : P.kind === "T" ? "Kendin için cevapla. Karşı taraf bunu tahmin edecek."
     : P.kind === "F" ? `${P.name}, kendi fikrini söyle. Sonunda herkesin cevabı birleşecek.`
@@ -224,7 +225,7 @@ function renderPairQ() {
       mine[P.pos] = i;
       box.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); b.classList.add("on");
       clearTimeout(pairTimer);
-      $("qNext").hidden = false; $("qNext").textContent = P.pos + 1 < PAIR_N ? "Sonraki soru ›" : "Bitir ›";
+      $("qNext").hidden = false; $("qNext").textContent = P.pos + 1 < P.qs.length ? "Sonraki soru ›" : "Bitir ›";
       $("qWho").textContent = changed ? "Seçimin değişti." : "Yanlışsa başka bir şıkka dokun.";
       pairTimer = setTimeout(pairAdvance, 1100);
     });
@@ -232,7 +233,7 @@ function renderPairQ() {
   });
   $("qBack").hidden = P.pos === 0; $("qBack").textContent = "‹ Önceki soru";
   const answered = mine[P.pos] != null;
-  $("qNext").hidden = !answered; $("qNext").textContent = P.pos + 1 < PAIR_N ? "Sonraki soru ›" : "Bitir ›";
+  $("qNext").hidden = !answered; $("qNext").textContent = P.pos + 1 < P.qs.length ? "Sonraki soru ›" : "Bitir ›";
   $("qNext").onclick = pairAdvance;
   if (answered) $("qWho").textContent = "Bu soruyu cevapladın. Değiştirmek için başka bir şıkka dokun.";
 }
@@ -241,7 +242,7 @@ $("qExit").addEventListener("click", goHome);
 
 function pairShare() {
   const code = fmtCode(encCode(P.kind, P.pack, P.seed, P.a, null, P.pool)), link = location.href.split("#")[0] + "#kod-" + code.toLowerCase(),
-    msg = (P.kind === "T" ? "Beni ne kadar tanıyorsun? 12 soruyu cevapladım, sen tahmin et:" : "Uyum testini çözdüm, sıra sende. Bakalım yüzde kaç uyumluyuz:") + " " + (framed ? "yzeanket.com, Testler, “Oyun kodum var”: " + code : link);
+    msg = (P.kind === "T" ? "Beni ne kadar tanıyorsun? 10 soruyu cevapladım, sen tahmin et:" : "Uyum testini çözdüm, sıra sende. Bakalım yüzde kaç uyumluyuz:") + " " + (framed ? "yzeanket.com, Testler, “Oyun kodum var”: " + code : link);
   setHash("kod-" + code.toLowerCase());
   const acts = el("div", "ractions");
   acts.append(
@@ -254,8 +255,8 @@ function pairShare() {
     el("p", "eyebrow", `${MODE_NAME[P.kind]} · ${P.pack.name}`),
     el("h2", null, "Şimdi sıra onda"),
     el("p", "desc", P.kind === "T"
-      ? "Bağlantıyı gönder. O da aynı 12 soruda senin ne cevap verdiğini tahmin etsin."
-      : "Bağlantıyı gönder. O da aynı 12 soruyu kendisi için cevaplasın."),
+      ? "Bağlantıyı gönder. O da aynı 10 soruda senin ne cevap verdiğini tahmin etsin."
+      : "Bağlantıyı gönder. O da aynı 10 soruyu kendisi için cevaplasın."),
     el("div", "codebox", code),
     acts,
     el("p", "sendback", "Sonucu sen nasıl göreceksin? O bitirince ekranında bir sonuç kodu çıkacak. Sana göndersin; aynı kutuya yapıştırınca sonucu sen de görürsün.")
@@ -263,7 +264,7 @@ function pairShare() {
 }
 
 function pairResult() {
-  const n = PAIR_N, same = P.qs.filter((q, i) => P.a[i] === P.b[i]).length, pct = Math.round(same / n * 100), tahmin = P.kind === "T";
+  const n = P.qs.length, same = P.qs.filter((q, i) => P.a[i] === P.b[i]).length, pct = Math.round(same / n * 100), tahmin = P.kind === "T";
   const code = fmtCode(encCode(tahmin ? "S" : "V", P.pack, P.seed, P.a, P.b, P.pool));
   showOnly("result"); $("result").scrollTop = 0;
   $("result").style.setProperty("--sticker", tahmin ? "#ff6b9d" : "#9775fa");
@@ -310,7 +311,7 @@ function newGroup(pack) {
   const acts = el("div", "ractions");
   acts.append(btn("Davet mesajını kopyala", "pill solid", b => copyTo(b, msg)), btn("Ben de cevaplayayım ›", "pill", () => nameStep(pack, seed, pack.pool)), btn("Ana sayfa", "pill", goHome));
   const steps = el("ul", "rows");
-  ["Davet mesajını aile ya da arkadaş grubuna gönder.", "Herkes kodu girip adını yazar, 12 soruyu cevaplar.", "Herkes kendi cevap satırını gruba atar.", "Biri gruptaki bütün cevap satırlarını kopyalayıp “Oyun kodum var” kutusuna yapıştırır: ortak sonuç çıkar."]
+  ["Davet mesajını aile ya da arkadaş grubuna gönder.", "Herkes kodu girip adını yazar, 10 soruyu cevaplar.", "Herkes kendi cevap satırını gruba atar.", "Biri gruptaki bütün cevap satırlarını kopyalayıp “Oyun kodum var” kutusuna yapıştırır: ortak sonuç çıkar."]
     .forEach((t, i) => { const li = el("li"); li.append(el("span", "m", String(i + 1)), el("span", null, t)); steps.append(li); });
   panel(el("p", "eyebrow", `Aile ve grup anketi · ${pack.name}`), el("h2", null, "Davet kodu"), el("div", "codebox", code), acts, steps);
 }
@@ -330,7 +331,7 @@ function nameStep(pack, seed, pool) {
   setTimeout(() => input.focus(), 50);
 }
 function groupDone() {
-  const code = fmtCode(encCode("F", P.pack, P.seed, P.a, null, P.pool)), line = `${P.name} 👉 ${code}`, key = P.pack.ch + P.seed + "/" + P.pool;
+  const code = fmtCode(encCode("F", P.pack, P.seed, P.a, null, P.pool)), line = `${P.name} 👉 ${code}`, key = P.pack.ch + P.seed + "/" + P.pool + "/" + P.qs.length;
   const mine = lsGet("omubumu-grp", {}); mine[key] = line; lsSet("omubumu-grp", mine);
   const acts = el("div", "ractions");
   acts.append(btn("Cevap satırımı kopyala", "pill solid", b => copyTo(b, line)), btn("Ana sayfa", "pill", goHome));
@@ -368,7 +369,7 @@ function joinAny(text) {
 }
 function mergeGroup(fs) {
   const groups = {};
-  fs.forEach(d => { const k = d.pack.ch + d.seed + "/" + d.pool; (groups[k] = groups[k] || []).push(d); });
+  fs.forEach(d => { const k = d.pack.ch + d.seed + "/" + d.pool + (d.qs.length === PAIR_N ? "" : "/" + d.qs.length); (groups[k] = groups[k] || []).push(d); });
   const key = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length)[0], list = groups[key];
   const own = lsGet("omubumu-grp", {})[key];
   if (own) { const o = parseCodes(own)[0]; if (o && !list.some(d => d.a.join("") === o.a.join("") && d.name === o.name)) list.push(o); }
@@ -379,7 +380,7 @@ function mergeGroup(fs) {
   return null;
 }
 function groupResult(pack, qs, people) {
-  const n = people.length, N = PAIR_N;
+  const n = people.length, N = qs.length;
   showOnly("result"); $("result").scrollTop = 0;
   $("result").style.setProperty("--sticker", "#ff922b");
   const facts = $("rFacts"), rows = $("rRows"); facts.innerHTML = ""; rows.innerHTML = "";

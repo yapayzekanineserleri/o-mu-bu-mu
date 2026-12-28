@@ -54,24 +54,14 @@ function buildBracketCatalog(original, quick) {
 }
 const { cups: BRACKETS, classics: BRACKET_CLASSICS } = buildBracketCatalog(ORIGINAL_BRACKETS, QUICK_BRACKET_CATALOG);
 const TESTS = (typeof TESTLER !== "undefined" ? TESTLER : []).filter(t => t.qs && t.qs.length && t.results && Object.keys(t.results).length);
-// Original editorial images; exactly keyed to existing candidates. Unknown edited candidates keep emoji.
-const SERIES_ART = new Map([
-  ["Avrupa Yakası","avrupa-yakasi"],["Ezel","ezel"],["Behzat Ç.","behzat-c"],["Leyla ile Mecnun","leyla-ile-mecnun"],
-  ["Muhteşem Yüzyıl","muhtesem-yuzyil"],["Aşk-ı Memnu","ask-i-memnu"],["Kurtlar Vadisi","kurtlar-vadisi"],["Çukur","cukur"],
-  ["Yaprak Dökümü","yaprak-dokumu"],["Bir Zamanlar Çukurova","bir-zamanlar-cukurova"],["Diriliş Ertuğrul","dirilis-ertugrul"],["Yalan Dünya","yalan-dunya"],
-  ["Kardeş Payı","kardes-payi"],["Kuzey Güney","kuzey-guney"],["Gibi","gibi"],["Yalı Çapkını","yali-capkini"]
-]);
 const BRACKET_GROUPS = [
-  ["Ekran ve popüler kültür", ["dizi", "film", "kupa-qfilm-v1", "aktor", "aktris", "komedi", "youtuber", "yayinci"]],
   ["Lezzet kupaları", ["kupa-ana-yemekler-v1", "kupa-tatlilar-v1", "kupa-sokak-v1", "kupa-icecekler-v1", "kupa-qkahvalti-v1", "kupa-qdondurma-v1", "kupa-qcorba-v1", "kupa-qmeyve-v1", "abur-cubur", "lezzet-kupasi"]],
   ["Şehirler, doğa ve seyahat", ["sehir", "kupa-qdunyasehir-v1", "kupa-qulke-v1", "tatilyeri", "kupa-qtatil-v1", "tarihi", "doga", "kupa-qmanzara-v1", "cicek", "kupa-qhayvan-v1", "kupa-qarac-v1"]],
   ["Müzik ve sahne", ["kupa-qmuzik-v1", "kupa-qenstruman-v1", "pop", "rap", "rock", "efsane"]],
   ["Spor ve oyun", ["kupa-qspor-v1", "futbol", "sporcu", "kupa-qoyun-v1", "oyunlar"]],
-  ["İlgi alanları ve kültür", ["kupa-qhobi-v1", "kupa-qmeslek-v1", "kupa-qteknoloji-v1", "padisah", "bilgin", "kitap"]]
+  ["İlgi alanları ve kültür", ["kupa-qfilm-v1", "kupa-qhobi-v1", "kupa-qmeslek-v1", "kupa-qteknoloji-v1", "padisah", "bilgin", "kitap"]]
 ];
 function bracketPhoto(b, name) {
-  const series = b.id === "dizi" && SERIES_ART.get(name);
-  if (series) return `images/diziler/${series}.webp`;
   const artId = b.bracketArtId || b.id;
   const exactBase = b.bracketArtId && ORIGINAL_BRACKETS.find(o => o.id === artId)?.list
     .find(o => bracketLabelIdentity(b.quickId, o.x) === bracketLabelIdentity(b.quickId, name));
@@ -444,7 +434,6 @@ function renderGames() {
       : `${size} aday · ${size - 1} eşleşme${last ? ` · Son şampiyon: ${last}` : ""}`;
     const card = tile({ h: b.h, em: b.em, name: classicName || b.name, sub, art: b.list.map(o => bracketPhoto(b, o.x)).filter(Boolean).slice(0, 2), go: () => playBracket(current) });
     card.dataset.bracketId = b.id;
-    if (b.id === "dizi") { card.classList.add("dizi-tile"); card.prepend(el("span", "home-tile-label", "Öne çıkan turnuva")); }
     return card;
   }
   groups.forEach(([name, ids]) => {

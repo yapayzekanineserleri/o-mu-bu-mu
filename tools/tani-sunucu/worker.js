@@ -1,8 +1,8 @@
 // YZEAnket · "Beni ne kadar tanıyorsun?" sunucusu (ayrı Cloudflare Worker: yze-tani, veritabanı: D1 yze-tani)
-// Ayrıntılar README.md içinde. Hesap ve çerez yok; testler 60 gün sonra silinir.
+// Ayrıntılar README.md içinde. Hesap ve çerez yok; testler 30 gün sonra silinir.
 const ORIGINS = ['https://yzeanket.com', 'https://www.yzeanket.com', 'https://yzeanket.com.tr', 'https://www.yzeanket.com.tr'];
 const HARF = 'ABCDEFGHJKLMNPRSTUVYZ23456789', KOD = /^[A-Z2-9]{6}$/, ANAHTAR = /^[0-9a-f]{32}$/;
-const GUN = 86400000, OMUR = 60 * GUN, EN_COK_CEVAP = 500, LIMIT = { test: 20, cevap: 120 };
+const GUN = 86400000, OMUR = 30 * GUN, EN_COK_CEVAP = 500, LIMIT = { test: 20, cevap: 120 };
 const hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
 const sha = async s => hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))));
 const temiz = (x, n) => typeof x === 'string' ? x.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) : '';
@@ -14,13 +14,18 @@ function sema(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS testler (kod TEXT PRIMARY KEY, anahtar TEXT NOT NULL, ad TEXT NOT NULL, sorular TEXT NOT NULL, zaman INTEGER NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS cevaplar (id INTEGER PRIMARY KEY AUTOINCREMENT, kod TEXT NOT NULL, ad TEXT NOT NULL, c TEXT NOT NULL, puan INTEGER NOT NULL, zaman INTEGER NOT NULL)'),
     db.prepare('CREATE INDEX IF NOT EXISTS cevap_kod ON cevaplar(kod)'),
-    db.prepare('CREATE TABLE IF NOT EXISTS sinir (anahtar TEXT PRIMARY KEY, n INTEGER NOT NULL, saat INTEGER NOT NULL)')
+    db.prepare('CREATE TABLE IF NOT EXISTS sinir (anahtar TEXT PRIMARY KEY, n INTEGER NOT NULL, saat INTEGER NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS tuz (saat INTEGER PRIMARY KEY, t TEXT NOT NULL)')
   ]).catch(e => { hazir = null; throw e; });
 }
-async function asti(env, req, tur) {
-  const saat = Math.floor(Date.now() / 3600000);
-  const k = tur + ':' + (await sha((env.TUZ || 'yze-tani') + '|' + saat + '|' + (req.headers.get('CF-Connecting-IP') || ''))).slice(0, 16);
-  const r = await env.DB.prepare('INSERT INTO sinir (anahtar, n, saat) VALUES (?1, 1, ?2) ON CONFLICT(anahtar) DO UPDATE SET n = n + 1 RETURNING n').bind(k, saat).first();
+// Bağlantı adresi (IP) hiçbir yere yazılmaz: her saat değişen ve silinen rastgele bir tuzla özetlenip yalnızca sayaç için kullanılır.
+async function asti(env, req, tur, ctx) {
+  const saat = Math.floor(Date.now() / 3600000), db = env.DB;
+  const y = await db.prepare('INSERT OR IGNORE INTO tuz (saat, t) VALUES (?1, ?2)').bind(saat, hex(crypto.getRandomValues(new Uint8Array(16)))).run();
+  if (y.meta.changes) ctx.waitUntil(supur(db)); // saatte bir: süresi dolan testler, cevaplar ve sayaçlar silinir
+  const { t } = await db.prepare('SELECT t FROM tuz WHERE saat = ?1').bind(saat).first();
+  const k = tur + ':' + (await sha(t + '|' + (req.headers.get('CF-Connecting-IP') || ''))).slice(0, 16);
+  const r = await db.prepare('INSERT INTO sinir (anahtar, n, saat) VALUES (?1, 1, ?2) ON CONFLICT(anahtar) DO UPDATE SET n = n + 1 RETURNING n').bind(k, saat).first();
   return r.n > LIMIT[tur];
 }
 async function supur(db) {
@@ -28,7 +33,8 @@ async function supur(db) {
   await db.batch([
     db.prepare('DELETE FROM cevaplar WHERE kod IN (SELECT kod FROM testler WHERE zaman < ?1)').bind(e),
     db.prepare('DELETE FROM testler WHERE zaman < ?1').bind(e),
-    db.prepare('DELETE FROM sinir WHERE saat < ?1').bind(Math.floor(Date.now() / 3600000) - 1)
+    db.prepare('DELETE FROM sinir WHERE saat < ?1').bind(Math.floor(Date.now() / 3600000)),
+    db.prepare('DELETE FROM tuz WHERE saat < ?1').bind(Math.floor(Date.now() / 3600000))
   ]);
 }
 export default {
@@ -52,12 +58,12 @@ export default {
       if (yol.length === 2 && req.method === 'POST') {
         const ad = temiz(x.ad, 24), S = Array.isArray(x.sorular) ? x.sorular.slice(0, 11) : [];
         const sorular = S.map(q => ({ s: temiz(q && q.s, 120), o: (Array.isArray(q && q.o) ? q.o : []).slice(0, 4).map(o => temiz(o, 60)), d: q && q.d }));
-        if (!ad || sorular.length < 3 || sorular.length > 10 || sorular.some(q => !q.s || q.o.length < 2 || q.o.some(o => !o) || !Number.isInteger(q.d) || q.d < 0 || q.d >= q.o.length)) return json({ hata: 'Adını ve en az 3 soruyu tamamla.' }, 400);
-        if (await asti(env, req, 'test')) return json({ hata: 'Çok fazla test hazırladın. Bir saat sonra yeniden dene.' }, 429);
+        if (!ad || sorular.length !== 10 || sorular.some(q => !q.s || q.o.length < 2 || q.o.some(o => !o) || !Number.isInteger(q.d) || q.d < 0 || q.d >= q.o.length)) return json({ hata: 'Adını ve 10 soruyu tamamla.' }, 400);
+        if (await asti(env, req, 'test', ctx)) return json({ hata: 'Çok fazla test hazırladın. Bir saat sonra yeniden dene.' }, 429);
         const anahtar = hex(crypto.getRandomValues(new Uint8Array(16))), oz = await sha(anahtar);
         for (let i = 0; i < 5; i++) {
           const kod = yeniKod(), r = await db.prepare('INSERT OR IGNORE INTO testler (kod, anahtar, ad, sorular, zaman) VALUES (?1, ?2, ?3, ?4, ?5)').bind(kod, oz, ad, JSON.stringify(sorular), Date.now()).run();
-          if (r.meta.changes) { if (Math.random() < .05) ctx.waitUntil(supur(db)); return json({ kod, anahtar }); }
+          if (r.meta.changes) { return json({ kod, anahtar }); }
         }
         return json({ hata: 'Kod üretilemedi, yeniden dene.' }, 500);
       }
@@ -69,7 +75,7 @@ export default {
       if (son === 'cevap' && req.method === 'POST') {
         const ad = temiz(x.ad, 24), c = x.c;
         if (!ad || !Array.isArray(c) || c.length !== sorular.length || c.some((v, i) => !Number.isInteger(v) || v < 0 || v >= sorular[i].o.length)) return json({ hata: 'Adını yaz ve bütün soruları cevapla.' }, 400);
-        if (await asti(env, req, 'cevap')) return json({ hata: 'Biraz yavaşla, sonra yeniden dene.' }, 429);
+        if (await asti(env, req, 'cevap', ctx)) return json({ hata: 'Biraz yavaşla, sonra yeniden dene.' }, 429);
         const puan = c.filter((v, i) => v === sorular[i].d).length;
         const r = await db.prepare('INSERT INTO cevaplar (kod, ad, c, puan, zaman) SELECT ?1, ?2, ?3, ?4, ?5 WHERE (SELECT COUNT(*) FROM cevaplar WHERE kod = ?1) < ?6').bind(kod, ad, JSON.stringify(c), puan, Date.now(), EN_COK_CEVAP).run();
         const s = await db.prepare('SELECT COUNT(*) AS n, SUM(puan > ?2) AS ust FROM cevaplar WHERE kod = ?1').bind(kod, puan).first();

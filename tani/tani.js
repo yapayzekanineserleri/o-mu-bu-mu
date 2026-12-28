@@ -1,7 +1,7 @@
 /* YZEAnket · Beni ne kadar tanıyorsun? Hazırlama, çözme ve sonuç ekranları. Sunucu: tools/tani-sunucu */
 (() => {
 const API = /^(localhost|127\.)/.test(location.hostname) ? "http://127.0.0.1:8787" : "https://yze-tani.yapayzekanineserleri.workers.dev";
-const EN_AZ = 3, EN_COK = 10, KAYIT = "yze-tani";
+const EN_AZ = 10, EN_COK = 10, KAYIT = "yze-tani";
 // Ağaçtaki süs yerleri (yüzde) ve asılma sırası; son nokta yıldız. Görseller 3B ağaçtan aynı kamerayla çıktı.
 const YER = [[23.86,78.11],[50,79.78],[78.02,77.37],[20.89,66.31],[40.01,65.75],[67.09,66.54],[34.87,53.16],[56.84,52.12],[47.81,40.08],[58.94,35.65],[50,11.78]];
 const SIRA = [4,7,2,8,0,5,6,1,9,3], YILDIZ = 10;
@@ -33,6 +33,9 @@ async function api(yol, metot, govde, anahtar) {
 async function kopyala(b, m) { const e = b.textContent; try { await navigator.clipboard.writeText(m); b.textContent = "Kopyalandı"; } catch { prompt("Kopyala:", m); } setTimeout(() => b.textContent = e, 1600); }
 function gonder(b, metin, url) { navigator.share ? navigator.share({ text: metin + "\n" + url }).catch(() => {}) : kopyala(b, metin + "\n" + url); }
 
+// Bilgi toplanan her yerde kısa bilgilendirme ve ayrıntıya bağlantı
+function bilgi(m) { const a = el("a", "", "Gizlilik ve KVKK"); a.href = "../gizlilik.html#tani"; a.target = "_blank"; a.rel = "noopener"; a.style.color = "inherit"; return el("p", "kucuk", m + " Gerçek adını yazman gerekmez. ", a); }
+
 /* ---------- Giriş ---------- */
 function giris(hata) {
   sus(Array(10).fill(2), 2); const benim = oku().testler || [];
@@ -41,7 +44,7 @@ function giris(hata) {
   const f = el("form", "kod", el("div", "", l, k), el("button", "", "Aç")); f.onsubmit = e => { e.preventDefault(); const v = k.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); if (v) location.hash = v; };
   const L = el("ul", "liste"); benim.slice(0, 5).forEach(t => { const a = el("a", "satir", el("span", "no", "★"), el("span", "ad", t.kod + " · " + t.n + " soru"), el("span", "", "Sonuçlar")); a.href = "#" + t.kod + "/" + t.anahtar; a.style.color = "inherit"; a.style.textDecoration = "none"; L.append(el("li", "", a)); });
   goster("giris", el("h1", "", "Beni ne kadar tanıyorsun?"),
-    el("p", "buyuk", "Kendinle ilgili sorular seç ya da kendin yaz, bağlantını gönder. Arkadaşların bildikçe ağacın süsleri yansın."),
+    el("p", "buyuk", "Kendinle ilgili 10 soru seç ya da kendin yaz, bağlantını gönder. Arkadaşların bildikçe ağacın süsleri yansın."),
     hata && el("p", "hata", hata),
     el("div", "sira", dug("Testimi hazırla", "ana", () => { location.hash = "hazirla"; })),
     benim.length ? el("div", "", el("h2", "", "Testlerin"), L) : null, f);
@@ -55,16 +58,16 @@ function hazirla() {
 }
 const taslak = () => yaz({ taslak: { ad: H.ad, sorular: H.sorular } });
 function adSor() {
-  sus([], 0); const i = el("input"); i.id = "ad"; i.maxLength = 24; i.value = H.ad; i.placeholder = "Adın ya da lakabın"; i.autocomplete = "off";
+  sus([], 0); const i = el("input"); i.id = "ad"; i.maxLength = 24; i.value = H.ad; i.placeholder = "Örn. bir lakap"; i.autocomplete = "off";
   const l = el("label", "", "Arkadaşların seni hangi adla tanısın?"); l.htmlFor = "ad"; const h = el("p", "hata"); h.hidden = true;
-  const f = el("form", "", el("h1", "", "Önce adın"), l, i, h, el("div", "sira", el("button", "ana", "Sorulara geç")));
+  const f = el("form", "", el("h1", "", "Önce bir ad"), l, i, bilgi("Yazdığın ad, soruların ve doğru cevapların 30 gün saklanır, sonra silinir."), h, el("div", "sira", el("button", "ana", "Sorulara geç")));
   f.onsubmit = e => { e.preventDefault(); H.ad = i.value.trim(); if (!H.ad) { h.hidden = false; h.textContent = "Bir ad yaz."; return i.focus(); } taslak(); soruSec(); };
   goster("ad", f); i.focus({ preventScroll: true });
 }
 function sonraki() { const v = new Set(H.sorular.map(q => q.s)); let L = HAZIR.filter(q => !v.has(q.s) && !(H.gecti || []).includes(q.s)); if (!L.length) { H.gecti = []; L = HAZIR.filter(q => !v.has(q.s)); }
   const n = H.sorular.length; return n < 2 && !(H.gecti || []).length ? L[n ? 1 + Math.floor(Math.random() * 3) : 0] || L[0] : L[Math.floor(Math.random() * L.length)]; }
 const agacH = () => sus(H.sorular.map(() => 2), H.sorular.length === EN_COK ? 2 : 0);
-function ust() { const n = H.sorular.length; return el("div", "adim", el("span", "", `${n + 1}. süs, en çok ${EN_COK}`), n > 0 && dug("Öncekini geri al", "yazi", () => { H.sorular.pop(); taslak(); soruSec(); })); }
+function ust() { const n = H.sorular.length; return el("div", "adim", el("span", "", `${n + 1} / ${EN_COK}`), n > 0 && dug("Öncekini geri al", "yazi", () => { H.sorular.pop(); taslak(); soruSec(); })); }
 function as(q) { H.sorular.push(q); taslak(); agacH(); H.sorular.length >= EN_COK ? bitir() : setTimeout(soruSec, 420); }
 function soruSec(q) {
   agacH(); if (H.sorular.length >= EN_COK) return bitir(); q = q && q.s ? q : sonraki(); let kilit = false;
@@ -78,7 +81,7 @@ function kendi() {
   const h = el("p", "hata"); h.hidden = true; const G = [], B = [], K = el("div");
   for (let i = 0; i < 4; i++) { const g = el("input"); g.maxLength = 60; g.placeholder = i < 2 ? `${i + 1}. şık` : `${i + 1}. şık, istersen`; g.setAttribute("aria-label", `${i + 1}. şık`);
     const b = dug("✓", "", () => { d = i; B.forEach((x, j) => x.setAttribute("aria-pressed", j === d)); }); b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", `${i + 1}. şık doğru`); G.push(g); B.push(b); K.append(el("div", "yaz", b, g)); }
-  goster("yaz", ust(), el("h2", "", "Kendi sorun"), l, s, Object.assign(el("p", "kucuk", "Şıkları yaz, doğru olanın yanındaki yuvarlağa dokun."), {}), K, h,
+  goster("yaz", ust(), el("h2", "", "Kendi sorun"), l, s, Object.assign(el("p", "kucuk", "Şıkları yaz, doğru olanın yanındaki yuvarlağa dokun. Soyadı, telefon, adres, sağlık ya da inanç gibi özel bilgileri yazma."), {}), K, h,
     el("div", "sira", dug("Süsü as", "ana", () => {
       const dolu = G.map((g, i) => [g.value.trim(), i]).filter(x => x[0]), yeni = dolu.findIndex(x => x[1] === d), soru = s.value.trim();
       const e = !soru ? "Sorunu yaz." : dolu.length < 2 ? "En az iki şık yaz." : new Set(dolu.map(x => x[0].toLocaleLowerCase("tr"))).size < dolu.length ? "Aynı şık iki kez yazılmış." : yeni < 0 ? "Doğru şıkkın yanındaki yuvarlağa dokun." : "";
@@ -132,9 +135,9 @@ async function coz(kod) {
   sus([], 0); goster("ad", el("p", "", "Test açılıyor…")); let T; try { T = await api("/" + kod); } catch (e) { return giris(e.message); }
   if (location.hash.slice(1).toUpperCase() !== kod) return;
   const n = T.sorular.length, c = []; sus(T.sorular.map(() => 1), 1);
-  const i = el("input"); i.id = "ad"; i.maxLength = 24; i.placeholder = "Adın"; i.autocomplete = "off"; i.value = oku().ad || ""; const l = el("label", "", "Sen kimsin?"); l.htmlFor = "ad"; const h = el("p", "hata"); h.hidden = true;
+  const i = el("input"); i.id = "ad"; i.maxLength = 24; i.placeholder = "Adın ya da lakabın"; i.autocomplete = "off"; i.value = oku().ad || ""; const l = el("label", "", "Sen kimsin?"); l.htmlFor = "ad"; const h = el("p", "hata"); h.hidden = true;
   const f = el("form", "", el("h1", "", `${T.ad} soruyor: Beni ne kadar tanıyorsun?`), el("p", "buyuk", `${n} soru var. Bildiğin her soruda ağaçta bir süs yanacak.`), l, i, h, el("div", "sira", el("button", "ana", "Başla")),
-    el("p", "kucuk", `Yazdığın adı ve cevaplarını yalnızca ${T.ad} görür.`)); f.querySelector("h1").style.fontSize = "clamp(34px,4.2vw,60px)";
+    bilgi(`Yazdığın adı ve cevaplarını yalnızca ${T.ad} görür. 30 gün içinde silinir.`)); f.querySelector("h1").style.fontSize = "clamp(34px,4.2vw,60px)";
   f.onsubmit = e => { e.preventDefault(); if (!i.value.trim()) { h.hidden = false; h.textContent = "Adını yaz ki kimin bildiği belli olsun."; return i.focus(); } yaz({ ad: i.value.trim() }); soru(); }; goster("ad", f);
   function soru() {
     const k = c.length, q = T.sorular[k]; if (k === n) return yolla(); let kilit = false; const S = el("div", "siklar");
