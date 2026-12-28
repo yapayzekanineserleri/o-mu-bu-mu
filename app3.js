@@ -53,7 +53,7 @@ function buildBracketCatalog(original, quick) {
   return { cups, classics };
 }
 const { cups: BRACKETS, classics: BRACKET_CLASSICS } = buildBracketCatalog(ORIGINAL_BRACKETS, QUICK_BRACKET_CATALOG);
-const TESTS = (typeof TESTLER !== "undefined" ? TESTLER : []).filter(t => t.qs && t.qs.length && t.results && Object.keys(t.results).length);
+const TESTS = TESTLER.map(hazirla);
 const BRACKET_GROUPS = [
   ["Lezzet kupaları", ["kupa-ana-yemekler-v1", "kupa-tatlilar-v1", "kupa-sokak-v1", "kupa-icecekler-v1", "kupa-qkahvalti-v1", "kupa-qdondurma-v1", "kupa-qcorba-v1", "kupa-qmeyve-v1", "abur-cubur", "lezzet-kupasi"]],
   ["Şehirler, doğa ve seyahat", ["sehir", "kupa-qdunyasehir-v1", "kupa-qulke-v1", "tatilyeri", "kupa-qtatil-v1", "tarihi", "doga", "kupa-qmanzara-v1", "cicek", "kupa-qhayvan-v1", "kupa-qarac-v1"]],
@@ -312,18 +312,17 @@ function renderTestQ() {
   $("qMode").textContent = t.name;
   $("qCount").textContent = `${TS.pos + 1} / ${n}`;
   $("qTrack").style.width = (TS.pos / n * 100) + "%";
-  $("qWho").textContent = TS.ans[TS.pos] != null ? "Bu soruyu cevapladın. Değiştirmek için başka bir şıkka dokun." : TS.pos === 0 ? "Eğlence amaçlıdır. Sonucun yalnızca bu sayfa açıkken hatırlanır." : "Sana en yakın olanı seç.";
+  $("qWho").textContent = TS.ans[TS.pos] != null ? "Bu soruyu cevapladın. Değiştirmek için başka bir şıkka dokun." : TS.pos === 0 ? "Eğlence amaçlıdır. Sonucun bu sayfada kalır." : "Sana en yakın olanı seç.";
   $("qText").textContent = item.q;
-  const testArt = typeof testQuestionVisual === "function" ? testQuestionVisual(t.id, item) : undefined;
-  showTestQuestionArt(testArt?.scene);
+  resetTestQuestionArt();
   const box = $("qOpts"); box.innerHTML = "";
-  const choices = item.o.map(o => splitOpts(o[0])[0] || { e: "🔹", x: o[0] });
-  const photos = choices.map((op, i) => questionPhoto("test", t.id, item.q, op.x) || testArt?.options?.[i]);
-  const illustrated = photos.every(Boolean);
-  choices.forEach((op, i) => {
-    const b = el("button", "opt" + (TS.ans[TS.pos] === i ? " on" : "")); b.type = "button";
-    appendQuestionChoice(b, op, illustrated ? photos[i] : null);
+  item.o.forEach(([label,value],i) => {
+    const b=el("button","opt"+(TS.ans[TS.pos]===i?" on":"")+
+      (item.axis===-1?" preference":t.city&&item.axis!==7?" metric":""),label);
+    b.type="button";
+    if(item.axis===-1 && t.city && value===7 && TS.ans[7]===2) return;
     b.addEventListener("click", () => {
+      if(TS.ans[TS.pos]!==i && t.city && item.axis===7) TS.ans.length=TS.pos;
       TS.ans[TS.pos] = i;
       box.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); b.classList.add("on");
       clearTimeout(tsTimer); tsTimer = setTimeout(testAdvance, 1000);
@@ -342,43 +341,83 @@ function testAdvance() {
 }
 function testBack() { clearTimeout(tsTimer); if (TS.pos > 0) { TS.pos--; renderTestQ(); } }
 function testResult() {
-  const t = TS.t, keys = Object.keys(t.results), score = {};
-  keys.forEach(k => score[k] = 0);
-  t.qs.forEach((q, i) => { const k = q.o[TS.ans[i]] && q.o[TS.ans[i]][1]; if (k in score) score[k]++; });
-  // Eşitlikte tek bir sonuç çıkar: daha sonraki soruda seçilen (testlerin son soruları en belirleyici olanlar) öne geçer.
-  const last = {}; t.qs.forEach((q, i) => { const o = q.o[TS.ans[i]]; if (o) last[o[1]] = i; });
-  const total = t.qs.length, order = keys.slice().sort((a, b) => score[b] - score[a] || (last[b] ?? -1) - (last[a] ?? -1));
-  const win = t.results[order[0]];
-  const second = t.results[order[1]];
+  const t=TS.t, ranking=sirala(t,TS.ans), best=ranking[0], win=best.r;
+  const order=ranking.map(x=>x.key), tied=best.score===ranking[1].score;
+  const desc=best.reasons.slice(0,2).map(({i,target})=>t.axes[i]+" · "+target).join("  /  ");
+  const summary=(win.info?win.info+". ":"")+desc;
   sessionTests[t.id] = win.t;
   showOnly("result"); $("result").scrollTop = 0;
   $("result").style.setProperty("--sticker", `hsl(${t.h} 80% 64%)`);
   $("rEyebrow").textContent = `${t.em} ${t.name}`;
   $("rTitle").textContent = `${win.em} ${win.t}`;
-  const tied = score[order[0]] === score[order[1]];
-  $("rDesc").textContent = win.x + (tied ? " Eşit puanlı sonuçlardan en son desteklediğin öne çıktı." : "") + " Eğlence amaçlı bir benzetmedir. Puanlar, her sonuca giden seçim sayını gösterir.";
+  $("rDesc").textContent=summary+(tied?" Eşit puanlı sonuçlar alfabetik sırada.":"");
   const art = questionPhoto("test-result", t.id, order[0]) ||
     (/^yeni[12]$/.test(order[0]) ? `images/beta29/${t.id}-${order[0]}.webp` : null);
   showQuestionResultPhoto(art);
   const portrait = $("result").querySelector(".question-result-photo");
   if (portrait) {
     portrait.dataset.testTitle = win.t;
-    portrait.dataset.summary = win.x;
+    portrait.dataset.summary = summary;
     portrait.alt = win.t + " · Temsilî görsel";
   }
   const facts = $("rFacts"), rows = $("rRows"); facts.innerHTML = ""; rows.innerHTML = "";
-  facts.append(fact("Bu sonuca giden seçim", score[order[0]] + " / " + total), fact(tied ? "Eşit puan" : "Yakın sonuç", second.t, score[order[1]] + " seçim"));
-  order.forEach(k => {
-    const r = t.results[k], pct = Math.round(score[k] / total * 100), li = el("li"), tx = el("span"), bar = el("span", "pbar"), fill = el("i");
-    fill.style.width = pct + "%"; bar.append(fill);
-    tx.append(el("span", "q", score[k] + " seçim"), r.t, bar);
-    li.append(el("span", "m", r.em), tx); rows.append(li);
+  facts.append(fact("Uyum puanı",trNum(best.score)+" / 100"),fact(tied?"Aynı puanda":"İkinci sırada",ranking[1].r.t,trNum(ranking[1].score)+" puan"));
+  function panel(title,open=false){
+    const li=el("li","analysis-row"),d=el("details");
+    d.open=open;d.append(el("summary",null,title));li.append(d);rows.append(li);return d;
+  }
+  function link(parent,text,url){
+    const a=el("a",null,text);a.href=url;a.target="_blank";a.rel="noopener noreferrer";parent.append(a);
+  }
+  function breakdown(d,item){
+    for(const {i,choice,target,d:gap,weight} of item.reasons){
+      const p=el("p");
+      p.append(el("strong",null,t.axes[i]+" · "+trNum(Math.round((1-gap)*100))+" / 100"),el("br"),choice+" → "+target+" (ağırlık "+trNum(weight)+")");
+      d.append(p);
+    }
+    if(t.city){
+      const v=ILLER[item.r.t];
+      link(d,"MGM · "+item.r.t+" · "+v[9],v[8]);
+    }
+  }
+  const reason=panel("Neden "+win.t+"?",true);
+  const weak=best.reasons.at(-1);
+  reason.append(el("p",null,weak.d>0?"En büyük fark “"+t.axes[weak.i]+"” ölçütünde.":"Tüm ölçütlerin bu profille örtüşüyor."));
+  const next=ranking[1];
+  const advantage=best.reasons.map(a=>{
+    const b=next.reasons.find(x=>x.i===a.i);
+    return {a,b,gain:(b.d-a.d)*a.weight};
+  }).sort((a,b)=>b.gain-a.gain)[0];
+  if(!tied && advantage.gain>0){
+    const {a,b}=advantage;
+    reason.prepend(el("p",null,"“"+t.axes[a.i]+"” tercihin ("+a.choice+") en çok fark yaratan ölçüt oldu. "+win.t+" için "+a.target+", "+next.r.t+" için "+b.target+"."));
+  }
+  breakdown(reason,best);
+  const method=panel("Puanlama ve kaynaklar",t.city);
+  method.append(el("p",null,"Bu bir eğlence testi. Puan, olasılık veya kişilik ölçümü değildir. Her ölçütte hedefle sonuç arasındaki fark büyüdükçe 100 üzerinden puan düşer. Ağırlıklı ortalama alınır. Önceliğin varsa ağırlığı iki katına çıkar."));
+  if(t.city){
+    method.append(el("p",null,"Başlangıç ağırlıkları nüfus 3, kıyı 2, yaz ve kış sıcaklıkları 1,5’ar, yağışlı günler 1’er, bahar sıcaklıkları 0,5’er puandır. İl nüfusu 2025 yıl sonuna aittir. Nüfus farkı oransal (logaritmik), hava değerleri sayısal aralığa göre hesaplanır. Temmuz sıcaklığı ortalama en yüksek, diğerleri aylık ortalamadır. Ölçüm dönemleri değişir. Kıyı il sınırına göredir. İl nüfusu mahalle kalabalığını, merkez ölçümleri tüm ilçeleri göstermez."));
+    link(method,"TÜİK · ADNKS 2025","https://veriportali.tuik.gov.tr/tr/press/53899");
+    method.append(el("p",null,"Veriler resmî, hangi ölçütün kaç puan getireceği editoryal bir seçimdir."));
+  }else{
+    method.append(el("p",null,"Her ölçütte üç cevabın ortalamasını, 0–3 ölçeğindeki editoryal profille karşılaştırıyoruz. Bir basamak fark o ölçütte yaklaşık 33 puan düşürür. Okun sağında profilin ilk sorudaki karşılığı var."));
+    if(t.id==="osmanli"){
+      method.append(el("p",null,"Benzetme eser ve görevlerden esinlenir. Tarihî kişilere ait ölçülmüş özellikler yoktur."));
+      link(method,"TDV · İslâm Ansiklopedisi","https://islamansiklopedisi.org.tr/");
+    }
+    if(t.id==="tatil")link(method,"Yerleri keşfet · GoTürkiye","https://goturkiye.com/");
+    if(t.id==="efsane")link(method,"UNESCO · Karagöz","https://ich.unesco.org/en/RL/karagz-00180");
+  }
+  ranking.forEach((item,i)=>{
+    if(i===0||(i>4&&item.score!==best.score&&i!==ranking.length-1))return;
+    const d=panel((item.score===best.score?"Eşit":i===ranking.length-1?"En uzak":(i+1)+".")+" · "+item.r.t+" · "+trNum(item.score));
+    breakdown(d,item);
   });
   $("rExtra").hidden = true;
-  lastText = `O mu, bu mu? “${t.name}” testinin sonucu: ${win.t}! ${win.x}\nSen de dene: ${location.origin}\n${HANDLE()}`;
+  lastText = `O mu, bu mu? “${t.name}” testinin sonucu: ${win.t}! ${summary}\nSen de dene: ${location.origin}\n${HANDLE()}`;
   $("again").textContent = "Testi tekrar çöz ›"; againFn = () => playTest(t);
 
-  storyCard({ kicker: `${t.em} ${t.name}`, title: win.t, sub: win.x, h: t.h });
+  storyCard({ kicker: `${t.em} ${t.name}`, title: win.t, sub: summary, h: t.h });
 }
 
 /* ---------- Ortak: geri düğmesi ve çıkış ---------- */
@@ -461,7 +500,7 @@ function renderGames() {
   }
   TESTS.forEach(t => {
     const last = ts[t.id];
-    tx.append(tile({ h: t.h, em: t.em, name: t.name, art: [`images/testler/${t.id}-01.webp`], sub: last ? `Sonucun: ${last}` : `${t.qs.length} soru`, go: () => playTest(t) }));
+    tx.append(tile({ h: t.h, em: t.em, name: t.name, art: [`images/testler/${t.id}-01.webp`], sub: last ? `Sonucun: ${last}` : `${t.qs.length} soru · ${Object.keys(t.results).length} sonuç`, go: () => playTest(t) }));
   });
   $("brCount").textContent = `${BRACKETS.length} turnuva`;
   $("tsCount").textContent = `${TESTS.length} test`;
