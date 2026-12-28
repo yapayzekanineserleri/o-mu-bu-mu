@@ -145,10 +145,14 @@ main#home-content{flex:1;width:100%;max-width:calc(var(--page) + 2*var(--gutter)
 .hub-bg{position:absolute;inset:0;z-index:-2;display:grid;transition:filter .45s,transform 1s var(--ease)}
 .hub-bg img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
 .hub-bg.ikili{grid-template-rows:1fr 1fr;gap:3px;background:var(--ink)}
-.hub-list a[href="#turnuvalar"] img{object-position:78% 50%}
-.hub-list a[href="tani/"] img{object-position:92% 50%}
-.hub-list a[href="#uyum-testi"] img{object-position:12% 50%}
-.hub-list a[href="canli/"] img{object-position:16% 50%}
+.hub-list a[href="#turnuvalar"] img{object-position:66% 14%}
+.hub-list a[href="#sonuc-testleri"] img{object-position:55% 12%}
+.hub-list a[href="#konular"] img{object-position:60% 40%}
+.hub-list a[href="tani/"] img{object-position:50% 20%}
+.hub-list a[href="#uyum-testi"] img{object-position:46% 50%}
+.hub-list a[href="canli/"] img{object-position:55% 40%}
+.hub-list a[href="#aile-anketi"] img{object-position:50% 40%}
+.gate-test .gate-bg img{object-position:62% 40%!important}
 .hub-list a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 38%,#0d0b1ecc 78%,#0d0b1ef2)}
 .hub-yazi{display:grid;gap:10px;padding:clamp(18px,2vw,32px)}
 .hub-list strong{font:800 clamp(30px,3.3vw,54px)/.98 var(--font-display);letter-spacing:-.04em}
