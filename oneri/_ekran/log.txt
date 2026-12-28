@@ -1,10 +1,10 @@
-telefon sonuç: La Casa de Papel, Seinfeld, The Bear
-telefon başka: Gibi, Erşan Kuneri, Ezel
+telefon sonuç: La Casa de Papel, Gibi, The Bear
+telefon başka: Ezel, Prison Break, Seinfeld
 telefon ruh filtresi başlık: 😂 Gülmek istiyorum: 1.633 yapım
-telefon sahne: Ted Lasso, Rocky, Ford v Ferrari
+telefon sahne: The Imitation Game, Schindler's List, Peaky Blinders
 telefon hatalar: []
-bilgisayar sonuç: La Casa de Papel, The Bear, Seinfeld
-bilgisayar başka: Ezel, Gibi, Erşan Kuneri
+bilgisayar sonuç: La Casa de Papel, Erşan Kuneri, The Bear
+bilgisayar başka: Leyla ile Mecnun, Ezel, Prison Break
 bilgisayar ruh filtresi başlık: 😂 Gülmek istiyorum: 1.633 yapım
-bilgisayar sahne: About Time, The Notebook, Titanic
+bilgisayar sahne: Harry Potter and the Philosopher's Stone, How to Train Your Dragon, The Lord of the Rings: The Fellowship of the Ring
 bilgisayar hatalar: []
