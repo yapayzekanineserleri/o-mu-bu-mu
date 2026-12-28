@@ -193,7 +193,7 @@ button.iz.secili{background:#2f8f5b;border-color:#2f8f5b}
   .adaylar{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.aday{padding:6px}.aday b{font-size:14px}
   .duello{grid-template-columns:1fr 1fr;gap:10px}.vs{display:none}
   .duello-yan b{font-size:17px}
-  .tahmin{grid-template-columns:minmax(0,1fr);gap:16px}.tahmin-kapak{width:100%;max-width:230px;margin:0 auto}
+  .tahmin{grid-template-columns:minmax(0,1fr);gap:16px}.tahmin-kapak{width:100%;max-width:170px;margin:0 auto}
   .sahneler{grid-template-columns:1fr}.sahne{min-height:120px}
   .detay-ic{grid-template-columns:minmax(0,1fr);padding:18px}.detay-ic .kapak{width:100%;max-width:200px}
   .puanla{grid-template-columns:repeat(5,1fr)}
