@@ -11,7 +11,8 @@ let ready = null;
 function schema(db) {
   return ready ||= db.batch([
     db.prepare('CREATE TABLE IF NOT EXISTS oylar (q TEXT PRIMARY KEY, a INTEGER NOT NULL DEFAULT 0, b INTEGER NOT NULL DEFAULT 0)'),
-    db.prepare('CREATE TABLE IF NOT EXISTS sinir (anahtar TEXT PRIMARY KEY, n INTEGER NOT NULL, saat INTEGER NOT NULL)')
+    db.prepare('CREATE TABLE IF NOT EXISTS sinir (anahtar TEXT PRIMARY KEY, n INTEGER NOT NULL, saat INTEGER NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS tuz (saat INTEGER PRIMARY KEY, t TEXT NOT NULL)')
   ]).catch(e => { ready = null; throw e; });
 }
 function headers(origin) {
@@ -21,13 +22,14 @@ function headers(origin) {
 }
 const json = (origin, body, status = 200) => new Response(JSON.stringify(body), { status, headers: headers(origin) });
 async function sinirda(env, req) {
-  const saat = Math.floor(Date.now() / 3600000);
-  const ip = req.headers.get('CF-Connecting-IP') || '';
-  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode((env.TUZ || 'yze-oy') + '|' + saat + '|' + ip));
-  const k = [...new Uint8Array(d)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
+  // IP hiçbir yere yazılmaz: her saat değişen ve silinen rastgele bir tuzla özetlenip yalnızca sayaç için kullanılır.
+  const saat = Math.floor(Date.now() / 3600000), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const y = await env.DB.prepare('INSERT OR IGNORE INTO tuz (saat, t) VALUES (?1, ?2)').bind(saat, hex(crypto.getRandomValues(new Uint8Array(16)))).run();
+  if (y.meta.changes) await env.DB.batch([env.DB.prepare('DELETE FROM sinir WHERE saat < ?1').bind(saat), env.DB.prepare('DELETE FROM tuz WHERE saat < ?1').bind(saat)]);
+  const { t } = await env.DB.prepare('SELECT t FROM tuz WHERE saat = ?1').bind(saat).first();
+  const k = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t + '|' + (req.headers.get('CF-Connecting-IP') || '')))).slice(0, 16);
   const r = await env.DB.prepare(`INSERT INTO sinir (anahtar, n, saat) VALUES (?1, 1, ?2)
     ON CONFLICT(anahtar) DO UPDATE SET n = n + 1 RETURNING n`).bind(k, saat).first();
-  if (Math.random() < 0.02) await env.DB.prepare('DELETE FROM sinir WHERE saat < ?1').bind(saat - 1).run();
   return r && r.n > SAATLIK_OY;
 }
 export default {
