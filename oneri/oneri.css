@@ -1,6 +1,6 @@
 :root{color-scheme:dark;--ink:#fdf8ee;--soft:#c3cbe6;--gece:#0a1030;--kart:#121a44;--cizgi:#ffffff26;--altin:#f7cf72;--koyu:#33210a;--d:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:#0a1030}
 body{margin:0;min-height:100svh;color:var(--ink);font:17px/1.5 "Onest",system-ui,sans-serif;background:radial-gradient(120% 70% at 85% -10%,#3a2a7a66,transparent 60%),radial-gradient(90% 60% at -10% 10%,#1d6a8a40,transparent 60%),linear-gradient(#1a2553 0,#121a42 45%,#0a1030 100%) fixed;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,3vw,40px)}
 .geri,.marka{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700}
@@ -125,7 +125,7 @@ button.kucuk,.dugme.kucuk,.oneri button.kucuk{min-height:44px;padding:8px 16px;f
 .gunun h2{margin-bottom:6px}
 .gunun .meta{color:var(--altin);font-weight:700;margin-bottom:12px}
 .aday-baslik{margin:26px 0 4px;font-size:22px}
-.adaylar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.adaylar{display:grid;grid-template-columns:repeat(3,minmax(0,190px));gap:12px;margin-top:14px}
 .aday,.duello-yan{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;min-height:0;padding:10px;border-radius:18px;border:2px solid var(--cizgi);background:#0a1030a6;text-align:left;position:relative}
 .aday .kapak,.duello-yan .kapak{margin:0}
 .aday b{font:800 16px/1.15 var(--d)}
@@ -133,7 +133,7 @@ button.kucuk,.dugme.kucuk,.oneri button.kucuk{min-height:44px;padding:8px 16px;f
 .aday:disabled,.duello-yan:disabled{cursor:default;opacity:1}
 .oran{display:inline-block;align-self:flex-start;padding:2px 10px;border-radius:99px;background:var(--altin);color:var(--koyu);font:800 15px/1.4 "Onest",sans-serif}
 /* düello */
-.duello{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;max-width:820px;margin:10px 0 18px}
+.duello{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:center;max-width:820px;margin:10px 0 18px}
 .duello-yan b{font:800 22px/1.1 var(--d)}
 .duello-yan .meta{color:var(--altin);font-size:14px;font-weight:700}
 .duello-yan .etiket{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
@@ -190,12 +190,12 @@ button.iz.secili{background:#2f8f5b;border-color:#2f8f5b}
   .gunun-ust{grid-template-columns:38% 1fr;gap:14px}
   .gunun h2{font-size:26px}
   .gunun-ust p{font-size:15px}
-  .adaylar{gap:8px}.aday{padding:6px}.aday b{font-size:14px}
+  .adaylar{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.aday{padding:6px}.aday b{font-size:14px}
   .duello{grid-template-columns:1fr 1fr;gap:10px}.vs{display:none}
   .duello-yan b{font-size:17px}
-  .tahmin{grid-template-columns:1fr;gap:16px}.tahmin-kapak{max-width:240px;margin:0 auto}
+  .tahmin{grid-template-columns:minmax(0,1fr);gap:16px}.tahmin-kapak{width:100%;max-width:230px;margin:0 auto}
   .sahneler{grid-template-columns:1fr}.sahne{min-height:120px}
-  .detay-ic{grid-template-columns:1fr;padding:18px}.detay-ic .kapak{max-width:200px}
+  .detay-ic{grid-template-columns:minmax(0,1fr);padding:18px}.detay-ic .kapak{width:100%;max-width:200px}
   .puanla{grid-template-columns:repeat(5,1fr)}
   .gundem{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
   .ruh{padding:14px}

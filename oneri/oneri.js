@@ -454,7 +454,7 @@ function gununFilmiBolum() {
       aday.replaceChildren(...yarin.map(o => {
         const b = dugme(kapak(o), "aday" + (secim() === uid(o) ? " secili" : ""), () => oyla(o));
         b.disabled = !OY_ACIK || !!secim();
-        b.append(el("b", null, o.ad), secim() && top ? el("span", "oran", yuzdeYaz(say(g, o) / top * 100)) : null);
+        b.append(el("b", null, o.ad)); if (secim() && top) b.append(el("span", "oran", yuzdeYaz(say(g, o) / top * 100)));
         return b;
       }));
     };
@@ -471,7 +471,7 @@ function gununFilmiBolum() {
         el("p", null, kaz.cumle), el("p", "kucuk-not", neden), ac)),
       el("h3", "aday-baslik", "Yarının filmini sen seç"),
       el("p", "kucuk-not", "En çok oyu alan film yarın günün filmi olur. Her gün bir oy."),
-      aday, OY_ACIK ? null : kapaliNot());
+      aday, OY_ACIK ? "" : kapaliNot());
   })();
   return kutu;
 }
@@ -507,7 +507,7 @@ async function duello() {
     alan.replaceChildren(...[["a", A, seri ? "Şampiyon · " + seri + " gündür yenilmedi" : "Şampiyon"], ["b", B, "Rakip"]].map(([s, o, etiket], i) => {
       const b = dugme(kapak(o, true), "duello-yan" + (secim() === s ? " secili" : ""), () => oyla(s));
       b.disabled = !OY_ACIK || !!secim();
-      b.append(el("span", "etiket", etiket), el("b", null, o.ad), el("span", "meta", turYazi(o)), secim() && top ? el("span", "oran", yuzdeYaz((s === "a" ? bugun.a : bugun.b) / top * 100)) : null);
+      b.append(el("span", "etiket", etiket), el("b", null, o.ad), el("span", "meta", turYazi(o))); if (secim() && top) b.append(el("span", "oran", yuzdeYaz((s === "a" ? bugun.a : bugun.b) / top * 100)));
       return i ? [el("span", "vs", "VS"), b] : [b];
     }).flat());
   };
