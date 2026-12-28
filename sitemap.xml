@@ -4,4 +4,5 @@
   <url><loc>https://yzeanket.com/tani/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://yzeanket.com/canli/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://yzeanket.com/gizlilik.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://yzeanket.com/gun/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
 </urlset>

@@ -323,11 +323,8 @@ function renderTestQ() {
     const b = el("button", "opt" + (TS.ans[TS.pos] === i ? " on" : "")); b.type = "button";
     appendQuestionChoice(b, op, illustrated ? photos[i] : null);
     b.addEventListener("click", () => {
-      const changed = TS.ans[TS.pos] != null && TS.ans[TS.pos] !== i;
       TS.ans[TS.pos] = i;
       box.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); b.classList.add("on");
-      $("qWho").textContent = changed ? "Seçimin değişti." : "Yanlışsa başka bir şıkka dokun.";
-      $("qNext").hidden = false; $("qNext").textContent = TS.pos + 1 < n ? "Sonraki soru ›" : "Sonucumu göster ›";
       clearTimeout(tsTimer); tsTimer = setTimeout(testAdvance, 1000);
     });
     box.append(b);

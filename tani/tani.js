@@ -24,7 +24,18 @@ function sus(durum, yildiz) { // durum: her soru için 0 yok, 1 asılı, 2 yanı
   const d = Array(11).fill(0); durum.forEach((v, i) => d[SIRA[i]] = v); d[YILDIZ] = yildiz || 0;
   kat.forEach(([a, y], i) => { a.classList.toggle("gor", d[i] > 0); y.classList.toggle("gor", d[i] === 2); });
 }
-function goster(tur, ...x) { document.body.dataset.e = tur; document.documentElement.classList.remove("fare"); ekran.replaceChildren(...x.filter(Boolean)); scrollTo(0, 0); }
+// Kardan adam: bilinen her soruda bir parça eklenir (0–10). Görseller ağaçla aynı ışıkta çizildi.
+const KARDAN = ["Bir avuç kar", "Kar topu", "Kocaman bir kar topu", "Başsız kardan adam", "Gözlerini arayan kardan adam", "Burnunu kaybetmiş kardan adam", "Sessiz kardan adam", "Üşüyen kardan adam", "Sarılamayan kardan adam", "Şapkasını arayan kardan adam", "Eksiksiz bir kardan adam"];
+const asama = (p, n) => Math.max(0, Math.min(10, Math.round(p / n * 10))), kardanSrc = k => `../images/kardan/${k}.webp`;
+const adam = el("img", "kardan"); adam.alt = ""; adam.hidden = true; agac.append(adam);
+function kardan(k) { adam.hidden = k == null; if (k == null) return; adam.src = kardanSrc(k); if (adam.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) adam.animate([{ transform: "scale(.96,1.05)" }, { transform: "scale(1.03,.97)" }, { transform: "none" }], { duration: 340, easing: "ease-out" }); }
+function kardanlar(X, n, tikla) { // yan yana dizilen kardan adamlar
+  const U = el("ul", "kardanlar"); X.forEach((k, i) => { const g = el("img"); g.src = kardanSrc(asama(k.puan, n)); g.alt = KARDAN[asama(k.puan, n)]; g.width = 120; g.height = 160; g.loading = "lazy"; if (i % 2) g.className = "ters";
+    const ic = [g, k.not ? el("span", "mektup", "not") : null, el("b", "", k.ad + (k.ben ? " (sen)" : "")), el("span", "", `${k.puan}/${n}`)].filter(Boolean); const li = el("li", k.ben ? "ben" : ""); if (tikla) { const b = el("button", "", ...ic); b.type = "button"; b.onclick = () => tikla(k); li.append(b); } else li.append(...ic); U.append(li); });
+  requestAnimationFrame(() => { const b = U.querySelector(".ben"); if (b) U.scrollLeft = b.offsetLeft - U.clientWidth / 2 + b.offsetWidth / 2; }); return U;
+}
+const KABA = "Burada uygunsuz bir kelime var. Başka türlü yazar mısın?";
+function goster(tur, ...x) { document.body.dataset.e = tur; kardan(null); document.documentElement.classList.remove("fare"); ekran.replaceChildren(...x.filter(Boolean)); scrollTo(0, 0); }
 async function api(yol, metot, govde, anahtar) {
   let r; try { r = await fetch(API + "/v1/test" + yol, { method: metot || "GET", headers: { ...(govde && { "Content-Type": "application/json" }), ...(anahtar && { "X-Anahtar": anahtar }) }, body: govde && JSON.stringify(govde) }); }
   catch { throw Error("Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene."); }
@@ -61,7 +72,7 @@ function adSor() {
   sus([], 0); const i = el("input"); i.id = "ad"; i.maxLength = 24; i.value = H.ad; i.placeholder = "Örn. bir lakap"; i.autocomplete = "off";
   const l = el("label", "", "Arkadaşların seni hangi adla tanısın?"); l.htmlFor = "ad"; const h = el("p", "hata"); h.hidden = true;
   const f = el("form", "", el("h1", "", "Önce bir ad"), l, i, bilgi("Yazdığın ad, soruların ve doğru cevapların 30 gün saklanır, sonra silinir."), h, el("div", "sira", el("button", "ana", "Sorulara geç")));
-  f.onsubmit = e => { e.preventDefault(); H.ad = i.value.trim(); if (!H.ad) { h.hidden = false; h.textContent = "Bir ad yaz."; return i.focus(); } taslak(); mevsim ? turSor() : soruSec(); };
+  f.onsubmit = e => { e.preventDefault(); H.ad = i.value.trim(); if (kabaMi(H.ad)) { H.ad = ""; h.hidden = false; h.textContent = KABA; return i.focus(); } if (!H.ad) { h.hidden = false; h.textContent = "Bir ad yaz."; return i.focus(); } taslak(); mevsim ? turSor() : soruSec(); };
   goster("ad", f); i.focus({ preventScroll: true });
 }
 // Yılbaşı soruları 1 Aralık–10 Ocak arasında sunulur; kalan zamanda yalnızca normal sorular vardır.
@@ -91,7 +102,7 @@ function kendi() {
   goster("yaz", ust(), el("h2", "", "Kendi sorun"), l, s, Object.assign(el("p", "kucuk", "Şıkları yaz, doğru olanın yanındaki yuvarlağa dokun. Soyadı, telefon, adres, sağlık ya da inanç gibi özel bilgileri yazma."), {}), K, h,
     el("div", "sira", dug("Süsü as", "ana", () => {
       const dolu = G.map((g, i) => [g.value.trim(), i]).filter(x => x[0]), yeni = dolu.findIndex(x => x[1] === d), soru = s.value.trim();
-      const e = !soru ? "Sorunu yaz." : dolu.length < 2 ? "En az iki şık yaz." : new Set(dolu.map(x => x[0].toLocaleLowerCase("tr"))).size < dolu.length ? "Aynı şık iki kez yazılmış." : yeni < 0 ? "Doğru şıkkın yanındaki yuvarlağa dokun." : "";
+      const e = !soru ? "Sorunu yaz." : dolu.length < 2 ? "En az iki şık yaz." : new Set(dolu.map(x => x[0].toLocaleLowerCase("tr"))).size < dolu.length ? "Aynı şık iki kez yazılmış." : yeni < 0 ? "Doğru şıkkın yanındaki yuvarlağa dokun." : kabaMi([soru, ...dolu.map(x => x[0])].join(" ")) ? KABA : "";
       if (e) { h.hidden = false; h.textContent = e; return; } as({ s: soru, o: dolu.map(x => x[0]), d: yeni });
     }), dug("Hazır sorulara dön", "", () => soruSec())));
 }
@@ -129,6 +140,7 @@ async function sahip(kod, anahtar) {
       el("div", "kutu", el("b", "kodu", kod), el("p", "", "Kodunu söyle ya da bağlantını gönder.")),
       el("div", "sira", dug("Bağlantımı gönder", "ana", b => gonder(b, "Beni ne kadar tanıyorsun? Bildiğin her soruda ağacımda bir süs yanacak:", url)), dug("Bağlantıyı kopyala", "", b => kopyala(b, url))),
       Object.assign(el("h2", "", K.length ? `${K.length} kişi çözdü` : "Sonuçlar burada görünecek"), { style: "margin-top:38px" }),
+      K.length ? kardanlar(K, n, k => { const D = [...L.querySelectorAll("details")].find(d => d.dataset.k === k.ad + k.zaman); if (D) { D.open = true; D.scrollIntoView({ behavior: "smooth", block: "center" }); } }) : null,
       K.length ? L : el("p", "", "Biri testini bitirince adı, kaç bildiği ve sana bıraktığı not bu sayfaya kendiliğinden düşer. Sayfaya sonra Testler, “Beni ne kadar tanıyorsun?” içinden dönebilirsin."),
       zor >= 0 ? el("p", "", `En çok zorlayan: “${r.sorular[zor].s}” ${oran[zor]} kişi bildi.`) : null,
       el("p", "kucuk", `Bu sayfa yalnızca sende açılır. Test ${new Date(r.bitis).toLocaleDateString("tr-TR", { day: "numeric", month: "long" })} günü kendiliğinden silinir.`),
@@ -145,23 +157,22 @@ async function coz(kod) {
   if (location.hash.slice(1).toUpperCase() !== kod) return;
   const n = T.sorular.length, c = []; sus(T.sorular.map(() => 1), 1);
   const i = el("input"); i.id = "ad"; i.maxLength = 24; i.placeholder = "Adın ya da lakabın"; i.autocomplete = "off"; i.value = oku().ad || ""; const l = el("label", "", "Sen kimsin?"); l.htmlFor = "ad"; const h = el("p", "hata"); h.hidden = true;
-  const f = el("form", "", el("h1", "", `${T.ad} soruyor: Beni ne kadar tanıyorsun?`), el("p", "buyuk", `${n} soru var. Bildiğin her soruda ağaçta bir süs yanacak.`), l, i, h, el("div", "sira", el("button", "ana", "Başla")),
+  const f = el("form", "", el("h1", "", `${T.ad} soruyor: Beni ne kadar tanıyorsun?`), el("p", "buyuk", `${n} soru var. Bildiğin her soruda bir süs yanacak, kardan adamın da tamamlanacak.`), l, i, h, el("div", "sira", el("button", "ana", "Başla")),
     bilgi(`Adını ve kaç bildiğini bu testi bitirenler, cevaplarını ise yalnızca ${T.ad} görür. 30 gün içinde silinir.`)); f.querySelector("h1").style.fontSize = "clamp(34px,4.2vw,60px)";
-  f.onsubmit = e => { e.preventDefault(); if (!i.value.trim()) { h.hidden = false; h.textContent = "Adını yaz ki kimin bildiği belli olsun."; return i.focus(); } yaz({ ad: i.value.trim() }); soru(); }; goster("ad", f);
+  f.onsubmit = e => { e.preventDefault(); if (!i.value.trim()) { h.hidden = false; h.textContent = "Adını yaz ki kimin bildiği belli olsun."; return i.focus(); } if (kabaMi(i.value)) { h.hidden = false; h.textContent = KABA; return i.focus(); } yaz({ ad: i.value.trim() }); soru(); }; goster("ad", f);
   function soru() {
     const k = c.length, q = T.sorular[k]; if (k === n) return yolla(); let kilit = false; const S = el("div", "siklar");
     q.o.forEach((o, j) => S.append(dug(o, "sik", b => { if (kilit) return; kilit = true; b.classList.add("secili"); setTimeout(() => { c.push(j); soru(); }, 380); })));
     goster("soru", el("div", "adim", el("span", "", `${k + 1} / ${n}`), k > 0 && dug("Önceki soru", "yazi", () => { c.pop(); soru(); })), el("h2", "", q.s), S);
   }
   function siralama(X) {
-    if (!X || X.length < 2) return null; let son = null, no = 0; const U = el("ul", "liste");
-    const satir = X.map((k, i) => { if (k.puan !== son) { no = i + 1; son = k.puan; } const s = el("li", k.ben ? "ben" : "", el("div", "satir", el("span", "no", String(no)), el("span", "ad", k.ad + (k.ben ? " (sen)" : "")), el("span", "p", `${k.puan}/${n}`))); s.hidden = i >= 5 && !k.ben; U.append(s); return s; });
-    const B = el("div", "blok", el("h2", "", "Kim kaç bildi?"), U); if (satir.some(s => s.hidden)) B.append(dug(`Hepsini göster (${X.length})`, "yazi", b => { satir.forEach(s => s.hidden = false); b.remove(); })); return B;
+    if (!X || !X.length) return null;
+    return el("div", "blok", el("h2", "", "Kim kaç bildi?"), kardanlar(X, n));
   }
   function notBirak(r) {
     if (!r.jeton) return null; const t = el("textarea"); t.id = "not"; t.rows = 3; t.maxLength = 200; t.placeholder = "Örn. Bunu nasıl bilemedim, kahve benden!"; const l = el("label", "buyukl", `${T.ad} için bir not bırak`); l.htmlFor = "not"; const h = el("p", "hata"); h.hidden = true;
     const B = el("form", "blok", l, t, h, el("div", "sira", el("button", "", "Notumu gönder")), el("p", "kucuk", `Notunu yalnızca ${T.ad} görür.`)), g = B.querySelector("button");
-    B.onsubmit = async e => { e.preventDefault(); const m = t.value.trim(); if (!m) { h.hidden = false; h.textContent = "Önce bir şey yaz."; return t.focus(); } g.disabled = true;
+    B.onsubmit = async e => { e.preventDefault(); const m = t.value.trim(); if (!m) { h.hidden = false; h.textContent = "Önce bir şey yaz."; return t.focus(); } if (kabaMi(m)) { h.hidden = false; h.textContent = KABA; return t.focus(); } g.disabled = true;
       try { await api("/" + kod + "/not", "POST", { cevap: r.cevap, jeton: r.jeton, metin: m }); B.replaceChildren(el("h2", "", "Notun iletildi"), el("p", "not", m)); }
       catch (x) { h.hidden = false; h.textContent = x.message; g.disabled = false; } };
     return B;
@@ -173,12 +184,13 @@ async function coz(kod) {
   }
   async function bitti(r) {
     const d = T.sorular.map(() => 1), az = matchMedia("(prefers-reduced-motion: reduce)").matches, say = el("p", "puan", "0", el("small", "", ` / ${n}`)); goster("sonuc", say); let p = 0;
-    for (let k = 0; k < n; k++) { if (c[k] === r.dogru[k]) { d[k] = 2; p++; sus(d, 1); say.firstChild.data = String(p); if (!az) await new Promise(z => setTimeout(z, 420)); } }
+    for (let k = 0; k <= asama(r.puan, n); k++) new Image().src = kardanSrc(k); kardan(0);
+    for (let k = 0; k < n; k++) { if (c[k] === r.dogru[k]) { d[k] = 2; p++; sus(d, 1); say.firstChild.data = String(p); kardan(asama(p, n)); if (!az) await new Promise(z => setTimeout(z, 420)); } }
     const o = r.puan / n; if (o >= .8) sus(d, 2);
     const baslik = o === 1 ? "Kusursuz. Bütün ağaç yandı!" : o >= .8 ? "Yıldız da yandı, onu çok iyi tanıyorsun" : o >= .5 ? "Fena değil, ağaç ışıl ışıl" : o > 0 ? "Biraz daha sohbet lazım" : "Hiç süs yanmadı, yeniden tanışın";
-    const kart = await resim(T.ad, r.puan, n, d, o >= .8), D = el("details", "", el("summary", "yazi", "Cevapları gör"), el("div", "cevap", ...T.sorular.map((q, j) => el("div", "", el("span", "", q.s), el("b", c[j] === r.dogru[j] ? "ok" : "yok", q.o[c[j]]), c[j] !== r.dogru[j] ? " Doğrusu: " + q.o[r.dogru[j]] : "")))); D.querySelector(".cevap").style.paddingLeft = 0; D.querySelector("summary").style.cursor = "pointer";
-    ekran.append(el("h2", "", baslik), el("p", "", r.kaydedildi ? `${r.kisi > 1 ? `${r.kisi} kişi arasında ${r.sira}. sıradasın. ` : "İlk çözen sensin. "}Sonucun ${T.ad} için kaydedildi, o da görüyor.` : "Bu test çok kişi tarafından çözüldüğü için sonucun listeye eklenmedi."),
-      siralama(r.liste), notBirak(r), kart, el("div", "sira", dug("Sonucumu paylaş", "ana", b => paylas(b, kart, `${T.ad} testinde ${n} sorunun ${r.puan} tanesini bildim. Sen kaçını bilirsin?`, adres(kod))), dug("Ben de hazırlayayım", "", () => { location.hash = "hazirla"; })), D);
+    const kar = KARDAN[asama(r.puan, n)], kart = await resim(T.ad, r.puan, n, d, o >= .8), D = el("details", "", el("summary", "yazi", "Cevapları gör"), el("div", "cevap", ...T.sorular.map((q, j) => el("div", "", el("span", "", q.s), el("b", c[j] === r.dogru[j] ? "ok" : "yok", q.o[c[j]]), c[j] !== r.dogru[j] ? " Doğrusu: " + q.o[r.dogru[j]] : "")))); D.querySelector(".cevap").style.paddingLeft = 0; D.querySelector("summary").style.cursor = "pointer";
+    ekran.append(el("h2", "", baslik), el("p", "karin", "Kardan adamın: ", el("b", "", kar)), el("p", "", r.kaydedildi ? `${r.kisi > 1 ? `${r.kisi} kişi arasında ${r.sira}. sıradasın. ` : "İlk çözen sensin. "}Sonucun ${T.ad} için kaydedildi, o da görüyor.` : "Bu test çok kişi tarafından çözüldüğü için sonucun listeye eklenmedi."),
+      siralama(r.liste), notBirak(r), kart, el("div", "sira", dug("Sonucumu paylaş", "ana", b => paylas(b, kart, `${T.ad} testinde ${n} sorunun ${r.puan} tanesini bildim, kardan adamım: ${kar}. Seninki ne olacak?`, adres(kod))), dug("Ben de hazırlayayım", "", () => { location.hash = "hazirla"; })), D);
   }
 }
 const yukle = s => new Promise((a, b) => { const i = new Image; i.onload = () => a(i); i.onerror = b; i.src = s; });
@@ -190,7 +202,7 @@ async function resim(ad, p, n, d, yildiz) { // 9:16 hikâye kartı
     const M = document.createElement("canvas"); M.width = 1080; M.height = 1440; const m = M.getContext("2d"); m.drawImage(B, 0, 0, 1080, 1440);
     const D = Array(11).fill(0); d.forEach((v, i) => D[SIRA[i]] = v); D[YILDIZ] = yildiz ? 2 : 1;
     D.forEach((v, i) => { for (const [r, k, s] of [[i === 10 ? 9 : 5.4, A, .88], ...(v === 2 ? [[i === 10 ? 17 : 9.5, Y, .52]] : [])]) { if (!v) return; const t = document.createElement("canvas"); t.width = 1080; t.height = 1440; const q = t.getContext("2d"), cx = YER[i][0] * 10.8, cy = YER[i][1] * 14.4, R = r * 10.8, e = q.createRadialGradient(cx, cy, 0, cx, cy, R); e.addColorStop(s, "#000"); e.addColorStop(1, "#0000"); q.fillStyle = e; q.fillRect(cx - R, cy - R, 2 * R, 2 * R); q.globalCompositeOperation = "source-in"; q.drawImage(k, 0, 0, 1080, 1440); m.drawImage(t, 0, 0); } });
-    m.globalCompositeOperation = "destination-in"; const u = m.createLinearGradient(0, 0, 0, 220); u.addColorStop(0, "#0000"); u.addColorStop(1, "#000"); m.fillStyle = u; m.fillRect(0, 0, 1080, 1440); x.drawImage(M, 0, ty); x.drawImage(M, 0, 1436, 1080, 3, 0, ty + 1438, 1080, 1920 - ty - 1438);
+    m.globalCompositeOperation = "destination-in"; const u = m.createLinearGradient(0, 0, 0, 220); u.addColorStop(0, "#0000"); u.addColorStop(1, "#000"); m.fillStyle = u; m.fillRect(0, 0, 1080, 1440); x.drawImage(M, 0, ty); x.drawImage(M, 0, 1436, 1080, 3, 0, ty + 1438, 1080, 1920 - ty - 1438); x.drawImage(await yukle(kardanSrc(asama(p, n))), 24, 1185, 510, 680);
     x.textAlign = "center"; x.fillStyle = "#fdf8ee"; const F = (t, s, y, max, r) => { x.font = `800 ${s}px "Bricolage Grotesque"`; const w = x.measureText(t).width; if (w > max) x.font = `800 ${s * max / w}px "Bricolage Grotesque"`; x.fillStyle = r; x.fillText(t, 540, y); };
     F(`${ad} · Beni ne kadar tanıyorsun?`, 58, 210, 940, "#c3cbe6"); F(`${p} / ${n}`, 250, 430, 900, "#f7cf72"); F("yzeanket.com/tani", 52, 1876, 900, "#1a2553");
   } catch { C.hidden = true; }

@@ -8,6 +8,20 @@ const sha = async s => hex(new Uint8Array(await crypto.subtle.digest('SHA-256', 
 const temiz = (x, n) => typeof x === 'string' ? x.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) : '';
 const yeniKod = () => { let s = ''; while (s.length < 6) for (const b of crypto.getRandomValues(new Uint8Array(12))) if (b < 232 && s.length < 6) s += HARF[b % 29]; return s; };
 
+// Küfür süzgeci: suzgec.js ile aynı işlev
+/*SUZGEC*/
+function kabaMi(metin) {
+  const KOK = /^(am(k|q|ina|ını|ına|cık|cik|cığ|cig|ınako\S*|inako\S*|salak)\S*|a(q|mq)|sik|sik(tir|tiğ|tig|tim|tik|er|ey|eyim|im|imde|imi|ik|iş|ec|me)\S*|ya(rr|r)a[kğ]\S*|dalyara\S*|göt(ü|üm|ün|üne|ünü|üme|ümü|e|ten|lü|veren\S*|le[kğ]\S*|oş\S*)?|or[ou]s[pb]u\S*|piç(ler|lik|i|in|e|sin|siniz)?|kahpe\S*|pezeven[kg]\S*|ibne\S*|puşt\S*|gavat\S*|kaltak\S*|sürtük\S*|yavşa[kğ]\S*|fahişe\S*|taşş?a[kğ]\S*|şerefsiz\S*|gotveren\S*|orosp\S*|fuck\S*|bitch\S*|porno\S*)$/;
+  const MASUM = /^(taşak|sikke\S*|yarak(ı|lı)?ş\S*|yarat\S*)$/;
+  let s = String(metin || "").replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase().normalize("NFC").replace(/[\u200b-\u200f]/g, "");
+  s = s.replace(/[^\s]+/g, w => /[a-zçğıöşü]/.test(w) && /[0-9@$!]/.test(w) ? w.replace(/[@4]/g, "a").replace(/3/g, "e").replace(/0/g, "o").replace(/[1!](?=.)/g, "i").replace(/[$5]/g, "s") : w);
+  s = s.replace(/([a-zçğıöşü])[.\-_*'’]+(?=[a-zçğıöşü](?:[.\-_*'’]|\b|$))/g, "$1"); // a.q, s-i-k
+  s = s.replace(/(?:^|\s)((?:[a-zçğıöşü]\s+){2,}[a-zçğıöşü])(?=\s|$)/g, (m, g) => " " + g.replace(/\s+/g, "")); // s i k t i r
+  return (s.match(/[a-zçğıöşü]+/g) || []).some(w => { const t = w.replace(/(.)\1{2,}/g, "$1"), k = w.replace(/(.)\1+/g, "$1"); return !MASUM.test(w) && (KOK.test(w) || KOK.test(t) || KOK.test(k)); });
+}
+/*SUZGEC-SON*/
+const KABA = 'Burada uygunsuz bir kelime var. Başka türlü yazar mısın?';
+
 let hazir = null;
 function sema(db) {
   return hazir ||= db.batch([
@@ -62,6 +76,7 @@ export default {
         const ad = temiz(x.ad, 24), S = Array.isArray(x.sorular) ? x.sorular.slice(0, 11) : [];
         const sorular = S.map(q => ({ s: temiz(q && q.s, 120), o: (Array.isArray(q && q.o) ? q.o : []).slice(0, 4).map(o => temiz(o, 60)), d: q && q.d }));
         if (!ad || sorular.length !== 10 || sorular.some(q => !q.s || q.o.length < 2 || q.o.some(o => !o) || !Number.isInteger(q.d) || q.d < 0 || q.d >= q.o.length)) return json({ hata: 'Adını ve 10 soruyu tamamla.' }, 400);
+        if (kabaMi([ad, ...sorular.flatMap(q => [q.s, ...q.o])].join(' '))) return json({ hata: KABA }, 400);
         if (await asti(env, req, 'test', ctx)) return json({ hata: 'Çok fazla test hazırladın. Bir saat sonra yeniden dene.' }, 429);
         const anahtar = hex(crypto.getRandomValues(new Uint8Array(16))), oz = await sha(anahtar);
         for (let i = 0; i < 5; i++) {
@@ -78,6 +93,7 @@ export default {
       if (son === 'cevap' && req.method === 'POST') {
         const ad = temiz(x.ad, 24), c = x.c;
         if (!ad || !Array.isArray(c) || c.length !== sorular.length || c.some((v, i) => !Number.isInteger(v) || v < 0 || v >= sorular[i].o.length)) return json({ hata: 'Adını yaz ve bütün soruları cevapla.' }, 400);
+        if (kabaMi(ad)) return json({ hata: KABA }, 400);
         if (await asti(env, req, 'cevap', ctx)) return json({ hata: 'Biraz yavaşla, sonra yeniden dene.' }, 429);
         const puan = c.filter((v, i) => v === sorular[i].d).length;
         const r = await db.prepare('INSERT INTO cevaplar (kod, ad, c, puan, zaman) SELECT ?1, ?2, ?3, ?4, ?5 WHERE (SELECT COUNT(*) FROM cevaplar WHERE kod = ?1) < ?6 RETURNING id').bind(kod, ad, JSON.stringify(c), puan, Date.now(), EN_COK_CEVAP).first();
@@ -91,6 +107,7 @@ export default {
       if (son === 'not' && req.method === 'POST') {
         const metin = temiz(x.metin, 200);
         if (!metin || !Number.isInteger(x.cevap) || !ANAHTAR.test(x.jeton)) return json({ hata: 'Önce bir şey yaz.' }, 400);
+        if (kabaMi(metin)) return json({ hata: KABA }, 400);
         if (await asti(env, req, 'not', ctx)) return json({ hata: 'Biraz yavaşla, sonra yeniden dene.' }, 429);
         const r = await db.prepare('UPDATE notlar SET metin = ?1 WHERE cevap = ?2 AND kod = ?3 AND jeton = ?4').bind(metin, x.cevap, kod, await sha(x.jeton)).run();
         return r.meta.changes ? json({ tamam: true }) : json({ hata: 'Bu not gönderilemedi.' }, 403);

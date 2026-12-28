@@ -221,12 +221,10 @@ function renderPairQ() {
     const b = el("button", "opt" + (mine[P.pos] === i ? " on" : "")); b.type = "button";
     appendQuestionChoice(b, o, illustrated ? photos[i] : null);
     b.addEventListener("click", () => {
-      const changed = mine[P.pos] != null && mine[P.pos] !== i;
       mine[P.pos] = i;
       box.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); b.classList.add("on");
       clearTimeout(pairTimer);
-      $("qNext").hidden = false; $("qNext").textContent = P.pos + 1 < P.qs.length ? "Sonraki soru ›" : "Bitir ›";
-      $("qWho").textContent = changed ? "Seçimin değişti." : "Yanlışsa başka bir şıkka dokun.";
+      // Bir saniye sonra kendiliğinden geçer; düğme ya da yeni yazı belirip sayfayı kaydırmasın.
       pairTimer = setTimeout(pairAdvance, 1100);
     });
     box.append(b);
