@@ -146,7 +146,7 @@ html:has(#home[data-view="gate"]:not([hidden])),html:has(#home[data-view="gate"]
 .hub-bg img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
 .hub-bg.ikili{grid-template-rows:1fr 1fr;gap:3px;background:var(--ink)}
 .hub-list a[href="#turnuvalar"] img{object-position:78% 50%}
-.hub-list a[href="#beni-tani"] img{object-position:92% 50%}
+.hub-list a[href="tani/"] img{object-position:92% 50%}
 .hub-list a[href="#uyum-testi"] img{object-position:12% 50%}
 .hub-list a[href="canli/"] img{object-position:16% 50%}
 .hub-list a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 38%,#0d0b1ecc 78%,#0d0b1ef2)}
@@ -360,7 +360,7 @@ details>summary{cursor:pointer}
 .sticker li{z-index:3;align-self:end;min-width:0;padding:clamp(10px,1.6vw,22px);pointer-events:none}
 #liA{grid-area:2/1}#liB{grid-area:2/2}
 .sticker .choice{pointer-events:auto;min-height:64px;padding:12px 18px 12px 12px;gap:14px;border:0;border-radius:var(--r-m);background:#fff;color:#17123a;font:600 clamp(16px,1.5vw,21px)/1.25 var(--font-body);box-shadow:0 8px 28px #0006}
-.sticker .choice:hover{background:#efecff}#liB .choice:hover{background:#e3f7f0}
+@media(hover:hover){html.fare .sticker .choice:hover{background:#efecff}html.fare #liB .choice:hover{background:#e3f7f0}}
 .sticker li .arrow,.sticker li.picked .arrow{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-s);font:800 19px/1 var(--font-display);background:#c5bbff;color:#17123a}
 #liB .arrow{background:#9fe1cb;color:#0b2019}
 .sticker li.picked .choice{background:#c5bbff;color:#17123a}#liB.picked .choice{background:#9fe1cb;color:#0b2019}
@@ -399,7 +399,7 @@ details>summary{cursor:pointer}
 .qbody h2,.quiz.storymode h2,html.light .qbody h2,#quiz.test-visual-mode .qbody h2,#quiz:has(.pack-question-art) .qbody h2{font:800 clamp(30px,4.6vw,54px)/1.03 var(--font-display);letter-spacing:-.04em;text-transform:none;color:var(--ink);filter:none}
 .opts{gap:10px}
 .opt{border:1px solid var(--rule-strong);border-radius:var(--r-m);background:var(--card);min-height:68px;padding:12px 16px;font-size:17px;transition:border-color .2s,background .2s}
-.opt:hover{border-color:var(--accent)}
+@media(hover:hover){html.fare .opt:hover:not(.on){background:var(--panel)}}
 .opt.on,html.light .quiz .opt.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .opt.on .story-option-letter{color:inherit}
 .test-question-art,.pack-question-art,.storymode .story-art{border:0;border-radius:var(--r-l);width:100%}
@@ -414,7 +414,8 @@ details>summary{cursor:pointer}
 #quiz.vsmode .opt.big>span:first-child:not(.series-art){place-self:center;font-size:clamp(64px,10vw,120px)}
 #quiz.vsmode .series-option .series-art{position:absolute;inset:0;aspect-ratio:auto;height:100%}
 #quiz.vsmode .opt.big b{position:relative;z-index:1;align-self:end;display:block;min-height:0;padding:70px 14px 22px;color:#fff;background:linear-gradient(transparent,#0a0818e6 62%);font:800 clamp(20px,2.9vw,38px)/1.05 var(--font-display);letter-spacing:-.03em;text-transform:none}
-#quiz.vsmode .opt.big:hover::after{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 0 4px var(--accent)}
+#quiz.vsmode .opt.big .series-art{transition:filter .25s}
+@media(hover:hover){html.fare #quiz.vsmode .opt.big:hover:not(.on) .series-art{filter:brightness(1.12)}}
 #quiz.vsmode .opt.big.on::after{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 0 8px var(--accent)}
 #quiz.vsmode .opt.big.on b{color:var(--on-accent);background:var(--accent);padding-top:20px}
 #quiz.vsmode .opts:has(.on) .opt:not(.on) .series-art{filter:saturate(.25) brightness(.55)}
@@ -470,3 +471,50 @@ section[id]{scroll-margin-top:140px}
 .question-result-photo{height:auto;aspect-ratio:16/9}
 @media (max-width:760px),(max-aspect-ratio:1/1){.half.photo-ready{background-position:50% 25%!important}}
 @media (min-width:621px){.dizi-tile .card-art{height:calc(100% - 10px)}}
+
+/* ---- Seçilmeyen şıkta çerçeve yok ---- */
+:is(#qText,#play,#quiz) :focus:not(:focus-visible),#qText:focus{outline:none!important}
+.opt:hover,.half:hover,.sticker .choice:hover{border-color:inherit}
+.opt:not(.on):hover{border-color:var(--rule-strong)}
+
+/* ---- Yılbaşı görünümü (1 Aralık - 10 Ocak) ---- */
+.gate-yil,.kar{display:none}
+.yilbasi .kar{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
+.yilbasi .gate-yil{display:flex}
+.yilbasi .gate-anket{box-shadow:-2px 0 0 #fff}
+.gate-yil::after{background:linear-gradient(180deg,transparent 46%,#0a1030d9 82%,#0a1030 100%)}
+.gate-yil strong{font-size:clamp(34px,13cqi,84px);line-height:.94;text-wrap:balance}
+.gate-yil .gate-btn{background:#f7cf72;color:#33210a}
+.gate-yil .gate-bg img{object-position:50% 30%}
+.yilbasi .gate-logo b{display:none}
+.yilbasi .gate-panel:not(.gate-yil) strong{font-size:clamp(38px,15cqi,88px)}
+.yilbasi .gate-panel{padding:clamp(22px,2.6vw,46px)}
+html.yilbasi[data-look="lacivert"] .aurora{background:#0d1030}
+.yilbasi .aurora i:nth-child(1){background:#5a6fd8}
+.yilbasi .aurora i:nth-child(2){background:#17804f;opacity:.34}
+.yilbasi .aurora i:nth-child(3){background:#c22f45;opacity:.34}
+.yilbasi .edition-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;
+  background:radial-gradient(circle at 23px 13px,#ff5a5f 0 4px,#ff5a5f55 5px 8px,transparent 9px),radial-gradient(circle at 69px 13px,#ffd36b 0 4px,#ffd36b55 5px 8px,transparent 9px),radial-gradient(circle at 115px 13px,#5fe0a4 0 4px,#5fe0a455 5px 8px,transparent 9px),radial-gradient(circle at 161px 13px,#9db4ff 0 4px,#9db4ff55 5px 8px,transparent 9px),radial-gradient(ellipse 23px 9px at 23px 0,transparent 92%,#0008 94% 99%,transparent) 0 0/46px 12px repeat-x;background-size:184px 22px,184px 22px,184px 22px,184px 22px,46px 12px;animation:goz 3.6s ease-in-out infinite}
+@keyframes goz{50%{opacity:.62}}
+@media (prefers-reduced-motion:reduce){.yilbasi .edition-header::after{animation:none}}
+@media (max-width:760px){
+  .yilbasi .gate-yil{flex-grow:1.75}
+  .yilbasi .gate-anket{box-shadow:0 -2px 0 #fff}
+  .yilbasi .gate-panel{padding:12px 20px 16px}
+  .gate-yil strong{font-size:clamp(30px,9.4cqi,44px)}
+  .yilbasi .gate-panel:not(.gate-yil) strong{font-size:clamp(34px,11cqi,52px)}
+  .gate-yil .gate-bg img{object-position:50% 7%}
+}
+/* Test soruları: çocuksu çizim ve emoji yok; soru ve şıklar büyük yazıyla konuşur */
+.pack-question-art{display:none}
+#quiz.u .opt:not(.with-choice-photo):not(.big)>span:first-child:not(.story-option-letter):not(:has(img)),
+#quiz.test-visual-mode .opt:not(.with-choice-photo):not(.big)>span:first-child:not(.story-option-letter):not(:has(img)){display:none}
+#quiz.u .opt:not(.big):not(.with-choice-photo),#quiz.test-visual-mode .opt:not(.big):not(.with-choice-photo){padding-inline:22px;font-weight:650;font-size:18px;min-height:68px}
+@media (max-width:760px){
+  /* Turnuva: iki seçenek alt alta, ekranı doldurur */
+  #quiz.vsmode .qbody:has(.series-option){margin:0 auto!important;padding:14px 12px calc(14px + env(safe-area-inset-bottom))!important;gap:10px!important;flex:1 1 auto;min-height:0}
+  #quiz.vsmode .opts.vs:has(.series-option){flex:1 1 auto;grid-template:minmax(180px,1fr) minmax(180px,1fr)/minmax(0,1fr)}
+  #quiz.vsmode .opts.vs .series-option{min-height:0}
+  #quiz.vsmode .series-option+.series-option{border-left:0!important;border-top:3px solid var(--ink)!important}
+  #quiz.vsmode .series-option b{font-size:clamp(26px,8vw,36px);padding:56px 14px 18px}
+}

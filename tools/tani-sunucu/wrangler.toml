@@ -1,0 +1,9 @@
+name = "yze-tani"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Panelden "yze-tani" adında bir D1 veritabanı oluşturup kimliğini yazın.
+[[d1_databases]]
+binding = "DB"
+database_name = "yze-tani"
+database_id = "BURAYA-D1-KIMLIGI"

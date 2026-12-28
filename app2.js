@@ -290,6 +290,12 @@ function pairResult() {
   });
   $("rExtra").hidden = false; $("rCode").textContent = code;
   setHash("kod-" + code.toLowerCase());
+  $("rGonder")?.remove();
+  if (!framed) {
+    const url = location.href.split("#")[0] + "#kod-" + code.toLowerCase(), m = `${tahmin ? "Testini çözdüm" : "Uyum testimiz bitti"}: ${big}! Sonucumuz burada: ${url}`;
+    const g = btn("Sonucu ona gönder", "pill solid", b => navigator.share ? navigator.share({ text: m }).catch(() => {}) : copyTo(b, m));
+    g.id = "rGonder"; $("rExtra").prepend(g);
+  }
   lastText = `O mu, bu mu? ${MODE_NAME[P.kind]} (${P.pack.name}): ${big}, ${title}.\nSonucu görmek için bu kodu sitede Testler, “Oyun kodum var” kutusuna yapıştır: ${code}\n${HANDLE()}`;
   const kind = P.kind;
   $("again").textContent = "Yeni oyun ›"; againFn = () => openPacks(kind);
@@ -304,7 +310,7 @@ function newGroup(pack) {
   const acts = el("div", "ractions");
   acts.append(btn("Davet mesajını kopyala", "pill solid", b => copyTo(b, msg)), btn("Ben de cevaplayayım ›", "pill", () => nameStep(pack, seed, pack.pool)), btn("Ana sayfa", "pill", goHome));
   const steps = el("ul", "rows");
-  ["Davet mesajını aile ya da arkadaş grubuna gönder.", "Herkes kodu girip adını yazar, 12 soruyu cevaplar.", "Herkes kendi cevap satırını gruba atar.", "Biri gruptaki bütün cevap satırlarını kopyalayıp “Kodun mu var?” kutusuna yapıştırır: ortak sonuç çıkar."]
+  ["Davet mesajını aile ya da arkadaş grubuna gönder.", "Herkes kodu girip adını yazar, 12 soruyu cevaplar.", "Herkes kendi cevap satırını gruba atar.", "Biri gruptaki bütün cevap satırlarını kopyalayıp “Oyun kodum var” kutusuna yapıştırır: ortak sonuç çıkar."]
     .forEach((t, i) => { const li = el("li"); li.append(el("span", "m", String(i + 1)), el("span", null, t)); steps.append(li); });
   panel(el("p", "eyebrow", `Aile ve grup anketi · ${pack.name}`), el("h2", null, "Davet kodu"), el("div", "codebox", code), acts, steps);
 }

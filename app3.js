@@ -244,7 +244,7 @@ function commitMatch() {
     return bracketResult();
   }
   saveBracketDraft(BR); renderMatch();
-  if (moveFocus) $("qOpts").querySelector("button").focus({ preventScroll: true });
+  if (moveFocus) { $("qText").tabIndex = -1; $("qText").focus({ preventScroll: true }); } // ilk şıkka odaklanma: çerçeve "seçili" sanılıyor
 }
 function bracketBack() {
   clearTimeout(brTimer);

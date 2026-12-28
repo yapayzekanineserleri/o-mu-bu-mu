@@ -310,6 +310,11 @@ button.ptile:hover { transform: translateY(-3px); }
 <script>
 /* Gündüz, varsayılan görünümdür. Gece paleti yönetim panelindeki TEMA'dan gelir. */
 var LOOK_PREF = "omubumu-tema-tercihi";
+// Yılbaşı görünümü: 1 Aralık - 10 Ocak arası kendiliğinden açılır, sonra kapanır.
+(function () { var d = new Date(), a = d.getMonth(), g = d.getDate(); if (a === 11 || (a === 0 && g <= 10)) document.documentElement.classList.add("yilbasi"); })();
+// Üstüne gelme rengi yalnızca fare gerçekten kıpırdayınca açılır; yeni soruda hiçbir şık işaretli görünmez.
+addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) document.documentElement.classList.add("fare"); });
+addEventListener("click", function () { document.documentElement.classList.remove("fare"); }, true);
 var LOOKS = {
   lacivert: { ad: "Aurora (varsayılan)", night: "#0d0b1e", panel: "#1a1733", ink: "#f1eefc", muted: "#b9b4d6", line: "#332e58", accent: "#9fe1cb", onAccent: "#0d0b1e" },
   gunduz:   { ad: "Gündüz", light: true, night: "#f7f6f0", panel: "#fffefa", ink: "#1b2a24", muted: "#505e54", line: "#d9ddd3", accent: "#265b46", onAccent: "#ffffff" },
@@ -355,7 +360,7 @@ function applyLook(name, remember) {
 })();
 </script>
 <link rel="stylesheet" href="hikaye.css?v=20261213hikaye3">
-<link rel="stylesheet" href="yze-tasarim.css?v=20261228a">
+<link rel="stylesheet" href="yze-tasarim.css?v=20261228c">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -369,6 +374,7 @@ function applyLook(name, remember) {
     else d.view="wait";})();
   </script>
   <a class="home-skip" href="#home-content">İçeriğe geç</a>
+  <canvas id="kar" class="kar" aria-hidden="true"></canvas>
   <header class="edition-header">
     <a class="home-signature" href="#home" aria-label="YZEAnket ana sayfası">
       <img class="brand-robot" src="images/logo/robot-256.webp" alt="" width="42" height="42">
@@ -379,6 +385,14 @@ function applyLook(name, remember) {
 
   <main id="home-content" tabindex="-1">
     <section class="gate" aria-label="Ne yapmak istersin?">
+      <a class="gate-panel gate-yil" href="tani/">
+        <span class="gate-bg" aria-hidden="true"><img src="images/agac/kapi.webp" alt="" fetchpriority="high"></span>
+        <span class="gate-copy">
+          <strong>Beni ne kadar tanıyorsun?</strong>
+          <span class="gate-sub">Kendi testini hazırla, arkadaşların bildikçe ağacın yansın.</span>
+          <span class="gate-btn">Testini hazırla</span>
+        </span>
+      </a>
       <a class="gate-panel gate-anket" href="#anketler" data-go="anketler">
         <span class="gate-bg gate-mosaic" aria-hidden="true"><img src="images/story-pilot/19-a.webp" alt="" fetchpriority="high"><img src="images/story-pilot/19-b.webp" alt="" fetchpriority="high"></span>
         <span class="gate-copy">
@@ -391,7 +405,7 @@ function applyLook(name, remember) {
         <span class="gate-bg" aria-hidden="true"><img src="images/story-seri/ask8-a-607727a49d.webp" alt="" fetchpriority="high"></span>
         <span class="gate-copy">
           <strong>Testler</strong>
-          <span class="gate-sub">Eşin seni ne kadar tanıyor? Uyum ve kişilik testleri.</span>
+          <span class="gate-sub">Uyum ve kişilik testleri, eşinle ya da tek başına.</span>
           <span class="gate-btn">Testlere gir</span>
         </span>
       </a>
@@ -418,7 +432,7 @@ function applyLook(name, remember) {
     <nav class="hub" data-hub="test" aria-labelledby="hub-test-title">
       <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-test-title">Testler</h1></div>
       <ol class="hub-list">
-        <li style="--i:0"><a href="#beni-tani"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/ask6-a-9b67a63c42.webp" alt=""></span><span class="hub-yazi"><strong>Beni ne kadar tanıyor?</strong><small>Sen cevapla, eşin ya da arkadaşın tahmin etsin</small></span></a></li>
+        <li style="--i:0"><a href="tani/"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/ask6-a-9b67a63c42.webp" alt=""></span><span class="hub-yazi"><strong>Beni ne kadar tanıyorsun?</strong><small>Kendi testini hazırla, kimin kaç bildiğini gör</small></span></a></li>
         <li style="--i:1"><a href="#uyum-testi"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/ask14-b-3e0694fca4.webp" alt=""></span><span class="hub-yazi"><strong>Uyum testi</strong><small>İkiniz de cevaplayın, uyum yüzdeniz çıksın</small></span></a></li>
         <li style="--i:2"><a href="#sonuc-testleri"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/hayvan5-a-2db8c19bf2.webp" alt=""></span><span class="hub-yazi"><strong>Sen kimsin?</strong><small>Sekiz soruda hangi karakter olduğunu öğren</small></span></a></li>
         <li style="--i:3"><a href="#aile-anketi"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/ask12-a-670e3bd29c.webp" alt=""></span><span class="hub-yazi"><strong>Aile ve grup</strong><small>Herkes cevaplasın, ortak kararınızı görün</small></span></a></li>
@@ -2779,7 +2793,7 @@ $("toHome").addEventListener("click", goHome);
 <script src="data-test-gorselleri.js?v=20261225a"></script>
 <script src="data-secim-gorselleri.js?v=20261213sonuc60"></script>
 <script src="app2.js?v=20261228a"></script>
-<script src="app3.js?v=20261225a"></script>
+<script src="app3.js?v=20261228a"></script>
 <script src="yze-sade.js?v=20261210a" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "adec79fba5254d5884ee5acb022c88b4"}'></script>
 <script>
@@ -2789,7 +2803,7 @@ $("toHome").addEventListener("click", goHome);
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var SEC = {"anket-oyna":"anket","konular":"anket","turnuvalar":"anket","sonuc-testleri":"test","hizli-secim":"anket","diger-oyunlar":"oyun","dosya-acik":"oyun"};
   var NAMES = {"anket-oyna":"Rastgele ikilem","konular":"Konular","turnuvalar":"Turnuvalar","sonuc-testleri":"Sen kimsin?","hizli-secim":"Turnuvalar","birlikte":"Birlikte oyna","diger-oyunlar":"Hikâyeni seç","dosya-acik":"Dosya Açık"};
-  var TEST = {"beni-tani":"pairT","uyum-testi":"pairU","aile-anketi":"grpNew"};
+  var TEST = {"uyum-testi":"pairU","aile-anketi":"grpNew"};
   var gate = home.querySelector(".gate");
   function set(view, hub, sec) {
     var changed = home.dataset.view !== view || home.dataset.sec !== (sec || "") || home.dataset.hub !== (hub || "");
@@ -2811,6 +2825,7 @@ $("toHome").addEventListener("click", goHome);
     if (h === "anketler") return set("hub", "anket");
     if (h === "oyunlar") return set("hub", "oyun");
     if (h === "testler" || h === "birlikte") return set("hub", "test"); // #birlikte: eski bağlantılar
+    if (h === "beni-tani") { location.replace("tani/"); return; }
     if (TEST[h]) { // paylaşılabilir kısa yol: testi doğrudan açar, geri tuşu Testler'e döner
       set("hub", "test"); history.replaceState(history.state, "", "#testler");
       document.getElementById(TEST[h]).click(); return;
@@ -2825,7 +2840,7 @@ $("toHome").addEventListener("click", goHome);
   // İlk açılışta tarayıcı bağlantıdaki bölüme atlamasın: başlık görünür kalsın.
   addEventListener("load", function () { if (home.dataset.view === "sec") scrollTo(0, 0); });
   // Kapıdaki iki panel: tıklanan panel ekranı kaplayarak açılır
-  document.querySelectorAll(".gate-panel").forEach(function (p) {
+  document.querySelectorAll(".gate-panel[data-go]").forEach(function (p) {
     p.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
@@ -2864,6 +2879,7 @@ $("toHome").addEventListener("click", goHome);
 
 <script src="oyun-hesap.js?v=2"></script>
 <script src="herkes.js?v=1" defer></script>
+<script>if (document.documentElement.classList.contains("yilbasi")) { var k = document.createElement("script"); k.src = "kar.js?v=1"; document.body.append(k); }</script>
 <script src="paylas.js?v=1" defer></script>
 <script>
 (function () {
