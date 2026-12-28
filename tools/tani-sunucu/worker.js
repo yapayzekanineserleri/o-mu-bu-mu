@@ -2,7 +2,7 @@
 // Ayrıntılar README.md içinde. Hesap ve çerez yok; testler 30 gün sonra silinir.
 const ORIGINS = ['https://yzeanket.com', 'https://www.yzeanket.com', 'https://yzeanket.com.tr', 'https://www.yzeanket.com.tr'];
 const HARF = 'ABCDEFGHJKLMNPRSTUVYZ23456789', KOD = /^[A-Z2-9]{6}$/, ANAHTAR = /^[0-9a-f]{32}$/;
-const GUN = 86400000, OMUR = 30 * GUN, EN_COK_CEVAP = 500, LIMIT = { test: 20, cevap: 120 };
+const GUN = 86400000, OMUR = 30 * GUN, EN_COK_CEVAP = 500, LIMIT = { test: 20, cevap: 120, not: 60 };
 const hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
 const sha = async s => hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))));
 const temiz = (x, n) => typeof x === 'string' ? x.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) : '';
@@ -15,7 +15,9 @@ function sema(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS cevaplar (id INTEGER PRIMARY KEY AUTOINCREMENT, kod TEXT NOT NULL, ad TEXT NOT NULL, c TEXT NOT NULL, puan INTEGER NOT NULL, zaman INTEGER NOT NULL)'),
     db.prepare('CREATE INDEX IF NOT EXISTS cevap_kod ON cevaplar(kod)'),
     db.prepare('CREATE TABLE IF NOT EXISTS sinir (anahtar TEXT PRIMARY KEY, n INTEGER NOT NULL, saat INTEGER NOT NULL)'),
-    db.prepare('CREATE TABLE IF NOT EXISTS tuz (saat INTEGER PRIMARY KEY, t TEXT NOT NULL)')
+    db.prepare('CREATE TABLE IF NOT EXISTS tuz (saat INTEGER PRIMARY KEY, t TEXT NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS notlar (cevap INTEGER PRIMARY KEY, kod TEXT NOT NULL, jeton TEXT NOT NULL, metin TEXT NOT NULL)'), // her yeni cevaba bir satır; metin sonradan yazılır
+    db.prepare('CREATE INDEX IF NOT EXISTS not_kod ON notlar(kod)')
   ]).catch(e => { hazir = null; throw e; });
 }
 // Bağlantı adresi (IP) hiçbir yere yazılmaz: her saat değişen ve silinen rastgele bir tuzla özetlenip yalnızca sayaç için kullanılır.
@@ -31,6 +33,7 @@ async function asti(env, req, tur, ctx) {
 async function supur(db) {
   const e = Date.now() - OMUR;
   await db.batch([
+    db.prepare('DELETE FROM notlar WHERE kod IN (SELECT kod FROM testler WHERE zaman < ?1)').bind(e),
     db.prepare('DELETE FROM cevaplar WHERE kod IN (SELECT kod FROM testler WHERE zaman < ?1)').bind(e),
     db.prepare('DELETE FROM testler WHERE zaman < ?1').bind(e),
     db.prepare('DELETE FROM sinir WHERE saat < ?1').bind(Math.floor(Date.now() / 3600000)),
@@ -46,8 +49,8 @@ export default {
     const json = (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: h });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     try {
-      const db = env.DB, yol = new URL(req.url).pathname.split('/').filter(Boolean); // v1/test/KOD/(cevap|sonuclar)
-      if (yol[0] !== 'v1' || yol[1] !== 'test' || yol.length > 4) return json({ hata: 'Bulunamadı.' }, 404);
+      const db = env.DB, yol = new URL(req.url).pathname.split('/').filter(Boolean); // v1/test/KOD/(cevap|not|sonuclar) ya da cevap/ID
+      if (yol[0] !== 'v1' || yol[1] !== 'test' || yol.length > 5 || (yol.length === 5 && !(yol[3] === 'cevap' && req.method === 'DELETE'))) return json({ hata: 'Bulunamadı.' }, 404);
       if (req.method !== 'GET' && !izinli) return json({ hata: 'İzin yok.' }, 403);
       await sema(db);
       let x = {};
@@ -77,18 +80,34 @@ export default {
         if (!ad || !Array.isArray(c) || c.length !== sorular.length || c.some((v, i) => !Number.isInteger(v) || v < 0 || v >= sorular[i].o.length)) return json({ hata: 'Adını yaz ve bütün soruları cevapla.' }, 400);
         if (await asti(env, req, 'cevap', ctx)) return json({ hata: 'Biraz yavaşla, sonra yeniden dene.' }, 429);
         const puan = c.filter((v, i) => v === sorular[i].d).length;
-        const r = await db.prepare('INSERT INTO cevaplar (kod, ad, c, puan, zaman) SELECT ?1, ?2, ?3, ?4, ?5 WHERE (SELECT COUNT(*) FROM cevaplar WHERE kod = ?1) < ?6').bind(kod, ad, JSON.stringify(c), puan, Date.now(), EN_COK_CEVAP).run();
+        const r = await db.prepare('INSERT INTO cevaplar (kod, ad, c, puan, zaman) SELECT ?1, ?2, ?3, ?4, ?5 WHERE (SELECT COUNT(*) FROM cevaplar WHERE kod = ?1) < ?6 RETURNING id').bind(kod, ad, JSON.stringify(c), puan, Date.now(), EN_COK_CEVAP).first();
+        const jeton = r ? hex(crypto.getRandomValues(new Uint8Array(16))) : undefined;
+        if (r) await db.prepare('INSERT INTO notlar (cevap, kod, jeton, metin) VALUES (?1, ?2, ?3, ?4)').bind(r.id, kod, await sha(jeton), '').run();
         const s = await db.prepare('SELECT COUNT(*) AS n, SUM(puan > ?2) AS ust FROM cevaplar WHERE kod = ?1').bind(kod, puan).first();
-        return json({ puan, dogru: sorular.map(q => q.d), sira: (s.ust || 0) + 1, kisi: s.n, kaydedildi: r.meta.changes > 0 });
+        // Sıralamada yalnızca adının görüneceği söylenerek çözenler (notlar satırı olanlar) yer alır.
+        const l = await db.prepare('SELECT c.id, c.ad, c.puan FROM cevaplar c JOIN notlar n ON n.cevap = c.id WHERE c.kod = ?1 ORDER BY c.puan DESC, c.id ASC LIMIT 100').bind(kod).all();
+        return json({ cevap: r && r.id, jeton, liste: l.results.map(k => ({ ad: k.ad, puan: k.puan, ben: !!r && k.id === r.id })), puan, dogru: sorular.map(q => q.d), sira: (s.ust || 0) + 1, kisi: s.n, kaydedildi: !!r });
+      }
+      if (son === 'not' && req.method === 'POST') {
+        const metin = temiz(x.metin, 200);
+        if (!metin || !Number.isInteger(x.cevap) || !ANAHTAR.test(x.jeton)) return json({ hata: 'Önce bir şey yaz.' }, 400);
+        if (await asti(env, req, 'not', ctx)) return json({ hata: 'Biraz yavaşla, sonra yeniden dene.' }, 429);
+        const r = await db.prepare('UPDATE notlar SET metin = ?1 WHERE cevap = ?2 AND kod = ?3 AND jeton = ?4').bind(metin, x.cevap, kod, await sha(x.jeton)).run();
+        return r.meta.changes ? json({ tamam: true }) : json({ hata: 'Bu not gönderilemedi.' }, 403);
       }
       const a = req.headers.get('X-Anahtar') || '';
       if (!ANAHTAR.test(a) || await sha(a) !== t.anahtar) return json({ hata: 'Bu sayfayı yalnızca testi hazırlayan açabilir.' }, 403);
       if (son === 'sonuclar' && req.method === 'GET') {
-        const r = await db.prepare('SELECT ad, c, puan, zaman FROM cevaplar WHERE kod = ?1 ORDER BY puan DESC, id ASC').bind(kod).all();
-        return json({ kod, ad: t.ad, sorular, bitis: t.zaman + OMUR, kisiler: r.results.map(k => ({ ad: k.ad, c: JSON.parse(k.c), puan: k.puan, zaman: k.zaman })) });
+        const r = await db.prepare('SELECT c.id, c.ad, c.c, c.puan, c.zaman, n.metin FROM cevaplar c LEFT JOIN notlar n ON n.cevap = c.id WHERE c.kod = ?1 ORDER BY c.puan DESC, c.id ASC').bind(kod).all();
+        return json({ kod, ad: t.ad, sorular, bitis: t.zaman + OMUR, kisiler: r.results.map(k => ({ id: k.id, ad: k.ad, c: JSON.parse(k.c), puan: k.puan, zaman: k.zaman, not: k.metin || '' })) });
+      }
+      if (yol.length === 5) {
+        const id = Number(yol[4]); if (!Number.isInteger(id)) return json({ hata: 'Bulunamadı.' }, 404);
+        await db.batch([db.prepare('DELETE FROM notlar WHERE cevap = ?1 AND kod = ?2').bind(id, kod), db.prepare('DELETE FROM cevaplar WHERE id = ?1 AND kod = ?2').bind(id, kod)]);
+        return json({ silindi: true });
       }
       if (!son && req.method === 'DELETE') {
-        await db.batch([db.prepare('DELETE FROM cevaplar WHERE kod = ?1').bind(kod), db.prepare('DELETE FROM testler WHERE kod = ?1').bind(kod)]);
+        await db.batch([db.prepare('DELETE FROM notlar WHERE kod = ?1').bind(kod), db.prepare('DELETE FROM cevaplar WHERE kod = ?1').bind(kod), db.prepare('DELETE FROM testler WHERE kod = ?1').bind(kod)]);
         return json({ silindi: true });
       }
       return json({ hata: 'Bulunamadı.' }, 404);

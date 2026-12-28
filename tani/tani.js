@@ -54,17 +54,24 @@ function giris(hata) {
 /* ---------- Hazırlama ---------- */
 let H = null;
 function hazirla() {
-  const t = oku().taslak; H = t && t.sorular ? t : { ad: "", sorular: [] }; H.sorular.length && H.ad ? soruSec() : adSor();
+  const t = oku().taslak; H = t && t.sorular ? t : { ad: "", sorular: [] }; if (!mevsim) H.tur = "normal"; H.sorular.length && H.ad && H.tur ? soruSec() : adSor();
 }
-const taslak = () => yaz({ taslak: { ad: H.ad, sorular: H.sorular } });
+const taslak = () => yaz({ taslak: { ad: H.ad, tur: H.tur, sorular: H.sorular } });
 function adSor() {
   sus([], 0); const i = el("input"); i.id = "ad"; i.maxLength = 24; i.value = H.ad; i.placeholder = "Örn. bir lakap"; i.autocomplete = "off";
   const l = el("label", "", "Arkadaşların seni hangi adla tanısın?"); l.htmlFor = "ad"; const h = el("p", "hata"); h.hidden = true;
   const f = el("form", "", el("h1", "", "Önce bir ad"), l, i, bilgi("Yazdığın ad, soruların ve doğru cevapların 30 gün saklanır, sonra silinir."), h, el("div", "sira", el("button", "ana", "Sorulara geç")));
-  f.onsubmit = e => { e.preventDefault(); H.ad = i.value.trim(); if (!H.ad) { h.hidden = false; h.textContent = "Bir ad yaz."; return i.focus(); } taslak(); soruSec(); };
+  f.onsubmit = e => { e.preventDefault(); H.ad = i.value.trim(); if (!H.ad) { h.hidden = false; h.textContent = "Bir ad yaz."; return i.focus(); } taslak(); mevsim ? turSor() : soruSec(); };
   goster("ad", f); i.focus({ preventScroll: true });
 }
-function sonraki() { const v = new Set(H.sorular.map(q => q.s)); let L = HAZIR.filter(q => !v.has(q.s) && !(H.gecti || []).includes(q.s)); if (!L.length) { H.gecti = []; L = HAZIR.filter(q => !v.has(q.s)); }
+// Yılbaşı soruları 1 Aralık–10 Ocak arasında sunulur; kalan zamanda yalnızca normal sorular vardır.
+const bugun = new Date(), mevsim = bugun.getMonth() === 11 || (bugun.getMonth() === 0 && bugun.getDate() <= 10);
+function turSor() {
+  agacH(); const S = (t, b, a) => { const d = dug("", "sik tur", () => { H.tur = t; H.gecti = []; taslak(); soruSec(); }); d.append(el("b", "", b), el("span", "", a)); return d; };
+  goster("ad", el("h1", "", "Hangi sorular?"), el("div", "siklar", S("yilbasi", "Yılbaşı soruları", "Yılbaşı gecesi, hediyeler, yeni yıl dilekleri"), S("normal", "Normal sorular", "Huyların, zevklerin, alışkanlıkların")),
+    el("p", "kucuk", "Arada tür değiştirebilir ya da kendi sorunu yazabilirsin."));
+}
+function sonraki() { const HZ = HAZIR[H.tur] || HAZIR.normal; const v = new Set(H.sorular.map(q => q.s)); let L = HZ.filter(q => !v.has(q.s) && !(H.gecti || []).includes(q.s)); if (!L.length) { H.gecti = []; L = HZ.filter(q => !v.has(q.s)); }
   const n = H.sorular.length; return n < 2 && !(H.gecti || []).length ? L[n ? 1 + Math.floor(Math.random() * 3) : 0] || L[0] : L[Math.floor(Math.random() * L.length)]; }
 const agacH = () => sus(H.sorular.map(() => 2), H.sorular.length === EN_COK ? 2 : 0);
 function ust() { const n = H.sorular.length; return el("div", "adim", el("span", "", `${n + 1} / ${EN_COK}`), n > 0 && dug("Öncekini geri al", "yazi", () => { H.sorular.pop(); taslak(); soruSec(); })); }
@@ -74,7 +81,7 @@ function soruSec(q) {
   const S = el("div", "siklar"); q.o.forEach((o, i) => S.append(dug(o, "sik", b => { if (kilit) return; kilit = true; b.classList.add("secili"); as({ s: q.s, o: q.o, d: i }); })));
   goster("soru", ust(), el("h2", "", q.s), S,
     el("div", "sira", dug("Başka soru", "", () => { (H.gecti ||= []).push(q.s); soruSec(); }), dug("Kendi sorumu yaz", "", () => kendi()),
-      H.sorular.length >= EN_AZ && dug(`${H.sorular.length} soruyla bitir`, "ana", bitir)));
+      mevsim && dug(H.tur === "yilbasi" ? "Normal sorulara geç" : "Yılbaşı sorularına geç", "yazi", () => { H.tur = H.tur === "yilbasi" ? "normal" : "yilbasi"; H.gecti = []; taslak(); soruSec(); })));
 }
 function kendi() {
   let d = -1; const s = el("textarea"); s.rows = 2; s.maxLength = 120; s.placeholder = "Örn. En sevdiğim şarkı hangisi?"; s.id = "soru"; const l = el("label", "", "Sorun"); l.htmlFor = "soru";
@@ -114,13 +121,15 @@ async function sahip(kod, anahtar) {
     const acik = new Set([...ekran.querySelectorAll("details[open]")].map(d => d.dataset.k)), L = el("ul", "liste"); let son = null, no = 0;
     K.forEach((k, i) => { if (k.puan !== son) { no = i + 1; son = k.puan; } const D = el("details", "", el("summary", "", el("span", "no", String(no)), el("span", "ad", k.ad), el("span", "p", `${k.puan}/${n}`)),
       el("div", "cevap", ...r.sorular.map((q, j) => el("div", "", el("span", "", q.s), el("b", k.c[j] === q.d ? "ok" : "yok", q.o[k.c[j]]), k.c[j] !== q.d ? " Doğrusu: " + q.o[q.d] : ""))));
-      D.dataset.k = k.ad + k.zaman; D.open = acik.has(D.dataset.k); L.append(el("li", "", D)); });
+      D.dataset.k = k.ad + k.zaman; D.open = acik.has(D.dataset.k);
+      D.querySelector(".cevap").append(dug("Bu kişiyi listeden sil", "yazi", async b => { if (!b.dataset.emin) { b.dataset.emin = 1; b.textContent = "Emin misin? Silmek için yeniden dokun"; return; } try { await api("/" + kod + "/cevap/" + k.id, "DELETE", null, anahtar); ciz(false); } catch (e) { b.textContent = e.message; } }));
+      L.append(el("li", "", D, k.not && el("p", "not", k.not))); });
     const y = scrollY, zor = K.length > 1 ? oran.indexOf(Math.min(...oran)) : -1, url = adres(kod);
     goster("sahip", el("h1", "", K.length ? "Seni kim ne kadar tanıyor?" : "Ağacın hazır, sıra onlarda"),
       el("div", "kutu", el("b", "kodu", kod), el("p", "", "Kodunu söyle ya da bağlantını gönder.")),
       el("div", "sira", dug("Bağlantımı gönder", "ana", b => gonder(b, "Beni ne kadar tanıyorsun? Bildiğin her soruda ağacımda bir süs yanacak:", url)), dug("Bağlantıyı kopyala", "", b => kopyala(b, url))),
       Object.assign(el("h2", "", K.length ? `${K.length} kişi çözdü` : "Sonuçlar burada görünecek"), { style: "margin-top:38px" }),
-      K.length ? L : el("p", "", "Biri testini bitirince adı ve kaç bildiği bu sayfaya kendiliğinden düşer. Sayfaya sonra Testler, “Beni ne kadar tanıyorsun?” içinden dönebilirsin."),
+      K.length ? L : el("p", "", "Biri testini bitirince adı, kaç bildiği ve sana bıraktığı not bu sayfaya kendiliğinden düşer. Sayfaya sonra Testler, “Beni ne kadar tanıyorsun?” içinden dönebilirsin."),
       zor >= 0 ? el("p", "", `En çok zorlayan: “${r.sorular[zor].s}” ${oran[zor]} kişi bildi.`) : null,
       el("p", "kucuk", `Bu sayfa yalnızca sende açılır. Test ${new Date(r.bitis).toLocaleDateString("tr-TR", { day: "numeric", month: "long" })} günü kendiliğinden silinir.`),
       dug("Başka cihazdan bakmak için sayfayı kopyala", "yazi", b => kopyala(b, location.href)), el("br"),
@@ -137,12 +146,25 @@ async function coz(kod) {
   const n = T.sorular.length, c = []; sus(T.sorular.map(() => 1), 1);
   const i = el("input"); i.id = "ad"; i.maxLength = 24; i.placeholder = "Adın ya da lakabın"; i.autocomplete = "off"; i.value = oku().ad || ""; const l = el("label", "", "Sen kimsin?"); l.htmlFor = "ad"; const h = el("p", "hata"); h.hidden = true;
   const f = el("form", "", el("h1", "", `${T.ad} soruyor: Beni ne kadar tanıyorsun?`), el("p", "buyuk", `${n} soru var. Bildiğin her soruda ağaçta bir süs yanacak.`), l, i, h, el("div", "sira", el("button", "ana", "Başla")),
-    bilgi(`Yazdığın adı ve cevaplarını yalnızca ${T.ad} görür. 30 gün içinde silinir.`)); f.querySelector("h1").style.fontSize = "clamp(34px,4.2vw,60px)";
+    bilgi(`Adını ve kaç bildiğini bu testi bitirenler, cevaplarını ise yalnızca ${T.ad} görür. 30 gün içinde silinir.`)); f.querySelector("h1").style.fontSize = "clamp(34px,4.2vw,60px)";
   f.onsubmit = e => { e.preventDefault(); if (!i.value.trim()) { h.hidden = false; h.textContent = "Adını yaz ki kimin bildiği belli olsun."; return i.focus(); } yaz({ ad: i.value.trim() }); soru(); }; goster("ad", f);
   function soru() {
     const k = c.length, q = T.sorular[k]; if (k === n) return yolla(); let kilit = false; const S = el("div", "siklar");
     q.o.forEach((o, j) => S.append(dug(o, "sik", b => { if (kilit) return; kilit = true; b.classList.add("secili"); setTimeout(() => { c.push(j); soru(); }, 380); })));
     goster("soru", el("div", "adim", el("span", "", `${k + 1} / ${n}`), k > 0 && dug("Önceki soru", "yazi", () => { c.pop(); soru(); })), el("h2", "", q.s), S);
+  }
+  function siralama(X) {
+    if (!X || X.length < 2) return null; let son = null, no = 0; const U = el("ul", "liste");
+    const satir = X.map((k, i) => { if (k.puan !== son) { no = i + 1; son = k.puan; } const s = el("li", k.ben ? "ben" : "", el("div", "satir", el("span", "no", String(no)), el("span", "ad", k.ad + (k.ben ? " (sen)" : "")), el("span", "p", `${k.puan}/${n}`))); s.hidden = i >= 5 && !k.ben; U.append(s); return s; });
+    const B = el("div", "blok", el("h2", "", "Kim kaç bildi?"), U); if (satir.some(s => s.hidden)) B.append(dug(`Hepsini göster (${X.length})`, "yazi", b => { satir.forEach(s => s.hidden = false); b.remove(); })); return B;
+  }
+  function notBirak(r) {
+    if (!r.jeton) return null; const t = el("textarea"); t.id = "not"; t.rows = 3; t.maxLength = 200; t.placeholder = "Örn. Bunu nasıl bilemedim, kahve benden!"; const l = el("label", "buyukl", `${T.ad} için bir not bırak`); l.htmlFor = "not"; const h = el("p", "hata"); h.hidden = true;
+    const B = el("form", "blok", l, t, h, el("div", "sira", el("button", "", "Notumu gönder")), el("p", "kucuk", `Notunu yalnızca ${T.ad} görür.`)), g = B.querySelector("button");
+    B.onsubmit = async e => { e.preventDefault(); const m = t.value.trim(); if (!m) { h.hidden = false; h.textContent = "Önce bir şey yaz."; return t.focus(); } g.disabled = true;
+      try { await api("/" + kod + "/not", "POST", { cevap: r.cevap, jeton: r.jeton, metin: m }); B.replaceChildren(el("h2", "", "Notun iletildi"), el("p", "not", m)); }
+      catch (x) { h.hidden = false; h.textContent = x.message; g.disabled = false; } };
+    return B;
   }
   async function yolla() {
     goster("soru", el("h2", "", "Süsler kontrol ediliyor…"));
@@ -156,7 +178,7 @@ async function coz(kod) {
     const baslik = o === 1 ? "Kusursuz. Bütün ağaç yandı!" : o >= .8 ? "Yıldız da yandı, onu çok iyi tanıyorsun" : o >= .5 ? "Fena değil, ağaç ışıl ışıl" : o > 0 ? "Biraz daha sohbet lazım" : "Hiç süs yanmadı, yeniden tanışın";
     const kart = await resim(T.ad, r.puan, n, d, o >= .8), D = el("details", "", el("summary", "yazi", "Cevapları gör"), el("div", "cevap", ...T.sorular.map((q, j) => el("div", "", el("span", "", q.s), el("b", c[j] === r.dogru[j] ? "ok" : "yok", q.o[c[j]]), c[j] !== r.dogru[j] ? " Doğrusu: " + q.o[r.dogru[j]] : "")))); D.querySelector(".cevap").style.paddingLeft = 0; D.querySelector("summary").style.cursor = "pointer";
     ekran.append(el("h2", "", baslik), el("p", "", r.kaydedildi ? `${r.kisi > 1 ? `${r.kisi} kişi arasında ${r.sira}. sıradasın. ` : "İlk çözen sensin. "}Sonucun ${T.ad} için kaydedildi, o da görüyor.` : "Bu test çok kişi tarafından çözüldüğü için sonucun listeye eklenmedi."),
-      kart, el("div", "sira", dug("Sonucumu paylaş", "ana", b => paylas(b, kart, `${T.ad} testinde ${n} sorunun ${r.puan} tanesini bildim. Sen kaçını bilirsin?`, adres(kod))), dug("Ben de hazırlayayım", "", () => { location.hash = "hazirla"; })), D);
+      siralama(r.liste), notBirak(r), kart, el("div", "sira", dug("Sonucumu paylaş", "ana", b => paylas(b, kart, `${T.ad} testinde ${n} sorunun ${r.puan} tanesini bildim. Sen kaçını bilirsin?`, adres(kod))), dug("Ben de hazırlayayım", "", () => { location.hash = "hazirla"; })), D);
   }
 }
 const yukle = s => new Promise((a, b) => { const i = new Image; i.onload = () => a(i); i.onerror = b; i.src = s; });

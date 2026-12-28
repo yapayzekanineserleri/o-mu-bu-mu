@@ -52,6 +52,9 @@ button:disabled{opacity:.45;cursor:default}
 .liste summary::-webkit-details-marker{display:none}
 .liste .no{color:var(--soft);font-weight:600}.liste .ad{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.liste .p{font:800 24px/1 var(--d);color:var(--altin)}
 .cevap{padding:0 0 14px 44px}.cevap div{padding:8px 0;font-size:15px;line-height:1.45}.cevap span{display:block;color:var(--soft)}.cevap .ok{color:var(--yesil)}.cevap .yok{color:#ffb3b9}
+.sik.tur{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 22px}.sik.tur b{font:800 26px/1.05 var(--d);letter-spacing:-.03em}.sik.tur span{color:var(--soft);font-weight:500;font-size:16px}
+.not{margin:0 0 16px 44px;padding:12px 16px;border-radius:4px 16px 16px 16px;background:#1c2760;color:var(--ink);font-size:16px;white-space:pre-wrap}
+.blok{margin:34px 0}.blok h2{margin-bottom:14px}.blok .not{margin-left:0}.blok .satir{cursor:default}.ben .ad{color:var(--altin)}label.buyukl{font:800 clamp(24px,2.4vw,32px)/1.1 var(--d);letter-spacing:-.03em;margin-bottom:14px;overflow-wrap:anywhere}
 .kucuk{font-size:14px;margin-top:22px}
 canvas.kart{width:min(220px,50vw);border-radius:14px;display:block;margin-bottom:18px}
 @media (max-width:860px){
