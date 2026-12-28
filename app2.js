@@ -30,7 +30,7 @@ if (typeof POLL_20261229 !== "undefined") {
     q.b.x = right;
     if (icons) {
       [q.a.e, q.b.e] = Array.from(icons);
-      q.photos = undefined;
+      q.photos = ["a", "b"].map(side => `images/beta29/${q.id.slice(0, -3)}-${side}.webp`);
     }
   }
 }
@@ -190,6 +190,7 @@ function startPair(kind, pack) {
   showOnly("quiz"); renderPairQ();
 }
 function quizPlain() {
+  $("quiz").scrollTop = 0;
   $("qPackArt")?.remove();
   const q = $("quiz"); q.classList.remove("storymode", "story-final-mode"); q.style.removeProperty("--sticker");
   $("qStory").hidden = true; $("qNext").hidden = true; $("qText").hidden = false; $("qOpts").hidden = false;

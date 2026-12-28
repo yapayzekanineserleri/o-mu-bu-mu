@@ -360,7 +360,15 @@ function testResult() {
   $("rTitle").textContent = `${win.em} ${win.t}`;
   const tied = score[order[0]] === score[order[1]];
   $("rDesc").textContent = win.x + (tied ? " Eşit puanlı sonuçlardan en son desteklediğin öne çıktı." : "") + " Eğlence amaçlı bir benzetmedir. Puanlar, her sonuca giden seçim sayını gösterir.";
-  showQuestionResultPhoto(questionPhoto("test-result", t.id, order[0]));
+  const art = questionPhoto("test-result", t.id, order[0]) ||
+    (/^yeni[12]$/.test(order[0]) ? `images/beta29/${t.id}-${order[0]}.webp` : null);
+  showQuestionResultPhoto(art);
+  const portrait = $("result").querySelector(".question-result-photo");
+  if (portrait) {
+    portrait.dataset.testTitle = win.t;
+    portrait.dataset.summary = win.x;
+    portrait.alt = win.t + " · Temsilî görsel";
+  }
   const facts = $("rFacts"), rows = $("rRows"); facts.innerHTML = ""; rows.innerHTML = "";
   facts.append(fact("Bu sonuca giden seçim", score[order[0]] + " / " + total), fact(tied ? "Eşit puan" : "Yakın sonuç", second.t, score[order[1]] + " seçim"));
   order.forEach(k => {
