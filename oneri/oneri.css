@@ -105,7 +105,7 @@ button.kucuk,.dugme.kucuk,.oneri button.kucuk{min-height:44px;padding:8px 16px;f
 .ruh{margin:4px 0 24px;padding:18px;border-radius:22px;background:#0a1030b3;border:1px solid var(--cizgi)}
 .ruh-baslik{margin:0 0 12px;color:var(--ink);font:800 20px/1.2 var(--d)}
 .ruh-cipler{display:flex;flex-wrap:wrap;gap:8px}
-.cip{min-height:44px;padding:8px 15px;font-size:15px;border-width:1px;background:#121a44}
+.cip{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:8px 15px;font:700 15px/1.15 "Onest",sans-serif;border:1px solid var(--cizgi);border-radius:99px;background:#121a44;color:var(--ink);text-decoration:none;white-space:nowrap}
 .cip.secili{background:var(--altin);border-color:var(--altin);color:var(--koyu)}
 .test-cip{border-style:dashed;color:var(--altin)}
 .ruh-not{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 14px;border-radius:14px;background:#1c2760;color:var(--ink);font-size:15px;max-width:640px}
@@ -198,5 +198,6 @@ button.iz.secili{background:#2f8f5b;border-color:#2f8f5b}
   .detay-ic{grid-template-columns:minmax(0,1fr);padding:18px}.detay-ic .kapak{width:100%;max-width:200px}
   .puanla{grid-template-columns:repeat(5,1fr)}
   .gundem{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
-  .ruh{padding:14px}
+  .ruh{padding:14px 0 14px 14px}.ruh-baslik{padding-right:14px}
+  .ruh-cipler{flex-wrap:nowrap;overflow-x:auto;padding:2px 14px 6px 2px;scrollbar-width:none}
 }
