@@ -1,0 +1,6 @@
+telefon sonuç: La Casa de Papel, The Bear, Prison Break
+telefon başka: Erşan Kuneri, Gibi, Derry Girls
+telefon hatalar: []
+bilgisayar sonuç: La Casa de Papel, The Bear, Prison Break
+bilgisayar başka: Erşan Kuneri, Seinfeld, Leyla ile Mecnun
+bilgisayar hatalar: []
