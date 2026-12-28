@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.goatcounter.com; connect-src https://yze-oy.yapayzekanineserleri.workers.dev 'self' https://accounts.google.com https://cloudflareinsights.com https://*.goatcounter.com https://fonts.googleapis.com https://fonts.gstatic.com https://dosya-acik-api.yapayzekanineserleri.workers.dev; manifest-src 'self'; frame-src https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>YZEAnket · O mu, bu mu? Anketler ve oyunlar</title>
-<meta name="description" content="O mu, bu mu? Görselli anketler, turnuvalar, arkadaşlarınla oynayabileceğin oyunlar ve Dosya Açık dedektiflik vitrini.">
+<script src="bakim.js?v=1"></script>
+<title>YZEAnket · O mu, bu mu? Anketler ve testler</title>
+<meta name="description" content="O mu, bu mu? Görselli anketler, turnuvalar, eşinle ve arkadaşlarınla çözeceğin testler.">
 <link rel="canonical" href="https://yzeanket.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YZEAnket">
@@ -32,7 +33,7 @@
 <meta name="apple-mobile-web-app-title" content="O mu bu mu">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="yze-yazi.css?v=1">
+<link rel="stylesheet" href="yze-yazi.css?v=2">
 <style>
 /* Layout idea: a poster-like home (huge condensed title, topic tiles in their own colours)
    and a full-screen play view built around one story card split into two worlds,
@@ -360,7 +361,7 @@ function applyLook(name, remember) {
 })();
 </script>
 <link rel="stylesheet" href="hikaye.css?v=20261213hikaye3">
-<link rel="stylesheet" href="yze-tasarim.css?v=20261228c">
+<link rel="stylesheet" href="yze-tasarim.css?v=20261229c">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -379,6 +380,7 @@ function applyLook(name, remember) {
     <a class="home-signature" href="#home" aria-label="YZEAnket ana sayfası">
       <img class="brand-robot" src="images/logo/robot-256.webp" alt="" width="42" height="42">
       <span class="edition-identity"><b>YZEAnket</b></span>
+      <span class="beta" title="Deneme sürümü: eksikleri olabilir">BETA</span>
     </a>
     <nav class="site-nav" aria-label="Ana bölümler"><a href="#anketler">Anketler</a><a href="#testler">Testler</a><a href="#oyunlar">Oyunlar</a></nav>
   </header>
@@ -412,12 +414,13 @@ function applyLook(name, remember) {
       <a class="gate-panel gate-oyun" href="#oyunlar" data-go="oyunlar">
         <span class="gate-bg" aria-hidden="true"><img src="images/anasayfa/son-sefer.webp" alt=""></span>
         <span class="gate-copy">
-          <strong>Oyunlar</strong>
-          <span class="gate-sub">3B dedektif oyunları ve seçimli hikâyeler.</span>
-          <span class="gate-btn">Oyunlara gir</span>
+          <strong>Oyunlar <span class="beta">BETA</span></strong>
+          <span class="gate-sub acikken">3B dedektif oyunları.</span>
+          <span class="gate-sub bakimda">Bakımda. Eksikleri tamamlayıp geri açacağız.</span>
+          <span class="gate-btn acikken">Oyunlara gir</span>
         </span>
       </a>
-      <div class="gate-logo" aria-hidden="true"><img src="images/logo/robot-256.webp" alt="" width="96" height="96"><b>YZEAnket</b></div>
+      <div class="gate-logo" aria-hidden="true"><img src="images/logo/robot-256.webp" alt="" width="96" height="96"><b>YZEAnket</b><span class="beta uzun">BETA <i>Deneme sürümü</i></span></div>
     </section>
 
     <nav class="hub" data-hub="anket" aria-labelledby="hub-anket-title">
@@ -448,12 +451,16 @@ function applyLook(name, remember) {
     </nav>
 
     <nav class="hub" data-hub="oyun" aria-labelledby="hub-oyun-title">
-      <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-oyun-title">Oyunlar</h1><p class="hub-hesap" id="hub-hesap" aria-live="polite"></p></div>
+      <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-oyun-title">Oyunlar (beta)</h1><p class="hub-hesap" id="hub-hesap" aria-live="polite"></p></div>
+      <section class="bakim bakimda" aria-labelledby="bakim-baslik">
+        <img src="images/anasayfa/son-sefer.webp" alt="">
+        <div><h2 id="bakim-baslik">Oyunlar bakımda <span class="beta">BETA</span></h2><p>Eksiklerini tamamlıyoruz, bitince buradan yeniden açılacak. Kayıtların ve puanların silinmedi.</p>
+        <p class="bakim-git"><a href="tani/">Beni ne kadar tanıyorsun?</a><a href="#anketler">Anketlere git</a></p></div>
+      </section>
       <ol class="hub-list">
         <li style="--i:0"><a href="son-kayit/"><span class="hub-bg" aria-hidden="true"><img src="images/anasayfa/son-kayit.webp" alt=""></span><span class="hub-yazi"><strong>Son Kayıt <em>Yeni</em></strong><small>Bodrum'da bir villa, beş şüpheli, tek gece</small></span></a></li>
         <li style="--i:1"><a href="son-sefer/"><span class="hub-bg" aria-hidden="true"><img src="images/anasayfa/son-sefer.webp" alt=""></span><span class="hub-yazi"><strong>Son Sefer</strong><small>Son vapurdan önce çantanın sahibini bul</small></span></a></li>
         <li style="--i:2"><a href="dosya-acik/"><span class="hub-bg" aria-hidden="true"><img src="images/anasayfa/dosya-acik-vitrin.webp" alt=""></span><span class="hub-yazi"><strong>Dosya Açık</strong><small>Delilleri incele, şüphelileri sorgula</small></span></a></li>
-        <li style="--i:3"><a href="#diger-oyunlar"><span class="hub-bg" aria-hidden="true"><img src="images/hikaye/orman-kapak.webp" alt=""></span><span class="hub-yazi"><strong>Hikâyeni seç</strong><small>30 hikâye, her seçimde başka bir son</small></span></a></li>
       </ol>
     </nav>
 
@@ -2831,6 +2838,7 @@ $("toHome").addEventListener("click", goHome);
       document.getElementById(TEST[h]).click(); return;
     }
     if (h === "hizli-secim" || h === "hizli-baslik") return set("sec", "anket", "turnuvalar");
+    if (h === "diger-oyunlar" || (SEC[h] === "oyun" && document.documentElement.classList.contains("oyun-bakim"))) { history.replaceState(history.state, "", "#oyunlar"); return set("hub", "oyun"); }
     if (SEC[h]) return set("sec", SEC[h], h);
     // Oda kodu gibi başka bağlantılar: görünümü bozmadan bırak; ilk açılışta kapı göster
     if (!home.dataset.view) set("gate");

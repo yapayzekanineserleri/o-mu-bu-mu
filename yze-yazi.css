@@ -3,3 +3,6 @@
 @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url("fonts/bricolage-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:"Onest";font-weight:100 900;font-display:swap;src:url("fonts/onest-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:"Onest";font-weight:100 900;font-display:swap;src:url("fonts/onest-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+/* Site deneme sürümünde: marka yanındaki etiket */
+.beta{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;padding:5px 9px;border-radius:99px;background:#f7cf72;color:#33210a;font:800 12px/1 "Onest",system-ui,sans-serif;letter-spacing:.06em;text-transform:none;white-space:nowrap}
+.beta i{font-style:normal;font-weight:600;letter-spacing:0}
