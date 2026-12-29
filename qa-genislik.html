@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>QA genişlikler</title>
+<style>body{margin:0;background:#888;font:12px sans-serif}.r{display:flex;gap:10px;padding:10px;align-items:flex-start}.r div{flex:none}iframe{border:0;background:#fff;display:block}</style>
+<div class="r" id="r"></div>
+<script>
+var q=new URLSearchParams(location.search),sayfa=q.get("s")||"index.html",h=+q.get("h")||900,ws=(q.get("w")||"320,360,375,390,412,430").split(",");
+var ps=q.get("p")?q.get("p").split("|"):null;(ps||ws).forEach(function(x,i){var w=ps?ws[0]:x,s=ps?x:sayfa;var d=document.createElement("div");d.innerHTML="<b>"+w+" px · "+s.replace(/</g,"")+"</b>";var f=document.createElement("iframe");f.width=w;f.height=h;f.src=s;d.appendChild(f);r.appendChild(d)});
+</script>

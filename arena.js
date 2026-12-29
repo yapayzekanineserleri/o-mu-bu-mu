@@ -3,7 +3,7 @@
       (yze-gun, yze-herkes-oy, yze-oy sunucusu), yani burada oy veren o sayfada da oy vermiş sayılır.
    2) Sayılar: konu, ikilem, turnuva ve test sayıları sitedeki gerçek veriden sayılır. */
 (function () {
-  var API = "https://yze-oy.yapayzekanineserleri.workers.dev";
+  var API = "https://oy-test.invalid";
   var ILK = Date.UTC(2026, 11, 29) / 864e5, SAAT3 = 3 * 36e5, KAYIT = "yze-gun", VERILEN = "yze-herkes-oy";
   var $ = function (id) { return document.getElementById(id); };
   var oku = function (k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
