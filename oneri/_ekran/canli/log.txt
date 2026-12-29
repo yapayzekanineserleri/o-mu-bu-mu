@@ -5,7 +5,7 @@ telefon alt bilgi:  Afişler, yıllar, puanlar ve yapım bilgileri TMDB'den geli
 telefon gerilim ilk: Breaking Bad, The Godfather, Better Call Saul, The Sopranos, The Dark Knight, Pulp Fiction
 telefon arama ezel: Ezeli Rekabet, Ezel, Kaçış Planı, Deja Vu
 telefon puan düğmeleri açık: 10
-telefon sahne sonuç: Tulsa King, Taboo, Sadakatsiz
+telefon sahne sonuç: Alice in Borderland, Squid Game, The 100
 telefon test sonuç: Hababam Sınıfı, Rafadan Tayfa: Dehliz Macerası, Pek Yakında
 telefon hatalar: []
 bilgisayar kapılar: Beni ne kadar tanıyorsun? | Anketler | Testler | Ne izlesem? YENİ | Oyunlar BETA
@@ -15,6 +15,6 @@ bilgisayar alt bilgi:  Afişler, yıllar, puanlar ve yapım bilgileri TMDB'den g
 bilgisayar gerilim ilk: Breaking Bad, The Godfather, Better Call Saul, The Sopranos, The Dark Knight, Pulp Fiction
 bilgisayar arama ezel: Ezeli Rekabet, Ezel, Kaçış Planı, Deja Vu
 bilgisayar puan düğmeleri açık: 10
-bilgisayar sahne sonuç: Sarayın Gözdesi, Peaky Blinders, Shōgun
+bilgisayar sahne sonuç: Lost, Rebel Moon - Part One: A Child of Fire, Bir Minecraft Filmi
 bilgisayar test sonuç: Hababam Sınıfı, Rafadan Tayfa: Dehliz Macerası, Pek Yakında
 bilgisayar hatalar: []
