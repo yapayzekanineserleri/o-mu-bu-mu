@@ -82,12 +82,11 @@
     if (typeof TESTLER !== "undefined") koy("arTest", TESTLER.length);
     if (typeof ALL !== "undefined" && typeof CATS !== "undefined" && $("arAnketSay")) $("arAnketSay").textContent = CATS.length + " konuda " + ALL.length.toLocaleString("tr-TR") + " ikilem";
     if (kutu && !azHareket && "IntersectionObserver" in window) {
-      bs.forEach(function (b) { b.textContent = "0"; });
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (en) {
           if (!en.isIntersecting) return; io.disconnect();
           bs.forEach(function (b) {
-            var n = +b.dataset.n || 0, t0 = performance.now();
+            var n = +b.dataset.n || 0, t0 = performance.now(); if (!n) return;
             (function adim(t) { var p = Math.max(0, Math.min(1, (t - t0) / 1100)); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))).toLocaleString("tr-TR"); if (p < 1) requestAnimationFrame(adim); })(t0);
           });
         });

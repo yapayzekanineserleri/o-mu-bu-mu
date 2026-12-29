@@ -59,8 +59,8 @@ html[data-look="arena"] body{background:var(--kagit)}
 .ar-taraf.b{clip-path:polygon(calc(var(--sol) + 12%) 0,100% 0,100% 100%,calc(var(--sol) - 12%) 100%)}
 .ar-taraf.a img{object-position:30% 50%}.ar-taraf.b img{object-position:70% 50%}
 @media (hover:hover){.ar-vs:not(.oylandi) .ar-taraf:hover img{transform:scale(1.05)}}
-.ar-ad{position:absolute;bottom:12px;max-width:min(46%,320px);padding:9px 11px 10px;background:var(--murekkep);color:#fff;font:700 clamp(14px,3.9vw,19px)/1.2 var(--font-body);text-align:left;text-wrap:balance}
-.ar-taraf.a .ar-ad{left:0}.ar-taraf.b .ar-ad{right:0;text-align:right}
+.ar-ad{position:absolute;bottom:12px;max-width:min(calc(var(--sol) - 15%),320px);padding:9px 11px 10px;background:var(--murekkep);color:#fff;font:700 clamp(14px,3.9vw,19px)/1.2 var(--font-body);text-align:left;text-wrap:balance}
+.ar-taraf.a .ar-ad{left:0}.ar-taraf.b .ar-ad{right:0;text-align:right;max-width:min(calc(85% - var(--sol)),320px)}
 .ar-yuzde{position:absolute;top:12px;font:800 clamp(36px,12vw,84px)/1 var(--font-display);letter-spacing:-.05em;color:#fff;text-shadow:0 2px 18px #0008;opacity:0;transform:translateY(10px);transition:opacity .4s .3s,transform .5s .3s var(--yay)}
 .ar-taraf.a .ar-yuzde{left:12px}.ar-taraf.b .ar-yuzde{right:12px}
 .ar-disk{position:absolute;left:50%;top:50%;z-index:3;display:grid;place-items:center;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:var(--mandalina);color:var(--murekkep);font:900 22px/1 var(--font-display);letter-spacing:-.04em;pointer-events:none;transition:transform .5s var(--yay);animation:ar-zipla 2.4s ease-in-out infinite}
