@@ -36,7 +36,7 @@ Bir işlevin nasıl çalıştığından emin değilsen, önce kodu oku, sonra de
 
 Ayrıntı `DESIGN.md` içinde. Kısaca:
 
-1. Yapay zekâ yapımı gibi görünen alışkanlıklar yasak: her yerde yuvarlak köşeli kart, mor-mavi geçişler, başlık önünde emoji, birbirinin aynısı kutular, gereksiz rozetler, kapsül düğmeler, neon, cam efekti, hazır yönetim paneli görünümü.
+1. Yapay zekâ yapımı gibi görünen alışkanlıklar yasak: her yerde yuvarlak köşeli kart, mor-mavi geçişler, başlık önünde emoji, birbirinin aynısı kutular, gereksiz rozetler, kapsül düğmeler, neon, cam efekti, hazır yönetim paneli görünümü. Gazete, dergi ve klasik editoryal görünüm de yasak: devasa serif logolar, siyah ince çizgiler, numaralı içerik listeleri, nostaljik baskı estetiği.
 2. Sitenin kendine ait bir marka dili vardır: yazı tipi, renk sistemi, ikon ailesi, hareket dili. Bunlar `DESIGN.md` dışına çıkmaz.
 3. Her bölümün kendi karakteri olur ama aynı markaya ait olduğu hissedilir.
 4. Güçlü görsel hiyerarşi, asimetrik yerleşim, bol boşluk.
