@@ -10,10 +10,10 @@ header{position:absolute;inset:0 0 auto;z-index:4;display:flex;justify-content:s
 main{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:100svh}
 .agac{container-type:size;position:sticky;top:0;height:100svh;aspect-ratio:3/4;justify-self:end;max-width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(#000 90%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 .agac img,.agac i{position:absolute;inset:0;width:100%;height:100%;display:block}
-.agac i{background:center/100% 100% no-repeat;opacity:0;transition:opacity .5s;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.agac .asili{background-image:url(../images/agac/asili.webp)}
-.agac .yanik{background-image:url(../images/agac/yanik.webp);transition-duration:.9s}
-.agac .gor{opacity:1}
+
+
+
+
 #ekran{align-self:center;outline:none;max-width:600px;padding:96px clamp(20px,4vw,56px) 60px;width:100%}
 h1{margin:0 0 16px;font:800 clamp(42px,5.4vw,80px)/.94 var(--d);letter-spacing:-.045em;text-wrap:balance}
 h2{margin:0 0 20px;font:800 clamp(28px,3vw,42px)/1.04 var(--d);letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere}
@@ -77,4 +77,21 @@ canvas.kart{width:min(220px,50vw);border-radius:14px;display:block;margin-bottom
   .sira .ana{flex:1 1 100%}.sik{min-height:56px}
   body:is([data-e=ad],[data-e=sonuc],[data-e=yaz],[data-e=bitir],[data-e=sahip]) .agac{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
   .marka{font-size:0}
+}
+
+body main #agac,body #agac{mask:none!important;-webkit-mask:none!important}#agac .kardan{inset:5% 5%;width:90%;height:90%;object-fit:contain}
+
+@media(max-width:860px){
+ header{position:relative;padding:6px 14px}
+ body main #agac{width:min(88vw,35svh);height:auto;margin:0 auto;aspect-ratio:3/4}
+ body[data-e=soru] main #agac,body[data-e=yaz] main #agac{width:min(68vw,24svh);height:auto;margin:0 auto}
+ body main #ekran,body[data-e=soru] main #ekran{margin-top:0}
+ body[data-e=giris] #ekran h1{font-size:clamp(32px,9vw,46px);line-height:1.04}
+}
+
+@media(max-width:860px) and (max-height:660px){
+ body[data-e=soru] main #agac{width:17svh}
+ body[data-e=soru] .siklar{gap:8px}
+ body[data-e=soru] .sik{min-height:48px;padding:10px 14px}
+ body[data-e=soru] h2{margin:10px 0 14px}
 }

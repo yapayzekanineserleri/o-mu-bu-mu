@@ -18,6 +18,6 @@ const TEMA = {
   "instagram": "https://instagram.com/yapayzekanineserleri",
   "youtube": "https://www.youtube.com/@yapayzekanineserlerii",
   "tiktok": "https://www.tiktok.com/@yapayzekanineserlerii",
-  "eposta": "yapayzekanineserleri@gmail.com",
+  "eposta": "yzeanket@gmail.com",
   "istatistik": ""
 };

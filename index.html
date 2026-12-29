@@ -370,6 +370,32 @@ function applyLook(name, remember) {
 .analysis-row summary{cursor:pointer;font-weight:700;padding:5px 0}
 .analysis-row a{color:inherit;text-decoration:underline}
 .analysis-row p{margin:8px 0}
+</style><style>
+.gate-yil .gate-bg,.hub-bg:has(img[src*="kardan/"]){background:radial-gradient(ellipse at 55% 35%,#437ca8,#102550 65%,#081332)}
+.gate-yil .gate-bg img,.hub-bg img[src*="kardan/"]{object-fit:contain;object-position:50% 12%;height:69%;margin-top:3%}
+@media(max-width:760px){.gate-yil .gate-bg img,.hub-bg img[src*="kardan/"]{margin:0 0 0 auto;width:43%;height:96%;object-position:right center}}
+</style><style>
+@media(max-width:760px){
+ .yilbasi .gate{min-height:695px}
+ .yilbasi .gate-logo{top:10px;left:16px;gap:8px}
+ .yilbasi .gate-logo img{width:34px;height:34px}
+ .yilbasi .gate-logo .beta i{display:none}
+ .yilbasi .gate-yil{padding:52px 0 15px 16px;align-items:center}
+ .gate-yil .gate-copy{width:56%;gap:8px}
+ .gate-yil .gate-copy strong{font-size:clamp(25px,7.4vw,37px);line-height:1.03;text-wrap:balance}
+ .gate-yil .gate-sub{font-size:clamp(13px,3.55vw,16px);line-height:1.32}
+ .gate-yil .gate-bg img,.hub-bg img[src*="kardan/"]{display:block;margin:0 1% 0 auto;width:40%;height:100%;object-position:center}
+ .gate-yil::after{background:linear-gradient(90deg,#081632aa,transparent 75%)}
+ .hub a[href="tani/"] .hub-yazi{width:61%;padding:18px 0 14px 14px}
+ .hub a[href="tani/"] .hub-yazi strong{font-size:clamp(21px,6.5vw,32px);line-height:1.04}
+ .hub a[href="tani/"] .hub-yazi small{font-size:13px}
+ .hub-bg img[src*="kardan/"]{height:88%;align-self:end}
+}
+</style><style>
+@media(min-width:761px){
+ .gate-yil .gate-bg img{height:calc(100% - 90px - clamp(240px,32svh,380px));min-height:90px;margin:86px auto 0;object-position:center}
+ .gate-yil .gate-copy strong{font-size:clamp(26px,min(13cqi,6svh),74px)}
+}
 </style></head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -396,10 +422,10 @@ function applyLook(name, remember) {
   <main id="home-content" tabindex="-1">
     <section class="gate" aria-label="Ne yapmak istersin?">
       <a class="gate-panel gate-yil" href="tani/">
-        <span class="gate-bg" aria-hidden="true"><img src="images/agac/kapi.webp" alt="" fetchpriority="high"></span>
+        <span class="gate-bg" aria-hidden="true"><img src="images/kardan/yeni-10.webp" alt="" fetchpriority="high"></span>
         <span class="gate-copy">
           <strong>Beni ne kadar tanıyorsun?</strong>
-          <span class="gate-sub">Kendi testini hazırla, arkadaşların bildikçe ağacın yansın.</span>
+          <span class="gate-sub">Testini paylaş. Arkadaşların bildikçe kardan adam büyüsün.</span>
           <span class="gate-btn">Testini hazırla</span>
         </span>
       </a>
@@ -454,7 +480,7 @@ function applyLook(name, remember) {
     <nav class="hub" data-hub="test" aria-labelledby="hub-test-title">
       <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-test-title">Testler</h1></div>
       <ol class="hub-list">
-        <li style="--i:0"><a href="tani/"><span class="hub-bg" aria-hidden="true"><img src="images/agac/kapi.webp" alt=""></span><span class="hub-yazi"><strong>Beni ne kadar tanıyorsun?</strong><small>Kendi testini hazırla, kimin kaç bildiğini gör</small></span></a></li>
+        <li style="--i:0"><a href="tani/"><span class="hub-bg" aria-hidden="true"><img src="images/kardan/yeni-10.webp" alt=""></span><span class="hub-yazi"><strong>Beni ne kadar tanıyorsun?</strong><small>Kardan adamı hangi arkadaşın tamamlayacak?</small></span></a></li>
         <li style="--i:1"><a href="#uyum-testi"><span class="hub-bg" aria-hidden="true"><img src="images/testler/icecek-01.webp" alt=""></span><span class="hub-yazi"><strong>Uyum testi</strong><small>İkiniz de cevaplayın, uyum yüzdeniz çıksın</small></span></a></li>
         <li style="--i:2"><a href="#sonuc-testleri"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/hayvan1-b-2c6e1af514.webp" alt=""></span><span class="hub-yazi"><strong>Sen kimsin?</strong><small>Soruları cevapla, hangi karakter olduğunu öğren</small></span></a></li>
         <li style="--i:3"><a href="#aile-anketi"><span class="hub-bg" aria-hidden="true"><img src="images/testler/sehir-02.webp" alt=""></span><span class="hub-yazi"><strong>Aile ve grup</strong><small>Herkes cevaplasın, ortak kararınızı görün</small></span></a></li>
@@ -605,7 +631,7 @@ function applyLook(name, remember) {
     </div>
     <div class="fcol">
       <h3>Bize ulaş</h3>
-      <a class="mail" id="fMail" href="mailto:yapayzekanineserleri@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg><span id="fMailText">yapayzekanineserleri@gmail.com</span></a>
+      <a class="mail" id="fMail" href="mailto:yzeanket@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg><span id="fMailText">yzeanket@gmail.com</span></a>
     </div>
     <div class="fcol site-prefs">
       <h3>Tercihler</h3>
