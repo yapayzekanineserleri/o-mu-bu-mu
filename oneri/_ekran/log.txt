@@ -1,14 +1,14 @@
-telefon sonuç: La Casa de Papel, The Bear, Leyla ile Mecnun
-telefon başka: Ezel, Erşan Kuneri, Lupin
+telefon sonuç: La Casa de Papel, The Bear, Ezel
+telefon başka: Gibi, Leyla ile Mecnun, Brooklyn Nine-Nine
 telefon ruh filtresi başlık: 😂 Gülmek istiyorum: 1.633 yapım
-telefon sahne: Titanic, Selvi Boylum Al Yazmalım, The Notebook
+telefon sahne: Ted Lasso, Rocky, Ford v Ferrari
 telefon site ana kapılar: Beni ne kadar tanıyorsun? | Anketler | Testler | Ne izlesem? YENİ | Oyunlar BETA
 telefon Ne izlesem kapısı: http://localhost:8123/oneri/
 telefon hatalar: ["Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'http://localhost:8123' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The 'Access-Control-Allow-Origin' header has a value 'http://localhost' that is not equal to the supplied origin.","Failed to load resource: net::ERR_FAILED"]
-bilgisayar sonuç: La Casa de Papel, The Bear, Prison Break
-bilgisayar başka: Ezel, Gibi, Leyla ile Mecnun
+bilgisayar sonuç: La Casa de Papel, Gibi, Ezel
+bilgisayar başka: The Bear, Prison Break, Leyla ile Mecnun
 bilgisayar ruh filtresi başlık: 😂 Gülmek istiyorum: 1.633 yapım
-bilgisayar sahne: Kingdom, Get Out, A Quiet Place
+bilgisayar sahne: Rocky, Ted Lasso, Ford v Ferrari
 bilgisayar site ana kapılar: Beni ne kadar tanıyorsun? | Anketler | Testler | Ne izlesem? YENİ | Oyunlar BETA
 bilgisayar Ne izlesem kapısı: http://localhost:8123/oneri/
 bilgisayar hatalar: ["Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'http://localhost:8123' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The 'Access-Control-Allow-Origin' header has a value 'http://localhost' that is not equal to the supplied origin.","Failed to load resource: net::ERR_FAILED"]

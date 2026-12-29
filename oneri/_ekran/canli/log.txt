@@ -1,0 +1,10 @@
+telefon kapılar: Beni ne kadar tanıyorsun? | Anketler | Testler | Ne izlesem? YENİ | Oyunlar BETA
+telefon adres: https://yzeanket.com/oneri/
+telefon önizleme notu var mı: 0
+telefon puan düğmeleri açık: 10
+telefon hatalar: []
+bilgisayar kapılar: Beni ne kadar tanıyorsun? | Anketler | Testler | Ne izlesem? YENİ | Oyunlar BETA
+bilgisayar adres: https://yzeanket.com/oneri/
+bilgisayar önizleme notu var mı: 0
+bilgisayar puan düğmeleri açık: 10
+bilgisayar hatalar: []
