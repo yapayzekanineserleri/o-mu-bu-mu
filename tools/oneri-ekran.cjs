@@ -33,6 +33,9 @@ const fs = require('fs');
     await p.locator('button.sahne').first().click(); await p.waitForTimeout(1500); await cek('14-sahne-sonuc', true);
     log.push(ad + ' sahne: ' + (await p.locator('.oneriler h3').allTextContents()).join(', '));
     await git('#gundem'); await cek('15-gundem');
+    await p.goto('http://localhost:8123/'); await p.waitForTimeout(2500); await cek('0-site-ana');
+    log.push(ad + ' site ana kapılar: ' + (await p.locator('.gate-panel:visible strong').allTextContents()).map(s => s.trim()).join(' | '));
+    await p.locator('.gate-film').click(); await p.waitForTimeout(2000); log.push(ad + ' Ne izlesem kapısı: ' + p.url());
     log.push(ad + ' hatalar: ' + JSON.stringify(hata));
     await ctx.close();
   }

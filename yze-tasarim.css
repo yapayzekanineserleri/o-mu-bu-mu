@@ -583,3 +583,30 @@ html:not(.oyun-bakim) .bakimda,.oyun-bakim :is(.acikken,#hub-hesap,.hub[data-hub
 }
 
 #result .question-result-photo:is([src*="beta29/osmanli-"],[src*="beta29/yesilcam-"],[src*="beta29/muzik-"],[src*="beta29/mahalle-"],[src*="beta29/tatil-"]) {object-position:50% 5%}
+
+/* Ne izlesem? kapısı ve küçülen oyunlar (Aralık 2026) */
+.gate-kolon{flex:1 1 0;min-width:0;display:flex;flex-direction:column;box-shadow:-2px 0 0 #fff;transition:flex-grow .7s cubic-bezier(.65,0,.2,1)}
+.gate-kolon .gate-film{flex:2.4 1 0}
+.gate-kolon .gate-oyun{flex:1 1 0;box-shadow:0 -2px 0 #fff;padding:clamp(16px,2.2vw,30px)}
+.gate-film::after{background:linear-gradient(180deg,#2a0a0e33 0,#2a0a0e1a 36%,#1e070ae0 80%,#170508 100%)}
+.gate-film .gate-bg img{object-position:50% 40%}
+.gate-film .gate-btn{background:#ffb4a8;color:#3a0f0a}
+.gate-film strong .beta{font-size:14px;margin-left:4px;vertical-align:middle}
+.gate .gate-kolon .gate-oyun strong{font-size:clamp(28px,9cqi,46px)}
+.gate-kolon .gate-oyun .gate-copy{gap:8px}
+.gate-kolon .gate-oyun .gate-sub{font-size:14px}
+.gate-kolon .gate-oyun .gate-btn{min-height:42px;padding:0 20px;font-size:15px;margin-top:2px}
+@media (hover:hover) and (min-width:761px){.gate-kolon:has(.gate-panel:hover){flex-grow:1.35}.gate-kolon .gate-panel:hover{flex-grow:2.4}.gate-kolon .gate-oyun:hover{flex-grow:1.3}}
+.gate.go-anket .gate-kolon,.gate.go-test .gate-kolon{flex-grow:0!important;overflow:hidden}
+.gate.go-oyun .gate-kolon{flex-grow:30!important}
+.gate.go-oyun .gate-film{flex-grow:0!important;padding:0}
+@media (max-width:760px){
+  .gate-kolon{flex-direction:row;box-shadow:0 -2px 0 #fff}
+  .gate-kolon .gate-film{flex:2.2 1 0}
+  .gate-kolon .gate-oyun{box-shadow:-2px 0 0 #fff;padding:14px 14px 18px}
+  .gate .gate-kolon .gate-oyun strong{font-size:clamp(22px,15cqi,30px)}
+  .gate-kolon .gate-oyun .gate-sub{display:none}
+  .gate .gate-kolon .gate-film strong{font-size:clamp(34px,13cqi,52px)}
+  .gate-film .gate-sub{font-size:14px}
+  .gate.go-oyun .gate-kolon{flex-direction:column}
+}
