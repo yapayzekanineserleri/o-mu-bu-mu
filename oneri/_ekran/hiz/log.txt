@@ -1,0 +1,8 @@
+İlk içerik görünene kadar: 11.7 sn
+Açılışta hepsi inene kadar (http://localhost:8123): 11.7 sn, indirilen 4.10 MB
+Açılışta yüklenen veri dosyaları: tmdb.json, ayrinti.json, tmdb-afis.json
+Ezel ayrıntısı açılma: 0.9 sn, ek indirilen 400 KB
+Ezel ayrıntı metni: ✕EzelDİZİEzelDizi · Yerli · 2009İhanete uğrayıp hapse düşen genç bir adam, yıllar sonra yepyeni bir yüzle hesap sormaya döner.Site puanı yayında görünecek.Sen kaç verirsin?12345678910＋ İzleyeceğimİzleyeceğim dediklerin, bu haftanın izleme listesine sayılır.Oylama site yayına alınınca açılacak. Bu önizlemede oy gönderilmez.Oyuncular, fragman ve daha fazlasıTür ve tema · Suç · Gerilim · Dram · Yoğun dram · Hızlı tempo · StratejiBölüm süresi (yaklaşık) · 120 dkDizi · 2 sezon · 71 bölümTMDB · 8,3 / 10 · 111 oyYaratıcı · Pınar Bulut, Kerem DerenOyuncular · Kenan İmirzalıoğlu, Cansu Dere, Yiğit Özşener, Barış Falay, Sarp AkkayaTürkiye yaş işareti · Bilgi yokŞiddet ve korku · Orta · editoryal tahmi
+Oyuncu araması "kıvanç tatlıtuğ": Kelebeğin Rüyası, Aşk-ı Memnu, Kuzey Güney, Kurt Seyit ve Şura (ek indirilen 95 KB)
+Veri dosyası boyutları: {"tmdb.json":2535056,"ayrinti.json":1600379,"tmdb-afis.json":1239699,"iliski.json":4323828,"ayrinti/58.json":99719,"tmdb-ozet.json":3135208}
+Hatalar: ["Failed to load resource: the server responded with a status of 404 (File not found)","Failed to load resource: the server responded with a status of 404 (File not found)","Failed to load resource: the server responded with a status of 404 (File not found)","Failed to load resource: the server responded with a status of 404 (File not found)","Failed to load resource: the server responded with a status of 404 (File not found)"]

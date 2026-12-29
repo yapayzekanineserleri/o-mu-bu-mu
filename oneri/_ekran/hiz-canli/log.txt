@@ -1,0 +1,8 @@
+İlk içerik görünene kadar: 6.0 sn
+Açılışta hepsi inene kadar (https://yzeanket.com): 6.0 sn, indirilen 1.44 MB
+Açılışta yüklenen veri dosyaları: tmdb.json, ayrinti.json, tmdb-afis.json
+Ezel ayrıntısı açılma: 0.8 sn, ek indirilen 77 KB
+Ezel ayrıntı metni: ✕EzelDİZİEzelDizi · Yerli · 2009İhanete uğrayıp hapse düşen genç bir adam, yıllar sonra yepyeni bir yüzle hesap sormaya döner.Henüz puan verilmedi. İlk puanı sen ver.Sen kaç verirsin?12345678910＋ İzleyeceğimİzleyeceğim dediklerin, bu haftanın izleme listesine sayılır.Oyuncular, fragman ve daha fazlasıTür ve tema · Suç · Gerilim · Dram · Yoğun dram · Hızlı tempo · StratejiBölüm süresi (yaklaşık) · 120 dkDizi · 2 sezon · 71 bölümTMDB · 8,3 / 10 · 111 oyYaratıcı · Pınar Bulut, Kerem DerenOyuncular · Kenan İmirzalıoğlu, Cansu Dere, Yiğit Özşener, Barış Falay, Sarp AkkayaTürkiye yaş işareti · Bilgi yokŞiddet ve korku · Orta · editoryal tahminYetişkin temaları · Ayrıntılı içerik uyarısı doğrulanma
+Oyuncu araması "kıvanç tatlıtuğ": Kelebeğin Rüyası, İstanbul İçin Son Çağrı, Organize İşler: Sazan Sarmalı, Yakamoz S-245, Boğa Boğa, Aşk-ı Memnu (ek indirilen 3302 KB)
+Veri dosyası boyutları: {"tmdb.json":924201,"ayrinti.json":402516,"tmdb-afis.json":823972,"iliski.json":2005861,"ayrinti/58.json":38802,"tmdb-ozet.json":1275821}
+Hatalar: []
