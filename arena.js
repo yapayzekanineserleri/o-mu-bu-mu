@@ -131,13 +131,18 @@
   function koy(id, n) { var b = $(id); if (b && n) { b.dataset.n = n; b.textContent = n.toLocaleString("tr-TR"); } }
   try {
     var kutu = $("arSayilar"), bs = kutu ? kutu.querySelectorAll("b") : [];
-    if (typeof ALL !== "undefined" && bs[0]) { bs[0].dataset.n = ALL.length; bs[0].textContent = ALL.length.toLocaleString("tr-TR"); }
-    if (typeof CATS !== "undefined" && bs[1]) { bs[1].dataset.n = CATS.length; bs[1].textContent = CATS.length; }
-    if (typeof TURNUVA !== "undefined") koy("arTurnuva", TURNUVA.length);
+    // İkilem = konu ikilemleri + hızlı seçim eşleşmeleri; turnuva = Turnuvalar sayfasındaki liste (BRACKETS).
+    var ikilem = (typeof ALL !== "undefined" ? ALL.length : 0) + (typeof QALL !== "undefined" ? QALL.length : 0);
+    var konu = typeof CATS !== "undefined" ? CATS.length : 0, hizli = typeof QCATS !== "undefined" ? QCATS.length : 0;
+    var turnuva = typeof BRACKETS !== "undefined" ? BRACKETS.length : (typeof TURNUVA !== "undefined" ? TURNUVA.length : 0);
+    if (ikilem && bs[0]) { bs[0].dataset.n = ikilem; bs[0].textContent = ikilem.toLocaleString("tr-TR"); }
+    if (konu && bs[1]) { bs[1].dataset.n = konu; bs[1].textContent = konu; }
+    koy("arTurnuva", turnuva);
     if (typeof TESTLER !== "undefined") koy("arTest", TESTLER.length);
-    if (typeof ALL !== "undefined" && typeof CATS !== "undefined" && $("arSlAnket")) $("arSlAnket").textContent = CATS.length + " konuda " + ALL.length.toLocaleString("tr-TR");
-    if (typeof TURNUVA !== "undefined" && $("arSlTurnuva")) $("arSlTurnuva").textContent = TURNUVA.length;
-    if (typeof ALL !== "undefined" && typeof CATS !== "undefined" && $("arAnketSay")) $("arAnketSay").textContent = CATS.length + " konuda " + ALL.length.toLocaleString("tr-TR") + " ikilem";
+    if (ikilem && $("arSlAnket")) $("arSlAnket").textContent = ikilem.toLocaleString("tr-TR");
+    if (konu && hizli && $("arSlAnketAlt")) $("arSlAnketAlt").textContent = konu + " konu ve " + hizli + " hızlı seçim listesi";
+    if (turnuva && $("arSlTurnuva")) $("arSlTurnuva").textContent = turnuva;
+    if (ikilem && konu && $("arAnketSay")) $("arAnketSay").textContent = ikilem.toLocaleString("tr-TR") + " ikilem, " + konu + " konu";
     if (kutu && !azHareket && "IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (en) {
