@@ -184,6 +184,7 @@ function konular() {
   const sonuclar = el("div", "izgara");
   const izgara = el("div", "konular", ...KONU.map(konuKarti));
   const kucult = s => s.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
+  ara.addEventListener("focus", () => iliskiYukle().then(() => { if (ara.value) ara.oninput(); }), { once: true });
   ara.oninput = () => {
     const q = kucult(ara.value.trim());
     if (q.length < 2) { sonuclar.replaceChildren(); izgara.hidden = false; return; }
@@ -298,7 +299,7 @@ let IZ_HAVUZ = null;
 const izHavuz = () => IZ_HAVUZ || (IZ_HAVUZ = [...CEKIRDEK, ...EKSTRA.slice(0, 160)].filter(o => uid(o)));
 const izAnahtar = u => "iz-" + b36(haftaNo()) + ":" + u;
 
-function detay(o) {
+function detayAc(o) {
   const u = uid(o), d = el("dialog", "detay");
   const kapat = dugme("✕", "kapat", () => d.close()); kapat.setAttribute("aria-label", "Kapat");
   const puanYer = el("p", "site-puan", OY_ACIK ? "Site puanı yükleniyor…" : "Site puanı yayında görünecek.");
@@ -616,7 +617,7 @@ function hazir(){
  const m=bilgi(o);
  o.ara=temizle(o.ad+' '+(o.oz||'')+' '+(takma[o.i]||'')+' '+(m.cast||[]).join(' ')+' '+(m.director||[]).join(' '));
  const txt=temizle((o.ozet||o.cumle)+' '+(m.kw||[]).join(' '));
- o.etiket=new Set([...(o.etiket||[]),...o.k,...o.h,...(m.genres||[]).map(x=>turler[x]).filter(Boolean),o.yerli?'yerli':'yabanci']);
+ o.etiket=new Set([...(o.etiket||[]),...o.k,...o.h,...(m.genres||[]).map(x=>turler[x]).filter(Boolean),...(m.et||[]),o.yerli?'yerli':'yabanci']);
  if(!o.cekirdek)o.sid=null;
  for(const [k,re] of Object.entries(desen))if(re.test(txt))o.etiket.add(k);
  for(const k of (o.cekirdek?ozel[o.ad]||'':o.yerli&&o.t==='d'?diziTemalari[o.ad]||'':'').split(' '))if(k)o.etiket.add(k);
@@ -823,6 +824,7 @@ function serit(ad,list){
  return el('section','raf',el('h2',null,ad),el('div','posterler',...list.map(o=>dugme(el('span',null,kapak(o),el('b',null,o.ad),el('small',null,turYazi(o))),'poster',()=>detay(o)))));
 }
 function benzer(){
+ if(!ILISKI)return iliskiBekle(benzer);
  const q=el('input');q.type='search';q.placeholder='Ezel, Dark, Interstellar…';q.setAttribute('aria-label','Sevdiğin yapımı ara');
  const box=el('div','bulunan');
  q.oninput=()=>{
@@ -834,6 +836,7 @@ function benzer(){
  q.oninput();sayfa('Sevdiğinden yola çık','En son neyi sevdin?',el('div','ara',q),box);
 }
 function nedenSevdin(o){
+ if(!ILISKI)return iliskiBekle(()=>nedenSevdin(o));
  const a=(o.cekirdek&&odak[o.ad])||[...o.etiket].filter(k=>isim[k]).sort((a,b)=>Number(!!konularTR[b])-Number(!!konularTR[a])).slice(0,5).map(k=>[metin(k),k]);
  const m=bilgi(o);
  const sec=a.map(([text,t])=>dugme(text,'sik',()=>yaklastir(o,text,t.split(' '))));
@@ -845,6 +848,7 @@ function nedenSevdin(o){
  sayfa(o.ad,'En çok neyi sevdin?',el('div','odak',kapak(o),el('div','siklar',...sec)),dugme('Başka yapım seç','yazi',benzer));
 }
 function yaklastir(o,title,keys,actor,yon){
+ if(!ILISKI)return iliskiBekle(()=>yaklastir(o,title,keys,actor,yon));
  const ref=bilgi(o), kelime=new Set(ref.kw||[]);
  const w={};for(const k of o.etiket)if(isim[k])w[k]=1;
  keys.forEach(k=>w[k]=12);
@@ -1079,6 +1083,52 @@ function yayin(){
  degis();
 }
 const ekranlar={yayin,benzer,sahne,esles,cark:()=>cark(),sure:()=>cark(true),turnuva,sil,karakter,listem};
+// ——— Ayrıntılar parça parça: açılışta yalnızca süre, bölüm, etiket ve platformlar gelir (ayrinti.json).
+// Bir yapımın tam ayrıntısı (oyuncular, fragman, yaş işareti…) açılınca kendi parçası yüklenir (ayrinti/NN.json).
+// Oyuncu, yönetmen ve anahtar kelimeler (iliski.json) yalnızca arama ve "Bunu sevdiysen" için yüklenir.
+let AYRINTI_PARCA=0,ILISKI=null,iliskiSozu=null;const parcaSoz={};
+function ayrintiCoz(m){
+ if(!m||m.surum!==2)return m||{};
+ const tip=['flatrate','free','ads','rent','buy'],out={};
+ for(const [k,v] of Object.entries(m.cekirdek||{}))out[k]=v;
+ for(const [k,a] of Object.entries(m.ek||{})){
+  if(!Array.isArray(a))continue;
+  const [min,ep,et,pr]=a,r={et:typeof et==='string'&&et?et.split(' '):[]};
+  if(min)r.min=min;if(ep)r.episodes=ep;
+  if(pr){r.providers={};for(const p of String(pr).split(';')){const [t,ids]=p.split(':');if(tip[t]&&ids)r.providers[tip[t]]=ids.split(',').map(i=>m.pl[i]).filter(x=>typeof x==='string')}}
+  out[k]=r;
+ }
+ AYRINTI_PARCA=Number(m.parca)||0;
+ return out;
+}
+const parcaNo=k=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;return h%AYRINTI_PARCA};
+function ayrintiYukle(o){
+ const k=kod(o);if(!AYRINTI_PARCA||!/^[fd]\d+$/.test(k))return Promise.resolve();
+ const n=parcaNo(k);
+ return parcaSoz[n]||(parcaSoz[n]=fetch('ayrinti/'+String(n).padStart(2,'0')+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(v=>{
+  if(v&&typeof v==='object')for(const [kk,rec] of Object.entries(v))if(rec&&typeof rec==='object')db[kk]=Object.assign(db[kk]||{},rec);
+ }));
+}
+function detay(o){
+ let acildi=false;const ac=()=>{if(!acildi){acildi=true;detayAc(o)}};
+ ayrintiYukle(o).then(ac);setTimeout(ac,2500);
+}
+function iliskiYukle(){
+ return iliskiSozu||(iliskiSozu=fetch('iliski.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(v=>{
+  if(v&&v.x&&Array.isArray(v.kw)){
+   for(const [k,a] of Object.entries(v.x)){
+    if(!Array.isArray(a))continue;const m=db[k]||(db[k]={});
+    if(!m.cast)m.cast=a[0];if(!m.director)m.director=a[1];if(!m.kw)m.kw=(a[2]||[]).map(i=>v.kw[i]).filter(Boolean);
+   }
+   for(const o of katalog){const m=bilgi(o);o.ara=temizle(o.ad+' '+(o.oz||'')+' '+(takma[o.i]||'')+' '+(m.cast||[]).join(' ')+' '+(m.director||[]).join(' '))}
+  }
+  ILISKI=v||{};
+ }));
+}
+function iliskiBekle(f){
+ goster(bag('← Ne izlesem?','#','geri-ic'),el('p','buyuk','Benzerlik bilgileri yükleniyor…'));
+ iliskiYukle().then(f);
+}
 async function baslat(){
  const get=async name=>{try{const r=await fetch(name,{cache:'no-cache'});return r.ok?await r.json():null}catch{return null}};
  const [v,m]=await Promise.all([get('tmdb.json'),get('ayrinti.json')]);
@@ -1090,7 +1140,9 @@ async function baslat(){
  const {id,p,y,v:puan,n}=v.ekstra[yer];v.cekirdek['d:Gibi']={id,p,y,v:puan,n};
  v.ekstra[yer]={...eski,t:'d',ad:'Gibi',yerli:false,k:['animasyon'],o:''};
  }
- tmdbYukle(v);db=m||{};hazir();
+ tmdbYukle(v);db=ayrintiCoz(m);
+ for(const o of EKSTRA){const r=db[kod(o)];if(r&&r.vote==null){r.vote=o.v;r.count=o.n}}
+ hazir();
  if(!v)return yol();
  const afisSozu=get('tmdb-afis.json').then(afisYukle);
  if(AFISLI.test(location.hash.slice(1))){goster(el('p','buyuk','Afişler yükleniyor…'));afisSozu.then(yol)}else yol();
