@@ -186,8 +186,8 @@ a{color:inherit}
     <h2 class="soru">Bir sabah nerede <em>uyanmak</em> istersin?</h2>
     <div>
       <div class="ikili" id="ikili">
-        <button class="sik" data-y="62"><div class="foto"><img src="img/peri.webp" alt=""></div><span class="yuzde">62%</span><div class="alt"><span class="harf">O</span><span class="ad">Kapadokya'da, balonların altında</span></div></button>
-        <button class="sik" data-y="38"><div class="foto"><img src="img/kuzey.webp" alt=""></div><span class="yuzde">38%</span><div class="alt"><span class="harf">Bu</span><span class="ad">Kuzey ışıklarının altında, karlı bir kulübede</span></div></button>
+        <button class="sik" data-y="62"><div class="foto"><img src="img/peri.webp" alt=""></div><span class="yuzde">%62</span><div class="alt"><span class="harf">O</span><span class="ad">Kapadokya'da, balonların altında</span></div></button>
+        <button class="sik" data-y="38"><div class="foto"><img src="img/kuzey.webp" alt=""></div><span class="yuzde">%38</span><div class="alt"><span class="harf">Bu</span><span class="ad">Kuzey ışıklarının altında, karlı bir kulübede</span></div></button>
       </div>
       <div class="cubuk" aria-hidden="true"><span></span><span></span></div>
       <div class="anket-alt"><span class="etiket" id="durum">Birine dokun</span><a class="git" href="#s3">Sonraki <i>→</i></a></div>
@@ -251,7 +251,7 @@ a{color:inherit}
     var b=e.target.closest('.sik'); if(!b||k.classList.contains('secildi'))return;
     b.classList.add('secim'); k.classList.add('secildi');
     var s=k.querySelectorAll('.sik'); c[0].style.width=s[0].dataset.y+'%'; c[1].style.width=s[1].dataset.y+'%';
-    d.textContent='Sen ve '+b.dataset.y+'% aynı fikirdesiniz';
+    d.textContent='Oy verenlerin %'+b.dataset.y+' kadarı seninle aynı fikirde';
   });
 })();
 </script>

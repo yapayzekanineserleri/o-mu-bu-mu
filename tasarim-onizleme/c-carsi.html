@@ -181,8 +181,8 @@ a.kutu:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--murekkep)}
     <h2 class="genis">Bir sabah nerede <span>uyanmak</span> istersin?</h2>
     <div>
       <div class="biletler" id="ikili">
-        <button class="bilet" data-y="62"><span class="rozet">O</span><div class="resim"><img src="img/peri.webp" alt=""></div><div class="alt"><span class="ad">Kapadokya'da, balonların altında</span><span class="yuzde">62%</span><span class="dolgu"><i></i></span></div><span class="damga">Seçtin</span></button>
-        <button class="bilet" data-y="38"><span class="rozet">Bu</span><div class="resim"><img src="img/kuzey.webp" alt=""></div><div class="alt"><span class="ad">Kuzey ışıklarının altında, karlı bir kulübede</span><span class="yuzde">38%</span><span class="dolgu"><i></i></span></div><span class="damga">Seçtin</span></button>
+        <button class="bilet" data-y="62"><span class="rozet">O</span><div class="resim"><img src="img/peri.webp" alt=""></div><div class="alt"><span class="ad">Kapadokya'da, balonların altında</span><span class="yuzde">%62</span><span class="dolgu"><i></i></span></div><span class="damga">Seçtin</span></button>
+        <button class="bilet" data-y="38"><span class="rozet">Bu</span><div class="resim"><img src="img/kuzey.webp" alt=""></div><div class="alt"><span class="ad">Kuzey ışıklarının altında, karlı bir kulübede</span><span class="yuzde">%38</span><span class="dolgu"><i></i></span></div><span class="damga">Seçtin</span></button>
       </div>
       <div class="alt-bar" style="margin-top:20px"><span class="minik" id="durum">Bir bilete dokun</span><a class="dugme" href="#s3">Sonraki</a></div>
     </div>
@@ -254,7 +254,7 @@ a.kutu:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--murekkep)}
     var b=e.target.closest('.bilet'); if(!b||k.classList.contains('secildi'))return;
     b.classList.add('secim'); k.classList.add('secildi');
     k.querySelectorAll('.bilet').forEach(function(x){x.querySelector('.dolgu i').style.width=x.dataset.y+'%'});
-    d.textContent='Sen ve '+b.dataset.y+'% aynı bileti seçtiniz';
+    d.textContent='Oy verenlerin %'+b.dataset.y+' kadarı bu bileti seçti';
   });
 })();
 </script>
