@@ -370,6 +370,10 @@ function applyLook(name, remember) {
 .analysis-row summary{cursor:pointer;font-weight:700;padding:5px 0}
 .analysis-row a{color:inherit;text-decoration:underline}
 .analysis-row p{margin:8px 0}
+</style><style>
+.gate-yil .gate-bg,.hub-bg:has(img[src*="kardan/"]){background:radial-gradient(ellipse at 55% 35%,#437ca8,#102550 65%,#081332)}
+.gate-yil .gate-bg img,.hub-bg img[src*="kardan/"]{object-fit:contain;object-position:50% 12%;height:69%;margin-top:3%}
+@media(max-width:760px){.gate-yil .gate-bg img,.hub-bg img[src*="kardan/"]{margin:0 0 0 auto;width:43%;height:96%;object-position:right center}}
 </style></head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -396,10 +400,10 @@ function applyLook(name, remember) {
   <main id="home-content" tabindex="-1">
     <section class="gate" aria-label="Ne yapmak istersin?">
       <a class="gate-panel gate-yil" href="tani/">
-        <span class="gate-bg" aria-hidden="true"><img src="images/agac/kapi.webp" alt="" fetchpriority="high"></span>
+        <span class="gate-bg" aria-hidden="true"><img src="images/kardan/10.webp" alt="" fetchpriority="high"></span>
         <span class="gate-copy">
           <strong>Beni ne kadar tanıyorsun?</strong>
-          <span class="gate-sub">Kendi testini hazırla, arkadaşların bildikçe ağacın yansın.</span>
+          <span class="gate-sub">Testini paylaş. Arkadaşların bildikçe kardan adam büyüsün.</span>
           <span class="gate-btn">Testini hazırla</span>
         </span>
       </a>
@@ -454,7 +458,7 @@ function applyLook(name, remember) {
     <nav class="hub" data-hub="test" aria-labelledby="hub-test-title">
       <div class="hub-top"><a class="hub-back" href="#giris">← Ana giriş</a><h1 id="hub-test-title">Testler</h1></div>
       <ol class="hub-list">
-        <li style="--i:0"><a href="tani/"><span class="hub-bg" aria-hidden="true"><img src="images/agac/kapi.webp" alt=""></span><span class="hub-yazi"><strong>Beni ne kadar tanıyorsun?</strong><small>Kendi testini hazırla, kimin kaç bildiğini gör</small></span></a></li>
+        <li style="--i:0"><a href="tani/"><span class="hub-bg" aria-hidden="true"><img src="images/kardan/10.webp" alt=""></span><span class="hub-yazi"><strong>Beni ne kadar tanıyorsun?</strong><small>Kardan adamı hangi arkadaşın tamamlayacak?</small></span></a></li>
         <li style="--i:1"><a href="#uyum-testi"><span class="hub-bg" aria-hidden="true"><img src="images/testler/icecek-01.webp" alt=""></span><span class="hub-yazi"><strong>Uyum testi</strong><small>İkiniz de cevaplayın, uyum yüzdeniz çıksın</small></span></a></li>
         <li style="--i:2"><a href="#sonuc-testleri"><span class="hub-bg" aria-hidden="true"><img src="images/story-seri/hayvan1-b-2c6e1af514.webp" alt=""></span><span class="hub-yazi"><strong>Sen kimsin?</strong><small>Soruları cevapla, hangi karakter olduğunu öğren</small></span></a></li>
         <li style="--i:3"><a href="#aile-anketi"><span class="hub-bg" aria-hidden="true"><img src="images/testler/sehir-02.webp" alt=""></span><span class="hub-yazi"><strong>Aile ve grup</strong><small>Herkes cevaplasın, ortak kararınızı görün</small></span></a></li>
