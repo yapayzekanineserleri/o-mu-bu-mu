@@ -19,7 +19,7 @@ const ONERI = [
 ["Diriliş Ertuğrul","Diriliş: Ertuğrul","d",1,2014,"u","tarih aksiyon","hizli",2,"Osmanlı'nın kuruluşundan önce Kayı obasının Ertuğrul Bey önderliğindeki mücadelesi."],
 ["Kuruluş Osman","Kuruluş: Osman","d",1,2019,"u","tarih aksiyon","hizli",2,"Osman Bey'in obasını bir beyliğe dönüştürme mücadelesi."],
 ["Kuzey Güney","Kuzey Güney","d",1,2011,"o","dram romantik","agir",1,"Birbirine hiç benzemeyen iki kardeşin aynı kıza âşık olmasıyla değişen hayatları."],
-["Gibi","Gibi","d",1,2017,"o","komedi absurt","hafif arkadas",0,"İki arkadaşın en sıradan meseleleri tuhaf bir mantıkla tartıştığı kuru mizahlı komedi."],
+["Gibi","Gibi","d",1,2021,"o","komedi absurt","hafif arkadas",0,"İki arkadaşın en sıradan meseleleri tuhaf bir mantıkla tartıştığı kuru mizahlı komedi."],
 ["Yalı Çapkını","Yalı Çapkını","d",1,2022,"u","romantik dram","sevgili",0,"Varlıklı bir ailenin çapkın oğluyla evlendirildiği genç kızın inişli çıkışlı hikâyesi."],
 ["Masumlar Apartmanı","Masumlar Apartmanı","d",1,2020,"o","dram agla","agir yavas sicak",0,"Takıntılarıyla yaşayan kardeşlerin aynı apartmandaki hayatı ve sevgiyle iyileşme çabası."],
 ["Şahsiyet","Şahsiyet","d",1,2018,"m","suc gerilim mini polisiye","agir yavas sasirt dusun",2,"Alzheimer teşhisi konan emekli bir adliye memuru, hafızası silinmeden karanlık bir hesaplaşmaya girişir."],
