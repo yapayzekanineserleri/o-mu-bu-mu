@@ -228,3 +228,8 @@ html[data-look="arena"] .foot .link{color:#fff}
   .ar-canli::before,.ar-disk{animation:none}
   .ar-taraf,.ar-k,.ar-sayi,.ar-taraf img,.ar-k img{transition:none}
 }
+
+/* Oyunlar bakımda paneli: Arena düğmeleri (köşesiz) */
+html[data-look="arena"] .bakim-git a{border-radius:0!important}
+html[data-look="arena"] .bakim-git a:first-child{background:#FFD43B!important;color:#0D0D12!important;border-color:#FFD43B!important}
+html[data-look="arena"] .bakim-git a:last-child{border-color:#fff!important;color:#fff!important}
