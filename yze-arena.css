@@ -337,3 +337,9 @@ html[data-look="arena"] .bakim-git a:last-child{border-color:#fff!important;colo
 .ar-sayilar .ar-sayi b{font-size:clamp(26px,4vw,44px)}
 .ar-bolum .ar-bas h2{font-size:clamp(22px,5.7vw,40px);line-height:1.15}
 @media(min-width:900px){.ar-sahne .ar-kayan{padding-inline:40px;scroll-padding-inline:40px}.ar-bolum{padding-top:54px}}
+
+#home[data-view="gate"] .site-nav{background:#192434}
+.ar-sahne .ar-kayan{clip-path:inset(0 15px)}
+@media(min-width:900px){.ar-sahne .ar-kayan{clip-path:inset(0 39px)}}
+#home .ar-mozaik a.ar-k.oyun{padding:0!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important}
+#home .ar-mozaik a.ar-k.oyun .ar-et{width:100%;text-align:left}
