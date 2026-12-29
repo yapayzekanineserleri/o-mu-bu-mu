@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          for f in oneri/tmdb.json oneri/tmdb-ozet.json oneri/tmdb-rapor.txt oneri/tmdb-logo.svg; do [ -f "$f" ] && git add "$f"; done
+          for f in oneri/tmdb.json oneri/tmdb-afis.json oneri/tmdb-ozet.json oneri/tmdb-rapor.txt oneri/tmdb-logo.svg; do [ -f "$f" ] && git add "$f"; done
           if [ "${GITHUB_REF_NAME}" = ne-izlesem ]; then git add oneri/_ekran 2>/dev/null || true; fi
           git diff --cached --quiet && exit 0
           git commit -m "Ne izlesem: TMDB verisi güncellendi"

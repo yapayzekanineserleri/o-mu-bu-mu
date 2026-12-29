@@ -16,14 +16,17 @@ CEKIRDEK.forEach(o => {
   o.etiket = new Set([...o.k, ...o.h, o.t + ":" + o.sure, o.yerli ? "yerli" : "yabanci"]);
   if (/[\u0600-\u06ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(o.oz)) o.etiket.add("asya");
 });
-let EKSTRA = [], TMDB = null, OZET = null;
+let EKSTRA = [], TMDB = null, OZET = null, AFIS = null;
 CEKIRDEK.forEach(o => { o.v = 0; o.n = 0; o.skor = 7; });
 // Ağırlıklı puan: az oylanan yapım tek başına zirveye çıkmasın (puan sınırı yok, sadece sıralama).
 const skorla = (v, n) => n > 0 ? (v * n + 6.8 * 150) / (n + 150) : 6.8;
 
 const anahtar = o => o.t + ":" + o.oz;
 const yilOf = o => (o.cekirdek ? TMDB && TMDB.cekirdek && TMDB.cekirdek[anahtar(o)] && TMDB.cekirdek[anahtar(o)].y : o.y) || "";
-const kapakOf = o => (o.cekirdek ? TMDB && TMDB.cekirdek && TMDB.cekirdek[anahtar(o)] && TMDB.cekirdek[anahtar(o)].p : o.p) || "";
+const kapakOf = o => (o.cekirdek ? TMDB && TMDB.cekirdek && TMDB.cekirdek[anahtar(o)] && TMDB.cekirdek[anahtar(o)].p : o.p || (AFIS && afisYolu(AFIS[o.t + o.id]))) || "";
+// Ek yapımların hepsinin afişi var (afiş dosyası arkadan gelir); havuzlar buna göre kurulur ki herkes aynı adayları görsün.
+const varKapak = o => o.cekirdek ? !!kapakOf(o) : true;
+const afisYolu = s => typeof s === "string" && /^[A-Za-z0-9_-]{10,60}$/.test(s) ? "/" + s + ".jpg" : "";
 const tmdbIdOf = o => (o.cekirdek ? TMDB && TMDB.cekirdek && TMDB.cekirdek[anahtar(o)] && TMDB.cekirdek[anahtar(o)].id : o.id) || "";
 
 // ——— konular
@@ -134,7 +137,8 @@ function kapak(o, buyuk) {
     img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
     img.onerror = () => { img.remove(); k.classList.add("bos"); };
     k.append(img);
-  } else k.classList.add("bos");
+  } else { k.classList.add("bos"); if (!o.cekirdek && !AFIS && o.id) k.dataset.af = o.t + o.id; }
+  k.dataset.b = buyuk ? "1" : "";
   const h = renk(o.ad);
   k.style.setProperty("--h1", h); k.style.setProperty("--h2", (h + 50) % 360);
   k.append(el("span", "kad", o.ad), el("span", "ktur", o.t === "f" ? "FİLM" : "DİZİ"));
@@ -483,7 +487,7 @@ function gununFilmiBolum() {
 // ——— film düellosu: şampiyon ve rakip, kazanan ertesi gün yeni rakibe çıkar
 const DUELLO_ILK = Date.UTC(2026, 11, 29) / 864e5;
 let DUELLO_HAVUZ = null;
-const duelloHavuz = () => DUELLO_HAVUZ || (DUELLO_HAVUZ = karistir([...CEKIRDEK.filter(o => o.t === "f"), ...EKSTRA.filter(o => o.t === "f").slice(0, 150)].filter(o => kapakOf(o)), 7));
+const duelloHavuz = () => DUELLO_HAVUZ || (DUELLO_HAVUZ = karistir([...CEKIRDEK.filter(o => o.t === "f"), ...EKSTRA.filter(o => o.t === "f").slice(0, 150)].filter(varKapak), 7));
 const duelloAnahtar = g => "duello:" + b36(g);
 async function duello() {
   document.body.dataset.e = "duello";
@@ -537,7 +541,7 @@ async function duello() {
 const TAHMIN_TUR = 5;
 function tahmin() {
   document.body.dataset.e = "tahmin";
-  const havuz = [...CEKIRDEK, ...EKSTRA.slice(0, 400)].filter(o => kapakOf(o));
+  const havuz = [...CEKIRDEK, ...EKSTRA.slice(0, 400)].filter(varKapak);
   if (havuz.length < 8) return goster(bag("← Ne izlesem?", "#", "geri-ic"), el("h1", "orta", "Kapak tahmini"), el("p", null, "Kapaklar henüz yüklenmedi, birazdan yeniden dene."));
   const sorulan = karistir(havuz, Date.now() % 100000).slice(0, TAHMIN_TUR);
   let n = 0, toplam = 0;
@@ -659,7 +663,7 @@ function yol() {
   if (h === "gundem") return gundem();
   anasayfa();
 }
-window.addEventListener("hashchange", yol);
+window.addEventListener("hashchange", () => { if (!AFIS && afisSozu && AFISLI.test(location.hash.slice(1))) { goster(el("p", "buyuk", "Afişler yükleniyor…")); afisSozu.then(yol); } else yol(); });
 
 // ——— TMDB verisi (varsa)
 function tmdbYukle(v) {
@@ -688,8 +692,25 @@ function ozetYukle(v) {
   for (const o of EKSTRA) { const s = v[o.t + o.id]; if (!o.cumle && typeof s === "string") o.cumle = s; }
   document.querySelectorAll("p.cumle[data-oz]").forEach(p => { const s = v[p.dataset.oz]; if (typeof s === "string" && s) p.textContent = s; else p.hidden = true; p.removeAttribute("data-oz"); });
 }
+function afisYukle(v) {
+  if (!v || typeof v !== "object") return;
+  AFIS = v;
+  document.querySelectorAll(".kapak[data-af]").forEach(k => {
+    const p = afisYolu(v[k.dataset.af]); k.removeAttribute("data-af");
+    if (!p) return;
+    const img = new Image(); img.src = RESIM + (k.dataset.b ? "w500" : "w342") + p; img.alt = "";
+    img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+    img.onerror = () => img.remove(); k.classList.remove("bos"); k.prepend(img);
+  });
+}
+const json = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+const AFISLI = /^(tahmin|duello)/;
+let afisSozu = null;
 fetch("tmdb.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null).then(v => {
-  tmdbYukle(v); yol();
-  if (v) fetch("tmdb-ozet.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null).then(ozetYukle);
+  tmdbYukle(v);
+  if (!v) return yol();
+  afisSozu = json("tmdb-afis.json").then(afisYukle);
+  if (AFISLI.test(location.hash.slice(1))) { goster(el("p", "buyuk", "Afişler yükleniyor…")); afisSozu.then(yol); } else yol();
+  afisSozu.then(() => json("tmdb-ozet.json")).then(ozetYukle);
 });
 })();

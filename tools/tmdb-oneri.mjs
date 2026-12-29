@@ -117,16 +117,18 @@ if (!fs.existsSync(new URL("../oneri/tmdb-logo.svg", import.meta.url))) {
   } catch (e) { console.log("Logo indirilemedi:", e.message); }
 }
 
-// Sayfa hızlı açılsın diye iki dosya: liste (kısa diziler hâlinde) ve özetler (sonradan yüklenir).
-// ekstra satırı: [id, t, ad, özgün ad, yıl, afiş, yerli 1/0, konular, puan, oy sayısı]
+// Sayfa hızlı açılsın diye üç dosya: liste (kısa diziler), afişler ve özetler (son ikisi arkadan yüklenir).
+// ekstra satırı: [id, t, ad, özgün ad, yıl, yerli 1/0, konular, puan, oy sayısı]
 const liste = [...ekstra.values()];
-const cikti = { guncel: new Date().toISOString().slice(0, 10), cekirdek, ekstraSira: ["id", "t", "ad", "oz", "y", "p", "yerli", "k", "v", "n"],
-  ekstra: liste.map(x => [x.id, x.t, x.ad, x.oz, x.y, x.p, x.yerli ? 1 : 0, x.k.join(" "), x.v, x.n]) };
+const cikti = { guncel: new Date().toISOString().slice(0, 10), cekirdek, ekstraSira: ["id", "t", "ad", "oz", "y", "yerli", "k", "v", "n"],
+  ekstra: liste.map(x => [x.id, x.t, x.ad, x.oz, x.y, x.yerli ? 1 : 0, x.k.join(" "), x.v, x.n]) };
+const afisler = {}; for (const x of liste) afisler[x.t + x.id] = x.p.replace(/^\//, "").replace(/\.jpg$/, "");
+fs.writeFileSync(new URL("../oneri/tmdb-afis.json", import.meta.url), JSON.stringify(afisler));
 const ozetler = {}; for (const x of liste) if (x.o) ozetler[x.t + x.id] = x.o;
-fs.writeFileSync(new URL("../oneri/tmdb.json", import.meta.url), JSON.stringify(cikti));
+fs.writeFileSync(new URL("../oneri/tmdb.json", import.meta.url), JSON.stringify(cikti).replace(/[\u2028\u2029]/g, " "));
 fs.writeFileSync(new URL("../oneri/tmdb-ozet.json", import.meta.url), JSON.stringify(ozetler));
 const boy = f => (fs.statSync(new URL("../oneri/" + f, import.meta.url)).size / 1048576).toFixed(2) + " MB";
 const film = liste.filter(x => x.t === "f").length;
 fs.writeFileSync(new URL("../oneri/tmdb-rapor.txt", import.meta.url),
-  `Güncelleme: ${cikti.guncel}\nÇekirdek eşleşen: ${Object.keys(cekirdek).length}/${ONERI.length}\nEk yapım: ${liste.length} (film ${film}, dizi ${liste.length - film}, yerli ${liste.filter(x => x.yerli).length})\nDosyalar: tmdb.json ${boy("tmdb.json")}, tmdb-ozet.json ${boy("tmdb-ozet.json")}\nİstek: ${istek}\n\n${rapor.join("\n")}\n`);
+  `Güncelleme: ${cikti.guncel}\nÇekirdek eşleşen: ${Object.keys(cekirdek).length}/${ONERI.length}\nEk yapım: ${liste.length} (film ${film}, dizi ${liste.length - film}, yerli ${liste.filter(x => x.yerli).length})\nDosyalar: tmdb.json ${boy("tmdb.json")}, tmdb-afis.json ${boy("tmdb-afis.json")}, tmdb-ozet.json ${boy("tmdb-ozet.json")}\nİstek: ${istek}\n\n${rapor.join("\n")}\n`);
 console.log("Ek yapım:", liste.length, "İstek:", istek);
