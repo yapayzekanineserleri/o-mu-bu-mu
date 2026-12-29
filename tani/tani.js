@@ -13,7 +13,7 @@ const adres = (kod, anahtar) => location.href.split("#")[0] + "#" + kod + (anaht
 addEventListener("pointermove", e => { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) document.documentElement.classList.add("fare"); });
 
 const KARDAN = ["Bir avuç kar", "Kar topu", "Kocaman bir kar topu", "Başsız kardan adam", "Gözlerini arayan kardan adam", "Burnunu kaybetmiş kardan adam", "Sessiz kardan adam", "Üşüyen kardan adam", "Sarılamayan kardan adam", "Şapkasını arayan kardan adam", "Eksiksiz bir kardan adam"];
-const asama = (p, n) => Math.max(0, Math.min(10, Math.round(p / n * 10))), kardanSrc = k => `../images/kardan/${k}.webp`;
+const asama = (p, n) => Math.max(0, Math.min(10, Math.round(p / n * 10))), kardanSrc = k => `../images/kardan/${k >= 6 ? "yeni-" : ""}${k}.webp`;
 const adam = el("img", "kardan"); adam.alt = ""; adam.hidden = true; agac.append(adam);
 function kardan(k) { adam.hidden = k == null; if (k == null) return; agac.setAttribute("aria-label", KARDAN[k]); adam.src = kardanSrc(k); if (adam.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) adam.animate([{ transform: "scale(.96,1.05)" }, { transform: "scale(1.03,.97)" }, { transform: "none" }], { duration: 340, easing: "ease-out" }); }
 function kardanlar(X, n, tikla) { // yan yana dizilen kardan adamlar
