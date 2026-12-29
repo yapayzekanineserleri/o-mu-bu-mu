@@ -202,6 +202,7 @@ button.iz.secili{background:#2f8f5b;border-color:#2f8f5b}
   .ruh-cipler{flex-wrap:nowrap;overflow-x:auto;padding:2px 14px 6px 2px;scrollbar-width:none}
 }
 
+.kunye{display:block}.tmdb-logo{display:inline-block;height:12px;width:auto;vertical-align:middle;margin-right:6px}
 :root{--gece:#080e20;--kart:#141d33;--altin:#ffce79;--soft:#bcc9dd;--cizgi:#c4d7ff26}
 body{background:radial-gradient(ellipse at top,#18294c,transparent 740px),var(--gece)}
 main{max-width:1340px}

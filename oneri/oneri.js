@@ -16,11 +16,17 @@ CEKIRDEK.forEach(o => {
   o.etiket = new Set([...o.k, ...o.h, o.t + ":" + o.sure, o.yerli ? "yerli" : "yabanci"]);
   if (/[\u0600-\u06ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(o.oz)) o.etiket.add("asya");
 });
-let EKSTRA = [], TMDB = null;
+let EKSTRA = [], TMDB = null, OZET = null, AFIS = null;
+CEKIRDEK.forEach(o => { o.v = 0; o.n = 0; o.skor = 7; });
+// Ağırlıklı puan: az oylanan yapım tek başına zirveye çıkmasın (puan sınırı yok, sadece sıralama).
+const skorla = (v, n) => n > 0 ? (v * n + 6.8 * 150) / (n + 150) : 6.8;
 
 const anahtar = o => o.t + ":" + o.oz;
 const yilOf = o => (o.cekirdek ? TMDB && TMDB.cekirdek && TMDB.cekirdek[anahtar(o)] && TMDB.cekirdek[anahtar(o)].y : o.y) || "";
-const kapakOf = o => (o.cekirdek ? TMDB && TMDB.cekirdek && TMDB.cekirdek[anahtar(o)] && TMDB.cekirdek[anahtar(o)].p : o.p) || "";
+const kapakOf = o => (o.cekirdek ? TMDB && TMDB.cekirdek && TMDB.cekirdek[anahtar(o)] && TMDB.cekirdek[anahtar(o)].p : o.p || (AFIS && afisYolu(AFIS[o.t + o.id]))) || "";
+// Ek yapımların hepsinin afişi var (afiş dosyası arkadan gelir); havuzlar buna göre kurulur ki herkes aynı adayları görsün.
+const varKapak = o => o.cekirdek ? !!kapakOf(o) : true;
+const afisYolu = s => typeof s === "string" && /^[A-Za-z0-9_-]{10,60}$/.test(s) ? "/" + s + ".jpg" : "";
 const tmdbIdOf = o => (o.cekirdek ? TMDB && TMDB.cekirdek && TMDB.cekirdek[anahtar(o)] && TMDB.cekirdek[anahtar(o)].id : o.id) || "";
 
 // ——— konular
@@ -131,7 +137,8 @@ function kapak(o, buyuk) {
     img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
     img.onerror = () => { img.remove(); k.classList.add("bos"); };
     k.append(img);
-  } else k.classList.add("bos");
+  } else { k.classList.add("bos"); if (!o.cekirdek && !AFIS && o.id) k.dataset.af = o.t + o.id; }
+  k.dataset.b = buyuk ? "1" : "";
   const h = renk(o.ad);
   k.style.setProperty("--h1", h); k.style.setProperty("--h2", (h + 50) % 360);
   k.append(el("span", "kad", o.ad), el("span", "ktur", o.t === "f" ? "FİLM" : "DİZİ"));
@@ -141,14 +148,15 @@ function kart(o) {
   const tmdb = tmdbIdOf(o);
   const ac = dugme(kapak(o), "kart-ac", () => detay(o));
   ac.append(el("h3", null, o.ad)); ac.setAttribute("aria-label", o.ad + ", ayrıntılar ve puan");
-  const k = el("article", "kart", ac, el("p", "meta", turYazi(o)), o.cumle ? el("p", "cumle", o.cumle) : null);
-  if (tmdb) { const a = bag("TMDB'de gör", "https://www.themoviedb.org/" + (o.t === "f" ? "movie/" : "tv/") + tmdb, "yazi"); a.target = "_blank"; a.rel = "noopener"; k.append(a); }
-  return k;
+  const c = el("p", "cumle", o.cumle || "");
+  if (!o.cumle) { if (o.cekirdek || OZET) c.hidden = true; else c.dataset.oz = o.t + tmdb; }
+  return el("article", "kart", ac, el("p", "meta", turYazi(o)), c);
 }
 
 // ——— ekranlar
 function toplamSayi() { return (CEKIRDEK.length + EKSTRA.length).toLocaleString("tr-TR"); }
 function konuListesi(k) { return [...CEKIRDEK.filter(k[4]), ...EKSTRA.filter(o => o.k.includes(k[0]))].filter(ruhUygun); }
+const puanSirasi = l => l.sort((a, b) => b.skor - a.skor);
 // ——— ruh hâli filtresi (konuların üstünde)
 const RUH = [
   ["gul", "😂", "Gülmek istiyorum", o => o.k.includes("komedi") && !o.k.includes("korku")],
@@ -179,13 +187,14 @@ function konular() {
   ara.oninput = () => {
     const q = kucult(ara.value.trim());
     if (q.length < 2) { sonuclar.replaceChildren(); izgara.hidden = false; return; }
-    const bul = [...CEKIRDEK, ...EKSTRA].filter(o => o.ara.includes(temizle(q))).slice(0, 48);
+    const tq = temizle(q), yakin = o => { const a = temizle(o.ad + " " + (o.oz || "")); return a.startsWith(tq) ? 0 : a.includes(tq) ? 1 : 2; };
+    const bul = [...CEKIRDEK, ...EKSTRA].filter(o => o.ara.includes(tq)).map(o => [yakin(o), o]).sort((a, b) => a[0] - b[0] || (b[1].n || 0) - (a[1].n || 0)).slice(0, 48).map(x => x[1]);
     izgara.hidden = true;
     sonuclar.replaceChildren(...(bul.length ? bul.map(kart) : [el("p", null, "Bu adla bir yapım bulamadım.")]));
   };
   const ruhAlan = el("div", "ruh-sonuc");
   if (ruh) {
-    const l = [...CEKIRDEK, ...EKSTRA].filter(ruhUygun);
+    const l = puanSirasi([...CEKIRDEK, ...EKSTRA].filter(ruhUygun));
     let sayfa = 1; const iz = el("div", "izgara"), daha = el("div", "sira");
     const ciz = () => { iz.replaceChildren(...l.slice(0, sayfa * 24).map(kart)); daha.replaceChildren(...(l.length > sayfa * 24 ? [dugme("Daha fazla göster (" + (l.length - sayfa * 24).toLocaleString("tr-TR") + ")", "", () => { sayfa++; ciz(); })] : [])); };
     ciz();
@@ -200,7 +209,7 @@ function konu(id) {
   if (!k) return konular();
   document.body.dataset.e = "konu";
   let tur = "", yer = "", sayfa = 1;
-  const liste = konuListesi(k);
+  const liste = puanSirasi(konuListesi(k));
   const izgara = el("div", "izgara"), daha = el("div", "sira");
   const ciz = () => {
     const l = liste.filter(o => (!tur || o.t === tur) && (yer === "" || o.yerli === (yer === "1")));
@@ -320,7 +329,7 @@ function detay(o) {
   const izCiz = () => { izDug.textContent = izVar() ? "✓ İzleyeceğim listende" : "＋ İzleyeceğim"; izDug.classList.toggle("secili", izVar()); izDug.disabled = !OY_ACIK; };
   const havuzda = u && izHavuz().some(x => uid(x) === u);
   const tmdb = tmdbIdOf(o);
-  const link = tmdb ? bag("TMDB'de gör", "https://www.themoviedb.org/" + (o.t === "f" ? "movie/" : "tv/") + tmdb, "yazi") : null;
+  const link = tmdb ? bag("Oyuncular, fragman ve daha fazlası", "https://www.themoviedb.org/" + (o.t === "f" ? "movie/" : "tv/") + tmdb, "yazi") : null;
   if (link) { link.target = "_blank"; link.rel = "noopener"; }
   d.append(kapat, el("div", "detay-ic", kapak(o, true), el("div", "detay-yazi",
     el("h2", null, o.ad), el("p", "meta", turYazi(o)), o.cumle ? el("p", null, o.cumle) : null,
@@ -389,7 +398,7 @@ function gununFilmiBolum() {
 // ——— film düellosu: şampiyon ve rakip, kazanan ertesi gün yeni rakibe çıkar
 const DUELLO_ILK = Date.UTC(2026, 11, 29) / 864e5;
 let DUELLO_HAVUZ = null;
-const duelloHavuz = () => DUELLO_HAVUZ || (DUELLO_HAVUZ = karistir([...CEKIRDEK.filter(o => o.t === "f"), ...EKSTRA.filter(o => o.t === "f").slice(0, 150)].filter(o => kapakOf(o)), 7));
+const duelloHavuz = () => DUELLO_HAVUZ || (DUELLO_HAVUZ = karistir([...CEKIRDEK.filter(o => o.t === "f"), ...EKSTRA.filter(o => o.t === "f").slice(0, 150)].filter(varKapak), 7));
 const duelloAnahtar = g => "duello:" + b36(g);
 async function duello() {
   document.body.dataset.e = "duello";
@@ -443,7 +452,7 @@ async function duello() {
 const TAHMIN_TUR = 5;
 function tahmin() {
   document.body.dataset.e = "tahmin";
-  const havuz = [...CEKIRDEK, ...EKSTRA].filter(o => kapakOf(o));
+  const havuz = [...CEKIRDEK, ...EKSTRA.slice(0, 400)].filter(varKapak);
   if (havuz.length < 8) return goster(bag("← Ne izlesem?", "#", "geri-ic"), el("h1", "orta", "Kapak tahmini"), el("p", null, "Kapaklar henüz yüklenmedi, birazdan yeniden dene."));
   const sorulan = karistir(havuz, Date.now() % 100000).slice(0, TAHMIN_TUR);
   let n = 0, toplam = 0;
@@ -519,7 +528,7 @@ function yol() {
   if (h === "gundem") return gundem();
   anasayfa();
 }
-window.addEventListener("hashchange", yol);
+window.addEventListener("hashchange", () => { if (!AFIS && afisSozu && AFISLI.test(location.hash.slice(1))) { goster(el("p", "buyuk", "Afişler yükleniyor…")); afisSozu.then(yol); } else yol(); });
 
 // ——— TMDB verisi (varsa)
 function tmdbYukle(v) {
@@ -529,13 +538,41 @@ function tmdbYukle(v) {
   const yol = p => /^\/[A-Za-z0-9_.-]+\.(jpg|png|webp)$/.test(p || "") ? p : "";
   const varolan = new Set(Object.values(v.cekirdek || {}).map(x => x && x.id));
   if (v.cekirdek) for (const x of Object.values(v.cekirdek)) if (x) x.p = yol(x.p);
-  EKSTRA = (Array.isArray(v.ekstra) ? v.ekstra : []).filter(x => x && (x.t === "f" || x.t === "d") && x.ad && !varolan.has(x.id)).map(x => ({
-    id: Number(x.id) || "", t: x.t, ad: temiz(x.ad), oz: temiz(x.oz), y: temiz(String(x.y || "")), p: yol(x.p),
-    yerli: !!x.yerli, k: Array.isArray(x.k) ? x.k.filter(k => KONU_ID[k]) : [], h: [], cumle: temiz(x.o), sid: 2
-  }));
+  const sira = Array.isArray(v.ekstraSira) ? v.ekstraSira : null;
+  const satir = x => sira && Array.isArray(x) ? Object.fromEntries(sira.map((s, i) => [s, x[i]])) : x;
+  EKSTRA = (Array.isArray(v.ekstra) ? v.ekstra : []).map(satir).filter(x => x && (x.t === "f" || x.t === "d") && x.ad && !varolan.has(x.id)).map(x => {
+    const vv = Number(x.v) || 0, n = Number(x.n) || 0;
+    return { id: Number(x.id) || "", t: x.t, ad: temiz(x.ad), oz: temiz(x.oz), y: temiz(String(x.y || "")), p: yol(x.p),
+      yerli: !!x.yerli, k: (Array.isArray(x.k) ? x.k : temiz(x.k).split(" ")).filter(k => KONU_ID[k]), h: [], cumle: temiz(x.o), sid: 2, v: vv, n, skor: skorla(vv, n) };
+  });
+  CEKIRDEK.forEach(o => { const c = v.cekirdek && v.cekirdek[anahtar(o)]; if (c) { o.v = Number(c.v) || 0; o.n = Number(c.n) || 0; o.skor = c.n ? skorla(o.v, o.n) + 0.3 : 7; } });
   document.querySelectorAll(".tmdb").forEach(e => e.hidden = false);
   document.querySelectorAll(".tmdb-yok").forEach(e => e.hidden = true);
 }
+// Özetler ayrı dosyada: liste önce açılır, kısa özetler birkaç saniye sonra kartlara gelir.
+{ const lg = document.querySelector(".tmdb-logo"); if (lg) { lg.onerror = () => lg.remove(); if (lg.complete && !lg.naturalWidth) lg.remove(); } }
+function ozetYukle(v) {
+  if (!v || typeof v !== "object") return;
+  OZET = v;
+  for (const o of EKSTRA) { const s = v[o.t + o.id]; if (typeof s === "string") o.ozet = s; }
+  if (katalog.length) hazir();
+  document.querySelectorAll("p.cumle[data-oz]").forEach(p => { const s = v[p.dataset.oz]; if (typeof s === "string" && s) p.textContent = s; else p.hidden = true; p.removeAttribute("data-oz"); });
+}
+function afisYukle(v) {
+  if (!v || typeof v !== "object") return;
+  AFIS = v;
+  if (TMDB && TMDB.cekirdek) for (const [k, c] of Object.entries(TMDB.cekirdek)) if (c && !c.p && c.id) c.p = afisYolu(v[k[0] + c.id]);
+  document.querySelectorAll(".kapak[data-af]").forEach(k => {
+    const p = afisYolu(v[k.dataset.af]); k.removeAttribute("data-af");
+    if (!p) return;
+    const img = new Image(); img.src = RESIM + (k.dataset.b ? "w500" : "w342") + p; img.alt = "";
+    img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+    img.onerror = () => img.remove(); k.classList.remove("bos"); k.prepend(img);
+  });
+}
+const json = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+const AFISLI = /^(tahmin|duello)/;
+let afisSozu = null;
 // Katalog ve açıklanabilir sıralama
 let db={}, katalog=[], bolumler=[], sonCark, geriDon;
 const kod=o=>o.t+(tmdbIdOf(o)||':'+o.ad), bilgi=o=>db[kod(o)]||{};
@@ -578,7 +615,7 @@ function hazir(){
  for(const o of katalog){
  const m=bilgi(o);
  o.ara=temizle(o.ad+' '+(o.oz||'')+' '+(takma[o.i]||'')+' '+(m.cast||[]).join(' ')+' '+(m.director||[]).join(' '));
- const txt=temizle(o.cumle+' '+(m.kw||[]).join(' '));
+ const txt=temizle((o.ozet||o.cumle)+' '+(m.kw||[]).join(' '));
  o.etiket=new Set([...(o.etiket||[]),...o.k,...o.h,...(m.genres||[]).map(x=>turler[x]).filter(Boolean),o.yerli?'yerli':'yabanci']);
  if(!o.cekirdek)o.sid=null;
  for(const [k,re] of Object.entries(desen))if(re.test(txt))o.etiket.add(k);
@@ -600,7 +637,7 @@ function puan(o,w){
  return {o,p:total,hits,neden:hits.length?['Öne çıkan ortak özellikler · '+hits.slice(0,3).map(k=>isim[k]).join(' · ')]:[]};
 }
 function sirala(a){
- return a.sort((x,y)=>y.p-x.p||renk(x.o.ad)-renk(y.o.ad)||x.o.ad.localeCompare(y.o.ad,'tr'));
+ return a.sort((x,y)=>y.p-x.p||(y.o.skor||0)-(x.o.skor||0)||renk(x.o.ad)-renk(y.o.ad)||x.o.ad.localeCompare(y.o.ad,'tr'));
 }
 function sun(a,baslik,back,not=''){
  geriDon=back;sonuc={liste:sirala(a.filter(r=>!izlendi(r.o))),bas:0,baslik,kaynak:'kesif',not};sonucGoster();
@@ -1045,13 +1082,19 @@ const ekranlar={yayin,benzer,sahne,esles,cark:()=>cark(),sure:()=>cark(true),tur
 async function baslat(){
  const get=async name=>{try{const r=await fetch(name,{cache:'no-cache'});return r.ok?await r.json():null}catch{return null}};
  const [v,m]=await Promise.all([get('tmdb.json'),get('ayrinti.json')]);
+ // Ek yapımlar dosyada kısa satırlar olarak durur; burada nesneye çevrilir.
+ if(v&&Array.isArray(v.ekstraSira)&&Array.isArray(v.ekstra)){const s=v.ekstraSira;v.ekstra=v.ekstra.map(x=>Array.isArray(x)?Object.fromEntries(s.map((k,i)=>[k,x[i]])):x);delete v.ekstraSira}
  // 2017 animasyonu ile 2021 Türk dizisi eski katalogda aynı adla eşleştirilmişti.
  const eski=v?.cekirdek?.['d:Gibi'],yer=v?.ekstra?.findIndex(x=>x.t==='d'&&x.id===115678);
  if(eski?.id===291481&&yer>=0){
- const {id,p,y}=v.ekstra[yer];v.cekirdek['d:Gibi']={id,p,y};
+ const {id,p,y,v:puan,n}=v.ekstra[yer];v.cekirdek['d:Gibi']={id,p,y,v:puan,n};
  v.ekstra[yer]={...eski,t:'d',ad:'Gibi',yerli:false,k:['animasyon'],o:''};
  }
- tmdbYukle(v);db=m||{};hazir();yol();
+ tmdbYukle(v);db=m||{};hazir();
+ if(!v)return yol();
+ const afisSozu=get('tmdb-afis.json').then(afisYukle);
+ if(AFISLI.test(location.hash.slice(1))){goster(el('p','buyuk','Afişler yükleniyor…'));afisSozu.then(yol)}else yol();
+ afisSozu.then(()=>get('tmdb-ozet.json')).then(ozetYukle);
 }
 baslat();
 })();

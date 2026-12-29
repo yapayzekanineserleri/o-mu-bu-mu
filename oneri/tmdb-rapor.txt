@@ -1,6 +1,7 @@
 Güncelleme: 2026-12-29
 Çekirdek eşleşen: 228/228
-Ek yapım: 4611
-İstek: 475
+Ek yapım: 31555 (film 22780, dizi 8775, yerli 1725)
+Dosyalar: tmdb.json 2.42 MB, tmdb-afis.json 1.18 MB, tmdb-ozet.json 2.99 MB
+İstek: 2132
 
 
