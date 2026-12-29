@@ -53,7 +53,7 @@ function buildBracketCatalog(original, quick) {
   return { cups, classics };
 }
 const { cups: BRACKETS, classics: BRACKET_CLASSICS } = buildBracketCatalog(ORIGINAL_BRACKETS, QUICK_BRACKET_CATALOG);
-const TESTS = (typeof TESTLER !== "undefined" ? TESTLER : []).filter(t => t.qs && t.qs.length && t.results && Object.keys(t.results).length);
+const TESTS = TESTLER.map(hazirla);
 const BRACKET_GROUPS = [
   ["Lezzet kupaları", ["kupa-ana-yemekler-v1", "kupa-tatlilar-v1", "kupa-sokak-v1", "kupa-icecekler-v1", "kupa-qkahvalti-v1", "kupa-qdondurma-v1", "kupa-qcorba-v1", "kupa-qmeyve-v1", "abur-cubur", "lezzet-kupasi"]],
   ["Şehirler, doğa ve seyahat", ["sehir", "kupa-qdunyasehir-v1", "kupa-qulke-v1", "tatilyeri", "kupa-qtatil-v1", "tarihi", "doga", "kupa-qmanzara-v1", "cicek", "kupa-qhayvan-v1", "kupa-qarac-v1"]],
@@ -312,18 +312,17 @@ function renderTestQ() {
   $("qMode").textContent = t.name;
   $("qCount").textContent = `${TS.pos + 1} / ${n}`;
   $("qTrack").style.width = (TS.pos / n * 100) + "%";
-  $("qWho").textContent = TS.ans[TS.pos] != null ? "Bu soruyu cevapladın. Değiştirmek için başka bir şıkka dokun." : TS.pos === 0 ? "Eğlence amaçlıdır. Sonucun yalnızca bu sayfa açıkken hatırlanır." : "Sana en yakın olanı seç.";
+  $("qWho").textContent = TS.ans[TS.pos] != null ? "Bu soruyu cevapladın. Değiştirmek için başka bir şıkka dokun." : TS.pos === 0 ? "Eğlence amaçlıdır. Sonucun bu sayfada kalır." : "Sana en yakın olanı seç.";
   $("qText").textContent = item.q;
-  const testArt = typeof testQuestionVisual === "function" ? testQuestionVisual(t.id, item) : undefined;
-  showTestQuestionArt(testArt?.scene);
+  resetTestQuestionArt();
   const box = $("qOpts"); box.innerHTML = "";
-  const choices = item.o.map(o => splitOpts(o[0])[0] || { e: "🔹", x: o[0] });
-  const photos = choices.map((op, i) => questionPhoto("test", t.id, item.q, op.x) || testArt?.options?.[i]);
-  const illustrated = photos.every(Boolean);
-  choices.forEach((op, i) => {
-    const b = el("button", "opt" + (TS.ans[TS.pos] === i ? " on" : "")); b.type = "button";
-    appendQuestionChoice(b, op, illustrated ? photos[i] : null);
+  item.o.forEach(([label,value],i) => {
+    const b=el("button","opt"+(TS.ans[TS.pos]===i?" on":"")+
+      (item.axis===-1 || (t.city&&item.axis>=8)?" preference":t.city&&item.axis<7?" metric":""),label);
+    b.type="button";
+    if(item.axis===-1 && t.city && value>=7 && t.qs[value].o[TS.ans[value]][1]===null) return;
     b.addEventListener("click", () => {
+      if(TS.ans[TS.pos]!==i && t.city && item.axis>=7) TS.ans.length=t.qs.length-1;
       TS.ans[TS.pos] = i;
       box.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); b.classList.add("on");
       clearTimeout(tsTimer); tsTimer = setTimeout(testAdvance, 1000);
@@ -342,43 +341,119 @@ function testAdvance() {
 }
 function testBack() { clearTimeout(tsTimer); if (TS.pos > 0) { TS.pos--; renderTestQ(); } }
 function testResult() {
-  const t = TS.t, keys = Object.keys(t.results), score = {};
-  keys.forEach(k => score[k] = 0);
-  t.qs.forEach((q, i) => { const k = q.o[TS.ans[i]] && q.o[TS.ans[i]][1]; if (k in score) score[k]++; });
-  // Eşitlikte tek bir sonuç çıkar: daha sonraki soruda seçilen (testlerin son soruları en belirleyici olanlar) öne geçer.
-  const last = {}; t.qs.forEach((q, i) => { const o = q.o[TS.ans[i]]; if (o) last[o[1]] = i; });
-  const total = t.qs.length, order = keys.slice().sort((a, b) => score[b] - score[a] || (last[b] ?? -1) - (last[a] ?? -1));
-  const win = t.results[order[0]];
-  const second = t.results[order[1]];
+  const t=TS.t, ranking=sirala(t,TS.ans), best=ranking[0], win=best.r;
+  const order=ranking.map(x=>x.key), tied=best.score===ranking[1].score;
+  const desc=best.reasons.slice(0,2).map(({i,target})=>t.axes[i]+" · "+target).join("  /  ");
+  const [note,picture,source]=REHBER[t.id][best.key];
+  const summary=note || (win.info ? "Bu benzetmeye ilham veren çalışma · "+win.info+"." : desc);
   sessionTests[t.id] = win.t;
   showOnly("result"); $("result").scrollTop = 0;
   $("result").style.setProperty("--sticker", `hsl(${t.h} 80% 64%)`);
   $("rEyebrow").textContent = `${t.em} ${t.name}`;
   $("rTitle").textContent = `${win.em} ${win.t}`;
-  const tied = score[order[0]] === score[order[1]];
-  $("rDesc").textContent = win.x + (tied ? " Eşit puanlı sonuçlardan en son desteklediğin öne çıktı." : "") + " Eğlence amaçlı bir benzetmedir. Puanlar, her sonuca giden seçim sayını gösterir.";
-  const art = questionPhoto("test-result", t.id, order[0]) ||
+  $("rDesc").textContent=summary+(tied?" Eşit puanlı sonuçlar alfabetik sırada.":"");
+  const art = picture || questionPhoto("test-result", t.id, order[0]) ||
     (/^yeni[12]$/.test(order[0]) ? `images/beta29/${t.id}-${order[0]}.webp` : null);
   showQuestionResultPhoto(art);
   const portrait = $("result").querySelector(".question-result-photo");
   if (portrait) {
     portrait.dataset.testTitle = win.t;
-    portrait.dataset.summary = win.x;
+    portrait.dataset.summary = summary;
     portrait.alt = win.t + " · Temsilî görsel";
   }
   const facts = $("rFacts"), rows = $("rRows"); facts.innerHTML = ""; rows.innerHTML = "";
-  facts.append(fact("Bu sonuca giden seçim", score[order[0]] + " / " + total), fact(tied ? "Eşit puan" : "Yakın sonuç", second.t, score[order[1]] + " seçim"));
-  order.forEach(k => {
-    const r = t.results[k], pct = Math.round(score[k] / total * 100), li = el("li"), tx = el("span"), bar = el("span", "pbar"), fill = el("i");
-    fill.style.width = pct + "%"; bar.append(fill);
-    tx.append(el("span", "q", score[k] + " seçim"), r.t, bar);
-    li.append(el("span", "m", r.em), tx); rows.append(li);
+  let reasonLabel;
+  if(portrait){
+    const label=el("small","temsil",picture.startsWith("images/profiller/")?"Yapay zekâyla hazırlanmış temsili görsel":"Temsilî görsel");
+    reasonLabel=label;
+    portrait.addEventListener("error",()=>label.remove(),{once:true});
+  }
+  facts.append(fact("Uyum puanı",trNum(best.score)+" / 100"),fact(tied?"Aynı puanda":"İkinci sırada",ranking[1].r.t,trNum(ranking[1].score)+" puan"));
+  function panel(title,open=false){
+    const li=el("li","analysis-row"),d=el("details");
+    d.open=open;d.append(el("summary",null,title));li.append(d);rows.append(li);return d;
+  }
+  function link(parent,text,url){
+    const a=el("a",null,text);a.referrerPolicy="no-referrer";a.href=url;a.target="_blank";a.rel="noopener noreferrer";parent.append(a);
+  }
+  function breakdown(d,item){
+    for(const {i,choice,target,d:gap,weight} of item.reasons){
+      const p=el("p");
+      p.append(el("strong",null,t.axes[i]+" · "+trNum(Math.round((1-gap)*100))+" / 100"),el("br"),choice+" → "+target+" (ağırlık "+trNum(weight)+")");
+      d.append(p);
+    }
+    if(t.city){
+      const v=ILLER[item.r.t];
+      const [cinema,lib,gdp,air]=YASAM[item.r.t];
+      d.append(el('p',null,'2025 il verileri · '+trNum(cinema)+' sinema salonu · '+trNum(lib)+' halk kütüphanesi kullanımı · '+trNum(gdp)+' TL kişi başına GSYH · '+trNum(air)+' havalimanı yolcusu.'));
+      d.append(el("p",null,"2026 hızlı tren ağı · "+(HIZLI_HAT.has(item.r.t)?"İl sınırından geçiyor.":"Bu il listede yok.")));
+      const [salon,seyirci,oran,uyari]=SAHNE_VERI[item.r.t];
+      d.append(el("p",null,"2024/25 sezonu · "+trNum(salon)+" tiyatro salonu · "+trNum(seyirci)+" seyirci."));
+      d.append(el("p",null,"2025 işsizlik tahmini · %"+trNum(oran)+". "+(uyari?"TÜİK bu tahminin ihtiyatla kullanılmasını öneriyor. ":"")+"Bu bilgi puana katılmadı."));
+      link(d,"MGM · "+item.r.t+" · "+v[9],v[8]);
+    }
+  }
+  const reason=panel("Neden "+win.t+"?",true);
+  reason.append(el("p",null,"En yakın olduğun iki özellik · "+desc));
+  if(reasonLabel)reason.append(reasonLabel);
+  const weak=best.reasons.at(-1);
+  reason.append(el("p",null,weak.d>0?"En büyük fark “"+t.axes[weak.i]+"” ölçütünde.":"Tüm ölçütlerin bu profille örtüşüyor."));
+  const next=ranking[1];
+  const advantage=best.reasons.map(a=>{
+    const b=next.reasons.find(x=>x.i===a.i);
+    return {a,b,gain:(b.d-a.d)*a.weight};
+  }).sort((a,b)=>b.gain-a.gain)[0];
+  if(!tied && advantage.gain>0){
+    const {a,b}=advantage;
+    reason.prepend(el("p",null,"“"+t.axes[a.i]+"” tercihin ("+a.choice+") en çok fark yaratan ölçüt oldu. "+win.t+" için "+a.target+", "+next.r.t+" için "+b.target+"."));
+  }
+  breakdown(reason,best);
+  const method=panel("Puanlama ve kaynaklar");
+  if(source){
+    const label=({sehir:"İlin kültür rehberi",osmanli:"Tarihî arka plan",muzik:"Müzik üzerine okuma",yesilcam:"Yeşilçam melodramları",mahalle:"Mahalle kültürü",efsane:"Halk anlatıları",tatil:"Gezi rehberi"})[t.id]||"Mutfak kültürü ve tarifler";
+    link(method,label+" · "+new URL(source).hostname,source);
+  }
+  if(["mahalle","yesilcam","efsane"].includes(t.id))method.append(el("p",null,"Bu testteki roller için özgün sahneler yazdık. Kaynaklar kültürel bağlamı anlatır. Karakter özellikleri ve puanlar bizim yorumumuzdur."));
+  if(t.id==="muzik")method.append(el("p",null,"Aynı türün farklı yorumları olabilir. Burada tür, yöresel tavır ve icra biçimlerini birer dinleme deneyimi olarak karşılaştırıyoruz."));
+  if(["tatli","yemek","icecek"].includes(t.id))method.append(el("p",null,"Yöreye ve tarife göre malzeme, sunum ve kıvam değişebilir. Puanlar tipik bir sunum için verildi."));
+  method.append(el("p",null,"Bu bir eğlence testi. Puan, olasılık veya kişilik ölçümü değildir. Her ölçütte hedefle sonuç arasındaki fark büyüdükçe 100 üzerinden puan düşer. Ağırlıklı ortalama alınır. Önceliğin varsa ağırlığı iki katına çıkar."));
+  if(t.city){
+    method.append(el("p",null,"Sinema, tiyatro, kütüphane, ekonomi, hava ulaşımı ve hızlı tren ölçütlerinin her biri 1 ağırlığındadır. “Fark etmez” yanıtı o ölçütü hesap dışı bırakır. Başlangıç ağırlıkları nüfus 3, kıyı 2, yaz ve kış sıcaklıkları 1,5’ar, yağışlı günler 1’er, bahar sıcaklıkları 0,5’er puandır. İl nüfusu 2025 yıl sonuna aittir. Nüfus farkı oransal (logaritmik), hava değerleri sayısal aralığa göre hesaplanır. Temmuz sıcaklığı ortalama en yüksek, diğerleri aylık ortalamadır. Ölçüm dönemleri değişir. Kıyı il sınırına göredir. İl nüfusu mahalle kalabalığını, merkez ölçümleri tüm ilçeleri göstermez."));
+    method.append(el('p',null,'Nüfus ve ekonomik veriler 2025 yılına, tiyatro 2024/25 sezonuna aittir. İl tabloları TÜİK verilerini derleyen Veri Atlası üzerinden alındı. Sinema salonu sayısı kültürel seçeneklerin, kütüphane kullanımı ortak alanların yalnızca bir yönünü gösterir. Kullanım sayısı tekil kişi sayısı değildir. GSYH üretimi ölçer. Hava trafiği şehir içi ulaşımı ölçmez. Çukurova Mersin, Ordu-Giresun Ordu, Rize-Artvin Rize, Zafer Kütahya sınırlarında sayıldı.'));
+    for(const [label,url] of [
+      ['Kültür · Sinema','https://veriatlasi.com/kultur-sanat/sinema-salonu-sayisi'],
+      ['Sosyal alan · Halk kütüphaneleri','https://veriatlasi.com/kultur-sanat/halk-kutuphanesi-kullanici-sayisi'],
+      ['Ekonomi · Kişi başına GSYH','https://veriatlasi.com/ekonomi/en-zengin-iller'],
+      ['Tiyatro salonları','https://veriatlasi.com/kultur-sanat/tiyatro-salonu-sayisi'],
+      ['Tiyatro seyircisi','https://veriatlasi.com/kultur-sanat/tiyatro-seyirci-sayisi'],
+      ['İşsizlik · İl tahminleri','https://veriatlasi.com/isgucu/issizligin-en-yuksek-oldugu-iller'],
+      ['UAB · Hızlı tren ağı','https://sgb.uab.gov.tr/haberler/turkiye-16-yil-once-yuksek-hizli-trenle-tanisti'],
+      ['UAB · 2026 Trakya hattı','https://ipa.uab.gov.tr/haberler/halkali-kapikule-demiryolu-hatti-nin-cerkezkoy-kapikule-kesimi-resmen-hizmete-acildi20261009'],
+      ['DHMİ · Hava ulaşımı','https://dhmi.gov.tr/Lists/Istatislikler/Attachments/429/YOLCU.pdf']
+    ]){
+      link(method,label,url);method.append(el("br"));
+    }
+    link(method,"TÜİK · ADNKS 2025","https://veriportali.tuik.gov.tr/tr/press/53899");
+    method.append(el("p",null,"Veriler resmî, hangi ölçütün kaç puan getireceği editoryal bir seçimdir."));
+  }else{
+    method.append(el("p",null,"Her ölçütte üç cevabın ortalamasını, 0–3 ölçeğindeki editoryal profille karşılaştırıyoruz. Bir basamak fark o ölçütte yaklaşık 33 puan düşürür. Okun sağında profilin ilk sorudaki karşılığı var."));
+    if(t.id==="osmanli"){
+      method.append(el("p",null,"Benzetme eser ve görevlerden esinlenir. Tarihî kişilere ait ölçülmüş özellikler yoktur."));
+      link(method,"TDV · İslâm Ansiklopedisi","https://islamansiklopedisi.org.tr/");
+    }
+    if(t.id==="tatil")link(method,"Yerleri keşfet · GoTürkiye","https://goturkiye.com/");
+    if(t.id==="efsane")link(method,"UNESCO · Karagöz","https://ich.unesco.org/en/RL/karagz-00180");
+  }
+  ranking.forEach((item,i)=>{
+    if(i===0||(i>4&&item.score!==best.score&&i!==ranking.length-1))return;
+    const d=panel((item.score===best.score?"Eşit":i===ranking.length-1?"En uzak":(i+1)+".")+" · "+item.r.t+" · "+trNum(item.score));
+    breakdown(d,item);
   });
   $("rExtra").hidden = true;
-  lastText = `O mu, bu mu? “${t.name}” testinin sonucu: ${win.t}! ${win.x}\nSen de dene: ${location.origin}\n${HANDLE()}`;
+  lastText = `O mu, bu mu? “${t.name}” testinin sonucu: ${win.t}! ${summary}\nSen de dene: ${location.origin}\n${HANDLE()}`;
   $("again").textContent = "Testi tekrar çöz ›"; againFn = () => playTest(t);
 
-  storyCard({ kicker: `${t.em} ${t.name}`, title: win.t, sub: win.x, h: t.h });
+  storyCard({ kicker: `${t.em} ${t.name}`, title: win.t, sub: summary, h: t.h });
 }
 
 /* ---------- Ortak: geri düğmesi ve çıkış ---------- */
@@ -461,7 +536,7 @@ function renderGames() {
   }
   TESTS.forEach(t => {
     const last = ts[t.id];
-    tx.append(tile({ h: t.h, em: t.em, name: t.name, art: [`images/testler/${t.id}-01.webp`], sub: last ? `Sonucun: ${last}` : `${t.qs.length} soru`, go: () => playTest(t) }));
+    tx.append(tile({ h: t.h, em: t.em, name: t.name, art: [`images/testler/${t.id}-01.webp`], sub: last ? `Sonucun: ${last}` : `${t.qs.length} soru · ${Object.keys(t.results).length} sonuç`, go: () => playTest(t) }));
   });
   $("brCount").textContent = `${BRACKETS.length} turnuva`;
   $("tsCount").textContent = `${TESTS.length} test`;
