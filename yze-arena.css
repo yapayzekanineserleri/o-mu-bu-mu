@@ -314,3 +314,26 @@ html[data-look="arena"] .bakim-git a:last-child{border-color:#fff!important;colo
  .ar-mozaik .ar-et small{font-size:12px}
  .ar-mozaik .film img{object-position:50% 32%}
 }
+
+/* Ana sayfa: gece mavisi, sıcak kehribar ve fotoğraflar */
+#home[data-view="gate"] .edition-header{background:#192434!important}
+.ar-sahne{--kobalt:#222f41;--kobalt-koyu:#243c42;--limon:#ffd197;--mandalina:#efba8b;--nane:#bcd6cd}
+.ar-sahne .ar-disk{height:46px;width:46px;margin:-23px 0 0 -23px;font-size:14px;animation:none;background:#ffce98}
+.ar-sahne .ar-slayt{flex-basis:100%}
+.ar-sahne .ar-kayan{margin-inline:auto;max-width:1400px;padding-inline:16px;scroll-padding-inline:16px}
+.ar-sahne .ar-sl-tani .ar-resim img{object-fit:cover;mix-blend-mode:normal}
+.ar-sahne .ar-sl-anket .ar-resim img:only-child{clip-path:none;object-position:center 36%}
+.ar-sahne .ar-sl-test .ar-resim img{object-position:50% 34%}
+.ar-vs.mekan .ar-taraf img{width:64%;position:absolute;top:0;object-position:50% 50%}
+.ar-vs.mekan .a img{left:0}
+.ar-vs.mekan .b img{right:0}
+.ar-vs.mekan.oylandi img{width:100%}
+.ar-mozaik .ar-k .ar-et{background:#192434;color:#fff}
+.ar-mozaik .ar-k:is(.buyuk,.uzun,.film) .ar-et{max-width:none;width:100%;background:linear-gradient(transparent,rgba(9,16,28,.82) 55%,#09101cf5);padding:44px 14px 14px;text-shadow:0 1px 5px #000}
+.ar-mozaik .ar-k.kardan img{object-position:49% 26%}
+.ar-mozaik .ar-k.film img{object-position:50% 55%}
+.ar-mozaik .ar-et small{color:#e0e6ef}
+.ar-bolum .ar-sayilar .ar-sayi{background:#e6e6e1;color:#1d2a3b;min-height:0;gap:6px;padding:14px}
+.ar-sayilar .ar-sayi b{font-size:clamp(26px,4vw,44px)}
+.ar-bolum .ar-bas h2{font-size:clamp(22px,5.7vw,40px);line-height:1.15}
+@media(min-width:900px){.ar-sahne .ar-kayan{padding-inline:40px;scroll-padding-inline:40px}.ar-bolum{padding-top:54px}}

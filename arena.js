@@ -23,8 +23,10 @@
     var kim = s[0], A = vs.querySelector(".ar-taraf.a"), B = vs.querySelector(".ar-taraf.b"), durum = $("arDurum");
     $("arSoru").textContent = s[1];
     $("arTarih").textContent = new Date(g * 864e5).toLocaleDateString("tr-TR", { timeZone: "UTC", day: "numeric", month: "long", weekday: "long" });
+    var mekan = {"para:z6afzg":["gol","bogaz"],"okul:1e5mfux":["ev","ofis"]}[kim];
+    if(mekan) vs.classList.add("mekan");
     [[A, s[2], s[4]], [B, s[3], s[5]]].forEach(function (x) {
-      x[0].querySelector("img").src = "images/" + x[2];
+      x[0].querySelector("img").src = mekan ? "images/anasayfa/sakin-" + mekan[x[0]===A?0:1] + ".webp" : "images/" + x[2];
       x[0].querySelector(".ar-ad").textContent = x[1];
       x[0].setAttribute("aria-label", x[1]);
     });
