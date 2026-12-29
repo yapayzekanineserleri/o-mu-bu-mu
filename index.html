@@ -398,7 +398,7 @@ function applyLook(name, remember) {
  .gate-yil .gate-copy strong{font-size:clamp(26px,min(13cqi,6svh),74px)}
 }
 </style>
-<link rel="stylesheet" href="yze-arena.css?v=3">
+<link rel="stylesheet" href="yze-arena.css?v=4">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -424,7 +424,10 @@ function applyLook(name, remember) {
 
   <main id="home-content" tabindex="-1">
     <section class="gate ar-giris" aria-label="Ne yapmak istersin?">
-      <div class="ar-sahne" id="arSahne">
+      <div class="ar-sahne" id="arSahne" data-ton="koyu">
+        <div class="ar-kayan" id="arKayan" tabindex="0" role="region" aria-roledescription="kayan vitrin" aria-label="Öne çıkanlar. Sağa sola kaydır.">
+          <div class="ar-slayt ar-sl-gun" data-ton="koyu" aria-roledescription="kart">
+
         <p class="ar-satir"><span class="ar-canli">Günün ikilemi</span><a href="gun/" id="arTarih">Her gün yeni bir soru</a></p>
         <h1 class="ar-baslik" id="arSoru">O mu, <em>bu mu?</em></h1>
         <div class="ar-vs" id="arVs">
@@ -435,6 +438,48 @@ function applyLook(name, remember) {
         <div class="ar-alt">
           <p id="arDurum" aria-live="polite">Birine dokun, herkesin ne seçtiğini gör.</p>
           <a class="ar-dug" href="#anket-oyna" id="arDevam">10 ikilem daha <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+          </div>
+          <a class="ar-slayt ar-sl-film" data-ton="koyu" href="oneri/" aria-roledescription="kart">
+            <p class="ar-satir"><span class="ar-etiket">Yeni · Film ve dizi</span></p>
+            <h2 class="ar-baslik">Bu akşam ne izlesem?</h2>
+            <span class="ar-resim"><img src="images/secimler/qhobi/film-izlemek-f5ce014087.webp" alt="" loading="lazy" draggable="false"></span>
+            <span class="ar-alt"><span class="ar-aciklama">Ruh hâlini ve ne kadar vaktin olduğunu seç, sana uygun filmi ya da diziyi bulalım.</span><span class="ar-dug">Film bul <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
+          <a class="ar-slayt ar-sl-tani" data-ton="acik" href="tani/" aria-roledescription="kart">
+            <p class="ar-satir"><span class="ar-etiket">Arkadaşlarınla</span></p>
+            <h2 class="ar-baslik">Seni ne kadar tanıyorlar?</h2>
+            <span class="ar-resim"><img src="images/kardan/yeni-10.webp" alt="" loading="lazy" draggable="false" style="object-position:50% 35%"></span>
+            <span class="ar-alt"><span class="ar-aciklama">Soruları yaz, bağlantıyı paylaş. Bildikçe kardan adam büyüsün.</span><span class="ar-dug">Testini hazırla <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
+          <a class="ar-slayt ar-sl-anket" data-ton="acik" href="#anketler" aria-roledescription="kart">
+            <p class="ar-satir"><span class="ar-etiket">Anketler</span></p>
+            <h2 class="ar-baslik"><span id="arSlAnket">18 konuda 432</span> ikilem</h2>
+            <span class="ar-resim"><img src="images/story-pilot/13-a.webp" alt="" loading="lazy" draggable="false"><img src="images/story-pilot/13-b.webp" alt="" loading="lazy" draggable="false"></span>
+            <span class="ar-alt"><span class="ar-aciklama">Önce kitap mı, film mi? Her konuda seç, herkesin ne seçtiğini gör.</span><span class="ar-dug">Konu seç <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
+          <a class="ar-slayt ar-sl-turnuva" data-ton="acik" href="#turnuvalar" aria-roledescription="kart">
+            <p class="ar-satir"><span class="ar-etiket">Turnuvalar</span></p>
+            <h2 class="ar-baslik">Eleye eleye tek şampiyon</h2>
+            <span class="ar-resim"><img src="images/secimler/qyemek/iskender.webp" alt="" loading="lazy" draggable="false"></span>
+            <span class="ar-alt"><span class="ar-aciklama">Yemeklerden rap şarkıcılarına <span id="arSlTurnuva">21</span> turnuva. İkişer ikişer seç, favorini bul.</span><span class="ar-dug">Turnuva seç <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
+          <a class="ar-slayt ar-sl-test" data-ton="koyu" href="#sonuc-testleri" aria-roledescription="kart">
+            <p class="ar-satir"><span class="ar-etiket">Sen kimsin?</span></p>
+            <h2 class="ar-baslik">Hangi Yeşilçam tiplemesisin?</h2>
+            <span class="ar-resim"><img src="images/testler/yesilcam-01.webp" alt="" loading="lazy" draggable="false" style="object-position:50% 30%"></span>
+            <span class="ar-alt"><span class="ar-aciklama">Şehir, tatlı, Osmanlı karakteri ve daha fazlası. Sonunda seni anlatan bir kart çıkar.</span><span class="ar-dug">Teste başla <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
+          <a class="ar-slayt ar-sl-canli" data-ton="koyu" href="canli/" aria-roledescription="kart">
+            <p class="ar-satir"><span class="ar-etiket">İki kişilik</span></p>
+            <h2 class="ar-baslik">Canlı oda</h2>
+            <span class="ar-resim"><img src="images/testler/osmanli-04.webp" alt="" loading="lazy" draggable="false"></span>
+            <span class="ar-alt"><span class="ar-aciklama">Aynı soru iki telefonda aynı anda açılır. Cevaplar ikiniz seçince görünür.</span><span class="ar-dug">Oda aç <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
+        </div>
+        <div class="ar-kontrol">
+          <div class="ar-noktalar" id="arNokta"></div>
+          <div class="ar-oklar"><button class="ar-ok" type="button" id="arGeri" aria-label="Önceki kart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="ar-ok" type="button" id="arIleri" aria-label="Sonraki kart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </div>
       </div>
 
@@ -2953,7 +2998,7 @@ $("toHome").addEventListener("click", goHome);
 <script src="oyun-hesap.js?v=2"></script>
 <script src="herkes.js?v=1" defer></script>
 <script src="gun/gunler.js?v=1" defer></script>
-<script src="arena.js?v=2" defer></script>
+<script src="arena.js?v=3" defer></script>
 <script>if (document.documentElement.classList.contains("yilbasi")) { var k = document.createElement("script"); k.src = "kar.js?v=1"; document.body.append(k); }</script>
 <script src="paylas.js?v=20261229g" defer></script>
 <script>

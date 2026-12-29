@@ -68,7 +68,7 @@ html[data-look="arena"] body{background:var(--kagit)}
 @keyframes ar-zipla{50%{transform:scale(1.08) rotate(-6deg)}}
 .ar-vs.oylandi .ar-disk{animation:none;transform:scale(0) rotate(90deg)}
 .ar-vs.oylandi .ar-yuzde{opacity:1;transform:none}
-.ar-vs.oylandi .ar-taraf{cursor:default}
+.ar-vs.oylandi .ar-taraf{cursor:pointer}
 .ar-vs.oylandi .ar-taraf:not(.benim) img{filter:saturate(.3) brightness(.65)}
 .ar-taraf.benim .ar-ad{background:var(--limon);color:var(--murekkep)}
 .ar-parca{position:absolute;z-index:4;width:10px;height:10px;pointer-events:none;animation:ar-sac .9s cubic-bezier(.2,.7,.3,1) forwards}
@@ -124,6 +124,58 @@ html[data-look="arena"] body{background:var(--kagit)}
 .ar-durum.acikken{color:var(--kobalt)}
 .ar-oyunlar{padding-bottom:56px}
 
+/* ---- Üst vitrin: kaydırmalı kartlar (29 Aralık 2026) ----
+   Telefonda parmakla, masaüstünde oklar, noktalar, klavye okları, dokunmatik yüzey ya da fareyle sürükleyerek geçilir.
+   İlk kart Günün ikilemi; ötekiler sitedeki bölümlere giden bağlantılardır. */
+.ar-sahne{background:var(--kagit);color:var(--murekkep);padding:12px 0 16px}
+.ar-kayan{position:relative;display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:0 16px;scrollbar-width:none;outline:0}
+.ar-kayan::-webkit-scrollbar{display:none}
+.ar-kayan:focus-visible{box-shadow:inset 0 0 0 3px var(--kobalt)}
+.ar-kayan.surukle{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.ar-kayan.surukle *{pointer-events:none}
+.ar-slayt{position:relative;flex:0 0 calc(100% - 26px);scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;min-width:0;padding:14px 14px 16px;overflow:hidden;background:var(--kobalt);color:#fff;text-decoration:none;clip-path:polygon(0 0,calc(100% - var(--kes)) 0,100% var(--kes),100% 100%,0 100%);-webkit-tap-highlight-color:transparent}
+.ar-sl-film,.ar-sl-test{background:var(--murekkep)}
+.ar-sl-tani{background:var(--limon)}
+.ar-sl-anket{background:var(--nane)}
+.ar-sl-turnuva{background:var(--mandalina)}
+.ar-sl-canli{background:var(--kobalt-koyu)}
+.ar-slayt[data-ton="acik"]{color:var(--murekkep)}
+.ar-sl-film .ar-baslik em,.ar-sl-film .ar-etiket{color:var(--limon)}
+.ar-slayt .ar-baslik{margin:14px 0 14px;font-size:clamp(25px,7vw,60px)}
+.ar-etiket{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.ar-etiket::before{content:"";width:9px;height:9px;background:currentColor}
+.ar-resim{position:relative;display:block;flex:1 1 auto;min-height:220px;overflow:hidden;background:#0d0d1222}
+.ar-resim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--yay);-webkit-user-drag:none}
+.ar-sl-tani .ar-resim{background:#fff}
+.ar-sl-tani .ar-resim img{object-fit:contain;mix-blend-mode:multiply}
+.ar-sl-anket .ar-resim img:first-child{clip-path:polygon(0 0,62% 0,38% 100%,0 100%)}
+.ar-sl-anket .ar-resim img:last-child{clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}
+.ar-slayt .ar-alt{align-items:flex-end}
+.ar-aciklama{font-size:15px;line-height:1.4;max-width:34ch}
+.ar-slayt[data-ton="koyu"] .ar-aciklama{color:#fffffff0}
+.ar-slayt[data-ton="acik"] .ar-dug{background:var(--murekkep);color:#fff}
+@media (hover:hover){
+  a.ar-slayt:hover .ar-resim img{transform:scale(1.04)}
+  a.ar-slayt:hover .ar-dug{transform:translateX(4px)}
+  .ar-kayan{cursor:grab}
+}
+.ar-sl-gun .ar-vs{height:min(92vw,520px)}
+#arDurum a{color:var(--limon);font-weight:700;white-space:nowrap}
+.ar-kontrol{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px 0}
+.ar-noktalar{display:flex;align-items:center}
+.ar-n{display:grid;align-items:center;width:24px;height:32px;padding:0 3px;border:0;background:none;cursor:pointer;transition:width .35s var(--yay)}
+.ar-n::before{content:"";height:6px;background:#0d0d1233;transition:background .2s}
+.ar-n.on{width:44px}
+.ar-n.on::before{background:var(--murekkep)}
+.ar-n:hover::before{background:var(--murekkep)}
+.ar-oklar{display:flex;gap:6px}
+.ar-ok{display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid var(--murekkep);background:none;color:var(--murekkep);cursor:pointer;transition:background .15s,color .15s,opacity .2s}
+.ar-ok svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6}
+.ar-ok:hover:not(:disabled){background:var(--murekkep);color:#fff}
+.ar-ok:disabled{opacity:.25;cursor:default}
+@media (max-width:359px){.ar-n{width:20px}.ar-n.on{width:34px}.ar-ok{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.ar-resim img,.ar-n{transition:none}}
+
 @media (min-width:900px){
   .ar-sahne{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto 1fr auto;gap:0 44px;padding:18px max(40px,calc((100vw - 1320px)/2)) 40px}
   .ar-satir{grid-column:1/-1}
@@ -131,6 +183,16 @@ html[data-look="arena"] body{background:var(--kagit)}
   .ar-vs{grid-column:2;grid-row:2/4;height:min(62svh,560px);min-height:420px;margin-top:18px}
   .ar-alt{grid-column:1;grid-row:3;flex-direction:column;align-items:flex-start}
   .ar-alt p{font-size:17px}
+
+  /* Üst vitrin, masaüstü: her kart kendi içinde iki sütun */
+  .ar-sahne{display:block;padding:24px 0 34px}
+  .ar-kayan{gap:16px;padding:0 max(40px,calc((100vw - 1320px)/2));scroll-padding-inline:max(40px,calc((100vw - 1320px)/2))}
+  .ar-slayt{flex-basis:calc(100% - 120px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto 1fr auto;gap:0 44px;padding:22px 28px 28px}
+  .ar-slayt .ar-baslik{font-size:clamp(34px,3.6vw,58px)}
+  .ar-resim,.ar-sl-gun .ar-vs{grid-column:2;grid-row:2/4;height:min(58svh,520px);min-height:400px;margin-top:18px}
+  .ar-aciklama{font-size:17px}
+  .ar-slayt .ar-alt{align-items:flex-start}
+  .ar-kontrol{padding:16px max(40px,calc((100vw - 1320px)/2)) 0}
   .ar-bolum{padding:84px max(40px,calc((100vw - 1320px)/2)) 0}
   .ar-mozaik{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
   .ar-et b{font-size:clamp(20px,1.9vw,30px)}

@@ -29,16 +29,18 @@
       x[0].setAttribute("aria-label", x[1]);
     });
 
+    // Oy verdikten sonra sahne ölü kalmasın: görsellere ya da bağlantıya dokununca Günün ikilemi sayfası açılır.
+    var yazDurum = function (m) { durum.textContent = m + " "; var l = document.createElement("a"); l.href = "gun/"; l.textContent = "Sonuçlar ve dünün sorusu"; durum.appendChild(l); };
     var goster = function (h, sayi) {
       vs.classList.add("oylandi");
       A.classList.toggle("benim", h === "a"); B.classList.toggle("benim", h === "b");
-      A.disabled = B.disabled = true;
+      A.setAttribute("aria-label", A.querySelector(".ar-ad").textContent + ". Sonuçları aç"); B.setAttribute("aria-label", B.querySelector(".ar-ad").textContent + ". Sonuçları aç");
       var n = sayi ? sayi.a + sayi.b : 0;
-      if (!n) { vs.style.setProperty("--sol", h === "a" ? "62%" : "38%"); durum.textContent = "Seçimin kaydedildi. Sonucu Günün ikilemi sayfasında da görebilirsin."; return; }
+      if (!n) { vs.style.setProperty("--sol", h === "a" ? "62%" : "38%"); yazDurum("Seçimin kaydedildi."); return; }
       var ya = Math.round(sayi.a / n * 100), yb = 100 - ya, p = h === "a" ? ya : yb;
       A.querySelector(".ar-yuzde").textContent = "%" + ya; B.querySelector(".ar-yuzde").textContent = "%" + yb;
       vs.style.setProperty("--sol", Math.max(30, Math.min(70, ya)) + "%");
-      durum.textContent = n < 5 ? "İlk seçenlerdensin. Akşam uğra, sayılar değişecek." : p >= 50 ? "Çoğunluktasın. Seninle aynı düşünen: %" + p : "Azınlıktasın. Seninle aynı düşünen: %" + p;
+      yazDurum(n < 5 ? "İlk seçenlerdensin. Akşam uğra, sayılar değişecek." : p >= 50 ? "Çoğunluktasın. Seninle aynı düşünen: %" + p : "Azınlıktasın. Seninle aynı düşünen: %" + p);
     };
     var konfeti = function (e) {
       if (azHareket) return;
@@ -51,7 +53,7 @@
       }
     };
     var sec = function (h, e) {
-      var G = oku(KAYIT); if (G[g]) return;
+      var G = oku(KAYIT); if (G[g] || vs.classList.contains("oylandi")) { location.href = "gun/"; return; }
       G[g] = h; Object.keys(G).forEach(function (k) { if (k < g - 60) delete G[k]; }); yaz(KAYIT, G);
       konfeti(e); goster(h, null);
       var v = oku(VERILEN), eski = v[kim];
@@ -72,6 +74,59 @@
     setTimeout(function () { if (typeof start === "function") start(null); }, 40);
   });
 
+  /* Üst vitrin: kaydırmalı kartlar. Dokunmatikte tarayıcının kendi kaydırması; fareyle sürükleme, oklar, noktalar ve klavye de çalışır. */
+  var kayan = $("arKayan");
+  if (kayan) (function () {
+    var sl = [].slice.call(kayan.querySelectorAll(".ar-slayt")), nk = $("arNokta"), geri = $("arGeri"), ileri = $("arIleri"), aktif = 0, nokta = [];
+    sl.forEach(function (s, i) {
+      var b = document.createElement("button"), t = s.querySelector(".ar-baslik");
+      b.type = "button"; b.className = "ar-n"; b.setAttribute("aria-label", (i + 1) + ". kart" + (t ? ": " + t.textContent : ""));
+      b.onclick = function () { git(i); }; nk.appendChild(b); nokta.push(b);
+    });
+    kayan.querySelectorAll("img").forEach(function (im) { im.draggable = false; });
+    var bas0 = function (i) { return sl[i].offsetLeft - sl[0].offsetLeft; };
+    function git(i) { i = Math.max(0, Math.min(sl.length - 1, i)); kayan.scrollTo({ left: bas0(i), behavior: azHareket ? "auto" : "smooth" }); }
+    function guncelle() {
+      var x = kayan.scrollLeft, en = 0, fark = 1e9;
+      sl.forEach(function (s, i) { var d = Math.abs(bas0(i) - x); if (d < fark) { fark = d; en = i; } });
+      if (x >= kayan.scrollWidth - kayan.clientWidth - 4) en = sl.length - 1;
+      aktif = en;
+      nokta.forEach(function (b, i) { b.classList.toggle("on", i === en); if (i === en) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      geri.disabled = en === 0; ileri.disabled = en === sl.length - 1;
+    }
+    var bekle = 0;
+    kayan.addEventListener("scroll", function () { if (!bekle) bekle = requestAnimationFrame(function () { bekle = 0; guncelle(); }); }, { passive: true });
+    addEventListener("resize", guncelle);
+    geri.onclick = function () { git(aktif - 1); };
+    ileri.onclick = function () { git(aktif + 1); };
+    kayan.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); git(aktif + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); git(aktif - 1); }
+    });
+    // Fareyle sürükleme: bırakınca en yakın karta oturur; sürüklemeden sonra gelen tıklama yutulur.
+    var bas = null, surukledi = false;
+    kayan.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      bas = { x: e.clientX, s: kayan.scrollLeft, i: aktif }; surukledi = false;
+    });
+    addEventListener("pointermove", function (e) {
+      if (!bas) return;
+      var dx = e.clientX - bas.x;
+      if (!surukledi && Math.abs(dx) > 6) { surukledi = true; kayan.classList.add("surukle"); }
+      if (surukledi) kayan.scrollLeft = bas.s - dx;
+    });
+    addEventListener("pointerup", function (e) {
+      if (!bas) return;
+      var dx = e.clientX - bas.x, i = bas.i; bas = null;
+      if (!surukledi) return;
+      git(dx < -50 ? i + 1 : dx > 50 ? i - 1 : i);
+      setTimeout(function () { kayan.classList.remove("surukle"); }, azHareket ? 0 : 450);
+    });
+    kayan.addEventListener("click", function (e) { if (surukledi) { e.preventDefault(); e.stopPropagation(); surukledi = false; } }, true);
+    kayan.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    guncelle();
+  })();
+
   /* Sayılar: gerçek veriden */
   function koy(id, n) { var b = $(id); if (b && n) { b.dataset.n = n; b.textContent = n.toLocaleString("tr-TR"); } }
   try {
@@ -80,6 +135,8 @@
     if (typeof CATS !== "undefined" && bs[1]) { bs[1].dataset.n = CATS.length; bs[1].textContent = CATS.length; }
     if (typeof TURNUVA !== "undefined") koy("arTurnuva", TURNUVA.length);
     if (typeof TESTLER !== "undefined") koy("arTest", TESTLER.length);
+    if (typeof ALL !== "undefined" && typeof CATS !== "undefined" && $("arSlAnket")) $("arSlAnket").textContent = CATS.length + " konuda " + ALL.length.toLocaleString("tr-TR");
+    if (typeof TURNUVA !== "undefined" && $("arSlTurnuva")) $("arSlTurnuva").textContent = TURNUVA.length;
     if (typeof ALL !== "undefined" && typeof CATS !== "undefined" && $("arAnketSay")) $("arAnketSay").textContent = CATS.length + " konuda " + ALL.length.toLocaleString("tr-TR") + " ikilem";
     if (kutu && !azHareket && "IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) {
