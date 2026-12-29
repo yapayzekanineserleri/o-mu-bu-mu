@@ -44,6 +44,7 @@ jobs:
           node tools/oneri-hiz.cjs || true
           node tools/oneri-ekran.cjs || true
           node tools/canli-ekran.cjs || true
+          HIZ_ADRES=https://yzeanket.com node tools/oneri-hiz.cjs || true
       - name: Değiştiyse kaydet
         run: |
           git config user.name "github-actions[bot]"
