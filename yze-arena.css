@@ -150,7 +150,8 @@ html[data-look="arena"] body{background:var(--kagit)}
 .ar-sl-tani .ar-resim img{object-fit:contain;mix-blend-mode:multiply}
 .ar-sl-anket .ar-resim img:first-child{clip-path:polygon(0 0,62% 0,38% 100%,0 100%)}
 .ar-sl-anket .ar-resim img:last-child{clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}
-.ar-slayt .ar-alt{align-items:flex-end}
+.ar-slayt .ar-alt{flex-wrap:wrap;align-items:flex-end;row-gap:14px}
+.ar-slayt .ar-alt>:first-child{flex:1 1 170px}
 .ar-aciklama{font-size:15px;line-height:1.4;max-width:34ch}
 .ar-slayt[data-ton="koyu"] .ar-aciklama{color:#fffffff0}
 .ar-slayt[data-ton="acik"] .ar-dug{background:var(--murekkep);color:#fff}
