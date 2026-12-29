@@ -9,7 +9,7 @@
   --yay:cubic-bezier(.34,1.4,.5,1);
   --a:var(--kobalt); --on-a:#fff; --b:var(--mandalina); --on-b:var(--murekkep);
 }
-html[data-look="arena"]{--card:#fff;--rule:#0d0d1222;--rule-strong:#0d0d1255}
+html[data-look="arena"]{--card:#fff;--rule:#0d0d1222;--rule-strong:#0d0d1255;--a:#2337FF;--on-a:#fff;--b:#FF6A13;--on-b:#0D0D12}
 html[data-look="arena"] body{background:var(--kagit)}
 .kesik,.ar-k,.ar-sv,.ar-sayi,.hub-list a,.cats .cat :is(.card-art,.home-topic-art),.ed-together .ptile,.teaser.ed-poll,.case-feature-media{clip-path:polygon(0 0,calc(100% - var(--kes)) 0,100% var(--kes),100% 100%,0 100%)}
 
