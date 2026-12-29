@@ -59,7 +59,8 @@ async function enrich(db) {
   for (let i = 0; i < PARCA; i++) { try { Object.assign(store, JSON.parse(fs.readFileSync(new URL(String(i).padStart(2, "0") + ".json", dir), "utf8"))); } catch {} }
   try { const eski = JSON.parse(fs.readFileSync(new URL("../oneri/ayrinti.json", import.meta.url), "utf8")); if (!eski.surum) for (const [k, v] of Object.entries(eski)) if (!store[k] && v && v.at) store[k] = v; } catch {}
   const hata = {}; for (const [k, v] of Object.entries(store)) if (v && v.yok) hata[k] = "TMDB'de bulunamadı";
-  const kuyruk = keys.filter(k => !store[k] || Date.now() - store[k].at > ESKI).sort((a, b) => (store[a]?.at || 0) - (store[b]?.at || 0));
+  const SURUM = 2;   // kayıt biçimi değişince eski kayıtlar yeniden çekilir (2: İngilizce fragmanlar da alınır)
+  const kuyruk = keys.filter(k => !store[k] || Date.now() - store[k].at > ESKI || (!store[k].yok && store[k].s !== SURUM)).sort((a, b) => (store[a]?.at || 0) - (store[b]?.at || 0));
   console.log("Ayrıntı: katalog", keys.length, "kayıtlı", keys.filter(k => store[k] && !store[k].yok).length, "kuyruk", kuyruk.length);
   let yeni = 0, kalan = 0;
   async function isci() {
@@ -67,12 +68,12 @@ async function enrich(db) {
       if (Date.now() - BASLA > AYRINTI_SURE) { kalan = kuyruk.length; return; }
       const key = kuyruk.shift(), tv = key[0] === "d";
       try {
-        const r = await al("/" + (tv ? "tv" : "movie") + "/" + key.slice(1), { language: "tr-TR", append_to_response: "credits,videos,watch/providers,keywords," + (tv ? "content_ratings" : "release_dates") });
+        const r = await al("/" + (tv ? "tv" : "movie") + "/" + key.slice(1), { language: "tr-TR", include_video_language: "tr,en,null", append_to_response: "credits,videos,watch/providers,keywords," + (tv ? "content_ratings" : "release_dates") });
         const p = r["watch/providers"]?.results?.TR;
         const videos = (r.videos?.results || []).filter(v => v.site === "YouTube" && v.type === "Trailer");
         const age = tv ? r.content_ratings?.results?.find(v => v.iso_3166_1 === "TR")?.rating : r.release_dates?.results?.find(v => v.iso_3166_1 === "TR")?.release_dates.find(v => v.certification)?.certification;
         const kw = (r.keywords?.keywords || r.keywords?.results || []).slice(0, 24).map(x => x.name);
-        store[key] = { at: Date.now(), b: r.backdrop_path || "", min: (tv ? r.episode_run_time?.[0] || r.last_episode_to_air?.runtime : r.runtime) || undefined,
+        store[key] = { at: Date.now(), s: SURUM, b: r.backdrop_path || "", min: (tv ? r.episode_run_time?.[0] || r.last_episode_to_air?.runtime : r.runtime) || undefined,
           seasons: r.number_of_seasons, episodes: r.number_of_episodes, vote: Math.round((r.vote_average || 0) * 10) / 10, count: r.vote_count, genres: r.genres?.map(g => g.id),
           cast: r.credits?.cast?.slice(0, 5).map(a => a.name), director: tv ? r.created_by?.map(a => a.name) : r.credits?.crew?.filter(a => a.job === "Director").map(a => a.name),
           trailer: (videos.find(v => v.official) || videos[0])?.key, age, kw,
