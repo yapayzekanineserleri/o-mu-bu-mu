@@ -1,8 +1,8 @@
-Ayrıntı güncellemesi: 2026-12-29T08:57:21.734Z
+Ayrıntı güncellemesi: 2026-12-29T09:03:33.597Z
 Katalog: 31782
 Ayrıntısı olan: 31782
 Türkiye platform bilgisi olan: 12401
-Bu çalışmada çekilen: 31782
+Bu çalışmada çekilen: 0
 Henüz çekilmemiş (sonraki çalışmaya kaldı): 0
 TMDB'de bulunamadı: 0
 Hata veren (sonraki çalışmada yeniden denenecek): 0
