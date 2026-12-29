@@ -17,3 +17,17 @@ main>h2{margin:44px 0 8px;font:700 26px/1.15 "Bricolage Grotesque",system-ui,san
 .genis li>div{min-width:0}
 .genis li h2{margin:0;font:700 17px/1.25 "Bricolage Grotesque",system-ui,sans-serif}
 .genis li p{margin:4px 0 0;font-size:14px;line-height:1.5;color:#b9b4d6;overflow-wrap:anywhere}
+
+/* Arena (29 Aralık 2026): kâğıt zemin, mürekkep yazı, kobalt bağlantı, Unbounded başlık. Kurallar: DESIGN.md */
+:root{color-scheme:light}
+body{color:#0D0D12;background:#F3F1EB}
+a{color:#2337FF}
+a:focus-visible{outline-color:#FF6A13}
+.geri{border:2px solid #0D0D12;border-radius:0;color:#0D0D12;font-weight:700}
+.geri:hover{color:#fff;background:#0D0D12;border-color:#0D0D12}
+h1{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-size:clamp(32px,6vw,62px);line-height:1.02;letter-spacing:-.045em}
+main>h2,.genis li h2{font-family:"Unbounded","Arial Black",system-ui,sans-serif;letter-spacing:-.03em}
+main>h2{font-size:clamp(20px,3vw,26px)}
+.small,.genis>p,.genis li p{color:#55545C}
+.genis li{border-top:1px solid #0d0d1226}
+.genis li img{border-radius:0}

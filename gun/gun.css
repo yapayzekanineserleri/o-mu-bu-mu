@@ -35,3 +35,20 @@ p{margin:0 0 16px;color:var(--soft)}
   .oran{font-size:64px}.alt{grid-template-columns:1fr}.dug.ana{flex:1 1 100%}.marka>span:first-of-type{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Arena (29 Aralık 2026): kobalt sahne, kare düğmeler, Unbounded başlık. Kurallar: ../DESIGN.md */
+:root{--gece:#2337FF;--soft:#ffffffd6;--cizgi:#ffffff4d;--altin:#FFD43B;--koyu:#0D0D12;--a:#FFD43B;--b:#14C98A;--d:"Unbounded","Arial Black",system-ui,sans-serif}
+h1{font-size:clamp(28px,4.6vw,60px);letter-spacing:-.04em;line-height:1.04}
+h2,.sonuc .buyuk{letter-spacing:-.035em}
+.geri{border-radius:0;border-width:2px}
+.ikili{border-radius:0!important;gap:6px;background:#0D0D12;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.yan{font-weight:700}
+.yan::after{background:linear-gradient(180deg,#0d0d1200 34%,#0d0d12bf 74%,#0d0d12f2)}
+.sec{border-radius:0}
+.cubuk{border-radius:0}.cubuk i{border-radius:0}.cubuk i:first-child{background:#FFD43B}.cubuk i:last-child{background:#14C98A}
+.dug{border-radius:0}
+.dug.ana{background:#FFD43B;border-color:#FFD43B}
+.dug.ana:hover{background:#fff;border-color:#fff}
+.gunler li{border-radius:0}
+.alt{border-top:2px solid var(--cizgi)}
+:is(a,button):focus-visible{outline-color:#FFD43B}

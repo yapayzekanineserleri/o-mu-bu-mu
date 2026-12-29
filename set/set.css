@@ -201,3 +201,9 @@ input[type=text] { min-height: 52px; }
 .sk b { padding: 0 12px; }
 .sk.soluk { opacity: 1; } .sk.soluk .sk-art { filter: saturate(.25) brightness(.55); }
 .eksik { color: #ffcf9f; }
+
+/* Arena (29 Aralık 2026): kâğıt zemin, kobalt vurgu, kare köşe, Unbounded başlık. Kurallar: ../DESIGN.md */
+:root{--zemin:#F3F1EB;--kagit:#fff;--murekkep:#0D0D12;--soluk:#55545C;--cizgi:#DAD6CC;--yumusak:#E8E5DC;--vurgu:#2337FF;--vurgu-yazi:#fff;--a:#2337FF;--b:#FF6A13;--baslik:"Unbounded","Arial Black",system-ui,sans-serif}
+h1{text-transform:none;font-size:clamp(32px,8.4vw,66px);line-height:1;letter-spacing:-.045em}
+:focus-visible{outline-color:#FF6A13}
+*:not(.dot):not(.spinner){border-radius:0!important}

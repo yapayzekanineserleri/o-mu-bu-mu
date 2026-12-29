@@ -6,7 +6,7 @@ Claude, Codex, Cursor ya da başka bir ajan fark etmez. Bu kurallar herkes için
 
 1. `main` dalı canlı sitedir (yzeanket.com). Doğrudan `main` dalına yazma. Ayrı bir dalda çalış, sahibin onayıyla birleştir.
 2. Mevcut işlevleri bozma. Liste `CLAUDE.md` içindedir: anketler, oylar, testler, hikâyeler, Ne izlesem, oyunlar, tercihler, yönetim paneli, yorumlar.
-3. Tasarımı `DESIGN.md` dışına taşıma. Yeni renk, yeni yazı tipi, yeni köşe yuvarlaklığı, yeni gölge ekleme. Gerekirse önce `DESIGN.md` güncellenir ve sahibe sorulur.
+3. Tasarımı `DESIGN.md` dışına taşıma. Site **Arena** dilindedir: kâğıt, mürekkep, kobalt, mandalina, nane, limon; Unbounded ve Onest; kare köşe, kesik köşeli görsel kart. Yeni renk, yeni yazı tipi, köşe yuvarlaklığı, gölge ya da renk geçişi ekleme. Gerekirse önce `DESIGN.md` güncellenir ve sahibe sorulur.
 4. Başka bir oturumun ya da ajanın üzerinde çalıştığı dosyayı değiştirme. Şu an `oneri/` verisi ve `tools/tmdb-oneri.mjs` Ne izlesem işine aittir.
 5. Gizli anahtar, şifre ya da token'ı koda, commit mesajına, sohbete yazma. GitHub sırlarını kullan.
 6. Dış yazı tipi, dış analiz ya da izleme kodu ekleme. Yazı tipleri `fonts/` klasöründen gelir.
@@ -29,6 +29,7 @@ Claude, Codex, Cursor ya da başka bir ajan fark etmez. Bu kurallar herkes için
 | `tools/*-sunucu` | Cloudflare Workers sunucuları |
 | `tasarim-onizleme/` | Tasarım yönü önizlemeleri (canlı sitede bağlantısı yok) |
 | `fonts/` | Kendi sunucumuzdaki yazı tipleri |
+| `yze-arena.css`, `arena.js` | Arena görünümü ve ana sayfa sahnesi |
 
 ## İletişim
 

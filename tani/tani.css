@@ -95,3 +95,25 @@ body main #agac,body #agac{mask:none!important;-webkit-mask:none!important}#agac
  body[data-e=soru] .sik{min-height:48px;padding:10px 14px}
  body[data-e=soru] h2{margin:10px 0 14px}
 }
+
+/* Arena (29 Aralık 2026): kobalt sahne, kar yağmaya devam eder; kare düğmeler, Unbounded başlık. Kurallar: ../DESIGN.md */
+:root{--soft:#ffffffd6;--gece:#1424C8;--kart:#1424C8;--cizgi:#ffffff4d;--altin:#FFD43B;--koyu:#0D0D12;--yesil:#14C98A;--d:"Unbounded","Arial Black",system-ui,sans-serif}
+body{background:#2337FF}
+h1{font-size:clamp(32px,4.8vw,66px);line-height:1.02;letter-spacing:-.04em}
+h2{letter-spacing:-.035em;line-height:1.08}
+.geri{border-radius:0;background:#0D0D12}
+input,textarea{border-radius:0;background:#fff;color:#0D0D12;border-color:#fff}
+input:focus,textarea:focus{border-color:#FFD43B;box-shadow:0 0 0 3px #FFD43B}
+::placeholder{color:#6d6c75}
+button,.dugme{border-radius:0}
+button.ana{background:#FFD43B;border-color:#FFD43B}
+@media(hover:hover){html.fare button.ana:hover{background:#fff;border-color:#fff}html.fare .sik:not(.secili):hover{background:#0D0D12}}
+.sik{border-radius:0;background:#1424C8;border-color:#ffffff4d}
+.sik.dogru{color:#0D0D12}
+.yaz button{border-radius:0}
+.kutu{border-radius:0;background:#0D0D12;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.not{border-radius:0;background:#0D0D12}
+.mektup{border-radius:0;color:#0D0D12}
+.kardanlar button,.kardanlar .ben{border-radius:0}
+canvas.kart{border-radius:0}
+@media (max-width:860px){body[data-e=giris] #ekran h1{font-size:clamp(28px,8.6vw,42px)}}

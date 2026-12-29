@@ -34,7 +34,7 @@ Bir işlevin nasıl çalıştığından emin değilsen, önce kodu oku, sonra de
 
 ## Tasarım anayasası (özet)
 
-Ayrıntı `DESIGN.md` içinde. Kısaca:
+Seçilen yön: **Arena** (29 Aralık 2026). Kâğıt zemin `#F3F1EB`, mürekkep `#0D0D12`, kobalt `#2337FF`, mandalina `#FF6A13`, nane `#14C98A`, limon `#FFD43B`. Başlık Unbounded, gövde Onest. Köşeler kare, görsel kartların sağ üst köşesi kesik. Görünüm `yze-arena.css` dosyasında; yeni bir sayfa ya da bileşen bu dosyadaki renk ve biçimleri kullanır, yeni renk ya da yuvarlak köşe eklemez. Ayrıntı `DESIGN.md` içinde. Kısaca:
 
 1. Yapay zekâ yapımı gibi görünen alışkanlıklar yasak: her yerde yuvarlak köşeli kart, mor-mavi geçişler, başlık önünde emoji, birbirinin aynısı kutular, gereksiz rozetler, kapsül düğmeler, neon, cam efekti, hazır yönetim paneli görünümü. Gazete, dergi ve klasik editoryal görünüm de yasak: devasa serif logolar, siyah ince çizgiler, numaralı içerik listeleri, nostaljik baskı estetiği.
 2. Sitenin kendine ait bir marka dili vardır: yazı tipi, renk sistemi, ikon ailesi, hareket dili. Bunlar `DESIGN.md` dışına çıkmaz.
@@ -52,5 +52,4 @@ Ayrıntı `DESIGN.md` içinde. Kısaca:
 - Değişiklikten sonra ilgili sayfayı tarayıcıda aç, telefon ve masaüstü genişliğinde ekran görüntüsü al, ne gördüğünü dürüstçe yaz.
 - Konsolda hata kalmasın. Kırık görsel, taşan yazı, yatay kaydırma olmasın.
 - Yazı tipleri sitenin kendi sunucusundan gelir (`fonts/`). Google Fonts gibi dış kaynaklara bağlanılmaz (KVKK).
-- Ana sayfada gerçekçi insan fotoğrafı kullanılmaz.
 - Henüz hazır olmayan bölüm "Beta" diye işaretlenir ama rozet yığını yapılmaz; tek ve sade bir işaret yeter.
