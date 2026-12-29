@@ -14,3 +14,8 @@ Ana sayfadaki ikilemlerde seçim yapınca "herkes ne seçti" yüzdesini gösterm
 3. (İsteğe bağlı) Panelde Worker'a `TUZ` adında rastgele bir gizli değer ekle.
 
 Adres: `https://yze-oy.yapayzekanineserleri.workers.dev`
+
+## Anlık ziyaretçi
+
+- `burada.js` her açık ve görünür sekmeden dakikada bir `POST /v1/burada` gönderir (rastgele, geçici numara ve bölüm adı). 100 saniye ses vermeyen sekme sayılmaz.
+- `anlik/` sayfası sayıyı `POST /v1/anlik` ile okur. Yönetici anahtarı depoda yoktur, `worker.js` içinde yalnızca SHA-256 özeti (`PANEL_OZET`) durur.

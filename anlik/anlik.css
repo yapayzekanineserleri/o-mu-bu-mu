@@ -1,0 +1,15 @@
+@font-face{font-family:"Unbounded";font-weight:200 900;font-display:swap;src:url("../fonts/unbounded-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Unbounded";font-weight:200 900;font-display:swap;src:url("../fonts/unbounded-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url("../fonts/onest-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url("../fonts/onest-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#2337FF;color:#F3F1EB;font:17px/1.5 Onest,sans-serif}
+main{max-width:560px;margin:auto;padding:28px 20px}
+.ust,.not{margin:0;opacity:.85;font-size:15px}
+h1{margin:28px 0 8px;font-family:Unbounded,Onest,sans-serif;font-size:22px;line-height:1.2}
+h1 b{display:block;font-size:clamp(56px,22vw,140px);line-height:1;color:#FFD43B;font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:24px 0;padding:0}
+li{display:flex;justify-content:space-between;padding:12px 14px;margin-bottom:6px;background:#0D0D12}
+li b{color:#FFD43B}
+button{min-height:48px;margin:0 0 20px;padding:0 20px;border:0;background:#FFD43B;color:#0D0D12;font:700 16px Onest,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #F3F1EB;outline-offset:3px}
