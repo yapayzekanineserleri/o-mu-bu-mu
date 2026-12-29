@@ -2,7 +2,7 @@ name: Ne izlesem TMDB verisi
 on:
   push:
     branches: [ne-izlesem]
-    paths: ["oneri/*.js", oneri/oneri.css, oneri/index.html, "tools/tmdb-oneri.mjs", "tools/oneri-ekran.cjs", .github/workflows/tmdb-oneri.yml, index.html, yze-tasarim.css, "tools/canli-ekran.cjs"]
+    paths: ["oneri/*.js", oneri/oneri.css, oneri/index.html, "tools/tmdb-oneri.mjs", "tools/oneri-ekran.cjs", .github/workflows/tmdb-oneri.yml, index.html, yze-tasarim.css, "tools/canli-ekran.cjs", "tools/oneri-hiz.cjs"]
   schedule:
     - cron: "0 4 * * 1"   # her pazartesi sabah (ana dalda)
   workflow_dispatch:
@@ -41,6 +41,7 @@ jobs:
           npx playwright install --with-deps chromium
           (python3 -m http.server 8123 >/dev/null 2>&1 &)
           sleep 2
+          node tools/oneri-hiz.cjs || true
           node tools/oneri-ekran.cjs || true
           node tools/canli-ekran.cjs || true
       - name: Değiştiyse kaydet
