@@ -904,6 +904,19 @@ function yaklastir(o,title,keys,actor,yon){
  }
  sun(list,title,()=>nedenSevdin(o),'Çıkış noktan · '+o.ad);
 }
+const izleKaydi=Object.create(null);
+const yayinci={'atv':'www.atv.com.tr','Kanal D':'www.kanald.com.tr','Show TV':'www.showtv.com.tr','TRT 1':'www.trt1.com.tr','Star TV':'www.startv.com.tr','TV8':'www.tv8.com.tr','NOW':'www.nowtv.com.tr','teve2':'www.tv2.com.tr','tabii':'www.tabii.com','puhutv':'puhutv.com','YouTube':'www.youtube.com','Apple TV':'itunes.apple.com'};
+const izleMetni={bolum:'1. bölümü izle',film:'Filmi izle',arsiv:'Bölümler',yapim:'Yapımı aç',kirala:'Kirala',satin:'Satın al',magaza:'Kirala veya satın al'};
+function izleDugmeleri(o,filtre=''){
+ const grup=el('div','izle-dis');
+ for(const [ad,[url,tur]] of Object.entries(izleKaydi[kod(o)]||{})){
+  if(filtre&&filtre!==ad)continue;
+  const a=dis(ad+' · '+izleMetni[tur]+' ↗',url);
+  a.setAttribute('aria-label',o.ad+' · '+a.textContent+' (yeni sekme)');
+  grup.append(a);
+ }
+ return grup;
+}
 function dis(ad,url){
  const a=bag(ad,url,'dugme');a.target='_blank';a.rel='noopener noreferrer';return a;
 }
@@ -944,11 +957,12 @@ function ekstraDetay(o,d){
  satir('Yetişkin temaları','Ayrıntılı içerik uyarısı doğrulanmadı.');
  if(m.trailer&&/^[\w-]{11}$/.test(m.trailer))box.append(dis('Fragmanı izle','https://www.youtube.com/watch?v='+m.trailer));
  box.append(el('h3',null,'Türkiye’de nerede izlenir?'));
- const p=m.providers||{};
+ const p=m.providers||{},varMi=Object.values(p).some(x=>x?.length);
+ if(izleKaydi[kod(o)])box.append(izleDugmeleri(o),el('small',null,'29 Aralık 2026’da kontrol edildi. Yayıncı üyelik veya ücret isteyebilir.'));
  for(const [k,y] of Object.entries(platformlar))satir(y,p[k]?.join(', '));
- if(!Object.values(p).some(x=>x?.length))box.append(el('p',null,'Türkiye için doğrulanmış platform bilgisi yok.'));
- if(m.at&&Date.now()-m.at>8*86400000)box.append(el('p',null,'Bu bilgiler bir haftadan eski. İzlemeden önce platformu kontrol et.'));
- if(m.at)box.append(el('small',null,'JustWatch verileri · TMDB üzerinden '+new Date(m.at).toLocaleDateString('tr-TR')+' tarihinde alındı. Kataloglar değişebilir.'));
+ if(!varMi&&!izleKaydi[kod(o)])box.append(el('p',null,'Türkiye için doğrulanmış platform bilgisi yok.'));
+ if(varMi&&m.at&&Date.now()-m.at>8*86400000)box.append(el('p',null,'Bu bilgiler bir haftadan eski. İzlemeden önce platformu kontrol et.'));
+ if(varMi&&m.at)box.append(el('small',null,'JustWatch verileri · TMDB üzerinden '+new Date(m.at).toLocaleDateString('tr-TR')+' tarihinde alındı. Kataloglar değişebilir.'));
  if(tmdbIdOf(o))box.append(dis('TMDB’de kontrol et',url+'/watch?locale=TR'));
  const actions=el('div','sira');
  for(const [k,a,b] of [['liste','Listeme ekle','Listemden çıkar'],['bitti','İzledim','İzlendi işaretini kaldır']]){
@@ -1061,7 +1075,7 @@ function anasayfa(){
  el('div','sira',dugme('İncele','ana',()=>detay(o)),m.trailer&&/^[\w-]{11}$/.test(m.trailer)?dis('Fragman','https://www.youtube.com/watch?v='+m.trailer):dugme('Benzerini bul','',()=>nedenSevdin(o)))),el('div','gecis',once,sonra));
  }
  bas();
- const nav=el('nav','cin-nav',bag('Ara ve keşfet','#konular'),bag('Platformlar','#yayin'),bag('Listem','#listem'),bag('90 dakikam var','#sure'));
+ const nav=el('nav','cin-nav',bag('Ara ve keşfet','#konular'),bag('Platformlar','#yayin'),bag('İzleme bağlantıları','#izle','dugme izle-nav'),bag('Listem','#listem'),bag('90 dakikam var','#sure'));
  const say=el('p','kucuk-not',katalog.filter(uygun).length.toLocaleString('tr-TR')+(bicim==='d'?' dizi':bicim==='f'?' film':' film ve dizi')+' · TMDB');
  const top=el('div','ustsatir',el('h1',null,'Ne izlesem?'),nav);
  const kaynak=dagit().filter(uygun);
@@ -1085,13 +1099,14 @@ function konuKarti(k){
  if(o&&!uygun(o))o=konuListesi(k)[0];
  if(o)a.prepend(foto(o));return a;
 }
-function yayin(){
- const tip=secim('Nasıl izlersin?',Object.entries(platformlar).map(([k,v])=>[v,k]),degis);
+function yayin(dogrudan=false){
+ const tip=secim('Nasıl izlersin?',[...Object.entries(platformlar).map(([k,v])=>[v,k]),['İzleme bağlantıları','izle']],degis);
+ if(dogrudan===true)tip.lastChild.value='izle';
  const servis=secim('Türkiye platformu',[],yenile);
  const format=bicimBar(yenile);
  const tur=secim('Tür',[...tercih.slice(-1),...tercih.slice(0,-1)],yenile);
  const alan=el('div'),deger=x=>x.lastChild.value;
- const kayit=o=>bilgi(o).providers?.[deger(tip)]||[];
+ const kayit=o=>deger(tip)==='izle'?Object.keys(izleKaydi[kod(o)]||{}):bilgi(o).providers?.[deger(tip)]||[];
  function degis(){
  const adlar=[...new Set(katalog.flatMap(kayit))].sort((a,b)=>a.localeCompare(b,'tr'));
  servis.lastChild.replaceChildren(new Option('Tüm platformlar',''),...adlar.map(a=>new Option(a,a)));
@@ -1103,15 +1118,15 @@ function yayin(){
  const kartlar=el('div','izgara'),devam=dugme('Devamını göster','kucuk',ekle);
  let n=0;
  function ekle(){
- for(const o of l.slice(n,n+18))kartlar.append(el('div',null,kart(o),el('p','meta',kayit(o).join(' · '))));
+ for(const o of l.slice(n,n+18))kartlar.append(el('div',null,kart(o),deger(tip)==='izle'?izleDugmeleri(o,deger(servis)):el('p','meta',kayit(o).join(' · '))));
  n+=18;devam.hidden=n>=l.length;
  }
- alan.replaceChildren(el('p','ust',l.length?l.length.toLocaleString('tr-TR')+' yapım':'Bu seçimle eşleşen yayın kaydı yok'),kartlar,devam);ekle();
+ alan.replaceChildren(el('p','ust',deger(tip)==='izle'&&!Object.keys(izleKaydi).length?'Bağlantılar yüklenemedi. Sayfayı yenile.':l.length?l.length.toLocaleString('tr-TR')+' yapım':'Bu seçimle eşleşen yayın kaydı yok'),kartlar,devam);ekle();
  }
- sayfa('Türkiye • JustWatch','Nerede izlerim?',el('p','kucuk-not','TMDB üzerinden alınan yayın bilgileri değişebilir. Kontrol tarihini yapım ayrıntılarında görebilirsin.'),format,el('div','bulunan',tip,servis,tur),alan);
+ sayfa('Türkiye','Nerede izlerim?',el('p','kucuk-not','İzleme bağlantıları yayıncıda açılır. Üyelik veya ücret gerekebilir. Diğer platform bilgileri JustWatch’tan TMDB üzerinden alınır.'),format,el('div','bulunan',tip,servis,tur),alan);
  degis();
 }
-const ekranlar={yayin,benzer,sahne,esles,cark:()=>cark(),sure:()=>cark(true),turnuva,sil,karakter,listem};
+const ekranlar={izle:()=>yayin(true),yayin,benzer,sahne,esles,cark:()=>cark(),sure:()=>cark(true),turnuva,sil,karakter,listem};
 // ——— Ayrıntılar parça parça: açılışta yalnızca süre, bölüm, etiket ve platformlar gelir (ayrinti.json).
 // Bir yapımın tam ayrıntısı (oyuncular, fragman, yaş işareti…) açılınca kendi parçası yüklenir (ayrinti/NN.json).
 // Oyuncu, yönetmen ve anahtar kelimeler (iliski.json) yalnızca arama ve "Bunu sevdiysen" için yüklenir.
@@ -1160,7 +1175,19 @@ function iliskiBekle(f){
 }
 async function baslat(){
  const get=async name=>{try{const r=await fetch(name,{cache:'no-cache'});return r.ok?await r.json():null}catch{return null}};
- const [v,m]=await Promise.all([get('tmdb.json'),get('ayrinti.json')]);
+ const [v,m,arsiv]=await Promise.all([get('tmdb.json'),get('ayrinti.json'),get('izle.json')]);
+ for(const [id,kanallar] of Object.entries(arsiv?.yapimlar||{})){
+  for(const [ad,kayit] of Object.entries(kanallar||{})){
+   if(!Array.isArray(kayit))continue;
+   const [url,tur]=kayit;
+   try{
+    const u=new URL(url);
+    if(u.protocol==='https:'&&u.hostname===yayinci[ad]&&!u.username&&!u.password&&Object.hasOwn(izleMetni,tur)){
+     (izleKaydi[id]??={})[ad]=[u.href,tur];
+    }
+   }catch{}
+  }
+ }
  // Ek yapımlar dosyada kısa satırlar olarak durur; burada nesneye çevrilir.
  if(v&&Array.isArray(v.ekstraSira)&&Array.isArray(v.ekstra)){const s=v.ekstraSira;v.ekstra=v.ekstra.map(x=>Array.isArray(x)?Object.fromEntries(s.map((k,i)=>[k,x[i]])):x);delete v.ekstraSira}
  // 2017 animasyonu ile 2021 Türk dizisi eski katalogda aynı adla eşleştirilmişti.

@@ -297,3 +297,8 @@ main{max-width:1340px}
 .bicim button:focus-visible{outline:2px solid white;outline-offset:2px}
 .kapak[data-tip] .ktur{display:block;visibility:visible;opacity:1;z-index:2;left:6px;right:auto;top:6px;width:auto;padding:5px 7px;border-radius:6px;font:800 10px/1.1 system-ui;letter-spacing:.06em;background:#0b1426f5;color:#ffda95;box-shadow:0 1px 5px #0005;pointer-events:none}
 .kapak[data-tip=d] .ktur{color:#acf1e7}
+
+.izle-dis{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:10px 0}
+.izle-dis a.dugme{display:flex;width:100%;align-items:center;justify-content:center;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:center;font-size:13px;padding:8px;color:#ffdc96;border:1px solid #997642;background:#28231c;border-radius:12px}
+.izle-dis a.dugme:is(:hover,:focus-visible){color:#18140f;background:#ffdc96}
+@media(max-width:760px){.cin-nav a.izle-nav{grid-column:1/-1;order:5;color:var(--altin)}}
