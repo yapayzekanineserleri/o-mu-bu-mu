@@ -644,6 +644,7 @@ async function gundem() {
 // ——— yönlendirme
 function yol() {
   const h = location.hash.slice(1);
+  document.querySelectorAll("dialog.detay").forEach(d => d.remove());
   if (h === "test") return test(0);
   if (h === "konular") return konular();
   if (h.startsWith("konu/")) return konu(decodeURIComponent(h.slice(5)));
