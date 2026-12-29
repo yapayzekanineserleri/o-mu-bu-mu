@@ -30,7 +30,7 @@ async function enrich(db) {
   const file=new URL("../oneri/ayrinti.json",import.meta.url);
   const keys=[...new Set([...Object.entries(db.cekirdek).map(([k,v])=>k[0]+v.id),...db.ekstra.map(x=>x.t+x.id)])];
   const old=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,"utf8")):{}, out={};
-  const queue=keys.filter(k=>!old[k]||Date.now()-old[k].at>14*86400000);
+  const queue=keys.filter(k=>!old[k]||Date.now()-old[k].at>6.5*86400000);
   let failed=0;
   async function worker(){
     while(queue.length){
@@ -47,10 +47,10 @@ async function enrich(db) {
           trailer:(videos.find(v=>v.official)||videos[0])?.key,age,kw:(r.keywords?.keywords||r.keywords?.results||[]).slice(0,24).map(x=>x.name),
           providers:p&&Object.fromEntries(["flatrate","free","ads","rent","buy"].map(t=>[t,p[t]?.map(e=>e.provider_name)]))};
       }catch(e){if(String(e).includes("401")) throw e;failed++;if(failed>100)throw Error("TMDB veri alımı kesildi")}
-      await bekle(250);
+      await bekle(300);
     }
   }
-  await Promise.all(Array.from({length:5},worker));
+  await Promise.all(Array.from({length:8},worker));
   const result=Object.fromEntries(keys.filter(k=>out[k]||old[k]).map(k=>[k,out[k]||old[k]]));
   if(Object.keys(result).length<keys.length*.9) throw Error("Eksik ayrıntı verisi");
   fs.writeFileSync(file,JSON.stringify(result));console.log("Ayrıntı",Object.keys(result).length,"Eksik",failed);

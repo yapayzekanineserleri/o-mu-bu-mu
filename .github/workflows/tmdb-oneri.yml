@@ -14,9 +14,13 @@ concurrency:
 jobs:
   cek:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            oneri
+            tools
       - uses: actions/setup-node@v4
         with:
           node-version: 20
