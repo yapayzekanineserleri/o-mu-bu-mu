@@ -42,6 +42,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
 .slayt.odak{transform:none;opacity:1}
 .slayt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s linear}
 .slayt.odak img{transform:scale(1.06)}
+.slayt.dar img{object-position:50% 35%}
 .slayt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78))}
 .slayt .ic{position:absolute;z-index:2;left:20px;right:20px;bottom:20px}
 .slayt small{font-weight:600;font-size:13px;opacity:.82}
@@ -140,6 +141,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
   .karusel{padding:34px 40px 4px;gap:18px}
   .slayt{flex:0 0 min(1100px,76vw);aspect-ratio:16/8}
   .slayt .ic{left:40px;bottom:36px;max-width:560px}
+  .slayt.dar img{object-fit:contain;object-position:85% 50%}
   .bolum{padding:110px 40px 0}
   .ikilem{gap:18px;max-width:1100px}
   .sec .resim{aspect-ratio:4/3}
@@ -168,7 +170,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
 <section id="s1" class="vitrin">
   <h1>Bugün neyi <span>seçeceksin?</span></h1>
   <div class="karusel" id="karusel">
-    <a class="slayt odak" href="#"><img src="img/kardan.webp" alt="" style="object-position:50% 35%"><div class="ic"><small>Yılbaşı özel · Test</small><h2>Seni kim tanıyor?</h2><span class="btn">Testini hazırla</span></div></a>
+    <a class="slayt odak dar" href="#"><img src="img/kardan.webp" alt=""><div class="ic"><small>Yılbaşı özel · Test</small><h2>Seni kim tanıyor?</h2><span class="btn">Testini hazırla</span></div></a>
     <a class="slayt" href="#"><img src="img/b-dune.webp" alt=""><div class="ic"><small>Ne izlesem?</small><h2>Bu akşama bir film</h2><span class="btn">Öneri al</span></div></a>
     <a class="slayt" href="#"><img src="img/kuzey2.webp" alt=""><div class="ic"><small>Günün ikilemi</small><h2>Kuzey ışıkları mı, tropik ada mı?</h2><span class="btn">Oy ver</span></div></a>
     <a class="slayt" href="#"><img src="img/sefer-b.webp" alt=""><div class="ic"><small>Dedektif oyunu · Bakımda</small><h2>Son Sefer</h2><span class="btn">Haber ver</span></div></a>

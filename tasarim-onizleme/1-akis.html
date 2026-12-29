@@ -24,7 +24,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .kucuk{font:600 12px/1.2 var(--govde);letter-spacing:.14em;text-transform:uppercase}
 
 /* üst çubuk */
-.ust{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;padding-top:max(14px,env(safe-area-inset-top))}
+.ust{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;padding-top:max(14px,env(safe-area-inset-top))}
+.ust.koyu{background:rgba(7,7,10,.9)}
 .logo{display:flex;align-items:center;gap:8px;font:800 19px/1 var(--baslik);font-stretch:80%;letter-spacing:.02em}
 .logo i{width:22px;height:22px;display:grid;place-items:center;background:var(--alev);clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
 .logo i::after{content:"";width:8px;height:8px;background:var(--zemin)}
@@ -134,6 +135,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .menu{display:flex}
   .cubuklar{left:48px;right:48px;top:84px}
   .kare .yazi{left:48px;bottom:64px;max-width:860px}
+  .kare.dar{background:#000}.kare.dar img{object-fit:contain;object-position:85% 50%}
   .kare::after{background:linear-gradient(90deg,rgba(7,7,10,.85) 0%,rgba(7,7,10,.35) 45%,rgba(7,7,10,0) 70%),linear-gradient(180deg,rgba(7,7,10,.5),rgba(7,7,10,0) 25%,rgba(7,7,10,0) 70%,var(--zemin))}
   .bolum{padding:110px 48px 0}
   .ikilem{margin:0;grid-template-rows:none;grid-template-columns:1fr 1fr;height:62vh;min-height:460px}
@@ -160,7 +162,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <section id="s1" class="vitrin" aria-label="Öne çıkanlar">
   <div class="cubuklar"><span class="simdi"><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
-  <article class="kare acik">
+  <article class="kare acik dar">
     <img src="img/kardan.webp" alt="">
     <div class="yazi"><p class="kucuk">Yılbaşı özel</p><h1 class="d">Seni kim<br>tanıyor?</h1><p>On soru hazırla, arkadaşına gönder. Her doğru cevapta kardan adamın biraz daha büyür.</p>
       <div class="eylem"><a class="btn" href="#">Testini hazırla <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
@@ -261,6 +263,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     fon.forEach(function(f,j){f.classList.toggle('acik',j==b.dataset.f)});
   }});
 
+  var ust=document.querySelector('.ust');addEventListener('scroll',function(){ust.classList.toggle('koyu',scrollY>innerHeight*.8)},{passive:true});
   var oy=[].slice.call(document.querySelectorAll('.oyun'));
   oy.forEach(function(o){
     function ac(e){if(!o.classList.contains('acik')){e&&e.preventDefault();oy.forEach(function(x){x.classList.toggle('acik',x===o)})}}
