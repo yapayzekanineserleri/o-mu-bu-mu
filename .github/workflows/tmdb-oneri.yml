@@ -36,7 +36,7 @@ jobs:
           npx playwright install --with-deps chromium
           (python3 -m http.server 8123 >/dev/null 2>&1 &)
           sleep 2
-          node tools/oneri-ekran.cjs
+          node tools/oneri-ekran.cjs || true
           node tools/canli-ekran.cjs || true
       - name: Değiştiyse kaydet
         run: |
