@@ -297,3 +297,20 @@ html[data-look="arena"] .foot .link{color:#fff}
 html[data-look="arena"] .bakim-git a{border-radius:0!important}
 html[data-look="arena"] .bakim-git a:first-child{background:#FFD43B!important;color:#0D0D12!important;border-color:#FFD43B!important}
 html[data-look="arena"] .bakim-git a:last-child{border-color:#fff!important;color:#fff!important}
+
+/* Ana sayfa: kategori fotoğrafları */
+.ar-mozaik .ar-k.kardan img{height:100%;object-fit:cover;object-position:59% 40%}
+.ar-mozaik .uzun img{object-position:50% 22%}
+.ar-mozaik .film img{object-position:50% 42%}
+.ar-mozaik .ar-k:not(.uzun,.genis,.buyuk){display:flex;flex-direction:column}
+.ar-mozaik .ar-k:not(.uzun,.genis,.buyuk) img{position:relative;flex:1;min-height:0;height:0;object-position:50% 53%}
+.ar-mozaik .ar-k.oyun img{object-position:58% 70%;filter:none}
+.ar-mozaik .ar-k:not(.uzun,.genis,.buyuk) .ar-et{position:relative;max-width:100%;flex:none}
+@media(max-width:899px){
+ .ar-mozaik{grid-auto-rows:auto;grid-template-rows:clamp(260px,78vw,420px) clamp(280px,78vw,440px) clamp(178px,49vw,320px) auto}
+ .ar-mozaik .ar-k.buyuk,.ar-mozaik .ar-k.uzun{grid-row:span 1}
+ .ar-mozaik .ar-k:not(.uzun,.genis,.buyuk) img{flex:auto;height:auto;aspect-ratio:1.38}
+ .ar-mozaik .ar-et{padding:8px 9px}
+ .ar-mozaik .ar-et small{font-size:12px}
+ .ar-mozaik .film img{object-position:50% 32%}
+}
