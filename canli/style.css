@@ -154,7 +154,29 @@ select:focus-visible, input:focus-visible, button:focus-visible, .btn:focus-visi
 .tag.me { color: #17123a; } .tag.them { color: #0b2019; }
 #lenBox { margin-top: 20px; }
 
-/* Arena (29 Aralık 2026): kâğıt zemin, kobalt vurgu, kare köşe, Unbounded başlık. Kurallar: ../DESIGN.md */
-:root{--night:#F3F1EB;--panel:#fff;--ink:#0D0D12;--muted:#55545C;--line:#DAD6CC;--accent:#2337FF;--accent-ink:#fff;--me:#2337FF;--them:#FF6A13;--soft:#E8E5DC;--font-display:"Unbounded","Arial Black",system-ui,sans-serif}
-h1{text-transform:none;font-size:clamp(34px,9.6vw,72px);line-height:1;letter-spacing:-.045em}
-*:not(.dot):not(.spinner):not(.aurora i){border-radius:0!important}
+/* Arena (29 Aralık 2026): kobalt sahne (Tanı sayfası gibi), limon ana düğme, kare köşe, Unbounded başlık. Kurallar: ../DESIGN.md */
+:root{--night:#2337FF;--panel:#1424C8;--ink:#fff;--muted:#ffffffcc;--line:#ffffff4d;--accent:#FFD43B;--accent-ink:#0D0D12;--me:#FFD43B;--them:#14C98A;--soft:#1424C8;--font-display:"Unbounded","Arial Black",system-ui,sans-serif}
+body,.aurora{background:#2337FF}
+.aurora i{display:none}
+h1{font-size:clamp(34px,9.6vw,72px);line-height:1;letter-spacing:-.045em}
+h1 span{border-radius:0}
+.back{border:2px solid #fff;color:#fff}
+.back:hover{background:#fff;color:#0D0D12;border-color:#fff}
+.card{background:#1424C8;border:0;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+select,input{background:#fff;color:#0D0D12;border-color:#fff}
+.seg button{background:transparent;color:#fff;border-color:#ffffff66}
+.seg button[aria-pressed="true"]{background:#FFD43B;color:#0D0D12;border-color:#FFD43B}
+.primary{background:#FFD43B;color:#0D0D12}
+.primary:hover{background:#fff}
+.choices{background:#0D0D12;gap:6px}
+.choice{background:#0D0D12;color:#fff}
+.choice:not(:disabled):hover{background:#1b1b24}
+.choice .art{background:#1424C8}
+.tag.me,.tag.them{color:#0D0D12}
+.verdict,.hist li{background:#1424C8}
+.verdict.same{background:#14C98A;color:#0D0D12}
+.verdict.diff{background:#FF6A13;color:#0D0D12}
+.hist li.d{background:#0D0D12}
+.dot{background:#14C98A}
+select:focus-visible,input:focus-visible,button:focus-visible,.btn:focus-visible,a:focus-visible{outline-color:#FFD43B}
+*:not(.dot):not(.spinner){border-radius:0!important}

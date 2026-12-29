@@ -203,7 +203,22 @@ input[type=text] { min-height: 52px; }
 .eksik { color: #ffcf9f; }
 
 /* Arena (29 Aralık 2026): kâğıt zemin, kobalt vurgu, kare köşe, Unbounded başlık. Kurallar: ../DESIGN.md */
-:root{--zemin:#F3F1EB;--kagit:#fff;--murekkep:#0D0D12;--soluk:#55545C;--cizgi:#DAD6CC;--yumusak:#E8E5DC;--vurgu:#2337FF;--vurgu-yazi:#fff;--a:#2337FF;--b:#FF6A13;--baslik:"Unbounded","Arial Black",system-ui,sans-serif}
-h1{text-transform:none;font-size:clamp(32px,8.4vw,66px);line-height:1;letter-spacing:-.045em}
+:root{color-scheme:light;--zemin:#F3F1EB;--kagit:#fff;--murekkep:#0D0D12;--soluk:#55545C;--cizgi:#DAD6CC;--yumusak:#E8E5DC;--vurgu:#2337FF;--vurgu-yazi:#fff;--a:#2337FF;--b:#FF6A13;--uyari:#B4300A;--baslik:"Unbounded","Arial Black",system-ui,sans-serif}
+body{background:#F3F1EB}
+h1{font-size:clamp(32px,8.4vw,66px);line-height:1;letter-spacing:-.045em}
+.bolum-baslik{font-size:clamp(22px,4vw,30px)}
 :focus-visible{outline-color:#FF6A13}
+.geri{border:2px solid #0D0D12;color:#0D0D12;font-weight:700}
+.geri:hover{background:#0D0D12;color:#fff}
+input[type=text],textarea,.ikon,.sablon,.setlerim li,.sik-duzen,.sonuc-liste li{background:#fff;border-color:#DAD6CC}
+.dugme{border-width:2px}
+.etiketcik.acik{background:#14C98A;color:#0D0D12}
+.switch{background:#B9B5AA}
+.toast{background:#0D0D12;color:#fff}.toast button{color:#FFD43B}
+.telefon{border-color:#0D0D12}
+.onizleme-katman{background:#0d0d12eb}
+.siklar{background:#0D0D12;gap:6px}
+.sk:nth-of-type(1) .sk-art.bos{background:#FFD43B}.sk:nth-of-type(2) .sk-art.bos{background:#14C98A}
+.sk:nth-of-type(n) .sk-harf{color:#0D0D12}
+.eksik{color:#B4300A}
 *:not(.dot):not(.spinner){border-radius:0!important}
