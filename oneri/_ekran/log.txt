@@ -1,10 +1,14 @@
-telefon sonuç: La Casa de Papel, Gibi, The Bear
-telefon başka: Ezel, Prison Break, Seinfeld
+telefon sonuç: La Casa de Papel, The Bear, Leyla ile Mecnun
+telefon başka: Ezel, Erşan Kuneri, Lupin
 telefon ruh filtresi başlık: 😂 Gülmek istiyorum: 1.633 yapım
-telefon sahne: The Imitation Game, Schindler's List, Peaky Blinders
-telefon hatalar: []
-bilgisayar sonuç: La Casa de Papel, Erşan Kuneri, The Bear
-bilgisayar başka: Leyla ile Mecnun, Ezel, Prison Break
+telefon sahne: Titanic, Selvi Boylum Al Yazmalım, The Notebook
+telefon site ana kapılar: Beni ne kadar tanıyorsun? | Anketler | Testler | Ne izlesem? YENİ | Oyunlar BETA
+telefon Ne izlesem kapısı: http://localhost:8123/oneri/
+telefon hatalar: ["Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'http://localhost:8123' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The 'Access-Control-Allow-Origin' header has a value 'http://localhost' that is not equal to the supplied origin.","Failed to load resource: net::ERR_FAILED"]
+bilgisayar sonuç: La Casa de Papel, The Bear, Prison Break
+bilgisayar başka: Ezel, Gibi, Leyla ile Mecnun
 bilgisayar ruh filtresi başlık: 😂 Gülmek istiyorum: 1.633 yapım
-bilgisayar sahne: Harry Potter and the Philosopher's Stone, How to Train Your Dragon, The Lord of the Rings: The Fellowship of the Ring
-bilgisayar hatalar: []
+bilgisayar sahne: Kingdom, Get Out, A Quiet Place
+bilgisayar site ana kapılar: Beni ne kadar tanıyorsun? | Anketler | Testler | Ne izlesem? YENİ | Oyunlar BETA
+bilgisayar Ne izlesem kapısı: http://localhost:8123/oneri/
+bilgisayar hatalar: ["Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'http://localhost:8123' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The 'Access-Control-Allow-Origin' header has a value 'http://localhost' that is not equal to the supplied origin.","Failed to load resource: net::ERR_FAILED"]
