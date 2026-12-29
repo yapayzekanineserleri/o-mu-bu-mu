@@ -13,3 +13,8 @@ li{display:flex;justify-content:space-between;padding:12px 14px;margin-bottom:6p
 li b{color:#FFD43B}
 button{min-height:48px;margin:0 0 20px;padding:0 20px;border:0;background:#FFD43B;color:#0D0D12;font:700 16px Onest,sans-serif;cursor:pointer}
 button:focus-visible{outline:3px solid #F3F1EB;outline-offset:3px}
+dl{display:grid;grid-template-columns:2fr 3fr;gap:6px;margin:24px 0 6px}
+dl div{padding:14px;background:#F3F1EB;color:#0D0D12;min-width:0}
+dt{font-size:15px}
+dd{margin:4px 0 0;font:800 clamp(17px,5.3vw,38px)/1.1 Unbounded,Onest,sans-serif}
+dl+ul{margin-top:6px}

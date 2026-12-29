@@ -10,13 +10,18 @@ const SAATLIK_OY = 400, TOPLU_EN_FAZLA = 40;
 const BOLUMLER = ['ana', 'oneri', 'gun', 'tani', 'canli', 'set'], ANLIK_SN = 100;
 const PANEL_OZET = 'b1eab01a4dac5c80e86009bebdf0dc65e43382eadaf90dc792263c2880a4b1bf'; // yönetici bağlantısındaki anahtarın SHA-256 özeti (anahtarın kendisi burada yok)
 
+// Bu sayaç açılmadan önceki ziyaretler (Cloudflare ziyaretçi panelinden, 29 Aralık 2026 saat 20.00; bugün 173, önceki günler yaklaşık 160).
+const ONCEKI = { gun: '2026-12-29', bugun: 173, toplam: 333 };
+const gunTR = () => new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10); // İstanbul günü
+
 let ready = null;
 function schema(db) {
   return ready ||= db.batch([
     db.prepare('CREATE TABLE IF NOT EXISTS oylar (q TEXT PRIMARY KEY, a INTEGER NOT NULL DEFAULT 0, b INTEGER NOT NULL DEFAULT 0)'),
     db.prepare('CREATE TABLE IF NOT EXISTS sinir (anahtar TEXT PRIMARY KEY, n INTEGER NOT NULL, saat INTEGER NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS tuz (saat INTEGER PRIMARY KEY, t TEXT NOT NULL)'),
-    db.prepare('CREATE TABLE IF NOT EXISTS anlik (i TEXT PRIMARY KEY, b TEXT NOT NULL, z INTEGER NOT NULL) WITHOUT ROWID')
+    db.prepare('CREATE TABLE IF NOT EXISTS anlik (i TEXT PRIMARY KEY, b TEXT NOT NULL, z INTEGER NOT NULL) WITHOUT ROWID'),
+    db.prepare('CREATE TABLE IF NOT EXISTS ziyaret (g TEXT PRIMARY KEY, n INTEGER NOT NULL) WITHOUT ROWID')
   ]).catch(e => { ready = null; throw e; });
 }
 function headers(origin) {
@@ -72,17 +77,18 @@ export default {
         }
         return json(origin, { a: r.a, b: r.b });
       }
-      // POST /v1/burada { i, b } → 204 (gövde text/plain gelir, böylece tarayıcı fazladan ön istek atmaz)
+      // POST /v1/burada { i, b, y? } → 204, y: 1 siteye yeni geliş (gövde text/plain gelir, böylece tarayıcı fazladan ön istek atmaz)
       if (req.method === 'POST' && url.pathname === '/v1/burada') {
         if (!ORIGINS.includes(origin)) return json(origin, { hata: 'İzin yok.' }, 403);
         let x; try { x = await req.json(); } catch { x = {}; }
         const i = String(x && x.i || ''), b = x && x.b, simdi = Math.floor(Date.now() / 1000);
         if (!/^[0-9a-f]{16}$/.test(i) || !BOLUMLER.includes(b)) return json(origin, { hata: 'Geçersiz istek.' }, 400);
         await env.DB.prepare('INSERT INTO anlik (i, b, z) VALUES (?1, ?2, ?3) ON CONFLICT(i) DO UPDATE SET b = ?2, z = ?3').bind(i, b, simdi).run();
+        if (x.y === 1) await env.DB.prepare('INSERT INTO ziyaret (g, n) VALUES (?1, 1) ON CONFLICT(g) DO UPDATE SET n = n + 1').bind(gunTR()).run();
         if (Math.random() < 0.05) await env.DB.prepare('DELETE FROM anlik WHERE z < ?1').bind(simdi - ANLIK_SN).run();
         return new Response(null, { status: 204, headers: headers(origin) });
       }
-      // POST /v1/anlik { k } → { toplam, bolum: { ana: 3, ... } } (yalnızca yönetici anahtarıyla)
+      // POST /v1/anlik { k } → { toplam, bolum: { ana: 3, ... }, bugun, hepsi } (yalnızca yönetici anahtarıyla)
       if (req.method === 'POST' && url.pathname === '/v1/anlik') {
         let x; try { x = await req.json(); } catch { x = {}; }
         const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(x && x.k || '')));
@@ -91,7 +97,8 @@ export default {
         await env.DB.prepare('DELETE FROM anlik WHERE z < ?1').bind(sinir).run();
         const r = await env.DB.prepare('SELECT b, COUNT(*) AS n FROM anlik GROUP BY b').all();
         let toplam = 0; for (const s of r.results || []) { bolum[s.b] = s.n; toplam += s.n; }
-        return json(origin, { toplam, bolum });
+        const g = gunTR(), z = await env.DB.prepare('SELECT COALESCE(SUM(n), 0) AS h, COALESCE(SUM(CASE WHEN g = ?1 THEN n END), 0) AS b FROM ziyaret').bind(g).first();
+        return json(origin, { toplam, bolum, bugun: z.b + (g === ONCEKI.gun ? ONCEKI.bugun : 0), hepsi: z.h + ONCEKI.toplam });
       }
       return json(origin, { hata: 'Bulunamadı.' }, 404);
     } catch (e) {

@@ -18,6 +18,7 @@ async function bak() {
     if (!r.ok) throw 0;
     const v = await r.json(); $("kopya").hidden = false;
     $("sayi").textContent = v.toplam.toLocaleString("tr-TR");
+    $("bugun").textContent = v.bugun.toLocaleString("tr-TR"); $("hepsi").textContent = v.hepsi.toLocaleString("tr-TR");
     $("durum").textContent = "Son güncelleme: " + new Date().toLocaleTimeString("tr-TR");
     $("bolumler").replaceChildren(...Object.entries(v.bolum).sort((a, b) => b[1] - a[1]).map(([b, n]) => {
       const l = document.createElement("li"), s = document.createElement("span"), t = document.createElement("b");
