@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0A09">
+<title>Yön B · Gece Seansı — YZEAnket tasarım önizlemesi</title>
+<meta name="claude:search" content="YZEAnket sitesi için üç tasarım yönü önizlemesi: gazete tarzı Matbaa, sinema tarzı Gece Seansı ve renkli Çarşı. Her yön ana sayfa, anket, film önerisi, test sonucu ve oyunlar ekranlarını gösterir. Telefon boylarında yan yana karşılaştırma sayfası vardır.">
+<link rel="stylesheet" href="yazi.css">
+<style>
+:root{
+  --gece:#0B0A09; --gece-2:#16140F; --kemik:#EDE6D6; --soluk:#8E8676; --kehribar:#E0313F;
+  --dar:"Big Shoulders","Arial Narrow",sans-serif; --govde:"Onest",system-ui,sans-serif;
+  --kenar:clamp(16px,4.4vw,56px); --yavas:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--gece);color:var(--kemik);-webkit-text-size-adjust:100%}
+body{font:400 16px/1.5 var(--govde);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.kucuk{font:700 12px/1.2 var(--dar);letter-spacing:.22em;text-transform:uppercase}
+.ekran{min-height:100svh;position:relative;overflow:hidden}
+.ekran-adi{position:absolute;right:var(--kenar);bottom:12px;color:var(--soluk);z-index:5}
+.serit{position:absolute;left:0;right:0;height:max(28px,4svh);background:var(--gece);z-index:3}
+.serit.ust{top:0}.serit.alt{bottom:0}
+
+/* ---------- 1 · Ana sayfa: afiş + seans programı ---------- */
+.perde{position:relative;min-height:78svh;display:grid;align-content:end;padding:0 var(--kenar) 48px}
+.perde>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.perde::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.55),transparent 30%,transparent 45%,rgba(11,10,9,.96))}
+.perde>*:not(img){position:relative;z-index:2}
+.ust-bar{position:absolute;top:max(28px,4svh);left:var(--kenar);right:var(--kenar);display:flex;justify-content:space-between;align-items:center;z-index:4;padding-top:12px}
+.ust-bar img{width:30px;height:30px;border-radius:50%}
+.ust-bar nav{display:flex;gap:18px}
+.perde .tur{color:var(--kehribar)}
+.perde h1{font:800 clamp(56px,17vw,190px)/.8 var(--dar);text-transform:uppercase;letter-spacing:-.01em;margin:10px 0 14px;max-width:9ch}
+.perde p{max-width:34ch;color:#d8d0bf}
+.oynat{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px 0 18px;margin-top:18px;background:var(--kehribar);color:#fff;font:800 18px var(--dar);letter-spacing:.12em;text-transform:uppercase;justify-self:start;transition:transform .15s var(--yavas),box-shadow .3s}
+.oynat::before{content:"";width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.oynat:hover{box-shadow:0 0 0 6px rgba(224,49,63,.3)}
+.oynat:active{transform:scale(.97)}
+.program{padding:18px var(--kenar) 64px}
+.program h2{color:var(--soluk);padding-bottom:10px;border-bottom:1px solid #2b2822}
+.seans{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #2b2822;transition:padding .25s var(--yavas)}
+.seans:hover{padding-left:8px}
+.seans .saat{font:800 24px var(--dar);color:var(--kehribar)}
+.seans h3{font:800 clamp(28px,7vw,44px)/.9 var(--dar);text-transform:uppercase}
+.seans p{color:var(--soluk);font-size:14px;margin-top:2px}
+.seans .kol{font:700 12px var(--dar);letter-spacing:.18em;color:var(--soluk);text-align:right}
+.seans.kapali h3{color:#59534a}
+@media (min-width:900px){
+  .ekran#s1{display:grid;grid-template-columns:1.5fr 1fr}
+  .perde{min-height:100svh}
+  .program{padding-top:max(60px,8svh);border-left:1px solid #2b2822}
+}
+
+/* ---------- 2 · Anket: bölünmüş perde ---------- */
+.bolunmus{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr}
+@media (min-width:700px){.bolunmus{grid-template-rows:none;grid-template-columns:1fr 1fr}}
+.yan{all:unset;position:relative;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;display:grid;align-content:end;padding:20px var(--kenar) 56px}
+.yan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--yavas),filter .6s,opacity .6s}
+.yan::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(11,10,9,.85));transition:background .6s}
+.yan>*:not(img){position:relative;z-index:2}
+.yan .harf{font:800 14px var(--dar);letter-spacing:.3em;color:var(--kehribar)}
+.yan .ad{font:800 clamp(30px,8vw,64px)/.9 var(--dar);text-transform:uppercase;max-width:11ch;margin-top:6px}
+.yan .yuzde{font:800 0/1 var(--dar);color:var(--kemik);transition:font-size .6s var(--yavas);font-variant-numeric:tabular-nums}
+.yan:focus-visible{outline:3px solid var(--kehribar);outline-offset:-3px}
+.bolunmus:hover .yan:not(:hover) img{filter:brightness(.7)}
+.bolunmus.secildi .yan{cursor:default}
+.bolunmus.secildi .yan:not(.secim) img{filter:grayscale(1) brightness(.35)}
+.bolunmus.secildi .yan.secim img{transform:scale(1.06)}
+.bolunmus.secildi .yuzde{font-size:clamp(64px,18vw,180px)}
+.bolunmus.secildi .yan:not(.secim) .yuzde{color:var(--soluk)}
+.soru-bant{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:4;text-align:center;pointer-events:none;padding:0 var(--kenar)}
+@media (min-width:700px){.soru-bant{top:max(52px,8svh);transform:none}}
+.soru-bant h2{display:inline-block;background:var(--gece);padding:10px 16px;font:800 clamp(22px,5.6vw,44px)/1 var(--dar);text-transform:uppercase;letter-spacing:.02em;transition:opacity .4s}
+.soru-bant .kucuk{display:block;color:var(--kehribar);margin-bottom:6px}
+.bolunmus.secildi~.soru-bant h2{opacity:.0}
+
+/* ---------- 3 · Ne izlesem ---------- */
+.sinema{padding:0 0 64px}
+.sinema .kahraman{position:relative;aspect-ratio:2.39/1;min-height:300px;display:grid;align-content:end;padding:0 var(--kenar) 22px}
+.sinema .kahraman img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sinema .kahraman::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,9,.9),transparent 70%),linear-gradient(transparent 50%,var(--gece))}
+.sinema .kahraman>*:not(img){position:relative;z-index:2}
+.sinema h2{font:800 clamp(44px,12vw,120px)/.85 var(--dar);text-transform:uppercase;max-width:10ch}
+.sinema .kahraman p{max-width:36ch;color:#d8d0bf;margin-top:8px}
+.jenerik{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;color:var(--soluk)}
+.serit-baslik{display:flex;justify-content:space-between;align-items:baseline;padding:26px var(--kenar) 12px}
+.serit-baslik h3{font:800 26px var(--dar);text-transform:uppercase;letter-spacing:.04em}
+.raf{display:flex;gap:12px;overflow-x:auto;padding:0 var(--kenar);scroll-snap-type:x mandatory;scrollbar-width:none}
+.raf::-webkit-scrollbar{display:none}
+.raf a{flex:0 0 clamp(120px,32vw,180px);scroll-snap-align:start;position:relative}
+.raf img{width:100%;aspect-ratio:2/3;object-fit:cover;background:#1d1a15;transition:transform .35s var(--yavas),box-shadow .35s}
+.raf a:hover img{transform:scale(1.04);box-shadow:0 0 0 2px var(--kehribar)}
+.raf b{display:block;margin-top:8px;font:700 15px var(--dar);letter-spacing:.06em;text-transform:uppercase}
+.raf .no{position:absolute;left:-4px;bottom:22px;font:800 76px/.8 var(--dar);color:var(--gece);-webkit-text-stroke:1.5px var(--kemik)}
+
+/* ---------- 4 · Sen kimsin: film afişi ---------- */
+.afis{position:absolute;inset:0;display:grid;align-content:end;padding:0 var(--kenar) 64px;text-align:center;justify-items:center}
+.afis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.afis::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,10,9,.35),transparent 30%,rgba(11,10,9,.25) 50%,var(--gece) 92%)}
+.afis>*:not(img){position:relative;z-index:2}
+.afis .sunar{color:var(--kehribar)}
+.afis h2{font:800 clamp(72px,22vw,220px)/.78 var(--dar);text-transform:uppercase;letter-spacing:-.01em;margin:10px 0}
+.afis p{max-width:34ch;color:#e4dccb}
+.afis .kunye{margin-top:18px;font:600 11px/1.6 var(--dar);letter-spacing:.2em;text-transform:uppercase;color:var(--soluk);max-width:42ch}
+.afis .dugmeler{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+.ince{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border:1px solid var(--kemik);font:800 16px var(--dar);letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- 5 · Oyunlar: fragman ---------- */
+.fragman{position:absolute;inset:0;display:grid;align-content:center;justify-items:start;padding:0 var(--kenar)}
+.fragman>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.8)}
+.fragman>*:not(img){position:relative;z-index:2}
+.fragman .yakinda{font:800 clamp(18px,4vw,28px) var(--dar);letter-spacing:.5em;color:var(--kehribar)}
+.fragman h2{font:800 clamp(70px,20vw,210px)/.8 var(--dar);text-transform:uppercase;margin:12px 0}
+.fragman p{max-width:32ch;color:#d8d0bf}
+.fragman .diger{display:flex;gap:22px;margin-top:22px;color:var(--soluk)}
+
+@media (prefers-reduced-motion:no-preference){
+  .perde>img{animation:yaklas 14s linear both}
+  @keyframes yaklas{from{transform:scale(1.08)}}
+  .fragman h2{animation:titre 3.2s steps(1) infinite}
+  @keyframes titre{0%,100%{opacity:1}92%{opacity:.6}94%{opacity:1}96%{opacity:.75}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1 · Ana sayfa -->
+<section class="ekran" id="s1" aria-label="Ana sayfa">
+  <div class="perde">
+    <img src="img/kardan.webp" alt="">
+    <div class="ust-bar"><img src="img/robot.webp" alt="YZEAnket"><nav class="kucuk"><a href="#s2">Anket</a><a href="#s4">Test</a><a href="#s3">Film</a></nav></div>
+    <span class="kucuk tur">Bu gece · Yılbaşı özel</span>
+    <h1>Seni kim tanıyor?</h1>
+    <p>On soru hazırla, arkadaşına gönder. Her doğru cevapta kardan adamın biraz daha büyür.</p>
+    <a class="oynat" href="#s4">Başlat</a>
+  </div>
+  <div class="program">
+    <h2 class="kucuk">Seans programı</h2>
+    <a class="seans" href="#s2"><span class="saat">01</span><div><h3>Anketler</h3><p>432 ikilem, turnuvalar</p></div><span class="kol">Salon 1</span></a>
+    <a class="seans" href="#s4"><span class="saat">02</span><div><h3>Sen kimsin?</h3><p>10 test, her biri 16 soru</p></div><span class="kol">Salon 2</span></a>
+    <a class="seans" href="#s3"><span class="saat">03</span><div><h3>Ne izlesem?</h3><p>31 bin film ve dizi</p></div><span class="kol">Salon 3</span></a>
+    <a class="seans" href="#s4"><span class="saat">04</span><div><h3>İkimiz</h3><p>Uyum testi, canlı oda</p></div><span class="kol">Salon 4</span></a>
+    <a class="seans kapali" href="#s5"><span class="saat">05</span><div><h3>Oyunlar</h3><p>Bakımda, yakında</p></div><span class="kol">Kapalı</span></a>
+  </div>
+  <span class="ekran-adi kucuk">Ana sayfa</span>
+</section>
+
+<!-- 2 · Anket -->
+<section class="ekran" id="s2" aria-label="Anket">
+  <div class="bolunmus" id="ikili">
+    <button class="yan" data-y="62"><img src="img/peri.webp" alt=""><span class="harf">O</span><span class="yuzde">62%</span><span class="ad">Kapadokya, balonların altı</span></button>
+    <button class="yan" data-y="38"><img src="img/kuzey.webp" alt=""><span class="harf">Bu</span><span class="yuzde">38%</span><span class="ad">Kuzey ışıkları, karlı kulübe</span></button>
+  </div>
+  <div class="soru-bant"><span class="kucuk">Manzara · 3 / 10</span><h2>Bir sabah nerede uyanmak istersin?</h2></div>
+  <span class="ekran-adi kucuk">Anket</span>
+</section>
+
+<!-- 3 · Ne izlesem -->
+<section class="ekran sinema" id="s3" aria-label="Ne izlesem">
+  <div class="kahraman">
+    <img src="img/t-gambit.webp" alt="The Queen's Gambit sahnesi">
+    <span class="kucuk" style="color:var(--kehribar)">Bu akşamın seçkisi</span>
+    <h2>The Queen's Gambit</h2>
+    <p>Yetimhanede satranç öğrenen bir kızın dünyanın en iyileriyle yarışma yolculuğu.</p>
+    <div class="jenerik kucuk"><span>Dizi</span><span>2020</span><span>7 bölüm</span><span>Netflix</span></div>
+    <a class="oynat" href="#s3">İncele</a>
+  </div>
+  <div class="serit-baslik"><h3>Bu hafta en çok seçilenler</h3><span class="kucuk" style="color:var(--soluk)">31.783 yapım</span></div>
+  <div class="raf">
+    <a href="#s3"><img src="img/t-inception.webp" alt=""><b>Inception</b></a>
+    <a href="#s3"><img src="img/t-sahsiyet.webp" alt=""><b>Şahsiyet</b></a>
+    <a href="#s3"><img src="img/t-parasite.webp" alt=""><b>Parasite</b></a>
+    <a href="#s3"><img src="img/t-dark.webp" alt=""><b>Dark</b></a>
+    <a href="#s3"><img src="img/t-chihiro.webp" alt=""><b>Ruhların Kaçışı</b></a>
+    <a href="#s3"><img src="img/t-ezel.webp" alt=""><b>Ezel</b></a>
+  </div>
+  <span class="ekran-adi kucuk">Ne izlesem?</span>
+</section>
+
+<!-- 4 · Sen kimsin -->
+<section class="ekran" id="s4" aria-label="Sen kimsin sonucu">
+  <div class="afis">
+    <img src="img/vapur.webp" alt="">
+    <span class="kucuk sunar">Hangi Türk şehrisin? · Sonucun</span>
+    <h2>İstanbul</h2>
+    <p>Hiç durmayan, her köşesinden ayrı bir hikâye çıkan birisin. Kalabalığı da sever, bir vapurda martıları izlemeyi de.</p>
+    <div class="kunye">Başrolde sen · 16 soru · Yönetmen: senin cevapların · Müzik: vapur düdüğü</div>
+    <div class="dugmeler"><a class="oynat" href="#s4">Story'de paylaş</a><a class="ince" href="#s4">Tekrar çöz</a></div>
+  </div>
+  <span class="ekran-adi kucuk">Sen kimsin?</span>
+</section>
+
+<!-- 5 · Oyunlar -->
+<section class="ekran" id="s5" aria-label="Oyunlar">
+  <div class="fragman">
+    <img src="img/sefer.webp" alt="Gece vakti boş vapur iskelesi">
+    <span class="yakinda">Yakında</span>
+    <h2>Son Sefer</h2>
+    <p>Gece yarısını yirmi geçe, boş bir iskelede tek bir yolcu kaldı. Oyunlar şu an bakımda, yakında geri dönüyor.</p>
+    <div class="diger kucuk"><span>Dosya Açık</span><span>Son Kayıt</span></div>
+  </div>
+  <div class="serit ust"></div><div class="serit alt"></div>
+  <span class="ekran-adi kucuk">Oyunlar</span>
+</section>
+
+<script>
+(function(){
+  var k=document.getElementById('ikili');
+  k.addEventListener('click',function(e){
+    var b=e.target.closest('.yan'); if(!b||k.classList.contains('secildi'))return;
+    b.classList.add('secim'); k.classList.add('secildi');
+  });
+})();
+</script>
+</body>
+</html>

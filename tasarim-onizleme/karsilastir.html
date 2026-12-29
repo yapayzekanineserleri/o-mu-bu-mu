@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telefon boylarında karşılaştırma</title>
+<meta name="claude:search" content="YZEAnket sitesi için üç tasarım yönü önizlemesi: gazete tarzı Matbaa, sinema tarzı Gece Seansı ve renkli Çarşı. Her yön ana sayfa, anket, film önerisi, test sonucu ve oyunlar ekranlarını gösterir. Telefon boylarında yan yana karşılaştırma sayfası vardır.">
+<style>
+body{margin:0;background:#2a2a2a;color:#eee;font:14px/1.4 system-ui,sans-serif}
+header{padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;background:#1b1b1b;z-index:2}
+header a,header button{color:#eee;background:#333;border:1px solid #555;padding:6px 10px;cursor:pointer;font:inherit;text-decoration:none}
+header .on{background:#eee;color:#111}
+.sira{display:flex;gap:18px;padding:18px;overflow-x:auto;align-items:flex-start}
+.tel{flex:0 0 auto}
+.tel p{margin:0 0 6px;font-weight:600}
+iframe{border:0;background:#fff;height:740px;display:block}
+</style></head><body>
+<header>
+<b>Yön:</b>
+<button data-y="a-matbaa.html">A · Matbaa</button>
+<button data-y="b-gece-seansi.html">B · Gece Seansı</button>
+<button data-y="c-carsi.html">C · Çarşı</button>
+<b style="margin-left:12px">Ekran:</b>
+<button data-e="s1">Ana sayfa</button><button data-e="s2">Anket</button><button data-e="s3">Ne izlesem</button><button data-e="s4">Sen kimsin</button><button data-e="s5">Oyunlar</button>
+</header>
+<div class="sira" id="sira"></div>
+<script>
+var q=new URLSearchParams(location.search),yon=q.get('yon')||'a-matbaa.html',ekran=q.get('ekran')||'s1';
+var boy=[320,360,375,390,412,430],s=document.getElementById('sira');
+function ciz(){s.innerHTML='';boy.forEach(function(w){var d=document.createElement('div');d.className='tel';d.innerHTML='<p>'+w+' px</p><iframe style="width:'+w+'px" src="'+yon+'#'+ekran+'"></iframe>';s.appendChild(d)});
+document.querySelectorAll('header button').forEach(function(b){b.classList.toggle('on',b.dataset.y===yon||b.dataset.e===ekran)})}
+document.querySelector('header').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.y)yon=b.dataset.y;if(b.dataset.e)ekran=b.dataset.e;history.replaceState(0,'','?yon='+yon+'&ekran='+ekran);ciz()});
+ciz();
+</script></body></html>

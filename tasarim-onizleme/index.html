@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YZEAnket · Üç tasarım yönü</title>
+<meta name="claude:search" content="YZEAnket sitesi için üç tasarım yönü önizlemesi: gazete tarzı Matbaa, sinema tarzı Gece Seansı ve renkli Çarşı. Her yön ana sayfa, anket, film önerisi, test sonucu ve oyunlar ekranlarını gösterir. Telefon boylarında yan yana karşılaştırma sayfası vardır.">
+<link rel="stylesheet" href="yazi.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 "Onest",system-ui,sans-serif;background:#efeae2;color:#17140f;padding:clamp(16px,4vw,48px)}
+h1{font:800 clamp(34px,7vw,64px)/.95 "Fraunces",serif;letter-spacing:-.03em;max-width:14ch}
+.giris{max-width:52ch;margin:14px 0 28px;color:#555}
+.yonler{display:grid;gap:18px}
+@media(min-width:900px){.yonler{grid-template-columns:repeat(3,1fr)}}
+.yon{display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:inherit;border:1px solid #17140f;background:#fff}
+.yon .ust{height:220px;display:grid;align-content:end;padding:16px}
+.yon .alt{padding:16px;display:grid;gap:8px;align-content:start}
+.yon h2{font-size:22px}
+.yon .linkler{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.yon .linkler a{border:1px solid #17140f;padding:8px 12px;text-decoration:none;color:inherit;font-weight:600}
+.a .ust{background:#F3F2EE;font:900 58px/.8 "Fraunces",serif;letter-spacing:-.04em;border-bottom:4px double #17140f}
+.a .ust span{color:#D7141A;font-style:italic;font-weight:500}
+.b .ust{background:#0B0A09 url(img/sinema.webp) center/cover;color:#EDE6D6;font:800 64px/.8 "Big Shoulders",sans-serif;text-transform:uppercase;box-shadow:inset 0 -120px 80px -40px #0B0A09}
+.b .ust span{color:#E0313F}
+.c .ust{background:#FFF4E0;font:900 46px/.85 "Archivo",sans-serif;font-stretch:125%;text-transform:uppercase;color:#1E1A3A}
+.c .ust span{background:#F4B400;border:2.5px solid #1E1A3A;box-shadow:5px 5px 0 #1E1A3A;padding:0 8px;justify-self:start;margin-top:8px;color:#E63950}
+</style></head><body>
+<h1>YZEAnket için üç tasarım yönü</h1>
+<p class="giris">Üçü de aynı beş ekranı gösteriyor: ana sayfa, bir anket, Ne izlesem, bir Sen kimsin sonucu ve oyunlar. Ankette bir fotoğrafa dokunarak seçim hareketini deneyebilirsin. Yüzdeler örnek.</p>
+<div class="yonler">
+<div class="yon a"><div class="ust">Matbaa <span>Gazetesi</span></div><div class="alt"><h2>A · Matbaa</h2><p>Türk gazete ve dergi geleneği. Kâğıt rengi zemin, iri tırnaklı başlıklar, ince sütun çizgileri, mühür kırmızısı. Sakin, akıllı, okunaklı.</p><div class="linkler"><a href="a-matbaa.html">Aç</a><a href="karsilastir.html?yon=a-matbaa.html">Telefon boyları</a></div></div></div>
+<div class="yon b"><div class="ust">Gece <span>Seansı</span></div><div class="alt"><h2>B · Gece Seansı</h2><p>Sinema salonu. Simsiyah zemin, tam ekran fotoğraflar, dar ve uzun afiş harfleri, kehribar ışık. Seçim yapınca seçtiğin taraf aydınlanıyor, öbürü kararıyor.</p><div class="linkler"><a href="b-gece-seansi.html">Aç</a><a href="karsilastir.html?yon=b-gece-seansi.html">Telefon boyları</a></div></div></div>
+<div class="yon c"><div class="ust">Çarşı <span>O mu bu mu?</span></div><div class="alt"><h2>C · Çarşı</h2><p>Renkli, oyunbaz, elle tutulur. Krem zemin, kalın çerçeveler, basınca içeri gömülen düğmeler, nar kırmızısı, turkuaz ve hardal. Seçtiğin bilete mühür basılıyor.</p><div class="linkler"><a href="c-carsi.html">Aç</a><a href="karsilastir.html?yon=c-carsi.html">Telefon boyları</a></div></div></div>
+</div>
+</body></html>
