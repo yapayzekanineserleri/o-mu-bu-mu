@@ -167,7 +167,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="mozaik">
     <a class="k buyuk kesik" href="#"><img src="img/kardan.webp" alt="" style="object-position:50% 30%"><span class="rozet">YILBAŞI</span><span class="et mn"><b>Seni kim tanıyor?</b><small>10 soru hazırla, kardan adamını büyüt</small></span></a>
     <a class="k uzun kesik" href="#"><img src="img/peri.webp" alt=""><span class="et kb"><b>Anketler</b><small>432 ikilem</small></span></a>
-    <a class="k kesik" href="#"><img src="img/sehir.webp" alt=""><span class="et mr"><b>Sen kimsin?</b></span></a>
+    <a class="k uzun kesik" href="#"><img src="img/sehir.webp" alt=""><span class="et mr"><b>Sen kimsin?</b></span></a>
     <a class="k genis kesik" href="#"><img src="img/uzay.webp" alt=""><span class="et nn"><b>Hikâyeni seç</b><small>Her seçim başka bir son</small></span></a>
     <a class="k kesik" href="#"><img src="img/lahmacun.webp" alt=""><span class="et lm"><b>Turnuva</b></span></a>
     <a class="k kesik" href="#"><img src="img/tropik.webp" alt=""><span class="et mr"><b>Canlı oda</b></span></a>
@@ -186,7 +186,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="sayilar">
     <div class="sayi kesik"><b data-n="432">0</b><span>ikilem</span></div>
     <div class="sayi kesik"><b data-n="18">0</b><span>konu</span></div>
-    <div class="sayi kesik"><b data-n="64">0</b><span>% çay dedi. Kahveciler geride.</span><div class="cubuk"><i style="--w:64%"></i></div></div>
+    <div class="sayi kesik"><b data-n="64" data-on="%">%0</b><span>çay dedi. Kahveciler geride.</span><div class="cubuk"><i style="--w:64%"></i></div></div>
   </div>
 </section>
 
@@ -229,7 +229,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   };
 
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
-    e.target.querySelectorAll('[data-n]').forEach(function(b){var n=+b.dataset.n,t0=performance.now();(function adim(t){var p=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('tr-TR');if(p<1)requestAnimationFrame(adim)})(t0)});
+    e.target.querySelectorAll('[data-n]').forEach(function(b){var n=+b.dataset.n,t0=performance.now();(function adim(t){var p=Math.max(0,Math.min(1,(t-t0)/1100));b.textContent=(b.dataset.on||"")+Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('tr-TR');if(p<1)requestAnimationFrame(adim)})(t0)});
     e.target.querySelectorAll('.cubuk i').forEach(function(i){i.style.width=i.style.getPropertyValue('--w')});io.unobserve(e.target)})},{threshold:.3});
   io.observe(document.querySelector('.sayilar'));
 })();
