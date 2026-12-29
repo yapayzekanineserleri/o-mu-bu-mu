@@ -1,33 +1,57 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YZEAnket · Üç tasarım yönü</title>
-<meta name="claude:search" content="YZEAnket sitesi için üç tasarım yönü önizlemesi: gazete tarzı Matbaa, sinema tarzı Gece Seansı ve renkli Çarşı. Her yön ana sayfa, anket, film önerisi, test sonucu ve oyunlar ekranlarını gösterir. Telefon boylarında yan yana karşılaştırma sayfası vardır.">
+<title>YZEAnket · Üç ana sayfa tasarımı</title>
+<meta name="claude:search" content="YZEAnket için birbirinden farklı üç ana sayfa tasarımı: karanlık ve sinematik Akış, renkli ve oyun gibi Arena, aydınlık ve sakin Galeri. Her biri telefon ve bilgisayarda açılabilir, telefon boylarında yan yana karşılaştırılabilir.">
 <link rel="stylesheet" href="yazi.css">
 <style>
 *{box-sizing:border-box;margin:0}
-body{font:16px/1.5 "Onest",system-ui,sans-serif;background:#efeae2;color:#17140f;padding:clamp(16px,4vw,48px)}
-h1{font:800 clamp(34px,7vw,64px)/.95 "Fraunces",serif;letter-spacing:-.03em;max-width:14ch}
-.giris{max-width:52ch;margin:14px 0 28px;color:#555}
+body{font:16px/1.5 "Onest",system-ui,sans-serif;background:#161618;color:#f2f2f0;padding:clamp(18px,4vw,48px)}
+h1{font:700 clamp(30px,6vw,54px)/1.02 "Onest",sans-serif;letter-spacing:-.03em;max-width:18ch}
+.giris{max-width:56ch;margin:14px 0 28px;color:#a9a9ad}
 .yonler{display:grid;gap:18px}
-@media(min-width:900px){.yonler{grid-template-columns:repeat(3,1fr)}}
-.yon{display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:inherit;border:1px solid #17140f;background:#fff}
-.yon .ust{height:220px;display:grid;align-content:end;padding:16px}
-.yon .alt{padding:16px;display:grid;gap:8px;align-content:start}
-.yon h2{font-size:22px}
-.yon .linkler{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.yon .linkler a{border:1px solid #17140f;padding:8px 12px;text-decoration:none;color:inherit;font-weight:600}
-.a .ust{background:#F3F2EE;font:900 58px/.8 "Fraunces",serif;letter-spacing:-.04em;border-bottom:4px double #17140f}
-.a .ust span{color:#D7141A;font-style:italic;font-weight:500}
-.b .ust{background:#0B0A09 url(img/sinema.webp) center/cover;color:#EDE6D6;font:800 64px/.8 "Big Shoulders",sans-serif;text-transform:uppercase;box-shadow:inset 0 -120px 80px -40px #0B0A09}
-.b .ust span{color:#E0313F}
-.c .ust{background:#FFF4E0;font:900 46px/.85 "Archivo",sans-serif;font-stretch:125%;text-transform:uppercase;color:#1E1A3A}
-.c .ust span{background:#F4B400;border:2.5px solid #1E1A3A;box-shadow:5px 5px 0 #1E1A3A;padding:0 8px;justify-self:start;margin-top:8px;color:#E63950}
+@media(min-width:960px){.yonler{grid-template-columns:repeat(3,1fr)}}
+.yon{background:#222226;overflow:hidden;display:flex;flex-direction:column}
+.yon .ust{position:relative;height:280px;overflow:hidden}
+.yon .ust img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yon .ust b{position:absolute;left:18px;bottom:16px;z-index:2}
+.yon .ust::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.7))}
+.y1 .ust b{font:800 64px/.85 "Archivo";font-stretch:72%;text-transform:uppercase;color:#fff}
+.y1 .ust b::before{content:"";display:block;width:26px;height:4px;background:#FF5B2E;margin-bottom:10px}
+.y2 .ust{background:#2337FF}
+.y2 .ust img{clip-path:polygon(0 0,62% 0,38% 100%,0 100%)}
+.y2 .ust::after{display:none}
+.y2 .ust b{font:800 46px/.95 "Unbounded";letter-spacing:-.04em;color:#FFD43B;left:auto;right:18px;text-align:right}
+.y3 .ust{background:#F5F5F2}
+.y3 .ust img{inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);border-radius:20px}
+.y3 .ust::after{display:none}
+.y3 .ust b{font:700 44px/1 "Inter Tight";letter-spacing:-.04em;color:#fff;left:38px;bottom:34px}
+.yon .alt{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.yon h2{font-size:21px;letter-spacing:-.02em}
+.yon p{color:#bdbdc2;font-size:15px}
+.yon ul{margin:0;padding-left:18px;color:#bdbdc2;font-size:14px}
+.linkler{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.linkler a{padding:11px 14px;font-weight:600;color:#111;background:#f2f2f0;text-decoration:none;font-size:15px}
+.linkler a+a{background:transparent;color:#f2f2f0;outline:1px solid #555}
+.not{margin-top:28px;color:#8d8d92;font-size:14px;max-width:70ch}
 </style></head><body>
-<h1>YZEAnket için üç tasarım yönü</h1>
-<p class="giris">Üçü de aynı beş ekranı gösteriyor: ana sayfa, bir anket, Ne izlesem, bir Sen kimsin sonucu ve oyunlar. Ankette bir fotoğrafa dokunarak seçim hareketini deneyebilirsin. Yüzdeler örnek.</p>
+<h1>YZEAnket için üç ana sayfa</h1>
+<p class="giris">Üçü de büyük görsellerle kurulu, ama hisleri birbirinden tamamen farklı. Her birinde günün anketine dokunabilir, kaydırabilir, hareketleri görebilirsin. Canlı sitede hiçbir şey değişmedi.</p>
 <div class="yonler">
-<div class="yon a"><div class="ust">Matbaa <span>Gazetesi</span></div><div class="alt"><h2>A · Matbaa</h2><p>Türk gazete ve dergi geleneği. Kâğıt rengi zemin, iri tırnaklı başlıklar, ince sütun çizgileri, mühür kırmızısı. Sakin, akıllı, okunaklı.</p><div class="linkler"><a href="a-matbaa.html">Aç</a><a href="karsilastir.html?yon=a-matbaa.html">Telefon boyları</a></div></div></div>
-<div class="yon b"><div class="ust">Gece <span>Seansı</span></div><div class="alt"><h2>B · Gece Seansı</h2><p>Sinema salonu. Simsiyah zemin, tam ekran fotoğraflar, dar ve uzun afiş harfleri, kehribar ışık. Seçim yapınca seçtiğin taraf aydınlanıyor, öbürü kararıyor.</p><div class="linkler"><a href="b-gece-seansi.html">Aç</a><a href="karsilastir.html?yon=b-gece-seansi.html">Telefon boyları</a></div></div></div>
-<div class="yon c"><div class="ust">Çarşı <span>O mu bu mu?</span></div><div class="alt"><h2>C · Çarşı</h2><p>Renkli, oyunbaz, elle tutulur. Krem zemin, kalın çerçeveler, basınca içeri gömülen düğmeler, nar kırmızısı, turkuaz ve hardal. Seçtiğin bilete mühür basılıyor.</p><div class="linkler"><a href="c-carsi.html">Aç</a><a href="karsilastir.html?yon=c-carsi.html">Telefon boyları</a></div></div></div>
+  <article class="yon y1"><div class="ust"><img src="img/b-dune.webp" alt=""><b>Akış</b></div><div class="alt">
+    <h2>1 · Akış: karanlık ve sinematik</h2>
+    <p>Instagram hikâyesi gibi açılır. Ekranın tamamı tek bir büyük görsel, dokununca sıradakine geçer. Netflix havası, uzun ince başlıklar, tek bir alev turuncusu.</p>
+    <ul><li>Tam ekran hikâye vitrini, ilerleme çubukları</li><li>Ruh hâline göre arka planı değişen Ne izlesem</li><li>Dokununca genişleyen oyun şeritleri</li></ul>
+    <div class="linkler"><a href="1-akis.html">Aç</a><a href="karsilastir.html?yon=1-akis.html&ekran=">Telefon boyları</a></div></div></article>
+  <article class="yon y2"><div class="ust"><img src="img/cay.webp" alt=""><b>Arena</b></div><div class="alt">
+    <h2>2 · Arena: renkli ve oyun gibi</h2>
+    <p>Bir yarışma programı gibi enerjik. Açılışta iki büyük görsel karşı karşıya, seçince kazanan taraf büyüyor ve küçük bir kutlama patlıyor. Kobalt mavisi, mandalina, kesik köşeler.</p>
+    <ul><li>Çapraz bölünmüş “VS” açılış anketi</li><li>Ne izlesem için çevrilebilen afiş çarkı</li><li>Seri sayacı, sayıları canlanan istatistikler</li></ul>
+    <div class="linkler"><a href="2-arena.html">Aç</a><a href="karsilastir.html?yon=2-arena.html&ekran=">Telefon boyları</a></div></div></article>
+  <article class="yon y3"><div class="ust"><img src="img/kuzey2.webp" alt=""><b>Galeri</b></div><div class="alt">
+    <h2>3 · Galeri: aydınlık ve sakin</h2>
+    <p>Apple ve Airbnb rahatlığında. Açık zemin, kocaman görsel panolar, bol boşluk. Kaydırdıkça Ne izlesem penceresi büyüyüp tüm ekranı kaplıyor.</p>
+    <ul><li>Yana kayan büyük vitrin panoları</li><li>Kaydırınca açılan sinema penceresi ve arama</li><li>Tek vurgu rengi: zümrüt yeşili</li></ul>
+    <div class="linkler"><a href="3-galeri.html">Aç</a><a href="karsilastir.html?yon=3-galeri.html&ekran=">Telefon boyları</a></div></div></article>
 </div>
+<p class="not">Önizlemelerdeki sayılar ve yüzdeler örnektir. Film görselleri TMDB'den alınmıştır. Seçtiğin yön bütün sayfalara ve oyunlara aynı dille uygulanacak; anketler, oylar, testler ve öneri motoru olduğu gibi çalışmaya devam edecek.</p>
 </body></html>
