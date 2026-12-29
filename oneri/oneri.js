@@ -911,7 +911,7 @@ function izleDugmeleri(o,filtre=''){
  const grup=el('div','izle-dis');
  for(const [ad,[url,tur]] of Object.entries(izleKaydi[kod(o)]||{})){
   if(filtre&&filtre!==ad)continue;
-  const a=dis(ad+' · '+izleMetni[tur]+' ↗',url);
+  const a=dis(ad+' · '+izleMetni[tur],url);
   a.setAttribute('aria-label',o.ad+' · '+a.textContent+' (yeni sekme)');
   grup.append(a);
  }
@@ -1113,8 +1113,16 @@ function yayin(dogrudan=false){
  yenile();
  }
  function yenile(){
- const l=dagit().filter(o=>uygun(o)&&(!deger(tur)||o.etiket.has(deger(tur)))&&kayit(o).length&&(!deger(servis)||kayit(o).includes(deger(servis))));
+ let l=dagit().filter(o=>uygun(o)&&(!deger(tur)||o.etiket.has(deger(tur)))&&kayit(o).length&&(!deger(servis)||kayit(o).includes(deger(servis))));
  l.sort((a,b)=>bilgi(b).vote*Math.log(1+bilgi(b).count)-bilgi(a).vote*Math.log(1+bilgi(a).count));
+ if(deger(tip)==='izle'){
+  const gorulen=new Set();
+  l=l.filter(o=>{
+   const anahtar=JSON.stringify([o.ad,o.t,Object.values(izleKaydi[kod(o)]).map(v=>v[0]).sort()]);
+   if(gorulen.has(anahtar))return false;
+   gorulen.add(anahtar);return true;
+  });
+ }
  const kartlar=el('div','izgara'),devam=dugme('Devamını göster','kucuk',ekle);
  let n=0;
  function ekle(){
