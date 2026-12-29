@@ -104,9 +104,12 @@ await tara("movie", "f", 50, { with_genres: "99", "vote_count.gte": 40 });  // b
 if (!fs.existsSync(new URL("../oneri/tmdb-logo.svg", import.meta.url))) {
   try {
     const s = await (await fetch("https://www.themoviedb.org/about/logos-attribution")).text();
-    const m = s.match(/https?:\/\/[^"' ]*\/logos\/v2\/blue_short-[0-9a-f]+\.svg|\/assets\/2\/v4\/logos\/v2\/blue_short-[0-9a-f]+\.svg/);
+    const hepsi = [...new Set(s.match(/[^"'\s()<>]*blue_short[^"'\s()<>]*\.svg/g) || [])];
+    console.log("Logo adayları:", hepsi.slice(0, 5).join(" "), "sayfa uzunluğu", s.length);
+    const m = hepsi.length ? [hepsi[0]] : null;
     if (m) {
-      const u = m[0].startsWith("http") ? m[0] : "https://www.themoviedb.org" + m[0];
+      const u = new URL(m[0], "https://www.themoviedb.org/").href;
+      if (!/^https:\/\/([a-z0-9-]+\.)*(themoviedb\.org|tmdb\.org)\//.test(u)) throw new Error("beklenmeyen adres");
       const svg = await (await fetch(u)).text();
       if (/^\s*(<\?xml[^>]*>\s*)?<svg[\s>]/.test(svg) && !/<script|on\w+=|href=["']?(https?|javascript)/i.test(svg)) fs.writeFileSync(new URL("../oneri/tmdb-logo.svg", import.meta.url), svg);
       else console.log("Logo dosyası beklenen biçimde değil, atlandı.");
