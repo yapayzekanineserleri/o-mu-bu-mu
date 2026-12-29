@@ -1,0 +1,11 @@
+Ayrıntı güncellemesi: 2026-12-29T08:26:55.273Z
+Katalog: 31782
+Ayrıntısı olan: 31782
+Türkiye platform bilgisi olan: 12401
+Bu çalışmada çekilen: 26554
+Henüz çekilmemiş (sonraki çalışmaya kaldı): 0
+TMDB'de bulunamadı: 0
+Hata veren (sonraki çalışmada yeniden denenecek): 0
+
+# Bulunamayan ve hata veren kayıtlar
+
