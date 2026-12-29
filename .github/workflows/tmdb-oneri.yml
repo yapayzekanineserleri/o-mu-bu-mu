@@ -1,7 +1,7 @@
 name: Ne izlesem TMDB verisi
 on:
   push:
-    branches: [ne-izlesem]
+    branches: [ne-izlesem, sinema-kesif-20261229]
     paths: ["oneri/*.js", oneri/oneri.css, oneri/index.html, "tools/tmdb-oneri.mjs", "tools/oneri-ekran.cjs", .github/workflows/tmdb-oneri.yml, index.html, yze-tasarim.css]
   schedule:
     - cron: "0 4 * * 1"   # her pazartesi sabah (ana dalda)
@@ -23,7 +23,8 @@ jobs:
       - name: TMDB'den çek
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-        run: node tools/tmdb-oneri.mjs
+        run: |
+          if [ "$GITHUB_REF_NAME" = "sinema-kesif-20261229" ]; then node tools/tmdb-oneri.mjs --enrich-only; else node tools/tmdb-oneri.mjs; fi
       - name: Ekran görüntüleri (önizleme dalı)
         if: github.ref_name == 'ne-izlesem'
         run: |
@@ -36,6 +37,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add oneri/ayrinti.json
           git add oneri/tmdb.json oneri/tmdb-rapor.txt 2>/dev/null || true
           if [ "${GITHUB_REF_NAME}" = ne-izlesem ]; then git add oneri/_ekran 2>/dev/null || true; fi
           git diff --cached --quiet && exit 0

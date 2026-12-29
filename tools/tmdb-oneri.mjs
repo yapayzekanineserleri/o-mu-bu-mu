@@ -26,6 +26,39 @@ async function al(yol, param = {}) {
   }
 }
 
+async function enrich(db) {
+  const file=new URL("../oneri/ayrinti.json",import.meta.url);
+  const keys=[...new Set([...Object.entries(db.cekirdek).map(([k,v])=>k[0]+v.id),...db.ekstra.map(x=>x.t+x.id)])];
+  const old=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,"utf8")):{}, out={};
+  const queue=keys.filter(k=>!old[k]||Date.now()-old[k].at>14*86400000);
+  let failed=0;
+  async function worker(){
+    while(queue.length){
+      const key=queue.shift(), tv=key[0]==="d";
+      if(!/^[fd]\d+$/.test(key)) continue;
+      try{
+        const r=await al("/"+(tv?"tv":"movie")+"/"+key.slice(1),{language:"tr-TR",append_to_response:"credits,videos,watch/providers,keywords,"+(tv?"content_ratings":"release_dates")});
+        const p=r["watch/providers"]?.results?.TR;
+        const videos=(r.videos?.results||[]).filter(v=>v.site==="YouTube"&&v.type==="Trailer");
+        const age=tv?r.content_ratings?.results?.find(v=>v.iso_3166_1==="TR")?.rating:r.release_dates?.results?.find(v=>v.iso_3166_1==="TR")?.release_dates.find(v=>v.certification)?.certification;
+        out[key]={at:Date.now(),b:r.backdrop_path||"",min:tv?r.episode_run_time?.[0]||r.last_episode_to_air?.runtime:r.runtime,
+          seasons:r.number_of_seasons,episodes:r.number_of_episodes,vote:r.vote_average,count:r.vote_count,genres:r.genres?.map(g=>g.id),
+          cast:r.credits?.cast?.slice(0,5).map(a=>a.name),director:tv?r.created_by?.map(a=>a.name):r.credits?.crew?.filter(a=>a.job==="Director").map(a=>a.name),
+          trailer:(videos.find(v=>v.official)||videos[0])?.key,age,kw:(r.keywords?.keywords||r.keywords?.results||[]).slice(0,24).map(x=>x.name),
+          providers:p&&Object.fromEntries(["flatrate","free","ads","rent","buy"].map(t=>[t,p[t]?.map(e=>e.provider_name)]))};
+      }catch(e){if(String(e).includes("401")) throw e;failed++;if(failed>100)throw Error("TMDB veri alımı kesildi")}
+      await bekle(250);
+    }
+  }
+  await Promise.all(Array.from({length:5},worker));
+  const result=Object.fromEntries(keys.filter(k=>out[k]||old[k]).map(k=>[k,out[k]||old[k]]));
+  if(Object.keys(result).length<keys.length*.9) throw Error("Eksik ayrıntı verisi");
+  fs.writeFileSync(file,JSON.stringify(result));console.log("Ayrıntı",Object.keys(result).length,"Eksik",failed);
+}
+if(process.argv.includes("--enrich-only")){
+ await enrich(JSON.parse(fs.readFileSync(new URL("../oneri/tmdb.json",import.meta.url),"utf8")));
+ process.exit(0);
+}
 // ——— çekirdek liste
 const kod = fs.readFileSync(new URL("../oneri/liste.js", import.meta.url), "utf8");
 const ctx = {}; vm.createContext(ctx); vm.runInContext(kod + ";this.ONERI = ONERI;", ctx);
@@ -99,3 +132,5 @@ fs.writeFileSync(new URL("../oneri/tmdb.json", import.meta.url), JSON.stringify(
 fs.writeFileSync(new URL("../oneri/tmdb-rapor.txt", import.meta.url),
   `Güncelleme: ${cikti.guncel}\nÇekirdek eşleşen: ${Object.keys(cekirdek).length}/${ONERI.length}\nEk yapım: ${cikti.ekstra.length}\nİstek: ${istek}\n\n${rapor.join("\n")}\n`);
 console.log("Ek yapım:", cikti.ekstra.length, "İstek:", istek);
+
+await enrich(cikti);
