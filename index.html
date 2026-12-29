@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="O mu, bu mu? · YZEAnket">
 <meta name="twitter:description" content="İki seçenek, karar senin. Görselli anketler, turnuvalar, arkadaşınla oynayabileceğin oyunlar ve 3B dedektif oyunları.">
 <meta name="twitter:image" content="https://yzeanket.com/images/paylasim-kapak-2.jpg">
-<meta name="theme-color" content="#0d0b1e">
+<meta name="theme-color" content="#2337FF">
 <link rel="manifest" href="manifest.webmanifest?v=robot1">
 <link rel="icon" type="image/png" href="favicon.png?v=robot">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=robot">
@@ -31,9 +31,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="O mu bu mu">
-<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="yze-yazi.css?v=2">
+<link rel="stylesheet" href="yze-yazi.css?v=3">
 <style>
 /* Layout idea: a poster-like home (huge condensed title, topic tiles in their own colours)
    and a full-screen play view built around one story card split into two worlds,
@@ -317,7 +317,8 @@ var LOOK_PREF = "omubumu-tema-tercihi";
 addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) document.documentElement.classList.add("fare"); });
 addEventListener("click", function () { document.documentElement.classList.remove("fare"); }, true);
 var LOOKS = {
-  lacivert: { ad: "Aurora (varsayılan)", night: "#0d0b1e", panel: "#1a1733", ink: "#f1eefc", muted: "#b9b4d6", line: "#332e58", accent: "#9fe1cb", onAccent: "#0d0b1e" },
+  arena:    { ad: "Arena (varsayılan)", light: true, night: "#F3F1EB", panel: "#FFFFFF", ink: "#0D0D12", muted: "#55545C", line: "#DAD6CC", accent: "#2337FF", onAccent: "#FFFFFF" },
+  lacivert: { ad: "Aurora", night: "#0d0b1e", panel: "#1a1733", ink: "#f1eefc", muted: "#b9b4d6", line: "#332e58", accent: "#9fe1cb", onAccent: "#0d0b1e" },
   gunduz:   { ad: "Gündüz", light: true, night: "#f7f6f0", panel: "#fffefa", ink: "#1b2a24", muted: "#505e54", line: "#d9ddd3", accent: "#265b46", onAccent: "#ffffff" },
   gece:     { ad: "Gece" },
   gul:      { ad: "Gül",      night: "#1a0f16", panel: "#2a1824", ink: "#fff1f6", muted: "#c9a3b5", line: "#45293a", accent: "#ff6fa8", onAccent: "#1a0f16" },
@@ -326,7 +327,7 @@ var LOOKS = {
   kontrast: { ad: "Yüksek kontrast", night: "#000000", panel: "#111111", ink: "#ffffff", muted: "#d6d6d6", line: "#6a6a6a", accent: "#ffe600", onAccent: "#000000" }
 };
 function applyLook(name, remember) {
-  name = Object.prototype.hasOwnProperty.call(LOOKS, name) ? name : "lacivert";
+  name = Object.prototype.hasOwnProperty.call(LOOKS, name) ? name : "arena";
   var T = typeof TEMA === "object" ? TEMA : {}, L = LOOKS[name], r = document.documentElement.style;
   var v = name === "gece" ? { night: T.renkArka || "#0d0f14", panel: T.renkPanel || "#171a22", ink: T.renkYazi || "#f4f1ea", muted: T.renkSoluk || "#9aa0ad", line: T.renkCizgi || "#2a2f3b", accent: T.renkVurgu || "#ffd23f", onAccent: "#15130a" } : L;
   var map = { night: "--night", panel: "--panel", ink: "--ink", muted: "--muted", line: "--line", accent: "--accent", onAccent: "--on-accent" };
@@ -334,7 +335,7 @@ function applyLook(name, remember) {
   r.colorScheme = L.light ? "light" : "dark";
   document.documentElement.dataset.look = name;
   document.documentElement.classList.toggle("light", !!L.light);
-  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", v.night);
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", name === "arena" ? "#2337FF" : v.night);
   if (remember !== false) {
     try { localStorage.setItem(LOOK_PREF, name); } catch (e) {}
   }
@@ -348,14 +349,14 @@ function applyLook(name, remember) {
     l.href = "https://fonts.googleapis.com/css2?" + fonts.map(function (f) { return "family=" + encodeURIComponent(f) + ":wght@400;500;700;800"; }).join("&") + "&display=swap";
     document.head.appendChild(l);
   }
-  if (T.fontBaslik) r.setProperty("--font-display", '"' + T.fontBaslik + '", "Arial Narrow", Impact, sans-serif');
+  if (T.fontBaslik && T.fontBaslik !== "Bricolage Grotesque") r.setProperty("--font-display", '"' + T.fontBaslik + '", "Arial Narrow", Impact, sans-serif');
   if (T.fontMetin) r.setProperty("--font-body", '"' + T.fontMetin + '", system-ui, -apple-system, "Segoe UI", sans-serif');
-  var saved = "lacivert";
+  var saved = "arena";
   try {
     var explicit = localStorage.getItem(LOOK_PREF);
     var legacy = localStorage.getItem("omubumu-gorunum");
     /* Eski sürüm "gece"yi kendisi yazdığı için bu değer bir kullanıcı tercihi sayılmaz. */
-    saved = explicit || (legacy && legacy !== "gece" ? legacy : "lacivert");
+    saved = explicit || (legacy && legacy !== "gece" ? legacy : "arena");
   } catch (e) {}
   applyLook(saved, false);
 })();
@@ -396,7 +397,9 @@ function applyLook(name, remember) {
  .gate-yil .gate-bg img{height:calc(100% - 90px - clamp(240px,32svh,380px));min-height:90px;margin:86px auto 0;object-position:center}
  .gate-yil .gate-copy strong{font-size:clamp(26px,min(13cqi,6svh),74px)}
 }
-</style></head>
+</style>
+<link rel="stylesheet" href="yze-arena.css?v=1">
+</head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
@@ -416,55 +419,55 @@ function applyLook(name, remember) {
       <span class="edition-identity"><b>YZEAnket</b></span>
       <span class="beta" title="Deneme sürümü: eksikleri olabilir">BETA</span>
     </a>
-    <nav class="site-nav" aria-label="Ana bölümler"><a href="#anketler">Anketler</a><a href="#testler">Testler</a><a href="#oyunlar">Oyunlar</a></nav>
+    <nav class="site-nav" aria-label="Ana bölümler"><a href="#anketler">Anketler</a><a href="#testler">Testler</a><a href="oneri/">Ne izlesem?</a><a href="#oyunlar">Oyunlar</a></nav>
   </header>
 
   <main id="home-content" tabindex="-1">
-    <section class="gate" aria-label="Ne yapmak istersin?">
-      <a class="gate-panel gate-yil" href="tani/">
-        <span class="gate-bg" aria-hidden="true"><img src="images/kardan/yeni-10.webp" alt="" fetchpriority="high"></span>
-        <span class="gate-copy">
-          <strong>Beni ne kadar tanıyorsun?</strong>
-          <span class="gate-sub">Testini paylaş. Arkadaşların bildikçe kardan adam büyüsün.</span>
-          <span class="gate-btn">Testini hazırla</span>
-        </span>
-      </a>
-      <a class="gate-panel gate-anket" href="#anketler" data-go="anketler">
-        <span class="gate-bg gate-mosaic" aria-hidden="true"><img src="images/story-pilot/19-a.webp" alt="" fetchpriority="high"><img src="images/story-pilot/19-b.webp" alt="" fetchpriority="high"></span>
-        <span class="gate-copy">
-          <strong>Anketler</strong>
-          <span class="gate-sub">Her gün yeni bir ikilem, 432 soru ve turnuvalar.</span>
-          <span class="gate-btn">Anketlere gir</span>
-        </span>
-      </a>
-      <a class="gate-panel gate-test" href="#testler" data-go="testler">
-        <span class="gate-bg" aria-hidden="true"><img src="images/story-seri/hayvan12-a-387159ba7a.webp" alt="" fetchpriority="high"></span>
-        <span class="gate-copy">
-          <strong>Testler</strong>
-          <span class="gate-sub">Uyum ve kişilik testleri, eşinle ya da tek başına.</span>
-          <span class="gate-btn">Testlere gir</span>
-        </span>
-      </a>
-      <div class="gate-kolon">
-      <a class="gate-panel gate-film" href="oneri/">
-        <span class="gate-bg" aria-hidden="true"><img src="images/secimler/qhobi/film-izlemek-f5ce014087.webp" alt=""></span>
-        <span class="gate-copy">
-          <strong>Ne izlesem? <span class="beta">YENİ</span></strong>
-          <span class="gate-sub">Konulara ve ruh hâline göre film ve dizi önerileri, günün filmi oylaması.</span>
-          <span class="gate-btn">Öneri al</span>
-        </span>
-      </a>
-      <a class="gate-panel gate-oyun" href="#oyunlar" data-go="oyunlar">
-        <span class="gate-bg" aria-hidden="true"><img src="images/anasayfa/son-sefer.webp" alt=""></span>
-        <span class="gate-copy">
-          <strong>Oyunlar <span class="beta">BETA</span></strong>
-          <span class="gate-sub acikken">3B dedektif oyunları.</span>
-          <span class="gate-sub bakimda">Bakımda. Eksikleri tamamlayıp geri açacağız.</span>
-          <span class="gate-btn acikken">Oyunlara gir</span>
-        </span>
-      </a>
+    <section class="gate ar-giris" aria-label="Ne yapmak istersin?">
+      <div class="ar-sahne" id="arSahne">
+        <p class="ar-satir"><span class="ar-canli">Günün ikilemi</span><a href="gun/" id="arTarih">Her gün yeni bir soru</a></p>
+        <h1 class="ar-baslik" id="arSoru">O mu, <em>bu mu?</em></h1>
+        <div class="ar-vs" id="arVs">
+          <button class="ar-taraf a" type="button" data-h="a"><img src="images/story-pilot/19-a.webp" alt="" fetchpriority="high"><span class="ar-yuzde"></span><span class="ar-ad">Bu</span></button>
+          <button class="ar-taraf b" type="button" data-h="b"><img src="images/story-pilot/19-b.webp" alt="" fetchpriority="high"><span class="ar-yuzde"></span><span class="ar-ad">O</span></button>
+          <span class="ar-disk" aria-hidden="true">VS</span>
+        </div>
+        <div class="ar-alt">
+          <p id="arDurum" aria-live="polite">Birine dokun, herkesin ne seçtiğini gör.</p>
+          <a class="ar-dug" href="#anket-oyna" id="arDevam">10 ikilem daha <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
       </div>
-      <div class="gate-logo" aria-hidden="true"><img src="images/logo/robot-256.webp" alt="" width="96" height="96"><b>YZEAnket</b><span class="beta uzun">BETA <i>Deneme sürümü</i></span></div>
+
+      <div class="ar-bolum">
+        <div class="ar-bas"><h2>Bugün ne oynasak?</h2></div>
+        <div class="ar-mozaik">
+          <a class="ar-k buyuk kardan" href="tani/"><img src="images/kardan/yeni-10.webp" alt=""><span class="ar-et mn"><b>Beni ne kadar tanıyorsun?</b><small>Testini paylaş. Arkadaşların bildikçe kardan adam büyüsün.</small></span></a>
+          <a class="ar-k uzun gate-panel" href="#anketler" data-go="anketler"><img src="images/story-pilot/19-a.webp" alt=""><span class="ar-et kb"><b>Anketler</b><small id="arAnketSay">Günün ikilemi, konular ve turnuvalar</small></span></a>
+          <a class="ar-k uzun gate-panel" href="#testler" data-go="testler"><img src="images/story-seri/hayvan12-a-387159ba7a.webp" alt=""><span class="ar-et mr"><b>Testler</b><small>Uyum ve kişilik testleri</small></span></a>
+          <a class="ar-k genis film" href="oneri/"><img src="images/secimler/qhobi/film-izlemek-f5ce014087.webp" alt=""><span class="ar-rozet">YENİ</span><span class="ar-et nn"><b>Ne izlesem?</b><small>Ruh hâline göre film ve dizi önerisi</small></span></a>
+          <a class="ar-k" href="canli/"><img src="images/testler/osmanli-04.webp" alt=""><span class="ar-et lm"><b>Canlı oda</b><small>İki telefon, aynı anda</small></span></a>
+          <a class="ar-k gate-panel oyun" href="#oyunlar" data-go="oyunlar"><img src="images/anasayfa/son-sefer.webp" alt=""><span class="ar-et mr"><b>Oyunlar</b><small class="acikken">3B dedektif oyunları</small><small class="bakimda">Bakımda, yakında</small></span></a>
+        </div>
+      </div>
+
+      <div class="ar-bolum">
+        <div class="ar-bas"><h2>Sayılarla</h2></div>
+        <div class="ar-sayilar" id="arSayilar">
+          <a class="ar-sayi lm" href="#konular"><b data-n="432">432</b><span>ikilem</span></a>
+          <a class="ar-sayi nn" href="#konular"><b data-n="18">18</b><span>konu</span></a>
+          <a class="ar-sayi mn" href="#turnuvalar"><b data-n="0" id="arTurnuva">0</b><span>turnuva</span></a>
+          <a class="ar-sayi kb" href="#sonuc-testleri"><b data-n="0" id="arTest">0</b><span>“Sen kimsin?” testi</span></a>
+        </div>
+      </div>
+
+      <div class="ar-bolum ar-oyunlar">
+        <div class="ar-bas"><h2>Oyunlar</h2><a href="#oyunlar">Hepsi</a></div>
+        <div class="ar-seviyeler">
+          <a class="ar-sv" href="son-kayit/"><span class="ar-gorsel"><img src="images/anasayfa/son-kayit.webp" alt="" loading="lazy"></span><span class="ar-ic"><b>Son Kayıt</b><small>Bodrum'da bir villa, beş şüpheli, tek gece.</small><span class="ar-durum bakimda">Bakımda, yakında</span><span class="ar-durum acikken">Oyna</span></span></a>
+          <a class="ar-sv" href="son-sefer/"><span class="ar-gorsel"><img src="images/anasayfa/son-sefer.webp" alt="" loading="lazy"></span><span class="ar-ic"><b>Son Sefer</b><small>Son vapurdan önce çantanın sahibini bul.</small><span class="ar-durum bakimda">Bakımda, yakında</span><span class="ar-durum acikken">Oyna</span></span></a>
+          <a class="ar-sv" href="dosya-acik/"><span class="ar-gorsel"><img src="images/anasayfa/dosya-acik-vitrin.webp" alt="" loading="lazy"></span><span class="ar-ic"><b>Dosya Açık</b><small>Kilitli vitrinden altın saat kayboldu.</small><span class="ar-durum bakimda">Bakımda, yakında</span><span class="ar-durum acikken">Oyna</span></span></a>
+        </div>
+      </div>
     </section>
 
     <nav class="hub" data-hub="anket" aria-labelledby="hub-anket-title">
@@ -2949,6 +2952,8 @@ $("toHome").addEventListener("click", goHome);
 
 <script src="oyun-hesap.js?v=2"></script>
 <script src="herkes.js?v=1" defer></script>
+<script src="gun/gunler.js?v=1" defer></script>
+<script src="arena.js?v=1" defer></script>
 <script>if (document.documentElement.classList.contains("yilbasi")) { var k = document.createElement("script"); k.src = "kar.js?v=1"; document.body.append(k); }</script>
 <script src="paylas.js?v=20261229g" defer></script>
 <script>
