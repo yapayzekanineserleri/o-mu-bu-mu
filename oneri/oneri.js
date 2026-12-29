@@ -125,8 +125,35 @@ function bag(yazi, href, sinif) { const a = el("a", sinif || "dugme", yazi); a.h
 function renk(s) { let h = 0; for (const c of s) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
 let zaman = 0;
 function goster(...ic) { clearInterval(zaman); clearTimeout(zaman); ekran.replaceChildren(...ic.filter(x => x != null)); window.scrollTo(0, 0); ekran.focus({ preventScroll: true }); }
-const turYazi = o => (o.t === "f" ? "Film" : "Dizi") + " · " + (o.yerli ? "Yerli" : "Yabancı") + (yilOf(o) ? " · " + yilOf(o) : "");
+const turYazi = o => (o.t === "f" ? "Film" : "Dizi") + " · " + (o.yerli ? "Yerli" : "Yabancı") + (yilOf(o) ? " · " + yilOf(o) : "") + (uzunluk(o) ? " · "+uzunluk(o) : "");
 
+// Tek sekmede tüm keşif ekranlarının ortak yapım tercihi.
+let bicim='';
+try { const b=sessionStorage.getItem('yze-bicim'); if(b==='f'||b==='d')bicim=b } catch {}
+const uygun=o=>!bicim||o.t===bicim;
+function bicimSec(v){
+ bicim=v;
+ try {sessionStorage.setItem('yze-bicim',v)} catch {}
+}
+function bicimBar(yenile){
+ const bar=el('div','bicim');
+ bar.setAttribute('role','group');bar.setAttribute('aria-label','Yapım türü');
+ for(const [v,ad] of [['','Tümü'],['f','Filmler'],['d','Diziler']]){
+  const btn=dugme(ad,'',()=>{
+   if(bicim===v)return;
+   bicimSec(v);
+   for(const x of bar.children)x.setAttribute('aria-pressed',String(x===btn));
+   yenile();
+   ekran.querySelector('.bicim [aria-pressed=true]')?.focus({preventScroll:true});
+  });
+  btn.setAttribute('aria-pressed',String(v===bicim));bar.append(btn);
+ }
+ return bar;
+}
+function uzunluk(o){
+ const m=bilgi(o);
+ return o.t==='f'?(m.min?m.min+' dk':''):[m.seasons&&m.seasons+' sezon',m.episodes&&m.episodes+' bölüm'].filter(Boolean).join(' · ');
+}
 function kapak(o, buyuk) {
   const p = kapakOf(o);
   const k = el("div", "kapak" + (buyuk ? " buyuk" : ""));
@@ -138,7 +165,7 @@ function kapak(o, buyuk) {
     img.onerror = () => { img.remove(); k.classList.add("bos"); };
     k.append(img);
   } else { k.classList.add("bos"); if (!o.cekirdek && !AFIS && o.id) k.dataset.af = o.t + o.id; }
-  k.dataset.b = buyuk ? "1" : "";
+  k.dataset.tip=o.t; k.dataset.b = buyuk ? "1" : "";
   const h = renk(o.ad);
   k.style.setProperty("--h1", h); k.style.setProperty("--h2", (h + 50) % 360);
   k.append(el("span", "kad", o.ad), el("span", "ktur", o.t === "f" ? "FİLM" : "DİZİ"));
@@ -170,7 +197,7 @@ const RUH = [
 ];
 const RUH_ID = Object.fromEntries(RUH.map(r => [r[0], r]));
 let ruh = (() => { try { return RUH_ID[sessionStorage.getItem("yze-ruh")] ? sessionStorage.getItem("yze-ruh") : ""; } catch { return ""; } })();
-const ruhUygun = o => !ruh || RUH_ID[ruh][3](o);
+const ruhUygun = o => uygun(o)&&(!ruh || RUH_ID[ruh][3](o));
 function ruhSec(id) { ruh = ruh === id ? "" : id; try { sessionStorage.setItem("yze-ruh", ruh); } catch {} }
 function ruhSerit(sonra) {
   return el("div", "ruh",
@@ -182,14 +209,14 @@ function konular() {
   document.body.dataset.e = "konular";
   const ara = el("input"); ara.type = "search"; ara.placeholder = "Yapım, oyuncu veya yönetmen ara"; ara.setAttribute("aria-label", "Film ya da dizi ara");
   const sonuclar = el("div", "izgara");
-  const izgara = el("div", "konular", ...KONU.map(konuKarti));
+  const izgara = el("div", "konular", ...KONU.filter(k=>konuListesi(k).length).map(konuKarti));
   const kucult = s => s.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
   ara.addEventListener("focus", () => iliskiYukle().then(() => { if (ara.value) ara.oninput(); }), { once: true });
   ara.oninput = () => {
     const q = kucult(ara.value.trim());
     if (q.length < 2) { sonuclar.replaceChildren(); izgara.hidden = false; return; }
     const tq = temizle(q), yakin = o => { const a = temizle(o.ad + " " + (o.oz || "")); return a.startsWith(tq) ? 0 : a.includes(tq) ? 1 : 2; };
-    const bul = [...CEKIRDEK, ...EKSTRA].filter(o => o.ara.includes(tq)).map(o => [yakin(o), o]).sort((a, b) => a[0] - b[0] || (b[1].n || 0) - (a[1].n || 0)).slice(0, 48).map(x => x[1]);
+    const bul = [...CEKIRDEK, ...EKSTRA].filter(o => uygun(o)&&o.ara.includes(tq)).map(o => [yakin(o), o]).sort((a, b) => a[0] - b[0] || (b[1].n || 0) - (a[1].n || 0)).slice(0, 48).map(x => x[1]);
     izgara.hidden = true;
     sonuclar.replaceChildren(...(bul.length ? bul.map(kart) : [el("p", null, "Bu adla bir yapım bulamadım.")]));
   };
@@ -203,17 +230,17 @@ function konular() {
       el("h2", "ara-baslik ust-bosluk", "Bu ruh hâline uyan konular"));
     izgara.replaceChildren(...KONU.filter(k => konuListesi(k).length).map(konuKarti));
   }
-  goster(bag("← Ne izlesem?", "#", "geri-ic"), el("h1", "orta", "Konular"), ruhSerit(konular), el("div", "ara", ara), sonuclar, ruhAlan, izgara);
+  goster(bag("← Ne izlesem?", "#", "geri-ic"), el("h1", "orta", "Konular"), bicimBar(()=>{const q=ara.value;konular();const a=ekran.querySelector("input");a.value=q;a.oninput()}), ruhSerit(konular), el("div", "ara", ara), sonuclar, ruhAlan, izgara);
 }
 function konu(id) {
   const k = KONU_ID[id];
   if (!k) return konular();
   document.body.dataset.e = "konu";
-  let tur = "", yer = "", sayfa = 1;
-  const liste = puanSirasi(konuListesi(k));
+  let yer = "", sayfa = 1;
+  let liste = puanSirasi(konuListesi(k));
   const izgara = el("div", "izgara"), daha = el("div", "sira");
   const ciz = () => {
-    const l = liste.filter(o => (!tur || o.t === tur) && (yer === "" || o.yerli === (yer === "1")));
+    const l = liste.filter(o => (yer === "" || o.yerli === (yer === "1")));
     izgara.replaceChildren(...(l.length ? l.slice(0, sayfa * 48).map(kart) : [el("p", null, "Bu seçimde yapım yok, başka bir filtre dene.")]));
     daha.replaceChildren(...(l.length > sayfa * 48 ? [dugme("Daha fazla göster (" + (l.length - sayfa * 48).toLocaleString("tr-TR") + ")", "", () => { sayfa++; ciz(); })] : []));
   };
@@ -230,7 +257,7 @@ function konu(id) {
     el("h1", "orta", k[1]),
     el("p", "buyuk", k[3]),
     ruh ? el("p", "ruh-not", "Ruh hâli filtresi açık: " + RUH_ID[ruh][2] + " ", dugme("Kaldır", "yazi", () => { ruhSec(ruh); konu(id); })) : null,
-    el("div", "filtre", secici([["Hepsi", ""], ["Film", "f"], ["Dizi", "d"]], v => tur = v), secici([["Hepsi", ""], ["Yerli", "1"], ["Yabancı", "0"]], v => yer = v)),
+    bicimBar(()=>{liste=puanSirasi(konuListesi(k));sayfa=1;ciz()}),el("div", "filtre", secici([["Hepsi", ""], ["Yerli", "1"], ["Yabancı", "0"]], v => yer = v)),
     izgara, daha
   );
   ciz();
@@ -244,7 +271,7 @@ function test(n) {
     el("div", "cubuk", el("i")),
     el("h2", null, q.s),
     el("div", "siklar", ...q.c.map((c, i) => {
-      const b = dugme(c.a, "sik" + (cevap[n] === i ? " secili" : ""), () => { cevap[n] = i; n + 1 < SORU.length ? test(n + 1) : hesapla(); });
+      const b = dugme(c.a, "sik" + ((n===0?(c.tur||"")===bicim:cevap[n]===i) ? " secili" : ""), () => { cevap[n] = i; if(n===0)bicimSec(c.tur||""); n + 1 < SORU.length ? test(n + 1) : hesapla(); });
       return b;
     }))
   );
@@ -453,7 +480,7 @@ async function duello() {
 const TAHMIN_TUR = 5;
 function tahmin() {
   document.body.dataset.e = "tahmin";
-  const havuz = [...CEKIRDEK, ...EKSTRA.slice(0, 400)].filter(varKapak);
+  const havuz = [...CEKIRDEK, ...EKSTRA.slice(0, 400)].filter(o=>uygun(o)&&varKapak(o));
   if (havuz.length < 8) return goster(bag("← Ne izlesem?", "#", "geri-ic"), el("h1", "orta", "Kapak tahmini"), el("p", null, "Kapaklar henüz yüklenmedi, birazdan yeniden dene."));
   const sorulan = karistir(havuz, Date.now() % 100000).slice(0, TAHMIN_TUR);
   let n = 0, toplam = 0;
@@ -503,7 +530,7 @@ async function gundem() {
   const bas = [bag("← Ne izlesem?", "#", "geri-ic"), el("p", "ust", "Bu hafta"), el("h1", "orta", "YZEAnket’te bu hafta"),
     el("p", "buyuk", "Haftalık seçkide site kullanıcılarının bu hafta en çok “izleyeceğim” dediği yapımlar. Bir yapımın kartına dokun, İzleyeceğim de, listeye sen de katıl.")];
   goster(...bas, el("p", null, "Yükleniyor…"));
-  const H = izHavuz();
+  const H = izHavuz().filter(uygun);
   let O = {}, hata = !OY_ACIK;
   if (OY_ACIK) try { O = await oyOku(H.map(o => izAnahtar(uid(o)))); } catch { hata = true; }
   if (location.hash !== "#gundem") return;
@@ -511,7 +538,7 @@ async function gundem() {
   const govde = sirali.length
     ? el("ol", "gundem", ...sirali.map((x, i) => el("li", null, el("span", "sira-no", String(i + 1)), kart(x.o), el("p", "kucuk-not", x.n.toLocaleString("tr-TR") + " kişi izleyeceğim dedi"))))
     : el("div", "bos-kutu", el("p", null, hata ? "Liste site yayına alınınca dolmaya başlayacak." : "Bu hafta henüz kimse seçmedi. İlk sen ol!"), bag("Konulara göz at", "#konular", "dugme"));
-  goster(...bas, govde);
+  goster(...bas,bicimBar(gundem), govde);
 }
 
 // ——— yönlendirme
@@ -646,7 +673,7 @@ function sun(a,baslik,back,not=''){
 const dagit=()=>katalog.filter(o=>!izlendi(o));
 function hesapla(){
  const sec=cevap.map((v,i)=>SORU[i].c[v]),[t,z,,,a,y,,,s]=sec;
- const list=dagit().filter(o=>(!t.tur||t.tur===o.t)&&(!('yerli'in y)||o.yerli===!!y.yerli)&&(!a.aile||o.k.includes('aile')&&o.sid===0)&&(s.sid===2||o.sid!=null&&o.sid<=s.sid));
+ const list=dagit().filter(o=>(!('yerli'in y)||o.yerli===!!y.yerli)&&(!a.aile||o.k.includes('aile')&&o.sid===0)&&(s.sid===2||o.sid!=null&&o.sid<=s.sid));
  const rows=list.map(o=>{
  let p=0,why=[];
  for(const c of sec){
@@ -659,8 +686,8 @@ function hesapla(){
 }
 function sonucGoster(){
  document.body.dataset.e='sonuc';
- const {liste,bas,baslik,not}=sonuc,uc=liste.slice(bas,bas+3);
- goster(bag('← Ne izlesem?','#','geri-ic'),el('p','ust','SENİN SEÇKİN'),el('h2',null,baslik),not&&el('p','kucuk-not',not),
+ const {bas,baslik,not}=sonuc,liste=bicim?sonuc.liste.filter(r=>uygun(r.o)):sonuc.liste,uc=liste.slice(bas,bas+3);
+ goster(bag('← Ne izlesem?','#','geri-ic'),el('p','ust','SENİN SEÇKİN'),el('h2',null,baslik),bicimBar(()=>{sonuc.bas=0;sonucGoster()}),not&&el('p','kucuk-not',not),
  !uc.length?el('p','bos-kutu','Bu tercihlerle eşleşen izlenmemiş yapım bulamadım. Bir tercihi değiştirerek yeniden deneyebilirsin.'):el('div','oneriler',...uc.map((r,i)=>el('article','oneri',kapak(r.o,true),el('div','oneri-yazi',el('span','sira-no',String(bas+i+1)),el('h3',null,r.o.ad),el('p','meta',turYazi(r.o)),el('p','neden',el('b',null,'Neden bu? '),r.neden.length?r.neden.join(' · '):'Temel filtrelerine uyuyor. Tema eşleşmesi zayıf.'),el('p','cumle',r.o.cumle),dugme('Ayrıntılar','kucuk',()=>detay(r.o)))))),
  el('div','sira',bas?dugme('Öncekiler','',()=>{sonuc.bas-=3;sonucGoster()}):null,bas+3<liste.length?dugme('Başka öner','ana',()=>{sonuc.bas+=3;sonucGoster()}):null,dugme('Seçimi değiştir','',geriDon||(()=>test(0)))));
 }
@@ -782,15 +809,15 @@ function sahne(){
  if(d.has(x.tags[0]))continue;
  d.add(x.tags[0]);s.push(x);if(s.length===4)break;
  }
- sayfa('Bir sahne seç','Hangi hikâyeye girmek isterdin?',el('div','scenes',...s.map(x=>{
+ sayfa('Bir sahne seç','Hangi hikâyeye girmek isterdin?',bicimBar(()=>{}),el('div','scenes',...s.map(x=>{
  const b=dugme(el('b',null,x.ad),'still',()=>sahneSonuc(x));b.prepend(foto(x.ornek));return b;
  })),dugme('Başka sahneler göster','',sahne),el('p','kucuk-not','Sahneler bu test için yazıldı. Görseller atmosferi temsil eder.'));
 }
 function sahneSonuc(x){
  const w=Object.fromEntries(x.tags.map((k,i)=>[k,i===0?6:4]));
  const aday=dagit().map(o=>puan(o,w));
- const guclu=aday.filter(r=>r.hits.length>=2);
- const a=guclu.length?guclu:aday.filter(r=>r.hits.includes(x.tags[0]));
+ const guclu=new Set(aday.filter(r=>r.hits.length>=2).map(r=>r.o.t));
+ const a=aday.filter(r=>r.hits.length>=2||(!guclu.has(r.o.t)&&r.hits.includes(x.tags[0])));
  sun(a,x.ad,sahne,'Sahnenin temaları · '+x.tags.map(k=>isim[k]||k).join(' / '));
 }
 const konularTR={
@@ -829,11 +856,11 @@ function benzer(){
  const box=el('div','bulunan');
  q.oninput=()=>{
  const term=temizle(q.value);
- const a=term?katalog.filter(o=>o.ara.includes(term)).sort((a,b)=>a.ara.indexOf(term)-b.ara.indexOf(term)).slice(0,24):[0,64,129,2,71,16,72,148].map(i=>CEKIRDEK[i]);
+ const a=term?katalog.filter(o=>uygun(o)&&o.ara.includes(term)).sort((a,b)=>a.ara.indexOf(term)-b.ara.indexOf(term)).slice(0,24):[0,64,129,2,71,16,72,148].map(i=>CEKIRDEK[i]).filter(uygun);
  box.replaceChildren(...a.map(o=>dugme(el('span',null,el('b',null,o.ad),el('small',null,turYazi(o))),'sik',()=>nedenSevdin(o))));
- if(!a.length)box.append(el('p',null,'Bu adla bir yapım bulamadım. Özgün adını da deneyebilirsin.'));
+ if(!a.length)box.append(el('p',null,'Eşleşme bulunamadı. Tümü seçeneğini veya özgün adı dene.'));
  };
- q.oninput();sayfa('Sevdiğinden yola çık','En son neyi sevdin?',el('div','ara',q),box);
+ q.oninput();sayfa('Sevdiğinden yola çık','En son neyi sevdin?',bicimBar(q.oninput),el('div','ara',q),box);
 }
 function nedenSevdin(o){
  if(!ILISKI)return iliskiBekle(()=>nedenSevdin(o));
@@ -909,7 +936,7 @@ function ekstraDetay(o,d){
  if(m.count&&typeof m.vote==='number')satir('TMDB',m.vote.toLocaleString('tr-TR',{maximumFractionDigits:1})+' / 10 · '+m.count.toLocaleString('tr-TR')+' oy');
  satir(o.t==='d'?'Yaratıcı':'Yönetmen',m.director?.join(', '));satir('Oyuncular',m.cast?.join(', '));
  if(m.director?.length||m.cast?.length){
- const ortak=katalog.filter(b=>b!==o&&!izlendi(b)&&m.director?.some(x=>bilgi(b).director?.includes(x)));
+ const ortak=katalog.filter(b=>uygun(b)&&b!==o&&!izlendi(b)&&m.director?.some(x=>bilgi(b).director?.includes(x)));
  if(ortak.length)box.append(el('p',null,'Aynı imzadan · '+ortak.slice(0,3).map(b=>b.ad).join(' / ')));
  }
  satir('Türkiye yaş işareti',m.age||'Bilgi yok');
@@ -933,9 +960,9 @@ function ekstraDetay(o,d){
  return box;
 }
 function listem(){
- const getir=k=>katalog.filter(o=>bolum(k)[kod(o)]).sort((a,b)=>bolum(k)[kod(b)]-bolum(k)[kod(a)]);
+ const getir=k=>katalog.filter(o=>uygun(o)&&bolum(k)[kod(o)]).sort((a,b)=>bolum(k)[kod(b)]-bolum(k)[kod(a)]);
  const a=getir('liste'),b=getir('bitti');
- sayfa('Bu cihazda','Listem',el('p',null,'İzledim dediklerin kişisel önerilerden çıkarılır.'),serit('İzlemek istediklerim',a),serit('İzlediklerim',b),!a.length&&!b.length?el('p',null,'Bir yapımın ayrıntılarına girerek ilk seçimini yapabilirsin.'):null,bag('Kataloğa git','#konular'));
+ sayfa('Bu cihazda','Listem',bicimBar(listem),el('p',null,'İzledim dediklerin kişisel önerilerden çıkarılır.'),serit('İzlemek istediklerim',a),serit('İzlediklerim',b),!a.length&&!b.length?el('p',null,'Bir yapımın ayrıntılarına girerek ilk seçimini yapabilirsin.'):null,bag('Kataloğa git','#konular'));
 }
 const tercih=[['Komedi','komedi'],['Suç','suc'],['Romantik','romantik'],['Bilim kurgu','bilimkurgu'],['Aksiyon','aksiyon'],['Dram','dram'],['Korku','korku'],['Gizem','gizem'],['Animasyon','animasyon'],['Tarih','tarih'],['Her tür','']];
 function secim(ad,liste,fn){
@@ -948,24 +975,24 @@ function cark(hizli=false){
  if(hizli)sure.lastChild.value='90';
  let turns=0;
  const b=dugme(hizli?'Süreye göre bul':'Çarkı çevir','ana',()=>{
- const a=dagit().filter(o=>o.t==='f'&&(!val(tur)||o.etiket.has(val(tur)))&&(!val(ulke)||o.etiket.has(val(ulke)))&&(!val(sure)||bilgi(o).min>0&&bilgi(o).min<=Number(val(sure)))&&(!val(platform)||bilgi(o).providers?.flatrate?.includes(val(platform))));
- if(!a.length){area.replaceChildren(el('p',null,'Bu filtrelerle doğrulanmış film yok. Süreyi veya türü değiştir.'));return}
+ const a=dagit().filter(o=>uygun(o)&&(!val(tur)||o.etiket.has(val(tur)))&&(!val(ulke)||o.etiket.has(val(ulke)))&&(!val(sure)||bilgi(o).min>0&&bilgi(o).min<=Number(val(sure)))&&(!val(platform)||bilgi(o).providers?.flatrate?.includes(val(platform))));
+ if(!a.length){area.replaceChildren(el('p',null,'Bu filtrelerle doğrulanmış yapım yok. Süreyi veya türü değiştir.'));return}
  const list=karistir(a,Math.floor(Math.random()*1e8)).slice(0,hizli?12:1);
- turns+=720+Math.random()*360;disk.style.transform='rotate('+turns+'deg)';
+ const secilen=bicim;turns+=720+Math.random()*360;disk.style.transform='rotate('+turns+'deg)';
  b.disabled=true;area.replaceChildren();
- setTimeout(()=>{b.disabled=false;area.replaceChildren(el('p','ust',a.length+' uygun film'),el('div','izgara',...list.map(o=>el('div',null,kart(o),bilgi(o).min?el('p','meta',bilgi(o).min+' dk'):null))));area.scrollIntoView({block:'nearest'})},hizli?0:800);
+ setTimeout(()=>{b.disabled=false;if(secilen!==bicim)return;area.replaceChildren(el('p','ust',a.length+' uygun yapım'),el('div','izgara',...list.map(o=>el('div',null,kart(o),o.t==='d'&&bilgi(o).min?el('p','meta','Bölüm başına '+bilgi(o).min+' dk'):null))));area.scrollIntoView({block:'nearest'})},hizli?0:800);
  });
- sayfa('Film seçimi',hizli?'Ne kadar vaktin var?':'Film çarkı',hizli?el('p',null,'Yalnızca süresi bilinen filmler gösterilir.'):disk,el('div','bulunan',tur,ulke,sure,platform),b,area);
+ sayfa('Yapım seçimi',hizli?'Ne kadar vaktin var?':'Ne izlesem çarkı',bicimBar(()=>{area.replaceChildren();turns+=1}),hizli?el('p',null,'Dizilerde tek bölümün süresi esas alınır. Yalnızca süresi bilinen yapımlar gösterilir.'):disk,el('div','bulunan',tur,ulke,sure,platform),b,area);
 }
 function esles(){
  const kriter=[['Yerellik',[['Fark etmez',''],['Yerli','yerli'],['Yabancı','yabanci']]],['Sevdiğin tür',[...tercih.slice(-1),...tercih.slice(0,-1)]],['İstemediğin tür',[['Yok',''],...tercih.slice(0,-1)]],['Şiddet ve korku',[['Sınır yok','2'],['Az','1'],['En düşük','0']]]];
  function adim(n,ilk){
  const c=kriter.map(([ad,a])=>secim(ad,a));
  const msg=el('p','not');
- sayfa('Aynı telefonda iki kişi',n+'. izleyici',el('p',null,'Tercihlerini seç. İkinizden birinin istemediği tür elenir.'),el('div','bulunan',...c),msg,dugme(n===1?'Telefonu ikinci kişiye ver':'Ortak filmleri bul','ana',()=>{
+ sayfa('Aynı telefonda iki kişi',n+'. izleyici',bicimBar(()=>{}),el('p',null,'Tercihlerini seç. İkinizden birinin istemediği tür elenir.'),el('div','bulunan',...c),msg,dugme(n===1?'Telefonu ikinci kişiye ver':'Ortak önerileri bul','ana',()=>{
  const a=c.map(e=>e.lastChild.value);if(a[1]&&a[1]===a[2]){msg.textContent='Aynı türü hem sevip hem dışarıda bırakamazsın.';return}
  if(!ilk)return adim(2,a);
- const l=dagit().filter(o=>o.t==='f'&&[ilk,a].every(([y,t,h,s])=>(!y||o.etiket.has(y))&&(!h||!o.etiket.has(h))&&(s==='2'||o.sid!=null&&o.sid<=Number(s))));
+ const l=dagit().filter(o=>[ilk,a].every(([y,t,h,s])=>(!y||o.etiket.has(y))&&(!h||!o.etiket.has(h))&&(s==='2'||o.sid!=null&&o.sid<=Number(s))));
  sun(l.map(o=>{const hits=[ilk,a].filter(v=>v[1]&&o.etiket.has(v[1]));return {o,p:hits.length,neden:[hits.length?'Eşleşen tercihler · '+[...new Set(hits.map(v=>isim[v[1]]))].join(', '):'Ortak sınırlarınıza uygun']}}),'İkiniz için',esles);
  }));
  }adim(1);
@@ -1017,49 +1044,51 @@ function karakter(){
  }run();
 }
 function karo(path,ad,info,index){
+ if(bicim==='d'&&['duello','sil','turnuva'].includes(path))return null;
  const a=bag(el('span',null,el('b',null,ad),el('small',null,info)),'#'+path,'still giris '+path);
  a.prepend(foto(CEKIRDEK[index]));return a;
 }
 function anasayfa(){
  document.body.dataset.e='ana';
- const vitrin=[0,129,71,41,148,16,156,203,85,128,44,64].map(i=>CEKIRDEK[i]);
+ const vitrin=[0,129,71,41,148,16,156,203,85,128,44,64].map(i=>CEKIRDEK[i]).filter(uygun);
  const sec=el('section','vitrin');let i=gunNo()%vitrin.length;
  const ileri=d=>{i=(i+d+vitrin.length)%vitrin.length;bas()};
  function bas(){
  const o=vitrin[i],m=bilgi(o);
  const once=dugme('‹','',()=>ileri(-1)),sonra=dugme('›','',()=>ileri(1));
  once.setAttribute('aria-label','Önceki yapım');sonra.setAttribute('aria-label','Sonraki yapım');
- sec.replaceChildren(foto(o,true),el('div','hero-copy',el('p','ust','BU AKŞAMIN SEÇKİSİ'),el('h2',null,o.ad),el('small',null,turYazi(o)+(m.vote?' · TMDB '+m.vote.toFixed(1).replace('.',','):'')+(m.min?' · '+m.min+' dk':'')),el('p',null,o.cumle),
+ sec.replaceChildren(foto(o,true),el('div','hero-copy',el('p','ust','BU AKŞAMIN SEÇKİSİ'),el('h2',null,o.ad),el('small',null,turYazi(o)+(m.vote?' · TMDB '+m.vote.toFixed(1).replace('.',','):'')),el('p',null,o.cumle),
  el('div','sira',dugme('İncele','ana',()=>detay(o)),m.trailer&&/^[\w-]{11}$/.test(m.trailer)?dis('Fragman','https://www.youtube.com/watch?v='+m.trailer):dugme('Benzerini bul','',()=>nedenSevdin(o)))),el('div','gecis',once,sonra));
  }
  bas();
  const nav=el('nav','cin-nav',bag('Ara ve keşfet','#konular'),bag('Platformlar','#yayin'),bag('Listem','#listem'),bag('90 dakikam var','#sure'));
- const say=el('p','kucuk-not',toplamSayi()+' film ve dizi · TMDB');
+ const say=el('p','kucuk-not',katalog.filter(uygun).length.toLocaleString('tr-TR')+(bicim==='d'?' dizi':bicim==='f'?' film':' film ve dizi')+' · TMDB');
  const top=el('div','ustsatir',el('h1',null,'Ne izlesem?'),nav);
- const kaynak=dagit();
+ const kaynak=dagit().filter(uygun);
  const yuksek=kaynak.filter(o=>bilgi(o).vote>=7&&bilgi(o).count>=100&&bilgi(o).count<1800).sort((a,b)=>bilgi(b).vote-bilgi(a).vote);
  const k=ruh;ruh='';
- const one=['gerilim','komedi','agla','akil','yerlidizi','mini','romantik','bilimkurgu'].map(id=>konuKarti(KONU_ID[id]));ruh=k;
- const edit=idx=>idx.map(i=>CEKIRDEK[i]).filter(o=>!izlendi(o));
- goster(top,sec,
- el('div','scenes launch',karo('sahne','Sahneni seç','Dört kareden birine gir',192),karo('benzer','Bunu sevdiysen…','Seni neyin etkilediğini söyle',0),karo('test','Ruh hâlime göre','10 soruda öneri al',140),karo('esles','İki kişilik seçim','İkinizin de seveceği filmler',208)),say,
+ const one=['gerilim','komedi','agla','akil','yerlidizi','mini','romantik','bilimkurgu'].filter(id=>konuListesi(KONU_ID[id]).length).map(id=>konuKarti(KONU_ID[id]));ruh=k;
+ const edit=idx=>idx.map(i=>CEKIRDEK[i]).filter(o=>uygun(o)&&!izlendi(o));
+ goster(top,bicimBar(anasayfa),sec,
+ el('div','scenes launch',karo('sahne','Sahneni seç','Dört kareden birine gir',192),karo('benzer','Bunu sevdiysen…','Seni neyin etkilediğini söyle',0),karo('test','Ruh hâlime göre','10 soruda öneri al',140),karo('esles','İki kişilik seçim','Ortak zevkinize göre',208)),say,
  serit('İlk 10 dakikada içine çekenler',edit([128,130,174,156,204,165,193,157,72,73,70,225])),
- el('h2','ara-baslik','Bu akşamın oyunları'),el('div','scenes',karo('gundem','Haftanın listesi','YZEAnket kullanıcılarının seçimleri',130),karo('sure','90 dakikam var','Süre ve platforma göre bul',42),karo('duello','Film düellosu','Günün galibini seç',176),karo('tahmin','Afişi tanı','Netleşmeden önce bil',160),karo('cark','Film çarkı','Platformunu ve süreni seç',144),karo('sil','Hangisini silerdin?','Dört film, tek karar',169),karo('turnuva','Film turnuvası','16, 32 veya 64 film',185),karo('karakter','Hangi karakter sensin?','Türk dizilerinden bir rol',2)),
+ el('h2','ara-baslik','Bu akşamın oyunları'),el('div','scenes',karo('gundem','Haftanın listesi','YZEAnket kullanıcılarının seçimleri',130),karo('sure','90 dakikam var','Süre ve platforma göre bul',42),karo('duello','Film düellosu','Günün galibini seç',176),karo('tahmin','Afişi tanı','Netleşmeden önce bil',160),karo('cark','Ne izlesem çarkı','Platformunu ve süreni seç',144),karo('sil','Hangisini silerdin?','Dört film, tek karar',169),karo('turnuva','Film turnuvası','16, 32 veya 64 film',185),karo('karakter','Hangi karakter sensin?','Türk dizilerinden bir rol',2)),
  serit('Sonunu tahmin etmek zor',edit([159,161,162,160,135,156,131,209,217,71,16])),
  serit('Daha az oy almış yüksek puanlı yapımlar',karistir(yuksek.slice(0,60),gunNo()).slice(0,12)),
  el('h2','ara-baslik','Türler ve duygular'),el('div','konular',...one),bag('Bütün konuları keşfet →','#konular','yazi'),
  serit('Bu topraklardan',karistir(kaynak.filter(o=>o.yerli),gunNo()).slice(0,16)),
- gununFilmiBolum());
+ bicim==='d'?null:gununFilmiBolum());
 }
 function konuKarti(k){
  const a=bag(el('span',null,el('b',null,k[1]),el('small',null,konuListesi(k).length.toLocaleString('tr-TR')+' yapım')),'#konu/'+k[0],'still konu');
- const o=CEKIRDEK[[157,32,38,128,160,0,41,33,127,129,171,165,148,208,206,139,180,5,178,74,46,64,174,69,203,61,182,138,67,68,83,183,84,99][KONU.indexOf(k)]];
+ let o=CEKIRDEK[[157,32,38,128,160,0,41,33,127,129,171,165,148,208,206,139,180,5,178,74,46,64,174,69,203,61,182,138,67,68,83,183,84,99][KONU.indexOf(k)]];
+ if(o&&!uygun(o))o=konuListesi(k)[0];
  if(o)a.prepend(foto(o));return a;
 }
 function yayin(){
  const tip=secim('Nasıl izlersin?',Object.entries(platformlar).map(([k,v])=>[v,k]),degis);
  const servis=secim('Türkiye platformu',[],yenile);
- const format=secim('Yapım',[['Film ve dizi',''],['Film','f'],['Dizi','d']],yenile);
+ const format=bicimBar(yenile);
  const tur=secim('Tür',[...tercih.slice(-1),...tercih.slice(0,-1)],yenile);
  const alan=el('div'),deger=x=>x.lastChild.value;
  const kayit=o=>bilgi(o).providers?.[deger(tip)]||[];
@@ -1069,7 +1098,7 @@ function yayin(){
  yenile();
  }
  function yenile(){
- const l=dagit().filter(o=>(!deger(format)||o.t===deger(format))&&(!deger(tur)||o.etiket.has(deger(tur)))&&kayit(o).length&&(!deger(servis)||kayit(o).includes(deger(servis))));
+ const l=dagit().filter(o=>uygun(o)&&(!deger(tur)||o.etiket.has(deger(tur)))&&kayit(o).length&&(!deger(servis)||kayit(o).includes(deger(servis))));
  l.sort((a,b)=>bilgi(b).vote*Math.log(1+bilgi(b).count)-bilgi(a).vote*Math.log(1+bilgi(a).count));
  const kartlar=el('div','izgara'),devam=dugme('Devamını göster','kucuk',ekle);
  let n=0;
@@ -1079,7 +1108,7 @@ function yayin(){
  }
  alan.replaceChildren(el('p','ust',l.length?l.length.toLocaleString('tr-TR')+' yapım':'Bu seçimle eşleşen yayın kaydı yok'),kartlar,devam);ekle();
  }
- sayfa('Türkiye • JustWatch','Nerede izlerim?',el('p','kucuk-not','TMDB üzerinden alınan yayın bilgileri değişebilir. Kontrol tarihini yapım ayrıntılarında görebilirsin.'),el('div','bulunan',tip,servis,format,tur),alan);
+ sayfa('Türkiye • JustWatch','Nerede izlerim?',el('p','kucuk-not','TMDB üzerinden alınan yayın bilgileri değişebilir. Kontrol tarihini yapım ayrıntılarında görebilirsin.'),format,el('div','bulunan',tip,servis,tur),alan);
  degis();
 }
 const ekranlar={yayin,benzer,sahne,esles,cark:()=>cark(),sure:()=>cark(true),turnuva,sil,karakter,listem};
@@ -1144,7 +1173,7 @@ async function baslat(){
  for(const o of EKSTRA){const r=db[kod(o)];if(r&&r.vote==null){r.vote=o.v;r.count=o.n}}
  hazir();
  if(!v)return yol();
- const afisSozu=get('tmdb-afis.json').then(afisYukle);
+ afisSozu=get('tmdb-afis.json').then(afisYukle);
  if(AFISLI.test(location.hash.slice(1))){goster(el('p','buyuk','Afişler yükleniyor…'));afisSozu.then(yol)}else yol();
  afisSozu.then(()=>get('tmdb-ozet.json')).then(ozetYukle);
 }
