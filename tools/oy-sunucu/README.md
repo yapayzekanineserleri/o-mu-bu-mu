@@ -18,5 +18,5 @@ Adres: `https://yze-oy.yapayzekanineserleri.workers.dev`
 ## Anlık ziyaretçi
 
 - `burada.js` her açık ve görünür sekmeden dakikada bir `POST /v1/burada` gönderir (rastgele, geçici numara ve bölüm adı). 100 saniye ses vermeyen sekme sayılmaz.
-- Siteye yeni gelişte `y: 1` gider, günlük toplam artar (`ziyaret` tablosu); önceki ziyaretler `ONCEKI` sabitinde.
+- Son bakıştan en az 30 dakika sonra gelene `y: 1` gider, günlük toplam artar (`ziyaret` tablosu); önceki ziyaretler `ONCEKI` sabitinde.
 - `anlik/` sayfası sayıyı `POST /v1/anlik` ile okur. Yönetici anahtarı depoda yoktur, `worker.js` içinde yalnızca SHA-256 özeti (`PANEL_OZET`) durur.
